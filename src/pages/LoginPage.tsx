@@ -84,6 +84,7 @@ const LoginPage: React.FC = () => {
             onFinish={onFinish}
             layout="vertical"
             requiredMark={false}
+            noValidate
             className="auth-form">
             <Form.Item
               name="email"
@@ -93,6 +94,8 @@ const LoginPage: React.FC = () => {
                 { type: "email", message: t("auth.login.emailInvalid") },
               ]}>
               <Input
+                type="email"
+                autoComplete="username"
                 prefix={<UserOutlined />}
                 placeholder={t("auth.login.emailPlaceholder")}
                 size="large"
@@ -106,6 +109,7 @@ const LoginPage: React.FC = () => {
                 { required: true, message: t("auth.login.passwordRequired") },
               ]}>
               <Input.Password
+                autoComplete="current-password"
                 prefix={<LockOutlined />}
                 placeholder={t("auth.login.passwordPlaceholder")}
                 size="large"

@@ -132,6 +132,7 @@ const SignupPage: React.FC = () => {
             onFinish={onFinish}
             layout="vertical"
             requiredMark={false}
+            noValidate
             className="auth-form">
             <Form.Item
               name="email"
@@ -141,6 +142,8 @@ const SignupPage: React.FC = () => {
                 { type: "email", message: t("auth.login.emailInvalid") },
               ]}>
               <Input
+                type="email"
+                autoComplete="username"
                 prefix={<MailOutlined />}
                 placeholder="your@email.com"
                 size="large"
@@ -155,6 +158,7 @@ const SignupPage: React.FC = () => {
                 { min: 6, message: t("auth.signup.passwordMinLength") },
               ]}>
               <Input.Password
+                autoComplete="new-password"
                 prefix={<LockOutlined />}
                 placeholder={t("auth.signup.passwordPlaceholder")}
                 size="large"
@@ -182,6 +186,7 @@ const SignupPage: React.FC = () => {
                 }),
               ]}>
               <Input.Password
+                autoComplete="new-password"
                 prefix={<LockOutlined />}
                 placeholder={t("auth.signup.confirmPasswordPlaceholder")}
                 size="large"
