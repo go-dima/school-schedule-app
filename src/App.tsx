@@ -21,7 +21,7 @@ function AppContent() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          minHeight: "100vh",
+          minHeight: "100dvh",
           padding: "20px",
         }}>
         <Result
@@ -48,7 +48,7 @@ function AppContent() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          minHeight: "100vh",
+          minHeight: "100dvh",
         }}>
         <Spin size="large" />
       </div>

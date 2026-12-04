@@ -18,7 +18,10 @@ export default {
         `eslint --fix --max-warnings 0 --report-unused-disable-directives ${quote(lintable)}`
       );
     }
+    // After the formatters, so it reads the formatted file.
+    commands.push(`tsx scripts/check-vh.ts ${quote(files)}`);
     return commands;
   },
-  "*.{js,jsx,json,css,md}": "prettier --write",
+  "*.css": ["prettier --write", "tsx scripts/check-vh.ts"],
+  "*.{js,jsx,json,md}": "prettier --write",
 };

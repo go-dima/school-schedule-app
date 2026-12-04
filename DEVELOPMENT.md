@@ -49,6 +49,7 @@ npm run build        # Build the application
 npm run preview      # Preview production build
 npm run test         # Run tests
 npm run lint         # Check code quality
+npm run check:vh     # Fail on a bare vh unit (use dvh with a vh fallback line)
 npm run test:visual  # Visual diff of every Storybook story against main (needs Docker)
 
 # Storybook
@@ -58,6 +59,8 @@ npm run build-storybook  # Build Storybook for production
 npm run migrate          # Check migration status and get instructions
 npm run migrate:status   # Show current migration status
 ```
+
+`check:vh` scans `src` for `.css` and `.tsx` files. In CSS a `vh` line must be followed by the same property with a `dvh` value (`min-height: 100vh;` then `min-height: 100dvh;`); in TSX use `dvh` only. `src/layouts/layouts.css` is allowlisted in `scripts/check-vh.ts` until #307 converts it. The pre-commit hook runs the same check on staged files.
 
 ### Pre-commit hook
 

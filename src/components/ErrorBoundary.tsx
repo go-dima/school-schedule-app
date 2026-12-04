@@ -94,7 +94,7 @@ function DefaultErrorFallback({
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        minHeight: "50vh",
+        minHeight: "50dvh",
       }}>
       <Result
         status="error"
@@ -136,7 +136,7 @@ function RouteErrorFallback() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        minHeight: "50vh",
+        minHeight: "50dvh",
       }}>
       <Result
         status="error"
@@ -185,7 +185,7 @@ export function ContextErrorBoundary({
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          minHeight: "100vh",
+          minHeight: "100dvh",
         }}>
         <Result
           status="error"

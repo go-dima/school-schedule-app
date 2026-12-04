@@ -14,6 +14,7 @@
 
 .mobile-schedule-day {
   min-height: 60vh;
+  min-height: 60dvh;
   touch-action: pan-y;
   overflow-x: hidden;
 }
