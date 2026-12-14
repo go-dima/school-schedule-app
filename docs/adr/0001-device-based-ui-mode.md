@@ -11,8 +11,8 @@ Phones need a different UI from desktop. The schedule grid (5 days × N time slo
 ## Decision
 
 - The **UI Mode** (`mobile` | `desktop`) is the user's override if set, otherwise the **detected device**.
-  - Detection uses `navigator.userAgentData.mobile` when available, otherwise a phone-only UA regex.
-  - Tablets get desktop.
+  - ~~Detection uses `navigator.userAgentData.mobile` when available, otherwise a phone-only UA regex.~~ Superseded by [ADR 0002](0002-capability-based-device-detection.md).
+  - ~~Tablets get desktop.~~ Superseded by [ADR 0002](0002-capability-based-device-detection.md).
   - The device is detected once per load.
 - The override is a per-browser preference (localStorage key `uiMode`), set from the profile menu.
 - **Same URLs in both modes.** The router swaps a route's _element_ by mode. It does not use separate paths.
