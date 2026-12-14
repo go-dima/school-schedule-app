@@ -23,8 +23,9 @@
   box-shadow: 0 2px 8px rgba(148, 163, 184, 0.12);
 }
 
-/* The bar is one touch target tall, so the button fills it. */
-.mobile-app-menu-button {
+/* The bar is one touch target tall, so the button fills it. .ant-btn
+   outranks antd's icon-only width. */
+.mobile-app-header .ant-btn.mobile-app-menu-button {
   flex-shrink: 0;
   width: var(--touch-target);
   height: var(--touch-target);
