@@ -3,9 +3,12 @@ import React from "react";
 import { ConfigProvider } from "antd";
 import heIL from "antd/locale/he_IL";
 import { MemoryRouter } from "react-router-dom";
-import { theme } from "../src/theme";
+import { theme, THEME_ROOT_CLASS } from "../src/theme";
 import "../src/utils/i18n";
 import "../src/index.css";
+
+// Same as src/main.tsx: expose antd CSS variables to every element.
+document.documentElement.classList.add(THEME_ROOT_CLASS);
 
 const preview: Preview = {
   parameters: {

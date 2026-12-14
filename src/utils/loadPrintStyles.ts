@@ -1,3 +1,5 @@
+import { theme as antdTheme } from "antd";
+import { theme } from "../theme";
 import scheduleColorsCss from "../styles/schedule-colors.css?raw";
 import printTableBaseCss from "../styles/print-table-base.css?raw";
 import printableScheduleCss from "../components/PrintableSchedule.css?raw";
@@ -10,8 +12,19 @@ import printableClassRosterCss from "../components/PrintableClassRoster.css?raw"
 // PrintableSchedule.css is black & white by design and no longer uses
 // class-card-text.css (that's the shared on-screen class card, not the
 // print one), so it isn't included here.
+
+// The popup has no antd runtime, so the antd variables the print CSS reads
+// (through schedule-colors.css) are defined here from the same theme.
+const getThemeVars = (): string =>
+  `:root{--ant-color-primary:${antdTheme.getDesignToken(theme).colorPrimary}}`;
+
 export const getPrintStyles = (): string =>
-  [scheduleColorsCss, printTableBaseCss, printableScheduleCss].join("\n");
+  [
+    getThemeVars(),
+    scheduleColorsCss,
+    printTableBaseCss,
+    printableScheduleCss,
+  ].join("\n");
 
 export const getClassRosterPrintStyles = (): string =>
-  [scheduleColorsCss, printableClassRosterCss].join("\n");
+  [getThemeVars(), scheduleColorsCss, printableClassRosterCss].join("\n");

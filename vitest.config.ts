@@ -10,5 +10,7 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
+    // Process CSS so `?raw` imports return the file text (print styles tests).
+    css: true,
   },
 });
