@@ -1,18 +1,24 @@
 export type DeviceType = "mobile" | "desktop";
 
-// The subset of `navigator` the detection reads, so tests can pass a plain
+// The subset of `window` the detection reads, so tests can pass a plain
 // object instead of stubbing the global.
-export interface NavigatorLike {
-  userAgent: string;
-  userAgentData?: { mobile?: boolean };
+export interface DeviceEnv {
+  matchMedia?: (query: string) => { matches: boolean };
 }
 
-// Phones only: Android tablets omit the "Mobile" token, and iPadOS reports a
-// Mac user agent, so both resolve to desktop.
-const MOBILE_UA = /iPhone|iPod|Android.*Mobile|Windows Phone/i;
+// A finger as the primary pointer and no hover: phones and tablets. Laptops
+// and desktops (touchscreen or not) have a fine pointer or can hover.
+const TOUCH_ONLY_QUERY = "(pointer: coarse) and (hover: none)";
 
-export function detectDeviceType(nav: NavigatorLike): DeviceType {
-  const hint = nav.userAgentData?.mobile;
-  if (typeof hint === "boolean") return hint ? "mobile" : "desktop";
-  return MOBILE_UA.test(nav.userAgent) ? "mobile" : "desktop";
+export function detectDeviceType(env: DeviceEnv): DeviceType {
+  return env.matchMedia?.(TOUCH_ONLY_QUERY).matches ? "mobile" : "desktop";
+}
+
+// Falls back to desktop if a browser API throws, so detection never blanks the app.
+export function detectDeviceTypeSafely(env: DeviceEnv): DeviceType {
+  try {
+    return detectDeviceType(env);
+  } catch {
+    return "desktop";
+  }
 }

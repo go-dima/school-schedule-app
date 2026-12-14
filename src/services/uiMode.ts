@@ -17,6 +17,18 @@ export function resolveUiMode({
   return override ?? detected;
 }
 
+// An override equal to the detected device changes nothing, so it is cleared
+// on load: if detection changes later, the user follows the new detection.
+export function isRedundantOverride({
+  detected,
+  override,
+}: {
+  detected: DeviceType;
+  override: UiMode | null;
+}): boolean {
+  return override === detected;
+}
+
 export function parseUiModeOverride(value: string | null): UiMode | null {
   return value === "mobile" || value === "desktop" ? value : null;
 }
