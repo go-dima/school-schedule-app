@@ -18,8 +18,8 @@
 
 .mobile-approvals-refresh {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: var(--touch-target);
+  height: var(--touch-target);
 }
 
 .mobile-approvals-last-refresh {
