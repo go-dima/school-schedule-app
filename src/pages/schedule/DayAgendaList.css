@@ -48,6 +48,7 @@
   min-height: 36px;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .day-agenda .schedule-cell.multiple .class-card .ant-card-body {
   padding: 10px;
 }

@@ -2,6 +2,7 @@
   direction: rtl;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .class-selection-drawer .ant-drawer-header {
   direction: rtl;
   text-align: right;
@@ -16,6 +17,7 @@
   width: 100%;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .drawer-title .ant-typography {
   margin-bottom: 8px;
 }
@@ -189,6 +191,7 @@
   margin-bottom: 12px !important;
 }
 
+/* kept: per-instance value, a theme token would be global */
 /* Action buttons */
 .class-selection-card .ant-card-actions {
   background: transparent;
@@ -214,6 +217,7 @@
   border-color: #73d13d;
 }
 
+/* kept: RTL hack, moves to #305 */
 /* RTL specific adjustments */
 .class-selection-drawer .ant-space {
   width: 100%;

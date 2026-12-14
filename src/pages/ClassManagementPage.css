@@ -15,13 +15,12 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* kept: per-instance value, a theme token would be global */
 .classes-table-card .ant-table {
   direction: rtl;
 }
 
 .classes-table-card .ant-table-thead > tr > th {
-  background: #fafafa;
-  font-weight: 600;
   text-align: right;
   border-bottom: 2px solid #f0f0f0;
 }
@@ -35,6 +34,7 @@
   background: var(--ant-color-primary-bg);
 }
 
+/* kept: other: form layout for every modal once this page loads */
 /* Form styling */
 .ant-modal .ant-form {
   direction: rtl;
@@ -87,6 +87,7 @@
   margin-left: 4px;
 }
 
+/* kept: RTL hack, moves to #305 */
 .ant-btn + .ant-btn {
   margin-right: 8px;
   margin-left: 0;
@@ -133,6 +134,7 @@
   font-size: 11px;
 }
 
+/* kept: other: form spacing for every modal once this page loads */
 /* Modal form styling */
 .ant-modal-body .ant-form-item {
   margin-bottom: 16px;

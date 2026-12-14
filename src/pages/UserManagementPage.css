@@ -16,9 +16,9 @@
   gap: 16px;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .user-management-page .ant-table-thead > tr > th {
   background: #f5f5f5;
-  font-weight: 600;
 }
 
 .user-management-page .ant-tag {
@@ -26,6 +26,7 @@
   margin-left: 4px;
 }
 
+/* kept: RTL hack, moves to #305 */
 /* RTL adjustments */
 .user-management-page .ant-space {
   direction: rtl;

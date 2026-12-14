@@ -1,3 +1,4 @@
+/* kept: per-instance value, a theme token would be global */
 .class-card.mobile-lesson-card .ant-card-body {
   padding: 10px;
   justify-content: center;

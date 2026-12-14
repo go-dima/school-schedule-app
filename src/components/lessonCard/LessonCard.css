@@ -22,6 +22,7 @@
   transition: all 0.2s ease;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .class-card .ant-card-body {
   padding: 8px;
   display: flex;

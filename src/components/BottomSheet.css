@@ -1,3 +1,4 @@
+/* kept: per-instance value, a theme token would be global */
 /* `className` lands on .ant-drawer-content itself, so these rules target
    its descendants. */
 .bottom-sheet .ant-drawer-body {

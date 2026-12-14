@@ -434,6 +434,25 @@ The browser clock is frozen, the timezone is `Asia/Jerusalem`, animations are of
 - Use Hebrew locale (`heIL`)
 - Always check components look good in RTL
 
+### Theming
+
+The antd theme in `src/theme.ts` is the one source of the app's blue. Why it works this way: [ADR 0003](docs/adr/0003-antd-theme-is-the-color-source.md).
+
+- Use antd's CSS variables for blue, never a literal: `var(--ant-color-primary)`, `-hover`, `-active`, `-bg`, `-bg-hover`, `-border`. They work in any CSS file and in inline `style` strings.
+- For a translucent blue, use `color-mix(in srgb, var(--ant-color-primary) 20%, transparent)`.
+- Antd's preset colours are variables too: `var(--ant-blue-1)`, `var(--ant-red-7)`, and so on.
+- The brand gradient is `var(--brand-gradient)` (`src/index.css`).
+- The print popup has no antd runtime. It gets only `--ant-color-primary`, from `src/utils/loadPrintStyles.ts`. Print CSS must not use other `--ant-*` variables; `src/utils/loadPrintStyles.test.ts` fails if it does.
+- `src/styles/noStrayBlues.test.ts` fails on a blue literal anywhere in `src`.
+- Before you add a `.ant-*` override, check whether antd already does it. Mark a kept override with `/* kept: <reason> */`.
+
+Count the overrides (report them in a PR that changes them):
+
+```bash
+git grep -E '\.ant-' -- 'src/*.css' | wc -l
+git grep '!important' -- 'src/*.css' | wc -l
+```
+
 ## State Management
 
 ### Local State

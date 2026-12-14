@@ -2,6 +2,7 @@
   direction: rtl;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .class-enrollment-drawer .ant-drawer-header {
   direction: rtl;
   text-align: right;

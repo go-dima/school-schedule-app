@@ -20,6 +20,7 @@
   border: none;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .auth-card .ant-card-body {
   padding: 32px;
 }
@@ -167,6 +168,7 @@
   line-height: 1.6;
 }
 
+/* kept: RTL hack, moves to #305 */
 /* RTL specific adjustments */
 .auth-form .ant-form-item-explain-error {
   text-align: right;
@@ -214,6 +216,7 @@
   }
 }
 
+/* kept: other: 0.2 focus glow, antd's own is 0.1 */
 /* Focus states */
 .auth-form .ant-input-affix-wrapper:focus,
 .auth-form .ant-input-affix-wrapper-focused {

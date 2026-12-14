@@ -10,6 +10,7 @@
   color: rgba(0, 0, 0, 0.45);
 }
 
+/* kept: per-instance value, a theme token would be global */
 .ant-select-item-option-selected .time-slot-option.non-lesson {
   color: inherit;
 }

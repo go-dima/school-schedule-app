@@ -23,6 +23,7 @@
   flex-wrap: wrap;
 }
 
+/* kept: layout, no token */
 /* Both groups lay out left to right: the first child is leftmost, so the
    built-in refresh (always the last action) ends up rightmost of the
    actions group. This is the bars' long-standing on-screen order, and it is
