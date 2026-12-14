@@ -52,7 +52,7 @@
 
 .app-logo-text {
   margin: 0 !important;
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  background: var(--brand-gradient);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -122,8 +122,12 @@
 }
 
 .app-sidebar .ant-layout-sider-trigger {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  border-top: 1px solid #2563eb;
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-hover) 0%,
+    var(--ant-color-primary) 100%
+  );
+  border-top: 1px solid var(--ant-color-primary);
   color: #ffffff;
   height: 50px;
   line-height: 50px;
@@ -132,7 +136,11 @@
 }
 
 .app-sidebar .ant-layout-sider-trigger:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary) 0%,
+    var(--ant-color-primary-active) 100%
+  );
   color: #ffffff;
 }
 
@@ -193,17 +201,26 @@
 }
 
 .sidebar-menu .ant-menu-item:hover {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #2563eb;
-  border-color: #bfdbfe;
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-bg) 0%,
+    var(--ant-color-primary-bg-hover) 100%
+  );
+  color: var(--ant-color-primary);
+  border-color: var(--ant-color-primary-bg-hover);
   transform: translateX(-2px);
 }
 
 .sidebar-menu .ant-menu-item.ant-menu-item-selected {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-hover) 0%,
+    var(--ant-color-primary) 100%
+  );
   color: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+  border-color: var(--ant-color-primary);
+  box-shadow: 0 8px 25px
+    color-mix(in srgb, var(--ant-color-primary) 30%, transparent);
 }
 
 .sidebar-menu .ant-menu-item.ant-menu-item-selected::after {
@@ -228,9 +245,13 @@
 }
 
 .sidebar-menu .ant-menu-submenu > .ant-menu-submenu-title:hover {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #2563eb;
-  border-color: #bfdbfe;
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-bg) 0%,
+    var(--ant-color-primary-bg-hover) 100%
+  );
+  color: var(--ant-color-primary);
+  border-color: var(--ant-color-primary-bg-hover);
 }
 
 .sidebar-menu .ant-menu-submenu-title .ant-menu-submenu-arrow {
@@ -256,15 +277,24 @@
 }
 
 .sidebar-menu .ant-menu-sub .ant-menu-item:hover {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #2563eb;
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-bg) 0%,
+    var(--ant-color-primary-bg-hover) 100%
+  );
+  color: var(--ant-color-primary);
   transform: translateX(-2px);
 }
 
 .sidebar-menu .ant-menu-sub .ant-menu-item.ant-menu-item-selected {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-hover) 0%,
+    var(--ant-color-primary) 100%
+  );
   color: #ffffff;
-  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4px 15px
+    color-mix(in srgb, var(--ant-color-primary) 30%, transparent);
 }
 
 /* Menu icons */
@@ -433,18 +463,28 @@
   bottom: 0;
   right: 0;
   height: 50px;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  border-top: 1px solid #2563eb;
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-hover) 0%,
+    var(--ant-color-primary) 100%
+  );
+  border-top: 1px solid var(--ant-color-primary);
   color: #ffffff;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 1001;
-  box-shadow: 0 -4px 20px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 -4px 20px
+    color-mix(in srgb, var(--ant-color-primary) 20%, transparent);
 }
 
 .sidebar-trigger-bar:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  box-shadow: 0 -8px 30px rgba(59, 130, 246, 0.3);
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary) 0%,
+    var(--ant-color-primary-active) 100%
+  );
+  box-shadow: 0 -8px 30px
+    color-mix(in srgb, var(--ant-color-primary) 30%, transparent);
 }
 
 .sidebar-trigger-content {

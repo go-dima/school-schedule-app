@@ -53,6 +53,14 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+
+  /* The one brand gradient (logo, avatar, auth background). Needs the antd
+     theme class on <html> (src/theme.ts) for --ant-color-primary. */
+  --brand-gradient: linear-gradient(
+    135deg,
+    var(--ant-color-primary) 0%,
+    #8b5cf6 100%
+  );
 }
 
 * {

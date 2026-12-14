@@ -158,7 +158,9 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
       <div className="page-content">
         <div className="page-loading">
           <Spin size="large" />
-          <Title level={4} style={{ marginTop: 16, color: "#1890ff" }}>
+          <Title
+            level={4}
+            style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
             {t("pendingApprovals.page.loadingTitle")}
           </Title>
         </div>

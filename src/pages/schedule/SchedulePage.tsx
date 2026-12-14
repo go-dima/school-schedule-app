@@ -475,7 +475,9 @@ const SchedulePageContent: React.FC = () => {
     return (
       <div className="page-loading">
         <Spin size="large" />
-        <Title level={4} style={{ marginTop: 16, color: "#1890ff" }}>
+        <Title
+          level={4}
+          style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
           {t("schedule.page.loading")}
         </Title>
       </div>

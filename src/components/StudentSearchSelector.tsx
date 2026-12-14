@@ -74,7 +74,9 @@ export const StudentSearchSelector: React.FC<
 
   const renderStudent = (child: Child) => (
     <div style={{ display: "flex", alignItems: "center" }}>
-      <UserOutlined style={{ marginInlineEnd: 8, color: "#1890ff" }} />
+      <UserOutlined
+        style={{ marginInlineEnd: 8, color: "var(--ant-color-primary)" }}
+      />
       {studentName(child)}
       {props.mode === "pick" && ` - ${GetGradeName(child.grade)}`}
     </div>

@@ -550,7 +550,9 @@ const ClassManagementPage: React.FC = () => {
       <div className="page-content">
         <div className="page-loading">
           <Spin size="large" />
-          <Title level={4} style={{ marginTop: 16, color: "#1890ff" }}>
+          <Title
+            level={4}
+            style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
             {t("classManagement.page.loading")}
           </Title>
         </div>

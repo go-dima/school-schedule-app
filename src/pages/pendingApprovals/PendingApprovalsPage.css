@@ -41,7 +41,7 @@
 
 .header-main h2 {
   margin: 0;
-  color: #1890ff;
+  color: var(--ant-color-primary);
 }
 
 .pending-approvals-table-card {
@@ -66,7 +66,7 @@
 }
 
 .pending-approvals-table-card .ant-table-tbody > tr:hover > td {
-  background: #e6f7ff;
+  background: var(--ant-color-primary-bg);
 }
 
 /* Page loading */

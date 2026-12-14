@@ -28,57 +28,58 @@
 }
 
 .toggle-filter-group__option--active {
-  background: rgba(22, 119, 255, 0.15);
-  color: #1677ff;
+  background: color-mix(in srgb, var(--ant-color-primary) 15%, transparent);
+  color: var(--ant-color-primary);
 }
 
 .toggle-filter-group__option--active:hover {
-  background: rgba(22, 119, 255, 0.22);
+  background: color-mix(in srgb, var(--ant-color-primary) 22%, transparent);
 }
 
-/* Active-state colors mirroring antd's preset Tag palette, so an option can
-   match the color of its Tag elsewhere in the UI (e.g. role tags). */
+/* Active-state colors from antd's preset palette (variables emitted by
+   cssVar), so an option matches the color of its Tag elsewhere in the UI
+   (e.g. role tags). Presets, not the brand colour. */
 .toggle-filter-group__option--active-red {
-  background: #fff1f0;
-  color: #cf1322;
+  background: var(--ant-red-1);
+  color: var(--ant-red-7);
 }
 
 .toggle-filter-group__option--active-red:hover {
-  background: #ffd8d5;
+  background: var(--ant-red-2);
 }
 
 .toggle-filter-group__option--active-orange {
-  background: #fff7e6;
-  color: #d46b08;
+  background: var(--ant-orange-1);
+  color: var(--ant-orange-7);
 }
 
 .toggle-filter-group__option--active-orange:hover {
-  background: #ffedbf;
+  background: var(--ant-orange-2);
 }
 
 .toggle-filter-group__option--active-blue {
-  background: #e6f4ff;
-  color: #0958d9;
+  background: var(--ant-blue-1);
+  color: var(--ant-blue-7);
 }
 
 .toggle-filter-group__option--active-blue:hover {
-  background: #bfe3ff;
+  background: var(--ant-blue-2);
 }
 
 .toggle-filter-group__option--active-green {
-  background: #f6ffed;
-  color: #389e0d;
+  background: var(--ant-green-1);
+  color: var(--ant-green-7);
 }
 
 .toggle-filter-group__option--active-green:hover {
-  background: #d9f7be;
+  background: var(--ant-green-2);
 }
 
 .toggle-filter-group__option--active-purple {
-  background: #f9f0ff;
-  color: #531dab;
+  background: var(--ant-purple-1);
+  color: var(--ant-purple-7);
 }
 
 .toggle-filter-group__option--active-purple:hover {
-  background: #efdbff;
+  background: var(--ant-purple-2);
 }
