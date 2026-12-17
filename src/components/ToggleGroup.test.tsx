@@ -92,6 +92,31 @@ describe("ToggleGroup (single)", () => {
     expect(onChange).toHaveBeenLastCalledWith("parent");
   });
 
+  it("ArrowRight selects the previous option in RTL", () => {
+    const { onChange } = renderGroup("parent", "rtl");
+    fireEvent.keyDown(screen.getByRole("radio", { name: "הורה" }), {
+      key: "ArrowRight",
+    });
+    expect(onChange).toHaveBeenCalledWith("staff");
+  });
+
+  it("ArrowLeft selects the previous option in LTR", () => {
+    const { onChange } = renderGroup("parent", "ltr");
+    fireEvent.keyDown(screen.getByRole("radio", { name: "הורה" }), {
+      key: "ArrowLeft",
+    });
+    expect(onChange).toHaveBeenCalledWith("staff");
+  });
+
+  it("Home and End select the first and last options", () => {
+    const { onChange } = renderGroup("parent");
+    const parent = screen.getByRole("radio", { name: "הורה" });
+    fireEvent.keyDown(parent, { key: "End" });
+    expect(onChange).toHaveBeenLastCalledWith("child");
+    fireEvent.keyDown(parent, { key: "Home" });
+    expect(onChange).toHaveBeenLastCalledWith("staff");
+  });
+
   it("disables every option when disabled", () => {
     render(
       <ToggleGroup<Role>
