@@ -29,6 +29,7 @@
 .pending-approval-card-email {
   flex: 1 1 0;
   min-width: 0;
+  /* stylelint-disable-next-line property-disallowed-list -- emails are ltr text */
   direction: ltr;
   text-align: right;
   overflow: hidden;

@@ -51,6 +51,7 @@
 
 /* kept: per-instance value, a theme token would be global */
 .pending-approvals-table-card .ant-table {
+  /* stylelint-disable-next-line property-disallowed-list -- rtl container for the table */
   direction: rtl;
 }
 
@@ -97,6 +98,7 @@
 
 /* Alert RTL */
 .ant-alert {
+  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
   direction: rtl;
 }
 
@@ -107,11 +109,13 @@
 
 /* Badge positioning for RTL */
 .ant-badge {
+  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
   direction: ltr;
 }
 
 /* Popconfirm RTL */
 .ant-popover {
+  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
   direction: rtl;
 }
 
