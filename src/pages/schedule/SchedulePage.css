@@ -83,11 +83,6 @@
   padding: 0 12px;
 }
 
-/* RTL specific adjustments */
-.schedule-header .ant-space {
-  direction: rtl;
-}
-
 .schedule-header .ant-select {
   text-align: right;
 }

@@ -4,12 +4,6 @@ import { PlusOutlined, PrinterOutlined } from "@ant-design/icons";
 import { FiltersBar } from "../components/FiltersBar";
 import { FilterField } from "../components/FilterField";
 import { FilterSelect } from "../components/FilterSelect";
-// Reproduces the app-wide `.ant-space { direction: ltr }` rule (#249). The
-// router imports this page eagerly, so every page in the app carries it. The
-// bar's own two groups are pinned ltr in FiltersBar.css and don't need it,
-// but the nested label pairs do: loading it here makes them render as in
-// the app.
-import "../pages/ClassManagementPage.css";
 
 const meta: Meta<typeof FiltersBar> = {
   title: "Components/FiltersBar",

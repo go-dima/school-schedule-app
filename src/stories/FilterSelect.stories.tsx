@@ -4,10 +4,6 @@ import { FilterSelect } from "../components/FilterSelect";
 import { FiltersBar } from "../components/FiltersBar";
 import { GRADES } from "../types";
 import { GetGradeName } from "../utils/grades";
-// Reproduces the app-wide `.ant-space { direction: ltr }` rule. The router
-// imports this page eagerly, so every page in the app carries it; loading it
-// here makes the stories render the same order as the app.
-import "../pages/ClassManagementPage.css";
 
 const gradeOptions = GRADES.map(grade => ({
   value: grade,

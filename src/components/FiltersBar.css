@@ -26,15 +26,17 @@
 /* kept: layout, no token */
 /* Both groups lay out left to right: the first child is leftmost, so the
    built-in refresh (always the last action) ends up rightmost of the
-   actions group. This is the bars' long-standing on-screen order, and it is
-   pinned here on purpose so it no longer depends on the leaking global
-   `.ant-space { direction: ltr }` rule in ClassManagementPage.css and
-   PendingApprovalsPage.css (#249). This selector is more specific than both
-   that rule and antd's `.ant-space-rtl`, so the bar renders the same in the
-   app and in Storybook whether or not the leak is present. Nested Spaces
-   (label pairs, FilterSelect) are left alone. */
+   actions group. This is the bars' long-standing on-screen order (#249),
+   pinned here on purpose; it beats antd's `.ant-space-rtl`. Each item's
+   content stays rtl. Label pairs pin their own order (FilterField.css). */
+/* stylelint-disable-next-line property-disallowed-list -- pins the bar's on-screen order */
 .filters-row > .ant-space {
   direction: ltr;
+}
+
+/* stylelint-disable-next-line property-disallowed-list -- Hebrew content inside the ltr groups */
+.filters-row > .ant-space > .ant-space-item {
+  direction: rtl;
 }
 
 .filters-row > .ant-space:first-child {

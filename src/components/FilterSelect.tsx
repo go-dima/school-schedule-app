@@ -22,9 +22,8 @@ interface FilterSelectProps<T extends string | number> {
 // the Select, with its own clear icon (allowClear), then the trailing label
 // from FilterField.
 //
-// DOM order is [Select][label]. The pair is a nested Space, which follows
-// the app-wide `.ant-space { direction: ltr }` rule, so the label renders
-// rightmost.
+// DOM order is [Select][label]. FilterField pins the pair ltr, so the label
+// renders rightmost.
 export function FilterSelect<T extends string | number>({
   label,
   placeholder,

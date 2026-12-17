@@ -17,15 +17,13 @@
 }
 
 /* Two equal buttons in a row, the incomplete-link warning on its own row
-   above them. Explicit RTL: PendingApprovalsPage.css forces every
-   .ant-space to LTR. Cancel (first) renders rightmost, approve leftmost,
+   above them. Cancel (first) renders rightmost, approve leftmost,
    matching the desktop modal. */
 .pending-approval-sheet .pending-approval-form-actions .ant-space {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   width: 100%;
-  direction: rtl;
 }
 
 .pending-approval-sheet

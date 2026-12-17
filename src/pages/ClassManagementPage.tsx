@@ -596,8 +596,8 @@ const ClassManagementPage: React.FC = () => {
           </>
         }>
         {/* Every filter is a FilterField pair (FilterSelect builds on it):
-            control, then label. The pair's Space follows the global ltr
-            rule, so the label renders to the right of its control. */}
+            control, then label. FilterField pins the pair ltr, so the
+            label renders to the right of its control. */}
         <Button
           onClick={() => {
             setSearchTerm("");
