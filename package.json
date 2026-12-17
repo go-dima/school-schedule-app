@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0 && npm run lint:css",
+    "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0",
     "lint:fix": "eslint . --ext ts,tsx --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
@@ -20,8 +21,7 @@
     "migrate:status": "tsx -r dotenv/config scripts/migrate.ts --status dotenv_config_path=.env.local",
     "docs:app-flow": "tsx scripts/gen-app-flow.ts",
     "docs:app-flow:check": "tsx scripts/gen-app-flow.ts --check",
-    "prepare": "husky",
-    "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0"
+    "prepare": "husky"
   },
   "dependencies": {
     "@fontsource-variable/assistant": "^5.3.0",
@@ -60,7 +60,7 @@
     "lint-staged": "^16.1.6",
     "prettier": "^3.6.2",
     "storybook": "^7.6.6",
-    "stylelint": "^18.2.0",
+    "stylelint": "^16.26.1",
     "tsx": "^4.6.2",
     "typescript": "^5.2.2",
     "vite": "^5.0.8",

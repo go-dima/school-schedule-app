@@ -1,12 +1,12 @@
 /* Control, then label: the pair lays out left to right, so the label ends up
    rightmost (the bars' long-standing on-screen order). Each item's content
    stays rtl for Hebrew text. */
-.filter-field {
+.filter-field.ant-space {
   /* stylelint-disable-next-line property-disallowed-list -- pins the pair's on-screen order */
   direction: ltr;
 }
 
-.filter-field > .ant-space-item {
+.filter-field.ant-space > .ant-space-item {
   /* stylelint-disable-next-line property-disallowed-list -- Hebrew content inside the ltr pair */
   direction: rtl;
 }

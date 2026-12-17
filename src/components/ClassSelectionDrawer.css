@@ -217,8 +217,8 @@
   border-color: #73d13d;
 }
 
-/* kept: RTL hack, moves to #305 */
-/* RTL specific adjustments */
+/* kept: layout, no token */
+/* Spaces fill the drawer's width. */
 .class-selection-drawer .ant-space {
   width: 100%;
 }
