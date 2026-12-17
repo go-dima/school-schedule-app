@@ -176,7 +176,8 @@
 
 .schedule-cell.clickable .class-card:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+  box-shadow: 0 4px 12px
+    color-mix(in srgb, var(--ant-color-primary) 20%, transparent);
   border: 1px solid var(--schedule-primary-hover);
 }
 
@@ -441,17 +442,24 @@
 .schedule-cell.search-highlighted {
   border: 3px solid var(--schedule-primary) !important;
   border-radius: 6px !important;
-  box-shadow: 0 0 8px rgba(24, 144, 255, 0.3) !important;
-  background: rgba(24, 144, 255, 0.05) !important;
+  box-shadow: 0 0 8px
+    color-mix(in srgb, var(--ant-color-primary) 30%, transparent) !important;
+  background: color-mix(
+    in srgb,
+    var(--ant-color-primary) 5%,
+    transparent
+  ) !important;
   animation: search-pulse 1.5s ease-in-out infinite alternate;
 }
 
 @keyframes search-pulse {
   from {
-    box-shadow: 0 0 8px rgba(24, 144, 255, 0.3);
+    box-shadow: 0 0 8px
+      color-mix(in srgb, var(--ant-color-primary) 30%, transparent);
   }
 
   to {
-    box-shadow: 0 0 12px rgba(24, 144, 255, 0.5);
+    box-shadow: 0 0 12px
+      color-mix(in srgb, var(--ant-color-primary) 50%, transparent);
   }
 }

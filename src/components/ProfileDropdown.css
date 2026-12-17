@@ -32,8 +32,12 @@
 .profile-dropdown-overlay
   .ant-dropdown-menu
   .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):hover {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #2563eb;
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-bg) 0%,
+    var(--ant-color-primary-bg-hover) 100%
+  );
+  color: var(--ant-color-primary);
 }
 
 /* The danger item (logout). antd's own danger hover (white text on solid
@@ -61,10 +65,15 @@
 }
 
 .profile-dropdown-trigger:hover {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  border-color: #bfdbfe;
+  background: linear-gradient(
+    135deg,
+    var(--ant-color-primary-bg) 0%,
+    var(--ant-color-primary-bg-hover) 100%
+  );
+  border-color: var(--ant-color-primary-bg-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 4px 15px
+    color-mix(in srgb, var(--ant-color-primary) 10%, transparent);
 }
 
 .profile-dropdown-user {
@@ -75,10 +84,11 @@
 }
 
 .profile-dropdown-avatar {
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  background: var(--brand-gradient);
   color: #ffffff;
   font-weight: bold;
-  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 4px 15px
+    color-mix(in srgb, var(--ant-color-primary) 20%, transparent);
 }
 
 .profile-dropdown-name {

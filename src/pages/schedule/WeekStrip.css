@@ -37,16 +37,16 @@
 }
 
 .week-strip-day.is-today .week-strip-date {
-  color: #1677ff;
+  color: var(--ant-color-primary);
 }
 
 .week-strip-day.is-selected .week-strip-date {
-  background: #1677ff;
+  background: var(--ant-color-primary);
   color: #ffffff;
 }
 
 .week-strip-day.is-selected .week-strip-name {
-  color: #1677ff;
+  color: var(--ant-color-primary);
   font-weight: 600;
 }
 

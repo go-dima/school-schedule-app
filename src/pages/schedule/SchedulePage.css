@@ -38,7 +38,7 @@
 
 .header-main .ant-typography h2 {
   margin: 0;
-  color: #1890ff;
+  color: var(--ant-color-primary);
 }
 
 .role-selector {
@@ -72,7 +72,7 @@
 }
 
 .selected-classes-summary .ant-card-head-title {
-  color: #1890ff;
+  color: var(--ant-color-primary);
   font-weight: 600;
 }
 
@@ -177,9 +177,9 @@
    fill so the selected state reads clearly without the heavier "solid"
    buttonStyle's full-saturation block. */
 .draft-committed-toggle .ant-radio-button-wrapper-checked {
-  background: #e6f4ff;
+  background: var(--ant-color-primary-bg);
 }
 
 .draft-committed-toggle .ant-radio-button-wrapper-checked:hover {
-  background: #d6ecff;
+  background: var(--ant-color-primary-bg-hover);
 }

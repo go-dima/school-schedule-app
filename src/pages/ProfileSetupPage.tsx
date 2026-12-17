@@ -49,7 +49,9 @@ const ProfileSetupPage: React.FC = () => {
         <Card className="auth-card">
           <div className="auth-header">
             <Space direction="vertical" size="large" style={{ width: "100%" }}>
-              <UserOutlined style={{ fontSize: 64, color: "#1890ff" }} />
+              <UserOutlined
+                style={{ fontSize: 64, color: "var(--ant-color-primary)" }}
+              />
               <Title level={2}>{t("profileSetup.title")}</Title>
               <Text type="secondary">{t("profileSetup.subtitle")}</Text>
             </Space>

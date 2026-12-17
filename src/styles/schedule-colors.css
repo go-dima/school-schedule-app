@@ -2,11 +2,16 @@
  * Shared color palette for the schedule table and its printable counterpart.
  * Change a value here to retint both the on-screen schedule and the print/PDF
  * export in one place.
+ *
+ * The --ant-* variables come from the antd theme (src/theme.ts). In the print
+ * popup only --ant-color-primary exists (src/utils/loadPrintStyles.ts adds it);
+ * the other --ant-* references here are screen-only. Meeting colours keep
+ * their own value and do not follow the brand blue.
  */
 :root {
   /* Brand / accent */
-  --schedule-primary: #1890ff;
-  --schedule-primary-hover: #40a9ff;
+  --schedule-primary: var(--ant-color-primary);
+  --schedule-primary-hover: var(--ant-color-primary-hover);
   --schedule-accent-orange: #fa8c16;
 
   /* Borders */
@@ -24,7 +29,7 @@
   --schedule-break-border: #b7eb8f;
   --schedule-unknown-bg: #fff2e8;
   --schedule-unknown-border: #ffbb96;
-  --schedule-empty-hover-bg: #f0f8ff;
+  --schedule-empty-hover-bg: var(--ant-color-primary-bg);
 
   /* Text */
   --schedule-text-secondary: #666;
