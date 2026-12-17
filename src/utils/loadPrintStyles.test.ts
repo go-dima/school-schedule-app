@@ -49,7 +49,7 @@ describe("print styles", () => {
 
   it("take the primary colour from the theme", () => {
     expect(getClassRosterPrintStyles()).toContain(
-      "--ant-color-primary:#1677ff"
+      "--ant-color-primary:#1890ff"
     );
     expect(scheduleColorsCss).toContain("--schedule-primary");
   });

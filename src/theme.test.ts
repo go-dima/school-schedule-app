@@ -10,13 +10,10 @@ describe("theme", () => {
     expect(theme.cssVar).toEqual({ key: THEME_ROOT_CLASS });
   });
 
-  it("keeps antd's default primary colour", () => {
-    // If you set colorPrimary: static message.* and Modal.confirm calls render
-    // outside the ConfigProvider and keep the default, so move them into the
-    // theme context first, and check the print popup. See
-    // docs/adr/0003-antd-theme-is-the-color-source.md.
-    expect(theme.token?.colorPrimary).toBeUndefined();
-    expect(antdTheme.getDesignToken(theme).colorPrimary).toBe("#1677ff");
+  it("uses the softer antd v4 blue as the primary colour", () => {
+    // Static message.* and Modal.confirm get it via ConfigProvider.config in
+    // src/main.tsx. See docs/adr/0003-antd-theme-is-the-color-source.md.
+    expect(antdTheme.getDesignToken(theme).colorPrimary).toBe("#1890ff");
   });
 
   it("emits the antd variables on a plain .app-theme rule", () => {

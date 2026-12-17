@@ -8,10 +8,12 @@ import type { ThemeConfig } from "antd";
 export const THEME_ROOT_CLASS = "app-theme";
 
 // The one antd theme, shared by the app (src/main.tsx) and Storybook
-// (.storybook/preview.tsx). colorPrimary stays unset: antd's default #1677ff.
+// (.storybook/preview.tsx). colorPrimary is the softer antd v4 blue the app
+// was designed with, not antd v5's default #1677ff.
 export const theme: ThemeConfig = {
   cssVar: { key: THEME_ROOT_CLASS },
   token: {
+    colorPrimary: "#1890ff",
     fontFamily:
       'Assistant, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   },

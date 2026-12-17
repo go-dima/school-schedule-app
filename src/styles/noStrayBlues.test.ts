@@ -6,7 +6,8 @@ import path from "path";
 // var(--ant-blue-*)) and the brand gradient (--brand-gradient in index.css),
 // never from literals. See docs/adr/0003-antd-theme-is-the-color-source.md.
 // The meeting colours (#e6f7ff, #91d5ff in schedule-colors.css) are their own
-// semantic colour, not the brand blue, so they are not in this list.
+// semantic colour, not the brand blue, so they are not in this list. Neither
+// are the brand gradient's indigo-purple stops (#667eea, #764ba2 in index.css).
 const HEX = [
   "1677ff",
   "1890ff",
@@ -19,8 +20,6 @@ const HEX = [
   "40a9ff",
   "0958d9",
   "d6ecff",
-  "667eea",
-  "764ba2",
   "4096ff",
   "bae0ff",
   "91caff",
@@ -37,7 +36,8 @@ const SRC = path.resolve(__dirname, "..");
 const sourceFiles = (): string[] =>
   (fs.readdirSync(SRC, { recursive: true }) as string[])
     .filter(f => /\.(css|ts|tsx)$/.test(f))
-    .filter(f => !/\.(test|stories)\./.test(f));
+    .filter(f => !/\.(test|stories)\./.test(f))
+    .filter(f => f !== "theme.ts");
 
 // Blank out comments, keeping line breaks so line numbers stay right.
 const stripComments = (text: string): string =>
