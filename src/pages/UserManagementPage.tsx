@@ -14,7 +14,7 @@ import {
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import { FiltersBar } from "../components/FiltersBar";
-import { ToggleFilterGroup } from "../components/ToggleFilterGroup";
+import { ToggleGroup } from "../components/ToggleGroup";
 import { RoleTagPicker } from "../components/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, childrenApi, usersApi } from "../services/api";
@@ -83,7 +83,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
   const [actionLoading, setActionLoading] = useState(false);
   const [selectedRoles, setSelectedRoles] = useState<UserRole[]>([]);
   const [validationError, setValidationError] = useState<string | null>(null);
-  // Every role starts ON (toggled via ToggleFilterGroup below) -- semantically
+  // Every role starts ON (toggled via ToggleGroup below) -- semantically
   // equivalent to the old empty-array "no filter" default, but the UI always
   // shows each role's on/off state instead of hiding it behind a dropdown.
   const [roleFilter, setRoleFilter] = useState<UserRole[]>(ALL_ROLES);
@@ -562,7 +562,8 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         }>
         {/* Listed right to left (the first child is rightmost): role
             toggles, name search | refresh (FiltersBar adds it first), scope. */}
-        <ToggleFilterGroup<UserRole>
+        <ToggleGroup<UserRole>
+          multiple
           value={roleFilter}
           onChange={setRoleFilter}
           options={ALL_ROLES.map(role => ({

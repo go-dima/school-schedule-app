@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { ROUTES } from "../routes/paths";
-import { ToggleRadioGroup } from "../components/ToggleRadioGroup";
+import { ToggleGroup } from "../components/ToggleGroup";
 import { REQUESTABLE_ROLES, type RequestableRole } from "../constants/roles";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import "./AuthPages.css";
@@ -100,7 +100,7 @@ const SignupPage: React.FC = () => {
             <Text strong id="signup-role-label">
               {t("auth.signup.roleLabel")}
             </Text>
-            <ToggleRadioGroup<RequestableRole>
+            <ToggleGroup<RequestableRole>
               options={roleOptions}
               value={requestedRole}
               onChange={setRequestedRole}

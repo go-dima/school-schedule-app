@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button, Modal, Typography, Space } from "antd";
 
 const { Text } = Typography;
-import { ToggleFilterGroup } from "../components/ToggleFilterGroup";
+import { ToggleGroup } from "../components/ToggleGroup";
 import { FiltersBar } from "../components/FiltersBar";
 import { ScopeFilter } from "../components/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
@@ -67,7 +67,8 @@ function FilterBarDemo() {
       canRefresh
       onRefresh={() => {}}
       actions={<ScopeFilter value={scopeFilter} onChange={setScopeFilter} />}>
-      <ToggleFilterGroup<UserRole>
+      <ToggleGroup<UserRole>
+        multiple
         value={roleFilter}
         onChange={setRoleFilter}
         options={ALL_ROLES.map(role => ({
