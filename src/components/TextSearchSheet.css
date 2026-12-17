@@ -31,18 +31,31 @@
   list-style: none;
 }
 
-.text-search-sheet-option {
-  display: flex;
-  align-items: center;
-  width: 100%;
+/* Rows are antd text Buttons, reshaped into full-width list rows: auto
+   height for multi-line content, start-aligned, square, with a divider. */
+.text-search-sheet-option.ant-btn {
+  justify-content: flex-start;
+  height: auto;
   min-height: 48px;
   padding: 8px 4px;
   border: 0;
   border-bottom: 1px solid #f0f0f0;
-  background: transparent;
+  border-radius: 0;
   font-size: 16px;
   text-align: start;
-  cursor: pointer;
+  white-space: normal;
+}
+
+.text-search-sheet-option.ant-btn > span {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+/* Keep the old flat rows: no hover fill. */
+.text-search-sheet-option.ant-btn:not(:disabled):hover {
+  background: transparent;
 }
 
 .text-search-sheet-option[aria-selected="true"] {

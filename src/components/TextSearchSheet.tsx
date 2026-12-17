@@ -89,9 +89,10 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
           role="listbox"
           aria-busy={loading}>
           {options.map(option => (
-            <li key={option.key}>
-              <button
-                type="button"
+            <li key={option.key} role="presentation">
+              <Button
+                type="text"
+                block
                 role={option.isExtra ? undefined : "option"}
                 aria-selected={
                   option.isExtra ? undefined : option.value === value
@@ -99,7 +100,7 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
                 className="text-search-sheet-option"
                 onClick={() => pick(option)}>
                 {option.content}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
