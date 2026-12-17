@@ -53,8 +53,9 @@
   white-space: normal;
 }
 
-/* Keep the old flat rows: no hover fill. */
-.text-search-sheet-option.ant-btn:not(:disabled):hover {
+/* Keep the old flat rows: no hover or press fill. */
+.text-search-sheet-option.ant-btn.ant-btn-text:not(:disabled):hover,
+.text-search-sheet-option.ant-btn.ant-btn-text:not(:disabled):active {
   background: transparent;
 }
 
