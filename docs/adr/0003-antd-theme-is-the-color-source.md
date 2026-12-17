@@ -10,9 +10,9 @@ The app showed three primary blues: antd v5's `#1677ff` (every primary button, l
 
 ## Decision
 
-- The antd `ThemeConfig` in `src/theme.ts` is the one source of the primary colour. `colorPrimary` stays unset (antd's default `#1677ff`). `src/theme.test.ts` pins this.
+- The antd `ThemeConfig` in `src/theme.ts` is the one source of the primary colour. `colorPrimary` is `#1890ff`, the softer antd v4 blue the app was designed with, not antd v5's default `#1677ff`. `src/theme.test.ts` pins it. Static `message.*` and `Modal.confirm` render outside the tree, so `src/main.tsx` passes them the theme through `ConfigProvider.config({ holderRender })`.
 - `cssVar` uses the fixed key `app-theme` (`THEME_ROOT_CLASS`). antd then emits a plain `.app-theme{--ant-*}` rule. `src/main.tsx` and `.storybook/preview.tsx` add the class to `<html>` before rendering, so every element, including antd portals, inherits the variables. `src/theme.test.ts` renders the theme and checks that rule, so an antd upgrade that changes it fails a test. Verified on antd 5.27.1.
-- CSS and TSX use `var(--ant-color-primary*)` and the preset variables (`--ant-blue-1`, ...). Translucent blues use `color-mix()`. One `--brand-gradient` lives in `src/index.css`.
+- CSS and TSX use `var(--ant-color-primary*)` and the preset variables (`--ant-blue-1`, ...). Translucent blues use `color-mix()`. One `--brand-gradient` lives in `src/index.css`: the original login background, `#667eea` → `#764ba2`.
 - The print popup gets `:root{--ant-color-primary:<value>}` from `src/utils/loadPrintStyles.ts`, computed with `theme.getDesignToken()`. No blue literal in print CSS.
 - Meeting colours (`--schedule-meeting-bg/border`) are their own semantic colour, not the brand blue.
 - `src/styles/noStrayBlues.test.ts` fails on a blue literal in `src`.
