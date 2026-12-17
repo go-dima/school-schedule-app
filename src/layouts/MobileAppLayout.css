@@ -14,7 +14,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: calc(36px + env(safe-area-inset-top));
+  /* One touch target tall, plus the 1px bottom border. */
+  height: calc(var(--touch-target) + 1px + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) calc(8px + env(safe-area-inset-right)) 0
     calc(8px + env(safe-area-inset-left));
   background: #ffffff;
@@ -22,11 +23,12 @@
   box-shadow: 0 2px 8px rgba(148, 163, 184, 0.12);
 }
 
-/* 36px bar: the buttons are 32px, under the usual 44px touch target. */
-.mobile-app-menu-button {
+/* The bar is one touch target tall, so the button fills it. .ant-btn
+   outranks antd's icon-only width. */
+.mobile-app-header .ant-btn.mobile-app-menu-button {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: var(--touch-target);
+  height: var(--touch-target);
   font-size: 18px;
 }
 
@@ -54,9 +56,11 @@
   font-size: 14px;
 }
 
-/* One line inside the 36px header: the desktop trigger's padding and
-   rounded panel would make it taller than the bar. */
+/* One line inside the header, as tall as the bar so its whole height is
+   tappable: the desktop trigger's padding and rounded panel would make it
+   taller than the bar. */
 .mobile-app-header .profile-dropdown-trigger {
+  min-height: var(--touch-target);
   gap: 6px;
   padding: 2px 4px;
   border-radius: 8px;

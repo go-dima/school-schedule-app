@@ -85,7 +85,7 @@
 }
 
 .oauth-btn {
-  height: 44px;
+  height: var(--touch-target);
   font-weight: 500;
   border-radius: 6px;
   display: flex;
@@ -204,7 +204,7 @@
   }
 
   .auth-submit-btn {
-    height: 44px;
+    height: var(--touch-target);
     font-size: 15px;
   }
 

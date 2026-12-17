@@ -26,6 +26,9 @@
 }
 
 :root {
+  /* Minimum size of a tap target on touch screens. */
+  --touch-target: 44px;
+
   font-family:
     "Assistant",
     -apple-system,
