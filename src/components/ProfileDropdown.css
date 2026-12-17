@@ -6,6 +6,7 @@
   direction: rtl;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .profile-dropdown-overlay .ant-dropdown-menu {
   min-width: 220px;
   direction: rtl;

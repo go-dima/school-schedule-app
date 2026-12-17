@@ -5,6 +5,7 @@
   padding: 4px 0 8px 0;
 }
 
+/* kept: layout, no token */
 /* Tabs carry no panes of their own (the page below is the content), so
    drop the gap antd reserves under the tab bar and the empty holder. */
 .schedule-tabs > .ant-tabs-nav {

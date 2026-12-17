@@ -1,3 +1,4 @@
+/* kept: per-instance value, a theme token would be global */
 /* BottomSheet.css sets the shared sheet rules (scroll containment, 16px
    inputs). */
 .pending-approval-sheet .ant-drawer-body {

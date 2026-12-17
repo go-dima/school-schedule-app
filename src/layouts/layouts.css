@@ -97,6 +97,7 @@
   margin-right: 30px;
 }
 
+/* kept: per-instance value, a theme token would be global */
 .page-breadcrumb .ant-breadcrumb-link {
   color: #64748b;
   font-size: 12px;
@@ -121,6 +122,7 @@
   box-shadow: 4px 0 20px rgba(148, 163, 184, 0.08);
 }
 
+/* kept: no token (gradient/transform/shimmer) */
 .app-sidebar .ant-layout-sider-trigger {
   background: linear-gradient(
     135deg,
@@ -186,6 +188,7 @@
   padding: 16px 8px;
 }
 
+/* kept: no token (gradient/transform/shimmer) */
 .sidebar-menu .ant-menu-item {
   direction: rtl;
   text-align: right;
@@ -451,6 +454,7 @@
   height: calc(100vh - 50px) !important;
 }
 
+/* kept: layout, no token */
 .sidebar-container .app-sidebar .ant-layout-sider-children {
   display: flex;
   flex-direction: column;

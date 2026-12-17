@@ -5,6 +5,7 @@
   width: 100%;
 }
 
+/* kept: per-instance value, a theme token would be global */
 /* The last field in each mode drops the form item's bottom margin. Scoped
    to the picker so it outranks antd's form item margin. */
 .child-account-link-picker
