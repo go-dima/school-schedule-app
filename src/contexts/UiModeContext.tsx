@@ -1,7 +1,8 @@
 import React, { useContext, useEffect, useMemo, useState } from "react";
-import { detectDeviceType, type DeviceType } from "../utils/device";
+import { detectDeviceTypeSafely, type DeviceType } from "../utils/device";
 import {
   UI_MODE_STORAGE_KEY,
+  isRedundantOverride,
   parseUiModeOverride,
   resolveUiMode,
   type UiMode,
@@ -32,8 +33,13 @@ export const UiModeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   // Detected once per load: resizing a window never flips the UI Mode.
-  const [detected] = useState<DeviceType>(() => detectDeviceType(navigator));
-  const [override, setOverrideState] = useState<UiMode | null>(readOverride);
+  const [detected] = useState<DeviceType>(() => detectDeviceTypeSafely(window));
+  const [override, setOverrideState] = useState<UiMode | null>(() => {
+    const stored = readOverride();
+    if (!isRedundantOverride({ detected, override: stored })) return stored;
+    writeOverride(null);
+    return null;
+  });
 
   const mode = resolveUiMode({ detected, override });
 
