@@ -129,11 +129,11 @@
   margin-bottom: 24px;
 }
 
-.auth-role-picker .toggle-filter-group {
+.auth-role-picker .toggle-group {
   display: flex;
 }
 
-.auth-role-picker .toggle-filter-group__option {
+.auth-role-picker .toggle-group__option {
   flex: 1;
   padding: 8px 12px;
 }

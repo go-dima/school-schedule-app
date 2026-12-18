@@ -1,5 +1,4 @@
-import { theme as antdTheme } from "antd";
-import { theme } from "../theme";
+import { antdTheme, theme } from "../primitives";
 import scheduleColorsCss from "../styles/schedule-colors.css?raw";
 import printTableBaseCss from "../styles/print-table-base.css?raw";
 import printableScheduleCss from "../components/PrintableSchedule.css?raw";

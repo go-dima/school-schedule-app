@@ -43,9 +43,7 @@ describe("ToggleGroup (single)", () => {
     renderGroup("parent");
     const parent = screen.getByRole("radio", { name: "הורה" });
     expect(parent.getAttribute("aria-checked")).toBe("true");
-    expect(parent.className).toContain(
-      "toggle-filter-group__option--active-blue"
-    );
+    expect(parent.className).toContain("toggle-group__option--active-blue");
     expect(parent.tabIndex).toBe(0);
     expect(screen.getByRole("radio", { name: "צוות" }).className).not.toContain(
       "--active"
@@ -179,9 +177,7 @@ describe("ToggleGroup (multiple)", () => {
     const staff = screen.getByRole("button", { name: "צוות" });
     const parent = screen.getByRole("button", { name: "הורה" });
     expect(staff.getAttribute("aria-pressed")).toBe("true");
-    expect(staff.className).toContain(
-      "toggle-filter-group__option--active-orange"
-    );
+    expect(staff.className).toContain("toggle-group__option--active-orange");
     expect(parent.getAttribute("aria-pressed")).toBe("false");
     expect(parent.className).not.toContain("--active");
   });

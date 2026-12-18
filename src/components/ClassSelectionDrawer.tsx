@@ -1,5 +1,12 @@
 import React from "react";
-import { Drawer, Tag, Empty, Button, Space, Typography } from "antd";
+import {
+  AppButton,
+  AppDrawer,
+  Tag,
+  Empty,
+  Space,
+  Typography,
+} from "../primitives";
 import { useTranslation } from "react-i18next";
 import { ScheduleService } from "../services/scheduleService";
 import type {
@@ -115,7 +122,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   );
 
   return (
-    <Drawer
+    <AppDrawer
       title={
         <div className="drawer-title">
           <Title level={4} style={{ margin: 0 }}>
@@ -134,12 +141,9 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
           </div>
         </div>
       }
-      placement="left"
-      width={400}
       onClose={onClose}
       open={open}
-      className="class-selection-drawer rtl-drawer"
-      styles={{ body: { padding: "16px" } }}>
+      className="class-selection-drawer rtl-drawer">
       <div className="drawer-content">
         {overridesForSlot.length > 0 && (
           <div className="override-selection-section">
@@ -224,20 +228,16 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
         {overridesForSlot.length === 0 &&
           canCreateOverride &&
           onCreateOverride && (
-            <Button
-              type="primary"
-              style={{
-                backgroundColor: "#fa8c16",
-                borderColor: "#fa8c16",
-                marginTop: 16,
-              }}
+            <AppButton
+              accent
+              style={{ marginTop: 16 }}
               onClick={() => onCreateOverride(timeSlot.id, dayOfWeek)}
               block>
               {t("schedule.override.buttonLabel")}
-            </Button>
+            </AppButton>
           )}
       </div>
-    </Drawer>
+    </AppDrawer>
   );
 };
 

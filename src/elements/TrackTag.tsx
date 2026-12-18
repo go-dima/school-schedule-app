@@ -1,4 +1,4 @@
-import { Tag } from "antd";
+import { Tag } from "../primitives";
 import { useTranslation } from "react-i18next";
 
 interface TrackTagProps {

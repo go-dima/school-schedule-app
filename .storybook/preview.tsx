@@ -1,9 +1,12 @@
 import type { Preview } from "@storybook/react";
 import React from "react";
-import { ConfigProvider } from "antd";
-import heIL from "antd/locale/he_IL";
 import { MemoryRouter } from "react-router-dom";
-import { theme, THEME_ROOT_CLASS } from "../src/theme";
+import {
+  ConfigProvider,
+  heIL,
+  theme,
+  THEME_ROOT_CLASS,
+} from "../src/primitives";
 import "../src/utils/i18n";
 import "../src/index.css";
 

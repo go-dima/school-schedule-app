@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import type { KeyboardEvent } from "react";
-import type { RoleTagColor } from "../constants/roleColors";
 import "./ToggleGroup.css";
 
 // Native dblclick fires after two click events close together, so a naive
@@ -9,12 +8,15 @@ import "./ToggleGroup.css";
 // it outright instead of visibly flashing through the toggled state.
 const DOUBLE_CLICK_GRACE_MS = 250;
 
+/** The antd preset colors ToggleGroup.css has active-state classes for. */
+export type ToggleGroupColor = "red" | "orange" | "blue" | "green" | "purple";
+
 export interface ToggleGroupOption<T extends string> {
   value: T;
   label: string;
   /** Active-state color, matching antd's preset Tag colors (e.g. from
    * ROLE_TAG_COLORS). Defaults to the component's neutral blue when omitted. */
-  color?: RoleTagColor;
+  color?: ToggleGroupColor;
 }
 
 interface CommonProps<T extends string> {
@@ -45,13 +47,12 @@ interface SingleProps<T extends string> extends CommonProps<T> {
 export type ToggleGroupProps<T extends string> = MultiProps<T> | SingleProps<T>;
 
 // Class names for one option button; the colors live in ToggleGroup.css.
-// The CSS classes keep their historical `toggle-filter-group` prefix.
-function optionClassName(active: boolean, color?: RoleTagColor): string {
-  if (!active) return "toggle-filter-group__option";
+function optionClassName(active: boolean, color?: ToggleGroupColor): string {
+  if (!active) return "toggle-group__option";
   const activeClass = color
-    ? `toggle-filter-group__option--active-${color}`
-    : "toggle-filter-group__option--active";
-  return `toggle-filter-group__option ${activeClass}`;
+    ? `toggle-group__option--active-${color}`
+    : "toggle-group__option--active";
+  return `toggle-group__option ${activeClass}`;
 }
 
 // Segmented-look row of plain <button>s styled by our own CSS (not antd
@@ -115,7 +116,7 @@ function MultiToggleGroup<T extends string>({
 
   return (
     <div
-      className="toggle-filter-group"
+      className="toggle-group"
       role="group"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}>
@@ -199,7 +200,7 @@ function SingleToggleGroup<T extends string>({
 
   return (
     <div
-      className="toggle-filter-group"
+      className="toggle-group"
       role="radiogroup"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
