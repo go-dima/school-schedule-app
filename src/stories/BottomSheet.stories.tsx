@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Button, Input, List } from "antd";
-import { BottomSheet } from "../primitives";
+import { BottomSheet } from "@/primitives";
 import { mockClasses } from "./fixtures/scheduleFixtures";
 
 // Sunday's classes from the shared schedule fixtures, as a long list the

@@ -46,6 +46,15 @@
           {
             "group": ["antd/*"],
             "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+          },
+          {
+            "group": [
+              "**/primitives",
+              "**/primitives/*",
+              "!@/primitives",
+              "!@/primitives/*"
+            ],
+            "message": "Import from @/primitives."
           }
         ]
       }
@@ -84,7 +93,22 @@
     {
       "files": ["src/components/**", "src/pages/**"],
       "rules": {
-        "@typescript-eslint/no-restricted-imports": "off"
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/primitives",
+                  "**/primitives/*",
+                  "!@/primitives",
+                  "!@/primitives/*"
+                ],
+                "message": "Import from @/primitives."
+              }
+            ]
+          }
+        ]
       }
     }
   ]

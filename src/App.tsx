@@ -5,7 +5,7 @@ import { AllChildrenProvider } from "./contexts/AllChildrenContext";
 import { ContextErrorBoundary } from "./components/ErrorBoundary";
 import { UiModeProvider } from "./contexts/UiModeContext";
 import { router } from "./routes/router";
-import { Spin, Button, Result } from "./primitives";
+import { Spin, Button, Result } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import "./App.css";
 

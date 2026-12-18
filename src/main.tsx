@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import { Analytics } from "@vercel/analytics/react";
 import { env } from "./utils/env";
 import "./utils/i18n";
-import { ConfigProvider, heIL, theme, THEME_ROOT_CLASS } from "./primitives";
+import { ConfigProvider, heIL, theme, THEME_ROOT_CLASS } from "@/primitives";
 import App from "./App.tsx";
 import "./index.css";
 

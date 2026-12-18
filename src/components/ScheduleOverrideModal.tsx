@@ -1,5 +1,5 @@
 import React from "react";
-import { AppModal } from "../primitives";
+import { AppModal } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import ScheduleOverrideForm from "./ScheduleOverrideForm";
 import type { ScheduleOverrideFormValues } from "./ScheduleOverrideForm";
