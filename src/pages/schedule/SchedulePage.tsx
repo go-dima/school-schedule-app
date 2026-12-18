@@ -10,7 +10,7 @@ import {
   Tooltip,
   Radio,
 } from "antd";
-import { PageLoading } from "../../primitives";
+import { PageLoading } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import {

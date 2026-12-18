@@ -19,7 +19,7 @@ import {
   ClockCircleOutlined,
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { PageCard, PageLoading } from "../../primitives";
+import { PageCard, PageLoading } from "@/primitives";
 import type { PendingApproval, UserRole } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {

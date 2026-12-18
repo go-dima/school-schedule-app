@@ -1,5 +1,5 @@
 import React from "react";
-import { Layout, Menu } from "../primitives";
+import { Layout, Menu } from "@/primitives";
 import { MenuFoldOutlined, MenuUnfoldOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";

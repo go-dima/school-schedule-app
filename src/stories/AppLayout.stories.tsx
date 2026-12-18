@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Route, Routes } from "react-router-dom";
 import { Card } from "antd";
-import { PageLoading } from "../primitives";
+import { PageLoading } from "@/primitives";
 import AppLayout from "../layouts/AppLayout";
 import { AuthContext } from "../contexts/AuthContextObject";
 import { UiModeContext } from "../contexts/UiModeContextObject";

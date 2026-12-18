@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Badge, Button, Space, Spin, Typography } from "antd";
-import { PageLoading } from "../../primitives";
+import { PageLoading } from "@/primitives";
 import { ReloadOutlined, UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";

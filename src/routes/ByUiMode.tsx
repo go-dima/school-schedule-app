@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { PageLoading } from "../primitives";
+import { PageLoading } from "@/primitives";
 import { useUiMode } from "../contexts/UiModeContext";
 
 // Renders a route's desktop or mobile element by UI Mode, on the same URL.

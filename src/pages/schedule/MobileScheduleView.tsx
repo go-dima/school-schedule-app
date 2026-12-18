@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Button, Radio, Typography } from "antd";
-import { PageLoading } from "../../primitives";
+import { PageLoading } from "@/primitives";
 import { ReloadOutlined } from "@ant-design/icons";
 import { ChildTabs } from "../../components/ChildTabs";
 import { AddChildButton } from "../../components/AddChildButton";

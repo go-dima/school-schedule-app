@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Card } from "antd";
-import { PageLoading } from "../primitives";
+import { PageLoading } from "@/primitives";
 import MobileAppLayout from "../layouts/MobileAppLayout";
 import { MobileShell } from "./fixtures/mobileShell";
 

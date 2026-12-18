@@ -6,7 +6,7 @@ import {
   Empty,
   Space,
   Typography,
-} from "../primitives";
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { ScheduleService } from "../services/scheduleService";
 import type {

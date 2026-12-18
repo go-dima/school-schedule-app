@@ -10,7 +10,7 @@ import {
   Dropdown,
   MenuProps,
 } from "antd";
-import { PageLoading } from "../../primitives";
+import { PageLoading } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import {
   PlusOutlined,
