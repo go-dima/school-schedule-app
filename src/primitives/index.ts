@@ -1,7 +1,7 @@
 // The UI primitives layer: the only place outside of which antd may not be
 // imported (lint rule in .eslintrc.json). Generic building blocks only: no
 // scopes, roles, tracks, staff or time slots, and no imports from services,
-// elements or types. See docs/adr/0004-ui-primitives-layer.md.
+// elements, types, constants, contexts or hooks. See docs/adr/0004-ui-primitives-layer.md.
 
 // antd components used as they are.
 export {
