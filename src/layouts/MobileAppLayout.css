@@ -85,7 +85,11 @@
   line-height: 48px;
 }
 
+/* A flex column, so a page-level state (PageLoading) can take the free
+   height with flex: 1. */
 .mobile-app-content {
+  display: flex;
+  flex-direction: column;
   padding: 12px calc(12px + env(safe-area-inset-right))
     calc(12px + env(safe-area-inset-bottom))
     calc(12px + env(safe-area-inset-left));
