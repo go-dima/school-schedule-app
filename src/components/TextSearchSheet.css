@@ -23,11 +23,17 @@
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
 }
 
-.text-search-sheet-list {
+/* The listbox and the extra row scroll together, so the extra row sits
+   right under the search box. */
+.text-search-sheet-results {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.text-search-sheet-list {
   margin: 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
 }
 
