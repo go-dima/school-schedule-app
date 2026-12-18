@@ -14,7 +14,7 @@ import {
   Select,
   Input,
   message,
-} from "../primitives";
+} from "@/primitives";
 import {
   EditOutlined,
   DeleteOutlined,

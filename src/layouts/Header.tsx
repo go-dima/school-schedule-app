@@ -1,5 +1,5 @@
 import React from "react";
-import { Layout, Typography } from "../primitives";
+import { Layout, Typography } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import ProfileDropdown from "../components/ProfileDropdown";
 import { usePageInfo } from "./usePageInfo";

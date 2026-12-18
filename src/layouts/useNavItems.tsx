@@ -1,4 +1,4 @@
-import { Badge } from "../primitives";
+import { Badge } from "@/primitives";
 import {
   CalendarOutlined,
   BookOutlined,
@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { usePendingApprovals } from "../hooks/usePendingApprovals";
 import { ROUTES } from "../routes/paths";
-import type { MenuProps } from "../primitives";
+import type { MenuProps } from "@/primitives";
 
 export const USER_MANAGEMENT_SUBMENU_KEY = "user-management-submenu";
 
