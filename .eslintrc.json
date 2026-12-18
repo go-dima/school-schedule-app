@@ -66,9 +66,15 @@
                   "**/elements",
                   "**/elements/*",
                   "**/types",
-                  "**/types/*"
+                  "**/types/*",
+                  "**/constants",
+                  "**/constants/*",
+                  "**/contexts",
+                  "**/contexts/*",
+                  "**/hooks",
+                  "**/hooks/*"
                 ],
-                "message": "src/primitives stays domain-free: no services, elements or types."
+                "message": "src/primitives stays domain-free: no services, elements, types, constants, contexts or hooks."
               }
             ]
           }
