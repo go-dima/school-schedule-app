@@ -436,7 +436,7 @@ The browser clock is frozen, the timezone is `Asia/Jerusalem`, animations are of
 
 ### Theming
 
-The antd theme in `src/theme.ts` is the one source of the app's blue. Why it works this way: [ADR 0003](docs/adr/0003-antd-theme-is-the-color-source.md).
+The antd theme in `src/primitives/theme.ts` is the one source of the app's blue. Why it works this way: [ADR 0003](docs/adr/0003-antd-theme-is-the-color-source.md).
 
 - Use antd's CSS variables for blue, never a literal: `var(--ant-color-primary)`, `-hover`, `-active`, `-bg`, `-bg-hover`, `-border`. They work in any CSS file and in inline `style` strings.
 - For a translucent blue, use `color-mix(in srgb, var(--ant-color-primary) 20%, transparent)`.
