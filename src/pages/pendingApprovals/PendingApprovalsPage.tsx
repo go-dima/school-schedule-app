@@ -6,7 +6,6 @@ import {
   Button,
   Space,
   Alert,
-  Spin,
   Tag,
   Popconfirm,
   Badge,
@@ -20,7 +19,7 @@ import {
   ClockCircleOutlined,
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { PageCard } from "../../primitives";
+import { PageCard, PageLoading } from "../../primitives";
 import type { PendingApproval, UserRole } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {
@@ -154,18 +153,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
   }
 
   if (initialLoading) {
-    return (
-      <div className="page-content">
-        <div className="page-loading">
-          <Spin size="large" />
-          <Title
-            level={4}
-            style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
-            {t("pendingApprovals.page.loadingTitle")}
-          </Title>
-        </div>
-      </div>
-    );
+    return <PageLoading label={t("pendingApprovals.page.loadingTitle")} />;
   }
 
   return (

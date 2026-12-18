@@ -28,14 +28,6 @@
   line-height: 42px;
 }
 
-.mobile-schedule-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 64px 0;
-}
-
 /* The week strip sits right under the child tabs: cancel the column gap
    between them (the gap below the strip stays). */
 .mobile-schedule > .schedule-tabs + .mobile-schedule-strip {

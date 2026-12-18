@@ -17,18 +17,10 @@ export interface VhHit {
   text: string;
 }
 
-// Shell rules still on vh until #307 converts them; remove this entry there.
-const ALLOWLIST = ["src/layouts/layouts.css"];
-
 // A digit directly before "vh": 100vh, 12.5vh, calc(100vh - 48px). A letter
 // between the digit and "vh" (dvh, svh, lvh) never matches.
 const VH = /\dvh\b/;
 const DVH = /\ddvh\b/;
-
-const isAllowlisted = (file: string) => {
-  const target = path.resolve(file);
-  return ALLOWLIST.some(entry => path.resolve(entry) === target);
-};
 
 // Returns the part of each line that is code: block comments removed (they
 // may span lines) and, for TSX, whole-line `//` and ` * ` comment lines.
@@ -72,7 +64,6 @@ const propertyOf = (line: string) => {
 };
 
 export const checkVh = (file: string, text: string): VhHit[] => {
-  if (isAllowlisted(file)) return [];
   const isCss = file.endsWith(".css");
   const raw = text.split("\n");
   const code = codeLines(text, isCss);

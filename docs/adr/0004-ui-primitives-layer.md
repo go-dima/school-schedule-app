@@ -19,7 +19,7 @@ About 70 files imported antd directly. App-wide behaviour (drawer side and width
   - `@ant-design/icons` is not restricted. Icons are not app behaviour.
 - **Wrappers are thin:** the antd props pass through, the wrapper only sets defaults that every caller repeated. `AppDrawer` opens from the left (the side away from the RTL reading start), 400px wide, 16px body padding. `AppModal` drops its content when hidden and has no footer (form modals bring their buttons). `PageCard` adds the rounded, shadowed page card. `AppButton` adds an `accent` tone (antd's solid orange preset) so callers do not paint colours inline.
 - **The shell owns page layout** (part 2/2): `.app-layout-content` in `src/layouts/layouts.css` owns the page height and background and is a flex column, so a page state can take `flex: 1`. Pages no longer set a root `min-height` or background. One `PageLoading` primitive replaces the per-page `.page-loading` classes and the inline loaders; `fullScreen` is for the screens outside the shell. `.auth-page` stays full height because it renders outside the shell.
-- Viewport heights use a `100vh` line followed by a `100dvh` line, so browsers without `dvh` keep the first. `scripts/check-vh.ts` enforces it with an empty allowlist.
+- Viewport heights use a `100vh` line followed by a `100dvh` line, so browsers without `dvh` keep the first. `scripts/check-vh.ts` enforces it with no exempt files.
 
 ## Alternatives rejected
 

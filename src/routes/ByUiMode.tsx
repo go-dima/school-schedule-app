@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { Spin } from "../primitives";
+import { PageLoading } from "../primitives";
 import { useUiMode } from "../contexts/UiModeContext";
 
 // Renders a route's desktop or mobile element by UI Mode, on the same URL.
@@ -10,12 +10,7 @@ export const ByUiMode: React.FC<{
 }> = ({ desktop, mobile }) => {
   const { mode } = useUiMode();
   return (
-    <Suspense
-      fallback={
-        <div className="by-ui-mode-loading">
-          <Spin size="large" />
-        </div>
-      }>
+    <Suspense fallback={<PageLoading />}>
       {mode === "mobile" ? mobile : desktop}
     </Suspense>
   );

@@ -5,7 +5,7 @@ import { AllChildrenProvider } from "./contexts/AllChildrenContext";
 import { ContextErrorBoundary } from "./components/ErrorBoundary";
 import { UiModeProvider } from "./contexts/UiModeContext";
 import { router } from "./routes/router";
-import { Spin, Button, Result } from "./primitives";
+import { Button, PageLoading, Result } from "./primitives";
 import { useTranslation } from "react-i18next";
 import "./App.css";
 
@@ -42,17 +42,7 @@ function AppContent() {
   }
 
   if (loading) {
-    return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100dvh",
-        }}>
-        <Spin size="large" />
-      </div>
-    );
+    return <PageLoading fullScreen />;
   }
 
   return <RouterProvider router={router} />;
