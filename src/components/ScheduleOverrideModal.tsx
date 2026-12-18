@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal } from "antd";
+import { AppModal } from "../primitives";
 import { useTranslation } from "react-i18next";
 import ScheduleOverrideForm from "./ScheduleOverrideForm";
 import type { ScheduleOverrideFormValues } from "./ScheduleOverrideForm";
@@ -63,7 +63,7 @@ export const ScheduleOverrideModal: React.FC<ScheduleOverrideModalProps> = ({
       : null);
 
   return (
-    <Modal
+    <AppModal
       title={
         editingOverride
           ? t("schedule.override.editModalTitle")
@@ -71,9 +71,7 @@ export const ScheduleOverrideModal: React.FC<ScheduleOverrideModalProps> = ({
       }
       open={open}
       onCancel={onCancel}
-      footer={null}
-      width={480}
-      destroyOnHidden>
+      width={480}>
       {canRenderForm && initialValues && (
         <ScheduleOverrideForm
           initialValues={initialValues}
@@ -85,6 +83,6 @@ export const ScheduleOverrideModal: React.FC<ScheduleOverrideModalProps> = ({
           isEdit={!!editingOverride}
         />
       )}
-    </Modal>
+    </AppModal>
   );
 };

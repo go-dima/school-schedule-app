@@ -19,13 +19,67 @@
     "no-unused-vars": "off",
     "@typescript-eslint/no-unused-vars": [
       "error",
-      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
     ],
     "no-redeclare": "off",
     "no-useless-catch": "warn",
     "react-refresh/only-export-components": [
       "warn",
-      { "allowConstantExport": true }
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "no-restricted-imports": "off",
+    "@typescript-eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "antd",
+            "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["antd/*"],
+            "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+          }
+        ]
+      }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/primitives/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/services",
+                  "**/services/*",
+                  "**/elements",
+                  "**/elements/*",
+                  "**/types",
+                  "**/types/*"
+                ],
+                "message": "src/primitives stays domain-free: no services, elements or types."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/**", "src/pages/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": "off"
+      }
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal } from "antd";
+import { AppModal } from "../primitives";
 import { useTranslation } from "react-i18next";
 import ClassForm from "./ClassForm";
 import type { Class, TimeSlot } from "../types";
@@ -36,13 +36,11 @@ export const CreateClassModal: React.FC<CreateClassModalProps> = ({
     timeSlotId !== null && dayOfWeek !== null && !!selectedTimeSlot;
 
   return (
-    <Modal
+    <AppModal
       title={t("schedule.page.createNewClassModal")}
       open={open}
       onCancel={onCancel}
-      footer={null}
-      width={600}
-      destroyOnHidden>
+      width={600}>
       {canRenderForm && (
         <ClassForm
           initialValues={{
@@ -74,6 +72,6 @@ export const CreateClassModal: React.FC<CreateClassModalProps> = ({
           isNewLesson={true}
         />
       )}
-    </Modal>
+    </AppModal>
   );
 };
