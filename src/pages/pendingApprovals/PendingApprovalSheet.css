@@ -29,7 +29,7 @@
 .pending-approval-sheet
   .pending-approval-form-actions
   .form-footer
-  > :has(.ant-typography-danger) {
+  > .ant-space-item:has(.ant-typography-danger) {
   /* Last in the DOM (leftmost on desktop); placed on the first row here. */
   grid-row: 1;
   grid-column: 1 / -1;

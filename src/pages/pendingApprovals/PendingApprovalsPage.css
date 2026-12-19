@@ -80,12 +80,6 @@
   margin-left: 4px;
 }
 
-/* kept: RTL hack, moves to #305 */
-.ant-btn + .ant-btn {
-  margin-right: 8px;
-  margin-left: 0;
-}
-
 /* Action buttons alignment */
 .ant-table-tbody .ant-space {
   justify-content: flex-start;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Form, Input, Select, Button, message, Modal } from "antd";
+import { Form, Input, Select, Button, message, Modal, Space } from "antd";
 import { useTranslation } from "react-i18next";
 import type { Child, DuplicateChildMatch, Scope } from "../types";
 import { GRADES } from "../types";
@@ -207,14 +207,14 @@ export function ChildForm({
       {showScope && <ScopeSelector />}
 
       <Form.Item>
-        <div className="form-footer">
+        <Space className="form-footer">
           <Button type="primary" htmlType="submit" loading={loading}>
             {isEditing
               ? t("form.child.updateButton")
               : t("form.child.addButton")}
           </Button>
           <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </div>
+        </Space>
       </Form.Item>
 
       {duplicateDialog && (
@@ -223,7 +223,7 @@ export function ChildForm({
           title={t("child.duplicateWarning.title")}
           onCancel={() => setDuplicateDialog(null)}
           footer={
-            <div className="form-footer">
+            <Space className="form-footer">
               <Button
                 type="primary"
                 loading={attaching}
@@ -236,7 +236,7 @@ export function ChildForm({
               <Button onClick={() => setDuplicateDialog(null)}>
                 {t("child.duplicateWarning.cancel")}
               </Button>
-            </div>
+            </Space>
           }>
           {duplicateDialog.match.hasLinkedParent
             ? t("child.duplicateWarning.alreadyAssignedMessage", {

@@ -158,7 +158,7 @@ export const PendingApprovalForm: React.FC<{
           className="pending-approval-form-actions"
           style={{ marginBottom: 0 }}>
           {/* Left edge; RTL: first child rightmost (approve, cancel, warning). */}
-          <div className="form-footer">
+          <Space className="form-footer">
             <Button
               type="primary"
               htmlType="submit"
@@ -171,14 +171,11 @@ export const PendingApprovalForm: React.FC<{
               {t("common.buttons.cancel")}
             </Button>
             {needsChildLink && !childLinkComplete && (
-              // Wrapped so its line box matches the 14px footer line.
-              <div>
-                <Text type="danger" style={{ fontSize: 13 }}>
-                  {t("pendingApprovals.childLink.incomplete")}
-                </Text>
-              </div>
+              <Text type="danger" style={{ fontSize: 13 }}>
+                {t("pendingApprovals.childLink.incomplete")}
+              </Text>
             )}
-          </div>
+          </Space>
         </Form.Item>
       </Form>
     </>

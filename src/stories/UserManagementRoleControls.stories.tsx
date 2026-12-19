@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Button, Modal, Typography } from "antd";
+import { Button, Modal, Typography, Space } from "antd";
 
 const { Text } = Typography;
 import { ToggleFilterGroup } from "../components/ToggleFilterGroup";
@@ -135,7 +135,7 @@ function RoleEditModalDemo({
         footer={(_, { OkBtn, CancelBtn }) => (
           // Left edge, like every footer; RTL: first child rightmost (save,
           // cancel, then any validation message).
-          <div className="form-footer">
+          <Space className="form-footer">
             <OkBtn />
             <CancelBtn />
             {roleSetError && (
@@ -143,7 +143,7 @@ function RoleEditModalDemo({
                 {ROLE_SET_ERRORS[roleSetError]}
               </Text>
             )}
-          </div>
+          </Space>
         )}>
         <Typography.Paragraph>
           בחר את התפקידים המאושרים עבור המשתמש:{" "}

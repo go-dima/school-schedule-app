@@ -560,17 +560,8 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             <ScopeFilter value={scopeFilter} onChange={setScopeFilter} />
           )
         }>
-        {/* The bar's groups are ltr: the first child is leftmost. On screen,
-            right to left: role toggles, name search | refresh, scope. */}
-        <TextSearch<string>
-          mode="filter"
-          items={nameSuggestions}
-          getText={name => name}
-          value={nameSearch}
-          onChange={setNameSearch}
-          placeholder={t("userManagement.search.placeholder")}
-          style={{ minWidth: 220 }}
-        />
+        {/* Listed right to left (the first child is rightmost): role
+            toggles, name search | refresh (FiltersBar adds it first), scope. */}
         <ToggleFilterGroup<UserRole>
           value={roleFilter}
           onChange={setRoleFilter}
@@ -579,6 +570,15 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             label: t(`roles.${role}`, role),
             color: ROLE_TAG_COLORS[role],
           }))}
+        />
+        <TextSearch<string>
+          mode="filter"
+          items={nameSuggestions}
+          getText={name => name}
+          value={nameSearch}
+          onChange={setNameSearch}
+          placeholder={t("userManagement.search.placeholder")}
+          style={{ minWidth: 220 }}
         />
       </FiltersBar>
 
@@ -625,7 +625,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         footer={(_, { OkBtn, CancelBtn }) => (
           // Left edge, like every footer; RTL: first child rightmost (save,
           // cancel, then any validation message).
-          <div className="form-footer">
+          <Space className="form-footer">
             <OkBtn />
             <CancelBtn />
             {selectedRoles.length === 0 && (
@@ -638,7 +638,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}
-          </div>
+          </Space>
         )}>
         <p>
           {t("userManagement.modal.description")}{" "}
