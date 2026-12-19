@@ -14,12 +14,10 @@ export interface ActionButtonProps extends AppButtonProps {
  * label come from ACTIONS. Children replace the label; every AppButton prop
  * passes through (pass `type` or `size` for text and link variants).
  */
-export const ActionButton: React.FC<ActionButtonProps> = ({
-  action,
-  iconOnly,
-  children,
-  ...props
-}) => {
+export const ActionButton = React.forwardRef<
+  HTMLButtonElement,
+  ActionButtonProps
+>(({ action, iconOnly, children, ...props }, ref) => {
   const { t } = useTranslation();
   const { icon, type, danger, labelKey } = ACTIONS[action];
   const label = children ?? t(labelKey);
@@ -33,8 +31,10 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
       type={type}
       danger={danger}
       {...iconOnlyProps}
-      {...props}>
+      {...props}
+      ref={ref}>
       {iconOnly ? undefined : label}
     </AppButton>
   );
-};
+});
+ActionButton.displayName = "ActionButton";
