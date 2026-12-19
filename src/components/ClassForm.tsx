@@ -13,6 +13,7 @@ import { ScopeSelector } from "@/elements/ScopeSelector";
 import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
+import "./ClassForm.css";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -309,7 +310,7 @@ const ClassForm: React.FC<ClassFormProps> = ({
             <Switch
               checkedChildren={t("form.class.doubleLessonChecked")}
               unCheckedChildren={t("form.class.doubleLessonUnchecked")}
-              style={{ width: 120 }}
+              className="class-form-switch"
             />
           </Form.Item>
         </Col>
@@ -411,7 +412,7 @@ const ClassForm: React.FC<ClassFormProps> = ({
                   </Col>
                 </Row>
               ))}
-              <Form.Item style={{ marginBottom: 0 }}>
+              <Form.Item className="form-item-flush">
                 <Button
                   type="dashed"
                   onClick={() => add()}
@@ -426,7 +427,7 @@ const ClassForm: React.FC<ClassFormProps> = ({
         </Form.List>
       </Form.Item>
 
-      <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
+      <Form.Item className="form-footer-item">
         <ActionBar
           footer
           actions={{

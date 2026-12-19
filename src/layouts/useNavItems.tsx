@@ -14,6 +14,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { usePendingApprovals } from "../hooks/usePendingApprovals";
 import { ROUTES } from "../routes/paths";
 import type { MenuProps } from "@/primitives";
+import "./navItems.css";
 
 export const USER_MANAGEMENT_SUBMENU_KEY = "user-management-submenu";
 
@@ -73,13 +74,7 @@ export function useNavItems({
                   <CheckCircleOutlined />
                 ),
               label: (
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    width: "100%",
-                  }}>
+                <div className="nav-item-label">
                   <span>{t("navigation.pendingApprovals")}</span>
                 </div>
               ),

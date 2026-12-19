@@ -1,3 +1,7 @@
 .student-name {
   font-weight: 500;
 }
+
+.students-error {
+  margin-bottom: 16px;
+}

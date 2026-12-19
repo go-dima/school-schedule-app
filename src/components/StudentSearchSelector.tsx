@@ -13,12 +13,13 @@ import { useAuth } from "../contexts/AuthContext";
 import { GetGradeName } from "@/utils/grades";
 import { studentName } from "@/utils/personName";
 import type { Child } from "@/types";
+import "./StudentSearchSelector.css";
 
 interface StudentSearchSelectorCommonProps {
   children: Child[];
   onChildAdded?: (child: Child) => void;
   placeholder?: string;
-  style?: React.CSSProperties;
+  className?: string;
   disabled?: boolean;
   /** Grade prefilled in the add-student form. */
   defaultGrade?: number;
@@ -60,7 +61,7 @@ export const StudentSearchSelector: React.FC<
     children,
     onChildAdded,
     placeholder,
-    style,
+    className,
     disabled = false,
     defaultGrade = 1,
   } = props;
@@ -73,10 +74,8 @@ export const StudentSearchSelector: React.FC<
   const [addLoading, setAddLoading] = useState(false);
 
   const renderStudent = (child: Child) => (
-    <div style={{ display: "flex", alignItems: "center" }}>
-      <UserOutlined
-        style={{ marginInlineEnd: 8, color: "var(--ant-color-primary)" }}
-      />
+    <div className="student-option">
+      <UserOutlined className="student-option-icon" />
       {studentName(child)}
       {props.mode === "pick" && ` - ${GetGradeName(child.grade)}`}
     </div>
@@ -84,15 +83,8 @@ export const StudentSearchSelector: React.FC<
 
   const addStudentOption: TextSearchExtraOption = {
     label: query => (
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          color: "#52c41a",
-          cursor: "pointer",
-          padding: "4px 0",
-        }}>
-        <PlusOutlined style={{ marginInlineEnd: 8 }} />
+      <div className="student-option student-option--add">
+        <PlusOutlined className="student-option-icon" />
         {t("students.search.addStudent", { name: query })}
       </div>
     ),
@@ -161,7 +153,7 @@ export const StudentSearchSelector: React.FC<
     renderOption: renderStudent,
     extraOption: addStudentOption,
     placeholder,
-    style,
+    className,
     disabled,
   };
 

@@ -17,3 +17,17 @@
 .child-account-link-picker .child-account-link-picker__group-track {
   width: 100%;
 }
+
+/* The child-link block in the approve form and the roles modal. */
+.child-link-section {
+  margin-bottom: 24px;
+}
+
+.child-link-section--compact {
+  margin-bottom: 16px;
+}
+
+.child-link-description {
+  display: block;
+  margin-bottom: 12px;
+}

@@ -45,15 +45,6 @@ import { isTestScopeEnabled } from "../utils/env";
 
 const { Title, Text } = Typography;
 
-// Shared layout for every inline-editable Descriptions row: value on the
-// label-adjacent side, edit pencil pushed to the row's far edge.
-const editableRowStyle: React.CSSProperties = {
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  width: "100%",
-};
-
 interface ClassEnrollmentDrawerProps {
   open: boolean;
   onClose: () => void;
@@ -310,7 +301,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
         localClassInfo && (
           <Title
             level={4}
-            style={{ margin: 0 }}
+            className="title-flush"
             editable={{ onChange: handleTitleChange }}>
             {localClassInfo.title}
           </Title>
@@ -358,7 +349,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                     onBlur={handleTeacherSave}
                   />
                 ) : (
-                  <div style={editableRowStyle}>
+                  <div className="editable-row">
                     <Text>{localClassInfo.teacher}</Text>
                     <ActionButton
                       action="edit"
@@ -377,7 +368,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                   <Select
                     mode="multiple"
                     autoFocus
-                    style={{ width: "100%" }}
+                    className="full-width"
                     value={draftGrades}
                     onChange={setDraftGrades}
                     onBlur={handleGradesSave}
@@ -387,7 +378,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                     }))}
                   />
                 ) : (
-                  <div style={editableRowStyle}>
+                  <div className="editable-row">
                     <GradesRangeTag
                       grades={localClassInfo.grades}
                       color="green"
@@ -422,7 +413,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                     onBlur={handleRoomSave}
                   />
                 ) : (
-                  <div style={editableRowStyle}>
+                  <div className="editable-row">
                     <Text>
                       {localClassInfo.room ||
                         t("classManagement.table.roomNotSpecified")}
@@ -474,7 +465,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                 : []),
             ]}
           />
-          <Divider style={{ margin: "16px 0" }} />
+          <Divider className="enrollment-drawer-divider" />
         </>
       )}
 
@@ -498,14 +489,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
         <>
           {/* Caption first in the DOM: in RTL it renders on the right and the
               search on the left, at opposite edges of the drawer. */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 12,
-            }}>
+          <div className="roster-header">
             <Text>
               {isFiltering
                 ? t("classManagement.enrollmentDrawer.filteredCount", {
@@ -523,7 +507,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
               value={rosterSearch}
               onChange={setRosterSearch}
               placeholder={t("students.search.placeholder")}
-              style={{ width: 180 }}
+              className="roster-search"
             />
           </div>
           <List

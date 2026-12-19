@@ -123,7 +123,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
     <AppDrawer
       title={
         <div className="drawer-title">
-          <Title level={4} style={{ margin: 0 }}>
+          <Title level={4} className="title-flush">
             {canSelectClasses
               ? t("schedule.drawer.selectionTitle")
               : t("schedule.drawer.viewTitle")}
@@ -167,7 +167,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
                 onCreateClass={onCreateClass}
                 timeSlotId={timeSlot.id}
                 dayOfWeek={dayOfWeek}
-                style={{ marginTop: 16 }}
+                className="empty-create-class"
               />
             )}
           </Empty>
@@ -224,7 +224,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
             <AppButton
               color="orange"
               variant="solid"
-              style={{ marginTop: 16 }}
+              className="override-create-button"
               onClick={() => onCreateOverride(timeSlot.id, dayOfWeek)}
               block>
               {t("schedule.override.buttonLabel")}

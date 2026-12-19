@@ -1,6 +1,6 @@
 import React from "react";
 import { AutoComplete, Select } from "antd";
-import { buildOptions } from "./textSearchOptions";
+import { buildOptions, textSearchClass } from "./textSearchOptions";
 import type { TextOption } from "./textSearchOptions";
 import { usePickSearch } from "./usePickSearch";
 import { TextSearchSheet } from "./TextSearchSheet";
@@ -22,7 +22,8 @@ export interface TextSearchCommonProps<T> {
   /** Shown only when the trimmed query is non-empty and nothing matches. */
   extraOption?: TextSearchExtraOption;
   placeholder?: string;
-  style?: React.CSSProperties;
+  /** Added to the control's own `text-search` class. */
+  className?: string;
   disabled?: boolean;
   loading?: boolean;
   autoFocus?: boolean;
@@ -76,8 +77,15 @@ export function TextSearch<T>(props: TextSearchProps<T>) {
 }
 
 function PickTextSearch<T>(props: TextSearchPickProps<T>) {
-  const { value, placeholder, style, disabled, loading, autoFocus, onBlur } =
-    props;
+  const {
+    value,
+    placeholder,
+    className,
+    disabled,
+    loading,
+    autoFocus,
+    onBlur,
+  } = props;
   const { query, setQuery, options, choose } = usePickSearch(props);
 
   return (
@@ -100,7 +108,7 @@ function PickTextSearch<T>(props: TextSearchPickProps<T>) {
       options={options}
       optionRender={option => option.data.content}
       placeholder={placeholder}
-      style={style}
+      className={textSearchClass(className)}
       disabled={disabled}
       loading={loading}
       autoFocus={autoFocus}
@@ -116,7 +124,7 @@ function FilterTextSearch<T>(props: TextSearchFilterProps<T>) {
     value,
     onChange,
     placeholder,
-    style,
+    className,
     disabled,
     loading,
     autoFocus,
@@ -148,7 +156,7 @@ function FilterTextSearch<T>(props: TextSearchFilterProps<T>) {
       allowClear
       notFoundContent={loading ? undefined : null}
       placeholder={placeholder}
-      style={style}
+      className={textSearchClass(className)}
       disabled={disabled}
       autoFocus={autoFocus}
       onBlur={onBlur}

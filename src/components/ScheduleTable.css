@@ -133,7 +133,7 @@
 
 /* kept: per-instance value, a theme token would be global */
 .schedule-cell.empty .ant-empty {
-  margin: 4px 0;
+  margin: 8px 0;
 }
 
 .schedule-cell.empty .ant-empty-description {

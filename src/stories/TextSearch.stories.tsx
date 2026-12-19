@@ -39,7 +39,7 @@ const PickDemo = () => {
         value={value}
         onSelect={p => setValue(p?.id)}
         placeholder="בחר איש צוות"
-        style={{ minWidth: 220 }}
+        className="filter-control--220"
       />
       <Typography.Text>{`value: ${value ?? ""}`}</Typography.Text>
     </Space>
@@ -58,7 +58,7 @@ const FilterDemo = () => {
         value={text}
         onChange={setText}
         placeholder="חפש לפי שם..."
-        style={{ minWidth: 220 }}
+        className="filter-control--220"
       />
       <ul>
         {filterByText(PEOPLE, text, p => p.name).map(p => (
@@ -98,7 +98,7 @@ const ExtraOptionDemo = () => {
           },
         }}
         placeholder="הקלד שם שלא ברשימה"
-        style={{ minWidth: 220 }}
+        className="filter-control--220"
       />
       <Typography.Text>{`value: ${value ?? ""}`}</Typography.Text>
     </Space>

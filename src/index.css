@@ -89,3 +89,17 @@ body {
 .text-tertiary {
   color: var(--ant-color-text-tertiary);
 }
+
+/* Layout helpers (#310). Two classes beat antd's own one-class rules. */
+.full-width {
+  width: 100%;
+}
+
+.ant-typography.title-flush {
+  margin: 0;
+}
+
+/* Three classes: page CSS sets modal form items' margin at two. */
+.ant-form .ant-form-item.form-item-flush {
+  margin-bottom: 0;
+}

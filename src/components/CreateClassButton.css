@@ -7,3 +7,9 @@
   font-size: 12px;
   color: var(--ant-color-text-secondary);
 }
+
+/* Two lines (title and hint) in a tall dashed button. */
+.ant-btn.create-class-button {
+  height: auto;
+  padding: 12px 0;
+}

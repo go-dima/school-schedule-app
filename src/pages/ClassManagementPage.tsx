@@ -577,7 +577,6 @@ const ClassManagementPage: React.FC = () => {
             value={searchTerm}
             onChange={setSearchTerm}
             placeholder={t("classManagement.page.searchPlaceholder")}
-            style={{ width: 200 }}
             disabled={loading}
           />
         </FilterField>
@@ -590,7 +589,6 @@ const ClassManagementPage: React.FC = () => {
             value={teacherSearchTerm}
             onChange={setTeacherSearchTerm}
             placeholder={t("classManagement.page.searchTeacherPlaceholder")}
-            style={{ width: 200 }}
             disabled={loading}
           />
         </FilterField>

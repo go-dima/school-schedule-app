@@ -212,7 +212,7 @@ const StudentsPage: React.FC = () => {
           onChange={filters.setGrade}
           placeholder={t("students.filter.allGrades")}
           allowClear
-          style={{ minWidth: 120 }}>
+          className="filter-control--120">
           {GRADES.map(grade => (
             <Select.Option key={grade} value={grade}>
               {GetGradeName(grade)}
@@ -224,7 +224,7 @@ const StudentsPage: React.FC = () => {
           onChildAdded={actions.childAdded}
           onSearchChange={filters.setSearch}
           placeholder={t("students.search.placeholder")}
-          style={{ minWidth: 250 }}
+          className="filter-control--250"
           mode="filter"
           value={filters.search}
           defaultGrade={filters.grade || 1}
@@ -232,7 +232,7 @@ const StudentsPage: React.FC = () => {
       </FiltersBar>
 
       {list.error && (
-        <div style={{ marginBottom: 16 }}>
+        <div className="students-error">
           <Text type="danger">{list.error}</Text>
         </div>
       )}

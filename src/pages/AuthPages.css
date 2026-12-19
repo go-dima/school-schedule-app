@@ -249,3 +249,7 @@
 .auth-hero-icon--warning {
   color: var(--ant-color-warning);
 }
+
+.ant-btn.auth-logout-btn {
+  margin-top: 16px;
+}

@@ -134,13 +134,11 @@ export const PendingApprovalForm: React.FC<{
         )}
 
         {needsChildLink && (
-          <div style={{ marginBottom: 24 }}>
+          <div className="child-link-section">
             <Divider orientation="right" plain>
               <Text strong>{t("pendingApprovals.childLink.title")}</Text>
             </Divider>
-            <Text
-              type="secondary"
-              style={{ display: "block", marginBottom: 12 }}>
+            <Text type="secondary" className="child-link-description">
               {t("pendingApprovals.childLink.description")}
             </Text>
             <ChildAccountLinkPicker
@@ -153,9 +151,7 @@ export const PendingApprovalForm: React.FC<{
           </div>
         )}
 
-        <Form.Item
-          className="pending-approval-form-actions"
-          style={{ marginBottom: 0 }}>
+        <Form.Item className="pending-approval-form-actions form-item-flush">
           <ActionBar
             footer
             actions={{

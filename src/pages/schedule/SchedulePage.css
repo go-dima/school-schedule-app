@@ -140,3 +140,9 @@
 .draft-committed-toggle .ant-radio-button-wrapper-checked:hover {
   background: var(--ant-color-primary-bg-hover);
 }
+
+/* A locked class button inside a Tooltip: the wrapper keeps the button's
+   inline-block box so the tooltip opens on hover. */
+.locked-class-tooltip-target {
+  display: inline-block;
+}

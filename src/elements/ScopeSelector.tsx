@@ -56,7 +56,7 @@ export function ScopeSelector({
         onChange={onChange}
         placeholder={placeholder || t("scope.selector.placeholder")}
         disabled={disabled}
-        style={{ width: "100%" }}
+        className="full-width"
       />
     </Form.Item>
   );

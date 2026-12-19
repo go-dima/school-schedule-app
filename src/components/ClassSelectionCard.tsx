@@ -73,14 +73,18 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
                         ? "schedule.drawer.lockedClassTooltip"
                         : "schedule.drawer.lockedClassUnselectableTooltip"
                     )}>
-                    <span style={{ display: "block" }}>{toggleButton}</span>
+                    <span className="select-class-tooltip-target">
+                      {toggleButton}
+                    </span>
                   </Tooltip>
                 ) : hasConflict ? (
                   <Tooltip
                     title={t(
                       "schedule.drawer.timeConflictUnselectableTooltip"
                     )}>
-                    <span style={{ display: "block" }}>{toggleButton}</span>
+                    <span className="select-class-tooltip-target">
+                      {toggleButton}
+                    </span>
                   </Tooltip>
                 ) : (
                   toggleButton

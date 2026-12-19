@@ -578,7 +578,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           value={nameSearch}
           onChange={setNameSearch}
           placeholder={t("userManagement.search.placeholder")}
-          style={{ minWidth: 220 }}
+          className="filter-control--220"
         />
       </FiltersBar>
 
@@ -643,7 +643,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           </strong>
           :
         </p>
-        <div style={{ marginBottom: 16 }}>
+        <div className="role-picker-section">
           <RoleTagPicker
             roles={ALL_ROLES}
             selected={selectedRoles}
@@ -651,13 +651,11 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           />
         </div>
         {needsChildLink && (
-          <div style={{ marginBottom: 16 }}>
+          <div className="child-link-section child-link-section--compact">
             <Divider orientation="right" plain>
               <Text strong>{t("pendingApprovals.childLink.title")}</Text>
             </Divider>
-            <Text
-              type="secondary"
-              style={{ display: "block", marginBottom: 12 }}>
+            <Text type="secondary" className="child-link-description">
               {t("pendingApprovals.childLink.description")}
             </Text>
             <ChildAccountLinkPicker
@@ -670,12 +668,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           </div>
         )}
         {validationError && (
-          <Alert
-            message={validationError}
-            type="error"
-            showIcon
-            style={{ marginTop: 8 }}
-          />
+          <Alert message={validationError} type="error" showIcon />
         )}
       </Modal>
     </div>

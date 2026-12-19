@@ -1,5 +1,5 @@
-import React from "react";
 import { Select } from "@/primitives";
+import "./GroupTrackSelect.css";
 
 const { Option } = Select;
 
@@ -10,7 +10,7 @@ interface GroupTrackSelectProps {
   placeholder?: string;
   disabled?: boolean;
   loading?: boolean;
-  style?: React.CSSProperties;
+  className?: string;
   // Antd's Form.Item clones its child and injects extra props (id, onBlur,
   // etc. for label association / validation) -- forward whatever it sends so
   // this behaves like a native Select there, not just as a standalone widget.
@@ -28,7 +28,7 @@ export function GroupTrackSelect({
   placeholder,
   disabled = false,
   loading = false,
-  style,
+  className,
   ...rest
 }: GroupTrackSelectProps) {
   return (
@@ -39,7 +39,9 @@ export function GroupTrackSelect({
       disabled={disabled}
       loading={loading}
       allowClear
-      style={{ minWidth: 140, ...style }}
+      className={
+        className ? `group-track-select ${className}` : "group-track-select"
+      }
       {...rest}>
       {[1, 2].map(n => (
         <Option key={n} value={n}>

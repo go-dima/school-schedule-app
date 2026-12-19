@@ -564,7 +564,6 @@ const SchedulePageContent: React.FC = () => {
                 placeholder={t(
                   "schedule.page.placeholders.selectChildForStaff"
                 )}
-                style={{ minWidth: 200 }}
                 disabled={refreshing || staffStudent.loading}
                 defaultGrade={view.grade || 1}
                 mode="pick"
@@ -597,7 +596,6 @@ const SchedulePageContent: React.FC = () => {
               value={searchTerm}
               onChange={setSearchTerm}
               placeholder={t("schedule.page.placeholders.searchClass")}
-              style={{ minWidth: 200 }}
               disabled={refreshing}
             />
           </FilterField>
@@ -611,7 +609,6 @@ const SchedulePageContent: React.FC = () => {
               onChange={handleStaffSelect}
               disabled={refreshing}
               placeholder={t("schedule.page.placeholders.selectStaff")}
-              style={{ minWidth: 200 }}
             />
           </FilterField>
         )}
@@ -792,7 +789,7 @@ const SchedulePageContent: React.FC = () => {
                       <Tooltip
                         key={pick.id}
                         title={t("schedule.drawer.lockedClassTooltip")}>
-                        <span style={{ display: "inline-block" }}>
+                        <span className="locked-class-tooltip-target">
                           {button}
                         </span>
                       </Tooltip>
