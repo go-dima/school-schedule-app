@@ -88,7 +88,9 @@
 }
 
 /* 480px = the widest the content area is at a 480px window (a full-width
-   page story; 448px in the desktop shell, 456px in the mobile shell); at 768px it is 728px or more. */
+   page story; 448px in the desktop shell, 456px in the mobile shell). At
+   768px it is 728px or more. Windows of about 481-520px now get the small
+   chips too: their content area is 480px or less. */
 @container content (max-width: 480px) {
   .selected-classes-summary .ant-space-item .ant-btn {
     font-size: 11px;
