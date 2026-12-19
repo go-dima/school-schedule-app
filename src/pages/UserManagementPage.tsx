@@ -14,12 +14,13 @@ import {
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
-  FiltersBar,
-  ToggleGroup,
-  TextSearch,
+  AppAlert,
   confirmDanger,
-  modalFooter,
   EmailText,
+  FiltersBar,
+  modalFooter,
+  TextSearch,
+  ToggleGroup,
 } from "@/primitives";
 import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
@@ -540,12 +541,11 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
 
   return (
     <div className="page-content">
-      <Alert
+      <AppAlert
         message={t("userManagement.page.alertMessage")}
         description={t("userManagement.page.alertDescription")}
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
       />
 
       <FiltersBar

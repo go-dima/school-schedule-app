@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Form, Input, Card, Typography, Alert, Space } from "antd";
+import { Form, Input, Card, Typography, Alert } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { useAuth } from "../contexts/AuthContext";
-import { ActionButton } from "@/primitives";
+import { ActionButton, Flex } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { usersApi } from "@/services/api";
 import "./AuthPages.css";
@@ -49,13 +49,13 @@ const ProfileSetupPage: React.FC = () => {
       <div className="auth-container">
         <Card className="auth-card">
           <div className="auth-header">
-            <Space direction="vertical" size="large" style={{ width: "100%" }}>
+            <Flex vertical gap="large" align="center">
               <UserOutlined
                 style={{ fontSize: 64, color: "var(--ant-color-primary)" }}
               />
               <Title level={2}>{t("profileSetup.title")}</Title>
               <Text type="secondary">{t("profileSetup.subtitle")}</Text>
-            </Space>
+            </Flex>
           </div>
 
           {error && (

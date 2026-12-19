@@ -1,5 +1,6 @@
 import React from "react";
-import { Card, Typography, Button, Alert, Space } from "antd";
+import { Card, Typography, Button, Alert } from "antd";
+import { Flex } from "@/primitives";
 import {
   ClockCircleOutlined,
   LogoutOutlined,
@@ -28,16 +29,16 @@ const PendingApprovalPage: React.FC = () => {
       <div className="auth-container">
         <Card className="auth-card" style={{ textAlign: "center" }}>
           <div className="auth-header">
-            <Space direction="vertical" size="large" style={{ width: "100%" }}>
+            <Flex vertical gap="large" align="center">
               <ClockCircleOutlined style={{ fontSize: 64, color: "#faad14" }} />
               <Title level={2}>{t("auth.pendingApproval.title")}</Title>
-            </Space>
+            </Flex>
           </div>
 
           <Alert
             message={t("auth.pendingApproval.alertTitle")}
             description={
-              <div style={{ textAlign: "right" }}>
+              <div>
                 <Paragraph>
                   {t("auth.pendingApproval.greeting", {
                     email:
@@ -56,10 +57,10 @@ const PendingApprovalPage: React.FC = () => {
             type="warning"
             showIcon
             icon={<UserOutlined />}
-            style={{ marginBottom: 24, textAlign: "right" }}
+            className="auth-alert"
           />
 
-          <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+          <Flex vertical gap="middle" align="center">
             <Text type="secondary">
               {t("auth.pendingApproval.contactInfo")}
             </Text>
@@ -72,7 +73,7 @@ const PendingApprovalPage: React.FC = () => {
               style={{ marginTop: 16 }}>
               {t("common.buttons.logout")}
             </Button>
-          </Space>
+          </Flex>
         </Card>
       </div>
     </div>

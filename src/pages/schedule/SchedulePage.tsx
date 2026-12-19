@@ -4,21 +4,21 @@ import {
   Typography,
   Button,
   Space,
-  Alert,
   Spin,
   message,
   Tooltip,
   Radio,
 } from "antd";
 import {
-  PageLoading,
-  FiltersBar,
-  FilterField,
-  FilterSelect,
-  TextSearch,
   ActionBar,
-  ActionButton,
   type ActionBarActions,
+  ActionButton,
+  AppAlert,
+  FilterField,
+  FiltersBar,
+  FilterSelect,
+  PageLoading,
+  TextSearch,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -618,17 +618,16 @@ const SchedulePageContent: React.FC = () => {
       </FiltersBar>
 
       {isStaffTab && !selectedStaffParam && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.alerts.noStaffSelected.title")}
           description={t("schedule.page.alerts.noStaffSelected.description")}
           type="info"
           showIcon
-          style={{ marginBottom: 16 }}
         />
       )}
 
       {!isStaffView && child.canManage && child.list.length === 0 && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.alerts.noChildrenFound.title")}
           description={
             <>
@@ -646,7 +645,6 @@ const SchedulePageContent: React.FC = () => {
           }
           type="info"
           showIcon
-          style={{ marginBottom: 16 }}
         />
       )}
 
@@ -654,17 +652,16 @@ const SchedulePageContent: React.FC = () => {
         child.canManage &&
         child.list.length > 0 &&
         !child.selected && (
-          <Alert
+          <AppAlert
             message={t("schedule.page.alerts.noChildSelected.title")}
             description={t("schedule.page.alerts.noChildSelected.description")}
             type="warning"
             showIcon
-            style={{ marginBottom: 16 }}
           />
         )}
 
       {!isStaffView && !selection.canSelect && !child.canPick && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.alerts.noPermission.title")}
           description={
             userRoles.length === 0
@@ -675,7 +672,6 @@ const SchedulePageContent: React.FC = () => {
           }
           type="warning"
           showIcon
-          style={{ marginBottom: 16 }}
         />
       )}
 
@@ -684,23 +680,21 @@ const SchedulePageContent: React.FC = () => {
         !child.canManage &&
         !child.loading &&
         child.list.length === 0 && (
-          <Alert
+          <AppAlert
             message={t("schedule.page.alerts.childNotLinked.title")}
             description={t("schedule.page.alerts.childNotLinked.description")}
             type="info"
             showIcon
-            style={{ marginBottom: 16 }}
           />
         )}
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.error.loadData")}
           description={error}
           type="error"
           showIcon
           closable
-          style={{ marginBottom: 24 }}
         />
       )}
 

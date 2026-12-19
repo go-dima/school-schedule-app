@@ -12,6 +12,8 @@ import {
 import { PlusOutlined, MoreOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
+  actionMenuItem,
+  AppAlert,
   AppModal,
   confirmDelete,
   FilterField,
@@ -20,7 +22,6 @@ import {
   PageCard,
   PageLoading,
   TextSearch,
-  actionMenuItem,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { LessonTypeTag } from "@/elements/LessonTypeTag";
@@ -533,12 +534,11 @@ const ClassManagementPage: React.FC = () => {
 
   return (
     <div className="page-content">
-      <Alert
+      <AppAlert
         message={t("classManagement.page.managementAlertTitle")}
         description={t("classManagement.page.managementDescription")}
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
       />
 
       {/* The bar's groups are ltr: the first child is leftmost. On screen,
@@ -653,13 +653,12 @@ const ClassManagementPage: React.FC = () => {
       </FiltersBar>
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("classManagement.page.dataLoadingError")}
           description={error}
           type="error"
           showIcon
           closable
-          style={{ marginBottom: 24 }}
         />
       )}
 

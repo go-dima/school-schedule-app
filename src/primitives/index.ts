@@ -20,6 +20,7 @@ export {
   Drawer,
   Dropdown,
   Empty,
+  Flex,
   Form,
   Input,
   Layout,
@@ -63,6 +64,8 @@ export { default as heIL } from "antd/locale/he_IL";
 export { theme, THEME_ROOT_CLASS } from "./theme";
 
 // Wrappers with app defaults.
+export { AppAlert } from "./AppAlert";
+export type { AppAlertProps } from "./AppAlert";
 export { AppButton } from "./AppButton";
 export type { AppButtonProps } from "./AppButton";
 export { AppDrawer } from "./AppDrawer";

@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, Form, Input, Select } from "antd";
+import { Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
@@ -12,7 +12,7 @@ import { DAYS_OF_WEEK } from "@/types";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
-import { ActionBar, confirmDelete } from "@/primitives";
+import { ActionBar, AppAlert, confirmDelete } from "@/primitives";
 
 const { Option } = Select;
 
@@ -105,11 +105,10 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
               scope: "prod",
             }
       }>
-      <Alert
+      <AppAlert
         type="warning"
         showIcon
         message={t("schedule.override.warningAlert")}
-        style={{ marginBottom: 16 }}
       />
 
       <Form.Item

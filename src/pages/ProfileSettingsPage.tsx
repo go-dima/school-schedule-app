@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Card, Form, Input, Alert, Space, Tabs } from "antd";
+import { Card, Form, Input, Space, Tabs } from "antd";
 import { UserOutlined, UserAddOutlined } from "@ant-design/icons";
-import { ActionButton } from "@/primitives";
+import { ActionButton, AppAlert } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, usersApi } from "@/services/api";
@@ -100,25 +100,23 @@ const ProfileSettingsPage: React.FC = () => {
       children: (
         <Card className="page-content">
           {success && (
-            <Alert
+            <AppAlert
               message={t("profile.page.updateSuccess")}
               type="success"
               showIcon
               closable
               onClose={() => setSuccess(false)}
-              style={{ marginBottom: 16 }}
             />
           )}
 
           {error && (
-            <Alert
+            <AppAlert
               message={t("profile.page.updateError")}
               description={error}
               type="error"
               showIcon
               closable
               onClose={() => setError(null)}
-              style={{ marginBottom: 16 }}
             />
           )}
 
