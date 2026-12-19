@@ -23,7 +23,7 @@ export const okFirstFooter = modalFooter();
  * A confirm for a destructive action (delete, demote): a red OK, rightmost.
  * Cancel keeps antd's localised default label unless `cancelText` is given.
  */
-export const confirmDanger = (props: ModalFuncProps) =>
+export const confirmDanger = (props: Omit<ModalFuncProps, "footer">) =>
   Modal.confirm({
     ...props,
     okButtonProps: { ...props.okButtonProps, danger: true },
