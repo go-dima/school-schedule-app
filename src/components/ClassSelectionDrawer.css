@@ -135,6 +135,7 @@
    768px window or less, these cards included. Its rule now styles the table
    only, so the card keeps that size here. A drawer renders in a portal with
    no size container above it, so this one stays a viewport query. */
+/* stylelint-disable-next-line media-feature-name-disallowed-list -- portal, no container ancestor (ADR 0005) */
 @media (max-width: 768px) {
   .class-selection-card .class-teacher {
     font-size: 10px;
