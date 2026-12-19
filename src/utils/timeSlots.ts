@@ -3,7 +3,7 @@
  * Provides functions for managing and categorizing time slots
  */
 
-import type { TimeSlot } from "../types";
+import type { TimeSlot } from "@/types";
 import i18n from "./i18n";
 
 // Time slot categories based on PRD requirements

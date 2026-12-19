@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import PendingApprovalsPage from "../pages/pendingApprovals/PendingApprovalsPage";
 import { AuthContext } from "../contexts/AuthContextObject";
 import { usersApi } from "../services/api";
-import type { PendingApproval, UserRole } from "../types";
+import type { PendingApproval, UserRole } from "@/types";
 import { mockAdminAuth } from "./fixtures/mockAuth";
 import { StubbedApis } from "./fixtures/stubApis";
 import { never } from "./fixtures/never";

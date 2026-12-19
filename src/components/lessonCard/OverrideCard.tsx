@@ -2,7 +2,7 @@ import React from "react";
 import { Card } from "antd";
 import { ACTIONS } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import type { ScheduleOverrideWithTimeSlot } from "../../types";
+import type { ScheduleOverrideWithTimeSlot } from "@/types";
 import ClassCardHeader from "./ClassCardHeader";
 import { lessonCardClassName, overrideLesson } from "./lessonCardModel";
 import { OverrideSuffixButton } from "@/elements/OverrideSuffixButton";

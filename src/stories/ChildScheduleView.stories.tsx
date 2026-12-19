@@ -5,8 +5,8 @@ import { PrinterOutlined } from "@ant-design/icons";
 import ScheduleTable from "../components/ScheduleTable";
 import { FiltersBar, FilterField } from "@/primitives";
 import { ChildGroupTrackSelector } from "../components/ChildGroupTrackSelector";
-import type { Child } from "../types";
-import { DAYS_OF_WEEK } from "../types";
+import type { Child } from "@/types";
+import { DAYS_OF_WEEK } from "@/types";
 import i18n from "../utils/i18n";
 import {
   buildUserSelections,

@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, Typography } from "antd";
 import { useTranslation } from "react-i18next";
-import type { ScheduleOverrideWithTimeSlot } from "../types";
+import type { ScheduleOverrideWithTimeSlot } from "@/types";
 import "./ClassSelectionDrawer.css";
 import "./OverrideSelectionCard.css";
 import { confirmDanger, ActionButton } from "@/primitives";

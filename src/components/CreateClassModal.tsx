@@ -2,7 +2,7 @@ import React from "react";
 import { AppModal } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import ClassForm from "./ClassForm";
-import type { Class, TimeSlot } from "../types";
+import type { Class, TimeSlot } from "@/types";
 
 interface CreateClassModalProps {
   open: boolean;

@@ -14,7 +14,7 @@ import type {
   TimeSlot,
   ClassWithTimeSlot,
   ScheduleOverrideWithTimeSlot,
-} from "../types";
+} from "@/types";
 import CreateClassButton from "./CreateClassButton";
 import ClassSelectionCard from "./ClassSelectionCard";
 import { OverrideSelectionCard } from "./OverrideSelectionCard";

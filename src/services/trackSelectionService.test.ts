@@ -4,7 +4,7 @@ import type {
   ScheduleSelectionWithClass,
   SelectionStatus,
   TimeSlot,
-} from "../types";
+} from "@/types";
 import { TrackSelectionService } from "./trackSelectionService";
 
 const timeSlot = (id: string): TimeSlot => ({

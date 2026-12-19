@@ -66,6 +66,10 @@
               "!@/primitives/*"
             ],
             "message": "Import from @/primitives."
+          },
+          {
+            "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
+            "message": "Import from @/types."
           }
         ]
       }
@@ -139,6 +143,10 @@
                 "message": "Import from @/primitives."
               },
               {
+                "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
+                "message": "Import from @/types."
+              },
+              {
                 "group": [
                   "**/services",
                   "**/services/*",
@@ -184,6 +192,10 @@
                   "!@/primitives/*"
                 ],
                 "message": "Import from @/primitives."
+              },
+              {
+                "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
+                "message": "Import from @/types."
               }
             ]
           }

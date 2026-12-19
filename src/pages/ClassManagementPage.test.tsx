@@ -18,8 +18,8 @@ import {
 import { Modal } from "antd";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { ClassWithTimeSlot, TimeSlot } from "../types";
-import { DAYS_OF_WEEK } from "../types";
+import type { ClassWithTimeSlot, TimeSlot } from "@/types";
+import { DAYS_OF_WEEK } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import {
   stubMatchMedia,

@@ -18,7 +18,7 @@ import { ChildForm } from "./ChildForm";
 import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { useChildContext } from "../contexts/ChildContext";
 import { useAuth } from "../contexts/AuthContext";
-import type { Child, Scope } from "../types";
+import type { Child, Scope } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import "./ChildManagement.css";
 

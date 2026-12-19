@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import ClassEnrollmentDrawer from "../components/ClassEnrollmentDrawer";
-import type { ClassWithTimeSlot, TimeSlot } from "../types";
+import type { ClassWithTimeSlot, TimeSlot } from "@/types";
 
 // Note: ClassEnrollmentDrawer fetches its roster internally via
 // scheduleApi.getClassEnrolledChildren (a real Supabase call). There is no

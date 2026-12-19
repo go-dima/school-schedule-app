@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { MobileScheduleView } from "../pages/schedule/MobileScheduleView";
 import { buildDayAgenda } from "../pages/schedule/dayAgenda";
 import { scheduleCapabilities } from "../pages/schedule/scheduleCapabilities";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 import { MobileShell } from "./fixtures/mobileShell";
 import {
   buildUserSelections,

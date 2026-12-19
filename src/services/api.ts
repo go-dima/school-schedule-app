@@ -24,7 +24,7 @@ import type {
   UserRoleData,
   UserWithRoles,
   ChildAccountLink,
-} from "../types";
+} from "@/types";
 import type { RequestableRole } from "../constants/roles";
 import {
   buildOAuthRedirectUrl,

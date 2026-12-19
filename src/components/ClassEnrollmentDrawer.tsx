@@ -27,8 +27,8 @@ import type {
   ClassWithTimeSlot,
   EnrolledChild,
   ClassSlotWithTimeSlot,
-} from "../types";
-import { GRADES } from "../types";
+} from "@/types";
+import { GRADES } from "@/types";
 import { GradesRangeTag } from "@/elements/GradesRangeTag";
 import { AddedByTooltip } from "@/elements/AddedByTooltip";
 import { GetGradeName } from "@/utils/grades";

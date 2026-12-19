@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import type { ClassWithTimeSlot, Child } from "../types";
+import type { ClassWithTimeSlot, Child } from "@/types";
 import { GetGradeName } from "../utils/grades";
 import "./PrintableClassRoster.css";
 

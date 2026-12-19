@@ -2,7 +2,7 @@ import React from "react";
 import { Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { useTranslation } from "react-i18next";
-import { DAYS_OF_WEEK } from "../types";
+import { DAYS_OF_WEEK } from "@/types";
 import { ScheduleService } from "../services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
@@ -14,7 +14,7 @@ import type {
   TimeSlot,
   WeeklySchedule,
   ScheduleOverrideWithTimeSlot,
-} from "../types";
+} from "@/types";
 import "./PrintableSchedule.css";
 import { classMatchesGrade } from "@/utils/grades";
 

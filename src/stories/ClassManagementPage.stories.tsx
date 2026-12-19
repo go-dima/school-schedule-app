@@ -7,7 +7,7 @@ import {
 } from "../contexts/AuthContextObject";
 import { classesApi, timeSlotsApi } from "../services/api";
 import { EnrollmentService } from "../services/enrollmentService";
-import type { ClassWithTimeSlot, TimeSlot, UserRoleData } from "../types";
+import type { ClassWithTimeSlot, TimeSlot, UserRoleData } from "@/types";
 
 // ClassManagementPage fetches its data itself through classesApi,
 // timeSlotsApi and EnrollmentService. The StubbedData decorator below swaps

@@ -4,7 +4,7 @@ import type {
   ScheduleSelectionWithClass,
   SelectionStatus,
   TimeSlot,
-} from "../types";
+} from "@/types";
 
 vi.mock("./api", () => ({
   scheduleApi: {

@@ -5,7 +5,7 @@ import { AppModal } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { ChildForm } from "./ChildForm";
 import { useChildContext } from "../contexts/ChildContext";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 
 interface AddChildButtonProps {
   onAdded?: (child: Child) => void;

@@ -8,7 +8,7 @@ import type {
   StaffSelection,
   TeacherTitlePair,
   WeeklySchedule,
-} from "../types";
+} from "@/types";
 import { classesApi, scheduleApi, scheduleOverridesApi, staffApi } from "./api";
 import { ScheduleService } from "./scheduleService";
 

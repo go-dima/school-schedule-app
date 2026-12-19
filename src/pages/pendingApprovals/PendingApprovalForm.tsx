@@ -8,7 +8,7 @@ import {
   TeamOutlined,
   UserOutlined,
 } from "@ant-design/icons";
-import type { UserRole } from "../../types";
+import type { UserRole } from "@/types";
 import { ChildAccountLinkPicker } from "../../components/ChildAccountLinkPicker";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { ActionBar } from "@/primitives";

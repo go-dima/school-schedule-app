@@ -8,7 +8,7 @@ import type {
   TimeSlot,
   UserRole,
   WeeklySchedule,
-} from "../types";
+} from "@/types";
 import { isLessonTimeSlot, isNonLessonTimeSlot } from "../utils/timeSlots";
 import { classMatchesGrade } from "@/utils/grades";
 

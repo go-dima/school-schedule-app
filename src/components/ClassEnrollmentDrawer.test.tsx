@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { ClassWithTimeSlot, EnrolledChild, TimeSlot } from "../types";
+import type { ClassWithTimeSlot, EnrolledChild, TimeSlot } from "@/types";
 
 const getClassEnrolledChildren = vi.fn();
 const printClassRoster = vi.fn();

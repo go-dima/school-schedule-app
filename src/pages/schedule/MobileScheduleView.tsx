@@ -6,7 +6,7 @@ import { ChildTabs } from "../../components/ChildTabs";
 import { AddChildButton } from "../../components/AddChildButton";
 import { DraftBanner } from "@/elements/DraftBanner";
 import { CommittedReadOnlyBanner } from "@/elements/CommittedReadOnlyBanner";
-import type { Child, SelectionStatus } from "../../types";
+import type { Child, SelectionStatus } from "@/types";
 import type { AgendaEntry } from "./dayAgenda";
 import { ScheduleDayView } from "./ScheduleDayView";
 import type { ScheduleCapabilities } from "./scheduleCapabilities";

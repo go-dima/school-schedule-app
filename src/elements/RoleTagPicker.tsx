@@ -1,6 +1,6 @@
 import { Space, Tag } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import type { UserRole } from "../types";
+import type { UserRole } from "@/types";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import "./RoleTagPicker.css";
 

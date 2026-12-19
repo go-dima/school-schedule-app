@@ -7,7 +7,7 @@ import {
 } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { ScheduleService } from "../services/scheduleService";
-import type { TimeSlot, ClassWithTimeSlot } from "../types";
+import type { TimeSlot, ClassWithTimeSlot } from "@/types";
 import { getDoubleTimeRange } from "../utils/doubleTimeRange";
 import "./ClassSelectionDrawer.css";
 import { GradesRangeTag } from "@/elements/GradesRangeTag";

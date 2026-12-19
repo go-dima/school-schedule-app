@@ -4,7 +4,7 @@ import {
   StaffScheduleService,
 } from "../services/staffScheduleService";
 import type { StaffView } from "../services/staffScheduleService";
-import type { StaffKey, StaffMember } from "../types";
+import type { StaffKey, StaffMember } from "@/types";
 import { staffKeyToParam } from "../utils/staffKey";
 import i18n from "../utils/i18n";
 

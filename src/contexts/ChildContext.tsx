@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useChildren } from "../hooks/useChildren";
 import { useAuth } from "./AuthContext";
-import type { Child, Scope } from "../types";
+import type { Child, Scope } from "@/types";
 
 interface ChildContextType {
   selectedChild: Child | undefined;

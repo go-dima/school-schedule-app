@@ -10,7 +10,7 @@ import {
   ActionButton,
   EmailText,
 } from "@/primitives";
-import type { PendingApproval, UserRole } from "../../types";
+import type { PendingApproval, UserRole } from "@/types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {
   formatApprovalDate,

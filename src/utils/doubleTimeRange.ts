@@ -1,6 +1,6 @@
 import { ScheduleService } from "../services/scheduleService";
 import { formatTimeRange } from "./timeSlots";
-import type { TimeSlot, ClassWithTimeSlot } from "../types";
+import type { TimeSlot, ClassWithTimeSlot } from "@/types";
 
 // Helper function to get combined time range for double lessons
 export const getDoubleTimeRange = (

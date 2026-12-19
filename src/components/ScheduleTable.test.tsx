@@ -6,7 +6,7 @@ import type {
   ClassWithTimeSlot,
   ScheduleSelectionWithClass,
   TimeSlot,
-} from "../types";
+} from "@/types";
 import { stubMatchMedia } from "../testUtils/antdDom";
 
 vi.mock("../services/supabase", () => ({ supabase: {} }));
