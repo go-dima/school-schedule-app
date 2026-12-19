@@ -179,13 +179,16 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           aria-disabled={loading}>
           <div className="header-main">
             <Title level={2}>
-              {/* RTL: first child renders rightmost (badge, then title). */}
-              <Space align="center">
-                {pendingApprovals.length > 0 && (
-                  <Badge count={pendingApprovals.length} color="#ff4d4f" />
-                )}
-                {t("pendingApprovals.page.title")}
-              </Space>
+              {/* Badge first: rightmost in RTL. Inline (not a flex Space) so its
+                 vertical-align: middle centres it on the letters, not the line box. */}
+              {pendingApprovals.length > 0 && (
+                <Badge
+                  count={pendingApprovals.length}
+                  color="#ff4d4f"
+                  className="pending-approvals-count"
+                />
+              )}
+              {t("pendingApprovals.page.title")}
             </Title>
             <Space>
               <Button

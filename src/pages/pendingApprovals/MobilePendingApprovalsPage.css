@@ -54,3 +54,10 @@
   gap: 16px;
   padding: 64px 0;
 }
+
+/* Gap between the count badge (rightmost) and the title text to its left.
+   Physical side: the unscoped .ant-badge rule makes the badge ltr, so a
+   logical margin would land on the wrong side. */
+.pending-approvals-count {
+  margin-left: 8px;
+}

@@ -133,20 +133,16 @@ function RoleEditModalDemo({
         cancelText="ביטול"
         okButtonProps={{ disabled: !canSave }}
         footer={(_, { OkBtn, CancelBtn }) => (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 12,
-            }}>
+          // Start-aligned like the content (right in RTL); the first child
+          // renders rightmost: save, cancel, then any validation message.
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <OkBtn />
+            <CancelBtn />
             {roleSetError && (
               <Text type="danger" style={{ fontSize: 13 }}>
                 {ROLE_SET_ERRORS[roleSetError]}
               </Text>
             )}
-            <CancelBtn />
-            <OkBtn />
           </div>
         )}>
         <Typography.Paragraph>

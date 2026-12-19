@@ -621,13 +621,11 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             (needsChildLink && !childLinkComplete),
         }}
         footer={(_, { OkBtn, CancelBtn }) => (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 12,
-            }}>
+          // Start-aligned like the content (right in RTL); the first child
+          // renders rightmost: save, cancel, then any validation message.
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <OkBtn />
+            <CancelBtn />
             {selectedRoles.length === 0 && (
               <Text type="danger" style={{ fontSize: 13 }}>
                 {t("userManagement.page.noRolesValidationError")}
@@ -638,8 +636,6 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}
-            <CancelBtn />
-            <OkBtn />
           </div>
         )}>
         <p>
