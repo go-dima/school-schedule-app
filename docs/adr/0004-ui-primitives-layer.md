@@ -1,0 +1,35 @@
+# 0004. UI primitives layer and antd import boundary
+
+- Status: proposed
+- Date: 2026-12-18
+- Issues: #307
+
+## Context
+
+About 70 files imported antd directly. App-wide behaviour (drawer side and width, modal defaults, card look, the loading screen) was repeated or patched per page, and nothing stopped a domain service or type from leaking into a generic building block. Each page also set its own `min-height: 100vh` and background, so short pages scrolled by the header height, and three pages had their own global `.page-loading` class.
+
+## Decision
+
+- **Three layers, one way:** `src/primitives` <- `src/elements` <- `src/components` and `src/pages`.
+  - A **Primitive** is a generic UI building block: no scopes, roles, tracks, staff or time slots, and no imports from `services`, `elements`, `types`, `constants`, `contexts` or `hooks`. `src/primitives/index.ts` is the barrel: antd components used as they are (`Space`, `Typography`, `Tag`, ...), the app theme (`theme.ts`, ADR 0003), and wrappers that carry app defaults (`AppModal`, `AppDrawer`, `AppButton`, `PageCard`, `BottomSheet`, `ToggleGroup`, and `PageLoading` from part 2/2).
+  - An **Element** (`src/elements`) is a small domain piece built on primitives (`TrackTag`, `DraftBanner`, ...). New shared domain pieces go there.
+- **Lint boundary** in `.eslintrc.json`: `@typescript-eslint/no-restricted-imports` is an `error` for `antd` and `antd/*`, type imports included. Core `no-restricted-imports` is off so the two do not report twice.
+  - `src/primitives/**` overrides the rule with the reverse boundary: `**/services`, `**/elements`, `**/types`, `**/constants`, `**/contexts` and `**/hooks` (each bare and with `/*`) are errors. The override restates the options rather than turning the rule off, because ESLint replaces rule options per override; `off` would drop the reverse boundary.
+  - `src/components/**` and `src/pages/**` are a temporary override that lifts the antd restriction. Each follow-up PR migrates a folder and removes it from the list. Page controllers (`src/pages/*/use*Controller.ts`) import antd too and are covered by the pages entry until then.
+  - `@ant-design/icons` is not restricted. Icons are not app behaviour.
+- **Import alias:** code outside `src/primitives` imports the layer as `import { BottomSheet } from "@/primitives";` (the `@/*` -> `src/*` alias in `tsconfig.json`, `vite.config.ts`, `vitest.config.ts` and `.storybook/main.ts`). A relative import of `primitives` (`../primitives`, `../../primitives/theme`, ...) is a lint error with the message "Import from @/primitives.", in every folder including the `src/components/**` and `src/pages/**` overrides, which restate the rule with only this pattern instead of `off`. Files inside `src/primitives` keep relative imports between siblings.
+- **Wrappers are thin:** the antd props pass through, the wrapper only sets defaults that every caller repeated. `AppDrawer` opens from the left (the side away from the RTL reading start), 400px wide, 16px body padding. `AppModal` drops its content when hidden and has no footer (form modals bring their buttons). `PageCard` adds the rounded, shadowed page card. `AppButton` adds an `accent` tone (antd's solid orange preset) so callers do not paint colours inline.
+- **The shell owns page layout** (part 2/2): `.app-layout-content` in `src/layouts/layouts.css` owns the page height and background and is a flex column, so a page state can take `flex: 1`. Pages no longer set a root `min-height` or background. One `PageLoading` primitive replaces the per-page `.page-loading` classes and the inline loaders; `fullScreen` is for the screens outside the shell. `.auth-page` stays full height because it renders outside the shell.
+- Viewport heights use a `100vh` line followed by a `100dvh` line, so browsers without `dvh` keep the first. `scripts/check-vh.ts` enforces it with an empty allowlist.
+
+## Alternatives rejected
+
+- **A custom ESLint plugin:** more code to own for what one built-in rule with overrides does.
+- **`eslint-plugin-boundaries`:** a new dependency and its own config language for three layers.
+- **Convention only:** the reason antd spread to 70 files; nothing would stop it again.
+
+## Consequences
+
+- A new antd component is added to the barrel before use outside `src/primitives`.
+- The temporary overrides list is debt: until it is empty, components and pages can still import antd.
+- The ToggleGroup CSS classes are now `.toggle-group*` (were `.toggle-filter-group*`).

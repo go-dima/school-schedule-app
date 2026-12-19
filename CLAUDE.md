@@ -23,6 +23,7 @@ This is a school schedule management application for elementary school (grades 1
 - Separate concerns: components, hooks, utilities, and dedicated service layer
 - Keep business logic in service layer (not components) for future backend migration
 - RTL layout support for Hebrew interface
+- Import antd through `src/primitives` (`import { BottomSheet } from "@/primitives";`), never `antd` directly or `primitives` by a relative path (lint-enforced; see `docs/adr/0004-ui-primitives-layer.md`); domain pieces built on it go in `src/elements`
 
 ### Page folders (desktop + mobile)
 

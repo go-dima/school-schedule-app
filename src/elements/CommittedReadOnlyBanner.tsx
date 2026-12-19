@@ -1,4 +1,4 @@
-import { Alert } from "antd";
+import { Alert } from "@/primitives";
 import { useTranslation } from "react-i18next";
 
 export const CommittedReadOnlyBanner = () => {

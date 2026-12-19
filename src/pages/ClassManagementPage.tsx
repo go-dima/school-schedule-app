@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
 import {
-  Card,
   Typography,
   Table,
   Button,
@@ -20,6 +19,7 @@ import {
   MoreOutlined,
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
+import { PageCard } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { classesApi, timeSlotsApi } from "../services/api";
@@ -692,7 +692,7 @@ const ClassManagementPage: React.FC = () => {
         />
       )}
 
-      <Card className="classes-table-card">
+      <PageCard className="classes-table-card">
         <Table<ClassWithTimeSlot>
           columns={columns}
           dataSource={filteredClasses}
@@ -725,7 +725,7 @@ const ClassManagementPage: React.FC = () => {
             style: { cursor: "pointer" },
           })}
         />
-      </Card>
+      </PageCard>
 
       <Modal
         title={

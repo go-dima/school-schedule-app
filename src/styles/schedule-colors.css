@@ -3,7 +3,7 @@
  * Change a value here to retint both the on-screen schedule and the print/PDF
  * export in one place.
  *
- * The --ant-* variables come from the antd theme (src/theme.ts). In the print
+ * The --ant-* variables come from the antd theme (src/primitives/theme.ts). In the print
  * popup only --ant-color-primary exists (src/utils/loadPrintStyles.ts adds it);
  * the other --ant-* references here are screen-only. Meeting colours keep
  * their own value and do not follow the brand blue.

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Drawer,
+  AppDrawer,
   Typography,
   Tag,
   Empty,
@@ -14,7 +14,7 @@ import {
   Select,
   Input,
   message,
-} from "antd";
+} from "@/primitives";
 import {
   EditOutlined,
   DeleteOutlined,
@@ -308,7 +308,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
   };
 
   return (
-    <Drawer
+    <AppDrawer
       title={
         localClassInfo && (
           <Title
@@ -343,12 +343,9 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
           </Space>
         )
       }
-      placement="left"
-      width={400}
       onClose={onClose}
       open={open}
-      className="class-enrollment-drawer"
-      styles={{ body: { padding: "16px" } }}>
+      className="class-enrollment-drawer">
       {localClassInfo && (
         <>
           <Descriptions
@@ -569,7 +566,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
           />
         </>
       )}
-    </Drawer>
+    </AppDrawer>
   );
 };
 

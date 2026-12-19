@@ -44,11 +44,6 @@
   color: var(--ant-color-primary);
 }
 
-.pending-approvals-table-card {
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
 /* kept: per-instance value, a theme token would be global */
 .pending-approvals-table-card .ant-table {
   direction: rtl;
