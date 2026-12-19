@@ -119,7 +119,7 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
 
             {cls.isDouble && (
               <div className="class-details class-details-secondary">
-                <Text type="secondary" style={{ fontSize: "12px" }}>
+                <Text type="secondary" className="text-small">
                   ({t("schedule.drawer.doubleLessonTag")} -{" "}
                   {ScheduleService.getPrimarySlot(cls).timeSlot.name} +{" "}
                   {ScheduleService.getNextConsecutiveTimeSlot(

@@ -27,10 +27,10 @@ const PendingApprovalPage: React.FC = () => {
   return (
     <div className="auth-page">
       <div className="auth-container">
-        <Card className="auth-card" style={{ textAlign: "center" }}>
+        <Card className="auth-card auth-card--centered">
           <div className="auth-header">
             <Flex vertical gap="large" align="center">
-              <ClockCircleOutlined style={{ fontSize: 64, color: "#faad14" }} />
+              <ClockCircleOutlined className="auth-hero-icon auth-hero-icon--warning" />
               <Title level={2}>{t("auth.pendingApproval.title")}</Title>
             </Flex>
           </div>

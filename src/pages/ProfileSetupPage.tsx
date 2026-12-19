@@ -50,9 +50,7 @@ const ProfileSetupPage: React.FC = () => {
         <Card className="auth-card">
           <div className="auth-header">
             <Flex vertical gap="large" align="center">
-              <UserOutlined
-                style={{ fontSize: 64, color: "var(--ant-color-primary)" }}
-              />
+              <UserOutlined className="auth-hero-icon" />
               <Title level={2}>{t("profileSetup.title")}</Title>
               <Text type="secondary">{t("profileSetup.subtitle")}</Text>
             </Flex>

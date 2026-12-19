@@ -168,7 +168,7 @@ export const PendingApprovalForm: React.FC<{
               cancel: { onClick: close, disabled: submitting },
             }}>
             {needsChildLink && !childLinkComplete && (
-              <Text type="danger" style={{ fontSize: 13 }}>
+              <Text type="danger">
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}

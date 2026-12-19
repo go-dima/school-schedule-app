@@ -35,7 +35,7 @@ export const AddedByTooltip: React.FC<AddedByTooltipProps> = ({
         name,
         date,
       })}>
-      <InfoCircleOutlined style={{ color: "#999" }} />
+      <InfoCircleOutlined className="text-tertiary" />
     </Tooltip>
   );
 };

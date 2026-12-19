@@ -1,0 +1,9 @@
+.create-class-title {
+  font-weight: 500;
+}
+
+.create-class-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ant-color-text-secondary);
+}

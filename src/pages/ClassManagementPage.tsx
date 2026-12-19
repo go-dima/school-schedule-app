@@ -325,13 +325,13 @@ const ClassManagementPage: React.FC = () => {
             })}
             {combinedTimeRange && ` ${combinedTimeRange}`}
           </div>
-          <div style={{ fontSize: "12px", color: "#666" }}>
+          <div className="text-small text-secondary">
             {first.timeSlot.name} + {second.timeSlot.name}
           </div>
           {otherSlots.map(slot => (
             <div
               key={`${slot.dayOfWeek}-${slot.timeSlotId}`}
-              style={{ fontSize: "12px", color: "#666" }}>
+              className="text-small text-secondary">
               {GetDayName(slot.dayOfWeek)}{" "}
               {formatTimeRange(slot.timeSlot.startTime, slot.timeSlot.endTime)}
             </div>
@@ -355,7 +355,7 @@ const ClassManagementPage: React.FC = () => {
                 })}
                 {timeRange && ` ${timeRange}`}
               </div>
-              <div style={{ fontSize: "12px", color: "#666" }}>
+              <div className="text-small text-secondary">
                 {slot.timeSlot.name}
               </div>
             </div>

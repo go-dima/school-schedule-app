@@ -234,3 +234,18 @@
     transform: translateY(0);
   }
 }
+
+/* The pending-approval card centres its content. */
+.auth-card--centered {
+  text-align: center;
+}
+
+/* The large icon above a status page's title. */
+.auth-hero-icon {
+  font-size: 64px;
+  color: var(--ant-color-primary);
+}
+
+.auth-hero-icon--warning {
+  color: var(--ant-color-warning);
+}

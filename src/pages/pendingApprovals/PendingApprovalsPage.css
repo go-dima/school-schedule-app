@@ -91,3 +91,21 @@
     font-size: 12px;
   }
 }
+
+.pending-approvals-last-refresh {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Empty table: a large faint icon, a title and a hint, centred. */
+.pending-approvals-empty {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.pending-approvals-empty-icon {
+  font-size: 48px;
+  color: #d9d9d9;
+  margin-bottom: 16px;
+}

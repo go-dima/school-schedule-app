@@ -170,7 +170,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
             <div>
               {t("pendingApprovals.page.alertDescription")}
               {lastRefresh && (
-                <div style={{ marginTop: 8, fontSize: "12px", opacity: 0.8 }}>
+                <div className="pending-approvals-last-refresh">
                   <ClockCircleOutlined />{" "}
                   {t("pendingApprovals.page.lastRefreshLabel")}
                   {lastRefresh.toLocaleTimeString("he-IL")}
@@ -195,11 +195,9 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
 
       <PageCard className="pending-approvals-table-card">
         {pendingApprovals.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "40px 0" }}>
-            <UserOutlined
-              style={{ fontSize: 48, color: "#d9d9d9", marginBottom: 16 }}
-            />
-            <Title level={4} style={{ color: "#999" }}>
+          <div className="pending-approvals-empty">
+            <UserOutlined className="pending-approvals-empty-icon" />
+            <Title level={4} type="secondary">
               {t("pendingApprovals.page.emptyTitle")}
             </Title>
             <Text type="secondary">
