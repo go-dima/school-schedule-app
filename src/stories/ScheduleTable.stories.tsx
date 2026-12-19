@@ -13,6 +13,10 @@ import {
   withMorningMeeting,
   withMorningMeetingWeeklySchedule,
   morningMeetingSelected,
+  staffWeekClasses,
+  staffWeekWeeklySchedule,
+  staffWeekSelectedIds,
+  staffWeekUserSelections,
 } from "./fixtures/scheduleFixtures";
 
 const meta: Meta<typeof ScheduleTable> = {
@@ -145,5 +149,24 @@ export const MeetingSlotClass: Story = {
     onClassSelect: (classId: string) => console.log("Select class:", classId),
     onClassUnselect: (classId: string) =>
       console.log("Unselect class:", classId),
+  },
+};
+
+// A staff member's week as Staff View shows it: view only, every lesson a
+// full card with its enrollment count. Some cells hold more than one card:
+// Tuesday's last slot has the double lesson's continuation card plus another
+// lesson, Thursday has two lessons in one slot (flagged as a conflict), and
+// Sunday's last slot has the "N lessons" card. Every row grows to fit its
+// cards; none spills into the row below.
+export const StaffWeek: Story = {
+  args: {
+    timeSlots: mockTimeSlots,
+    classes: staffWeekClasses,
+    weeklySchedule: staffWeekWeeklySchedule,
+    selectedClasses: staffWeekSelectedIds,
+    userSelections: staffWeekUserSelections,
+    canSelectClasses: false,
+    canViewClasses: false,
+    showEnrollmentCount: true,
   },
 };
