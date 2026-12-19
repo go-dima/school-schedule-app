@@ -9,7 +9,7 @@ import {
   Dropdown,
   MenuProps,
 } from "antd";
-import { AppModal, confirmDanger, FiltersBar, PageLoading } from "@/primitives";
+import { AppModal, confirmDelete, FiltersBar, PageLoading } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import {
   PlusOutlined,
@@ -143,10 +143,9 @@ const StudentsPage: React.FC = () => {
             icon: <DeleteOutlined />,
             danger: true,
             onClick: () => {
-              confirmDanger({
-                title: t("students.page.deleteConfirmTitle"),
-                content: t("students.page.deleteConfirmDescription"),
-                okText: t("students.page.confirmDelete"),
+              confirmDelete({
+                entity: t("students.page.deleteEntity"),
+                description: t("students.page.deleteConfirmDescription"),
                 onOk: () => actions.remove(record.id),
               });
             },

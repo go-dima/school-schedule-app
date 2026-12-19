@@ -231,9 +231,8 @@
       "updateButton": "עדכן שיעור חורג",
       "editButton": "ערוך",
       "deleteButton": "מחק שיעור חורג",
-      "deleteConfirmTitle": "האם אתה בטוח שברצונך למחוק את השיעור החורג?",
+      "deleteEntity": "השיעור החורג",
       "deleteConfirmDescription": "פעולה זו תמחק את השיעור החורג לצמיתות.",
-      "confirmDelete": "כן, מחק",
       "confirmCancel": "ביטול",
       "createSuccess": "השיעור החורג נוצר בהצלחה",
       "createError": "שגיאה ביצירת השיעור החורג",
@@ -418,10 +417,8 @@
       "actions": {
         "more": "פעולות"
       },
-      "deleteConfirmTitle": "האם אתה בטוח שברצונך למחוק את השיעור?",
+      "deleteEntity": "השיעור",
       "deleteConfirmDescription": "פעולה זו תמחק את השיעור ואת כל הבחירות הקשורות אליו",
-      "confirmYes": "כן",
-      "confirmNo": "לא",
       "paginationText": "{{start}}-{{end}} מתוך {{total}} שיעורים",
       "paginationFilteredText": "{{start}}-{{end}} מתוך {{total}} שיעורים ({{totalClasses}} סה\"כ)",
       "editModalTitle": "ערוך שיעור",
@@ -646,6 +643,17 @@
     "yes": "כן",
     "no": "לא",
     "ok": "אישור",
+    "confirmDelete": {
+      "title": "האם אתה בטוח שברצונך {{verb}} את {{entity}}?",
+      "verb": {
+        "delete": "למחוק",
+        "remove": "להסיר"
+      },
+      "ok": {
+        "delete": "כן, מחק",
+        "remove": "כן, הסר"
+      }
+    },
     "actions": {
       "save": "שמור",
       "approve": "אשר",
@@ -678,9 +686,8 @@
       "noPermission": "אין לך הרשאה לצפות בעמוד זה",
       "addModalTitle": "הוספת תלמיד חדש",
       "editModalTitle": "עריכת תלמיד",
-      "deleteConfirmTitle": "האם אתה בטוח שברצונך למחוק את התלמיד?",
+      "deleteEntity": "התלמיד",
       "deleteConfirmDescription": "פעולה זו אינה ניתנת לביטול.",
-      "confirmDelete": "כן, מחק",
       "addSuccess": "התלמיד נוסף בהצלחה",
       "updateSuccess": "התלמיד עודכן בהצלחה",
       "deleteSuccess": "התלמיד נמחק בהצלחה",
