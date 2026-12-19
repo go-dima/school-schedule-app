@@ -13,7 +13,7 @@ import { PlusOutlined, MoreOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
   AppModal,
-  confirmDanger,
+  confirmDelete,
   FilterField,
   FiltersBar,
   FilterSelect,
@@ -200,11 +200,11 @@ const ClassManagementPage: React.FC = () => {
   // Shared by the row actions dropdown and the enrollment drawer's delete
   // button, so the confirmation copy only lives in one place.
   const confirmDeleteClass = (classId: string, onDeleted?: () => void) => {
-    confirmDanger({
-      title: t("classManagement.table.deleteConfirmTitle"),
+    confirmDelete({
+      entity: t("classManagement.table.deleteEntity"),
       // The enrolled-children count tells the admin who the delete affects
       // (#253): the class's Selections are hidden along with it.
-      content: (
+      description: (
         <>
           <div>{t("classManagement.table.deleteConfirmDescription")}</div>
           <div className="class-delete-confirm-enrollment">
@@ -214,8 +214,6 @@ const ClassManagementPage: React.FC = () => {
           </div>
         </>
       ),
-      okText: t("classManagement.table.confirmYes"),
-      cancelText: t("classManagement.table.confirmNo"),
       onOk: async () => {
         await handleDeleteClass(classId);
         onDeleted?.();
