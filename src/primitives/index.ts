@@ -83,7 +83,7 @@ export type {
 } from "./ToggleGroup";
 
 // Shared actions: one look and one order (#339).
-export { ACTIONS, ACTION_ORDER } from "./actions";
+export { ACTIONS, ACTION_ORDER, actionMenuItem } from "./actions";
 export type { Action, ActionSpec } from "./actions";
 export { ActionButton } from "./ActionButton";
 export type { ActionButtonProps } from "./ActionButton";

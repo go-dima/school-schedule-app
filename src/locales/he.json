@@ -149,7 +149,6 @@
       "selectedClassesForChild": "השיעורים שנבחרו עבור {{firstName}} {{lastName}}",
       "selectedClassesTitle": "השיעורים שנבחרו",
       "createNewClassModal": "צור שיעור חדש",
-      "exportButton": "הדפס",
       "exportButtonFor": "הדפס מערכת של {{name}}",
       "exportMyButton": "הדפס את המערכת שלי",
       "error": {
@@ -229,12 +228,10 @@
       "timePlaceholder": "בחר שעה",
       "createButton": "צור שיעור חורג",
       "updateButton": "עדכן שיעור חורג",
-      "editButton": "ערוך",
       "deleteButton": "מחק שיעור חורג",
       "deleteConfirmTitle": "האם אתה בטוח שברצונך למחוק את השיעור החורג?",
       "deleteConfirmDescription": "פעולה זו תמחק את השיעור החורג לצמיתות.",
       "confirmDelete": "כן, מחק",
-      "confirmCancel": "ביטול",
       "createSuccess": "השיעור החורג נוצר בהצלחה",
       "createError": "שגיאה ביצירת השיעור החורג",
       "updateSuccess": "השיעור החורג עודכן בהצלחה",
@@ -325,7 +322,6 @@
       "groupRequired": "נא לבחור קבוצה",
       "groupPlaceholder": "ללא קבוצה",
       "groupOption": "קבוצה {{group}}",
-      "updateButton": "עדכן",
       "addButton": "הוסף",
       "updateSuccess": "הילד עודכן בהצלחה",
       "addSuccess": "הילד נוסף בהצלחה",
@@ -338,7 +334,6 @@
       "addButton": "הוסף ילד",
       "noChildren": "אין ילדים רשומים",
       "addFirstChild": "הוסף את הילד הראשון",
-      "editButton": "ערוך",
       "removeButton": "הסר",
       "deleteConfirmTitle": "האם אתה בטוח שברצונך להסיר את הילד?",
       "deleteConfirmDescription": "פעולה זו תסיר את הילד מהחשבון שלך. אם אין הורים נוספים המקושרים לילד, הילד וכל בחירות השעורים שלו יימחקו.",
@@ -356,7 +351,6 @@
       "attachExisting": "הוסף אותי כהורה",
       "addNewChild": "הוסף ילד חדש",
       "continueAnyway": "המשך בכל זאת",
-      "cancel": "ביטול",
       "sameCreatorMessage": "ניתן לערוך פרטי ילד/ה במסך עריכת תלמיד",
       "goToEdit": "מעבר לעריכה",
       "unknownCreator": "משתמש אחר",
@@ -413,8 +407,6 @@
       "testEnvironment": "בדיקות",
       "productionEnvironment": "מערכת",
       "actionsColumn": "פעולות",
-      "editButton": "ערוך",
-      "deleteButton": "מחק",
       "actions": {
         "more": "פעולות"
       },
@@ -600,7 +592,6 @@
       "actionsColumn": "פעולות",
       "noName": "לא הוזן שם",
       "approveButton": "אשר עם תפקיד",
-      "rejectButton": "דחה",
       "rejectConfirmTitle": "דחיית בקשה",
       "rejectConfirmDescription": "האם אתה בטוח שברצונך לדחות את בקשת {{email}}?",
       "pagination": "{{start}}-{{end}} מתוך {{total}} בקשות"
@@ -634,17 +625,11 @@
     "loading": "טוען...",
     "error": "שגיאה",
     "success": "הצלחה",
-    "edit": "ערוך",
-    "delete": "מחק",
-    "add": "הוסף",
-    "update": "עדכן",
     "close": "סגור",
     "clear": "נקה",
     "back": "חזור",
     "next": "הבא",
     "previous": "הקודם",
-    "yes": "כן",
-    "no": "לא",
     "ok": "אישור",
     "actions": {
       "save": "שמור",
@@ -658,11 +643,8 @@
       "update": "עדכן"
     },
     "buttons": {
-      "save": "שמור",
       "saveChanges": "שמור שינויים",
       "saveAllChanges": "שמור כל השינויים ({{count}}})",
-      "refresh": "רענן",
-      "cancel": "ביטול",
       "logout": "התנתק",
       "pendingRequests": "בקשות ממתינות",
       "classManagement": "ניהול שיעורים"
@@ -671,7 +653,6 @@
   "students": {
     "page": {
       "addButton": "הוסף תלמיד",
-      "editButton": "ערוך",
       "removeButton": "הסר",
       "noStudents": "אין תלמידים במערכת",
       "addFirstStudent": "הוסף תלמיד ראשון",

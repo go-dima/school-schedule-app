@@ -16,14 +16,13 @@ import {
   FilterField,
   FilterSelect,
   TextSearch,
+  ActionBar,
+  ActionButton,
+  type ActionBarActions,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import {
-  PrinterOutlined,
-  ReloadOutlined,
-  LockOutlined,
-} from "@ant-design/icons";
+import { LockOutlined } from "@ant-design/icons";
 import { useAuth } from "../../contexts/AuthContext";
 import { ScheduleCatalogProvider } from "../../contexts/ScheduleCatalogContext";
 import { useStaffSchedule } from "../../hooks/useStaffSchedule";
@@ -424,30 +423,27 @@ const SchedulePageContent: React.FC = () => {
   const refreshing = isStaffView ? staffViewLoading : status.loading;
 
   // Names whose schedule it prints: the chosen staff member, or the child.
-  const printButton = !caps.canPrint
-    ? null
+  const printAction: ActionBarActions["print"] = !caps.canPrint
+    ? false
     : isStaffView
-      ? staffName && (
-          <Button
-            icon={<PrinterOutlined />}
-            onClick={handleExportStaffSchedule}
-            disabled={staffViewLoading}>
-            {isMyView
-              ? t("schedule.page.exportMyButton")
-              : t("schedule.page.exportButtonFor", { name: staffName })}
-          </Button>
-        )
-      : ((child.canPick && child.selected) ||
-          (staffStudent.active && staffStudent.selected)) && (
-          <Button
-            icon={<PrinterOutlined />}
-            onClick={handleExportSchedule}
-            disabled={status.loading}>
-            {t("schedule.page.exportButtonFor", {
-              name: selection.shownChildName,
-            })}
-          </Button>
-        );
+      ? !!staffName && {
+          onClick: handleExportStaffSchedule,
+          disabled: staffViewLoading,
+          children: isMyView
+            ? t("schedule.page.exportMyButton")
+            : t("schedule.page.exportButtonFor", { name: staffName }),
+        }
+      : ((child.canPick && !!child.selected) ||
+          (staffStudent.active && !!staffStudent.selected)) && {
+          onClick: handleExportSchedule,
+          disabled: status.loading,
+          children: t("schedule.page.exportButtonFor", {
+            name: selection.shownChildName,
+          }),
+        };
+  const printButton = printAction && (
+    <ActionButton action="print" {...printAction} />
+  );
 
   // Which tab bars show, top to bottom. Each is hidden when it would offer
   // only one choice (e.g. no staff/student tabs for non-managers).
@@ -455,19 +451,16 @@ const SchedulePageContent: React.FC = () => {
   const showChildTabs = !isStaffView && child.canManage;
   const hasTabBar = showViewTabs || showChildTabs;
   const tabBarActions = (
-    // RTL: first child renders rightmost (print, then refresh).
-    <Space>
-      {printButton}
-      {caps.canRefresh && (
-        <Button
-          icon={<ReloadOutlined />}
-          onClick={handleRefresh}
-          loading={refreshing}
-          disabled={refreshing}>
-          {t("common.buttons.refresh")}
-        </Button>
-      )}
-    </Space>
+    <ActionBar
+      actions={{
+        print: printAction,
+        refresh: caps.canRefresh && {
+          onClick: handleRefresh,
+          loading: refreshing,
+          disabled: refreshing,
+        },
+      }}
+    />
   );
 
   if (status.pageLoading) {

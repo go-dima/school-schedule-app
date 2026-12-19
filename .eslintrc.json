@@ -40,6 +40,17 @@
           {
             "name": "antd",
             "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+          },
+          {
+            "name": "@ant-design/icons",
+            "importNames": [
+              "EditOutlined",
+              "DeleteOutlined",
+              "PrinterOutlined",
+              "ReloadOutlined",
+              "SaveOutlined"
+            ],
+            "message": "Use ActionButton, ActionBar or actionMenuItem from @/primitives (see docs/adr/0004-ui-primitives-layer.md)."
           }
         ],
         "patterns": [
@@ -100,6 +111,17 @@
               {
                 "name": "antd",
                 "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+              },
+              {
+                "name": "@ant-design/icons",
+                "importNames": [
+                  "EditOutlined",
+                  "DeleteOutlined",
+                  "PrinterOutlined",
+                  "ReloadOutlined",
+                  "SaveOutlined"
+                ],
+                "message": "Use ActionButton, ActionBar or actionMenuItem from @/primitives (see docs/adr/0004-ui-primitives-layer.md)."
               }
             ],
             "patterns": [
@@ -140,6 +162,19 @@
         "@typescript-eslint/no-restricted-imports": [
           "error",
           {
+            "paths": [
+              {
+                "name": "@ant-design/icons",
+                "importNames": [
+                  "EditOutlined",
+                  "DeleteOutlined",
+                  "PrinterOutlined",
+                  "ReloadOutlined",
+                  "SaveOutlined"
+                ],
+                "message": "Use ActionButton, ActionBar or actionMenuItem from @/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+              }
+            ],
             "patterns": [
               {
                 "group": [

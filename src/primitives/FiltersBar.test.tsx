@@ -11,7 +11,7 @@ const groups = () =>
 
 const refreshButton = () =>
   screen.getByRole("button", {
-    name: new RegExp(i18n.t("common.buttons.refresh")),
+    name: new RegExp(i18n.t("common.actions.refresh")),
   }) as HTMLButtonElement;
 
 describe("FiltersBar", () => {
@@ -31,7 +31,7 @@ describe("FiltersBar", () => {
     expect(filters.textContent).toBe("filter-afilter-b");
     const buttons = Array.from(actions.querySelectorAll("button"));
     expect(buttons.map(b => b.textContent?.trim())).toEqual([
-      i18n.t("common.buttons.refresh"),
+      i18n.t("common.actions.refresh"),
       "action",
     ]);
   });

@@ -1,8 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Radio, Typography } from "antd";
-import { PageLoading } from "@/primitives";
-import { ReloadOutlined } from "@ant-design/icons";
+import { Alert, Radio, Typography } from "antd";
+import { PageLoading, ActionButton } from "@/primitives";
 import { ChildTabs } from "../../components/ChildTabs";
 import { AddChildButton } from "../../components/AddChildButton";
 import { DraftBanner } from "@/elements/DraftBanner";
@@ -108,11 +107,11 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
               </Radio.Group>
             )}
             {caps.canRefresh && (
-              <Button
-                icon={<ReloadOutlined />}
+              <ActionButton
+                action="refresh"
+                iconOnly
                 onClick={handleRefresh}
                 loading={loading}
-                aria-label={t("common.buttons.refresh")}
                 className="mobile-schedule-refresh"
               />
             )}

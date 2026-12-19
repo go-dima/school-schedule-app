@@ -9,12 +9,7 @@ import {
   Dropdown,
   MenuProps,
 } from "antd";
-import {
-  PlusOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  MoreOutlined,
-} from "@ant-design/icons";
+import { PlusOutlined, MoreOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
   AppModal,
@@ -25,6 +20,7 @@ import {
   PageCard,
   PageLoading,
   TextSearch,
+  actionMenuItem,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
@@ -487,29 +483,22 @@ const ClassManagementPage: React.FC = () => {
       width: 60,
       render: (_, record) => {
         const menuItems: MenuProps["items"] = [
-          {
-            key: "edit",
-            label: t("classManagement.table.editButton"),
-            icon: <EditOutlined />,
+          actionMenuItem("edit", {
             onClick: ({ domEvent }) => {
               domEvent.stopPropagation();
               handleEditClass(record);
             },
-          },
+          }),
           {
             type: "divider",
           },
-          {
-            key: "delete",
-            label: t("classManagement.table.deleteButton"),
-            icon: <DeleteOutlined />,
-            danger: true,
+          actionMenuItem("delete", {
             disabled: !permissions.canDeleteClasses,
             onClick: ({ domEvent }) => {
               domEvent.stopPropagation();
               confirmDeleteClass(record.id);
             },
-          },
+          }),
         ];
 
         return (

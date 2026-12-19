@@ -1,11 +1,10 @@
 import React from "react";
-import { Button, Card, Typography } from "antd";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { Card, Typography } from "antd";
 import { useTranslation } from "react-i18next";
 import type { ScheduleOverrideWithTimeSlot } from "../types";
 import "./ClassSelectionDrawer.css";
 import "./OverrideSelectionCard.css";
-import { confirmDanger } from "@/primitives";
+import { confirmDanger, ActionButton } from "@/primitives";
 
 const { Title, Text } = Typography;
 
@@ -62,21 +61,19 @@ export const OverrideSelectionCard: React.FC<OverrideSelectionCardProps> = ({
         {(onEdit || onDelete) && (
           <div className="override-selection-footer">
             {onEdit && (
-              <Button
+              <ActionButton
+                action="edit"
                 size="small"
-                icon={<EditOutlined />}
-                onClick={() => onEdit(override)}>
-                {t("schedule.override.editButton")}
-              </Button>
+                onClick={() => onEdit(override)}
+              />
             )}
             {onDelete && (
-              <Button
-                danger
+              <ActionButton
+                action="delete"
                 size="small"
-                icon={<DeleteOutlined />}
                 onClick={handleDeleteClick}>
                 {t("schedule.override.deleteButton")}
-              </Button>
+              </ActionButton>
             )}
           </div>
         )}
