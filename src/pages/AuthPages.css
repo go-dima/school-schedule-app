@@ -130,9 +130,9 @@
   margin-top: 8px;
 }
 
-/* Signup role request: the ToggleRadioGroup stretched to the card width,
+/* Signup role request: the ToggleGroup stretched to the card width,
    each option an equal share. Layout only; colors come from
-   ToggleFilterGroup.css. */
+   ToggleGroup.css. */
 .auth-role-picker {
   display: flex;
   flex-direction: column;

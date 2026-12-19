@@ -5,7 +5,7 @@ import type { Scope } from "../types";
 import { ALL_SCOPES, SCOPE_TAG_COLORS } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
 import { ScopeTag } from "./ScopeTag";
-import { ToggleFilterGroup } from "./ToggleFilterGroup";
+import { ToggleGroup } from "./ToggleGroup";
 
 type ScopeSelectProps = Omit<
   SelectProps<Scope>,
@@ -78,7 +78,8 @@ export function ScopeFilter({ value, onChange }: ScopeFilterProps) {
   }
 
   return (
-    <ToggleFilterGroup<Scope>
+    <ToggleGroup<Scope>
+      multiple
       value={value}
       onChange={onChange}
       options={ALL_SCOPES.map(scope => ({

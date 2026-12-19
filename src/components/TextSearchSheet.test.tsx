@@ -129,7 +129,10 @@ describe("TextSearchSheet", () => {
     fireEvent.change(search, { target: { value: "zzz" } });
 
     expect(options()).toEqual([]);
-    fireEvent.click(screen.getByText("add zzz"));
+    // An action outside the listbox, not an option inside it.
+    const extra = screen.getByRole("button", { name: "add zzz" });
+    expect(extra.closest('[role="listbox"]')).toBeNull();
+    fireEvent.click(extra);
     expect(onExtra).toHaveBeenCalledWith("zzz");
   });
 });

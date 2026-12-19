@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Space, Typography } from "antd";
-import { ToggleRadioGroup } from "../components/ToggleRadioGroup";
-import { ToggleFilterGroup } from "../components/ToggleFilterGroup";
+import { ToggleGroup } from "../components/ToggleGroup";
 import { REQUESTABLE_ROLES, type RequestableRole } from "../constants/roles";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import i18n from "../utils/i18n";
@@ -22,7 +21,7 @@ function RoleRadio({ initial }: { initial?: RequestableRole }) {
   const [value, setValue] = useState<RequestableRole | undefined>(initial);
   return (
     <Space direction="vertical">
-      <ToggleRadioGroup<RequestableRole>
+      <ToggleGroup<RequestableRole>
         options={roleOptions}
         value={value}
         onChange={setValue}
@@ -34,7 +33,7 @@ function RoleRadio({ initial }: { initial?: RequestableRole }) {
 }
 
 const meta: Meta = {
-  title: "Components/ToggleRadioGroup",
+  title: "Components/ToggleGroup",
   parameters: { layout: "padded" },
 };
 
@@ -59,7 +58,7 @@ export const ChildSelected: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <ToggleRadioGroup<RequestableRole>
+    <ToggleGroup<RequestableRole>
       options={roleOptions}
       value="parent"
       onChange={() => {}}
@@ -76,16 +75,17 @@ function ComparisonDemo() {
   return (
     <Space direction="vertical" size="large">
       <Space direction="vertical">
-        <Text strong>ToggleRadioGroup (בחירה אחת)</Text>
-        <ToggleRadioGroup<RequestableRole>
+        <Text strong>ToggleGroup (בחירה אחת)</Text>
+        <ToggleGroup<RequestableRole>
           options={roleOptions}
           value={radio}
           onChange={setRadio}
         />
       </Space>
       <Space direction="vertical">
-        <Text strong>ToggleFilterGroup (כל האפשרויות פעילות)</Text>
-        <ToggleFilterGroup<RequestableRole>
+        <Text strong>ToggleGroup multiple (כל האפשרויות פעילות)</Text>
+        <ToggleGroup<RequestableRole>
+          multiple
           options={roleOptions}
           value={filter}
           onChange={setFilter}
@@ -96,6 +96,32 @@ function ComparisonDemo() {
 }
 
 // Both controls side by side: active colors must match option for option.
-export const ComparedWithToggleFilterGroup: Story = {
+export const SingleVsMulti: Story = {
   render: () => <ComparisonDemo />,
+};
+
+function MultiDemo({ isolate }: { isolate: boolean }) {
+  const [value, setValue] = useState<RequestableRole[]>([...REQUESTABLE_ROLES]);
+  return (
+    <Space direction="vertical">
+      <ToggleGroup<RequestableRole>
+        multiple
+        options={roleOptions}
+        value={value}
+        onChange={setValue}
+        doubleClickToIsolate={isolate}
+        aria-label="תפקידים"
+      />
+      <Text type="secondary">פעילים: {value.join(", ") || "—"}</Text>
+    </Space>
+  );
+}
+
+// Click toggles one option; double-click keeps only that option.
+export const Multiple: Story = {
+  render: () => <MultiDemo isolate />,
+};
+
+export const MultipleNoIsolate: Story = {
+  render: () => <MultiDemo isolate={false} />,
 };

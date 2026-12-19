@@ -23,26 +23,46 @@
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
 }
 
-.text-search-sheet-list {
+/* The listbox and the extra row scroll together, so the extra row sits
+   right under the search box. */
+.text-search-sheet-results {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.text-search-sheet-list {
   margin: 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
 }
 
-.text-search-sheet-option {
-  display: flex;
-  align-items: center;
-  width: 100%;
+/* Rows are antd text Buttons, reshaped into full-width list rows: auto
+   height for multi-line content, start-aligned, square, with a divider. */
+.text-search-sheet-option.ant-btn {
+  justify-content: flex-start;
+  height: auto;
   min-height: 48px;
   padding: 8px 4px;
   border: 0;
   border-bottom: 1px solid #f0f0f0;
-  background: transparent;
+  border-radius: 0;
   font-size: 16px;
   text-align: start;
-  cursor: pointer;
+  white-space: normal;
+}
+
+.text-search-sheet-option.ant-btn > span {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+/* Keep the old flat rows: no hover or press fill. */
+.text-search-sheet-option.ant-btn.ant-btn-text:not(:disabled):hover,
+.text-search-sheet-option.ant-btn.ant-btn-text:not(:disabled):active {
+  background: transparent;
 }
 
 .text-search-sheet-option[aria-selected="true"] {

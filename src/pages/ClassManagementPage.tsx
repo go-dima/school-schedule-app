@@ -84,7 +84,7 @@ const ClassManagementPage: React.FC = () => {
   // 1 | 2 select an actual track; NO_TRACK_FILTER selects classes with no
   // track set; null means the filter is not applied at all.
   const [selectedTrack, setSelectedTrack] = useState<number | null>(null);
-  // Admin-only (see the ToggleFilterGroup below) -- staff never see this
+  // Admin-only (see the ToggleGroup below) -- staff never see this
   // filter. Both scopes start ON, equivalent to "no filter".
   const [selectedScopes, setSelectedScopes] = useState<Scope[]>([
     ...ALL_SCOPES,

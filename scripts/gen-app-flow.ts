@@ -55,10 +55,6 @@ const ABSORB: [RegExp, string][] = [
     /^components\/lessonCard\/lessonCardModel\.ts$/,
     "components/lessonCard/ClassCard.tsx",
   ],
-  [
-    /^components\/toggleOptionClassName\.ts$/,
-    "components/ToggleFilterGroup.tsx",
-  ],
 ];
 
 // First match wins. A file that matches nothing (utils/, constants/, types/,

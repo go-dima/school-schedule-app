@@ -21,6 +21,9 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
   const { query, setQuery, options, selectedText, hasSelection, choose } =
     usePickSearch(props);
 
+  const matches = options.filter(o => !o.isExtra);
+  const extras = options.filter(o => o.isExtra);
+
   const close = () => {
     setOpen(false);
     setQuery("");
@@ -84,25 +87,38 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
             {t("common.close")}
           </Button>
         }>
-        <ul
-          className="text-search-sheet-list"
-          role="listbox"
-          aria-busy={loading}>
-          {options.map(option => (
-            <li key={option.key}>
-              <button
-                type="button"
-                role={option.isExtra ? undefined : "option"}
-                aria-selected={
-                  option.isExtra ? undefined : option.value === value
-                }
-                className="text-search-sheet-option"
-                onClick={() => pick(option)}>
-                {option.content}
-              </button>
-            </li>
+        <div className="text-search-sheet-results">
+          <ul
+            className="text-search-sheet-list"
+            role="listbox"
+            aria-busy={loading}>
+            {matches.map(option => (
+              <li key={option.key} role="presentation">
+                <Button
+                  type="text"
+                  block
+                  role="option"
+                  aria-selected={option.value === value}
+                  className="text-search-sheet-option"
+                  onClick={() => pick(option)}>
+                  {option.content}
+                </Button>
+              </li>
+            ))}
+          </ul>
+          {/* The extra row is an action, not a choice, so it sits outside
+            the listbox as a plain button. */}
+          {extras.map(option => (
+            <Button
+              key={option.key}
+              type="text"
+              block
+              className="text-search-sheet-option"
+              onClick={() => pick(option)}>
+              {option.content}
+            </Button>
           ))}
-        </ul>
+        </div>
       </BottomSheet>
     </>
   );
