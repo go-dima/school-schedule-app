@@ -14,7 +14,7 @@ import {
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import { FiltersBar, ToggleGroup, TextSearch } from "@/primitives";
-import { RoleTagPicker } from "../components/RoleTagPicker";
+import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, childrenApi, usersApi } from "../services/api";
 import type {
@@ -37,7 +37,7 @@ import { validateRoleSet, type RoleSetError } from "../services/roleRules";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { isTestScopeEnabled } from "../utils/env";
 import "./UserManagementPage.css";
-import { ScopeFilter, ScopeSelect } from "../components/ScopeSelector";
+import { ScopeFilter, ScopeSelect } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { filterByText } from "@/utils/textSearch";
 import { okFirstFooter } from "../components/modalFooter";

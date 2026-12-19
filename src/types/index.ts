@@ -244,3 +244,22 @@ export interface StaffSelection {
   childId: string;
   childName: string;
 }
+
+/**
+ * Who a Staff View shows: a user account (classes/overrides linked by
+ * user_id, plus the Special Classes they selected for children), or a
+ * name-only teacher without an account (matched on `teacher` text).
+ */
+export type StaffKey =
+  | { kind: "user"; id: string }
+  | { kind: "name"; name: string };
+
+/**
+ * A pickable staff member. `teaches` is false when they have no regular
+ * (non-Special) catalog lesson -- still listed, but after everyone who does.
+ */
+export interface StaffMember {
+  key: StaffKey;
+  label: string;
+  teaches: boolean;
+}

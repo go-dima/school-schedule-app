@@ -9,6 +9,7 @@ import {
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { ScheduleService } from "../services/scheduleService";
+import { formatTimeRange } from "../utils/timeSlots";
 import type {
   TimeSlot,
   ClassWithTimeSlot,
@@ -68,10 +69,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   onDeleteOverride,
 }) => {
   const { t } = useTranslation();
-  const timeRange = ScheduleService.formatTimeRange(
-    timeSlot.startTime,
-    timeSlot.endTime
-  );
+  const timeRange = formatTimeRange(timeSlot.startTime, timeSlot.endTime);
 
   // Use passed timeSlots or extract from classes as fallback
   const allTimeSlots =

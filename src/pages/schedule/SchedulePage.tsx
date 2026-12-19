@@ -27,11 +27,8 @@ import {
 import { useAuth } from "../../contexts/AuthContext";
 import { ScheduleCatalogProvider } from "../../contexts/ScheduleCatalogContext";
 import { useStaffSchedule } from "../../hooks/useStaffSchedule";
-import {
-  parseStaffKey,
-  staffKeyToParam,
-} from "../../services/staffScheduleService";
-import type { StaffKey } from "../../services/staffScheduleService";
+import type { StaffKey } from "../../types";
+import { parseStaffKey, staffKeyToParam } from "../../utils/staffKey";
 import ScheduleTable from "../../components/ScheduleTable";
 import { CreateClassModal } from "../../components/CreateClassModal";
 import { ScheduleOverrideModal } from "../../components/ScheduleOverrideModal";
@@ -40,12 +37,12 @@ import { ChildTabs } from "../../components/ChildTabs";
 import { ScheduleTabsBar } from "../../components/ScheduleTabsBar";
 import { AddChildButton } from "../../components/AddChildButton";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
-import { StaffPicker } from "../../components/StaffPicker";
+import { StaffPicker } from "@/elements/StaffPicker";
 import { ChildGroupTrackSelector } from "../../components/ChildGroupTrackSelector";
 import { classesApi, timeSlotsApi } from "../../services/api";
 import { ScheduleService } from "../../services/scheduleService";
-import { DraftBanner } from "../../elements/DraftBanner";
-import { CommittedReadOnlyBanner } from "../../elements/CommittedReadOnlyBanner";
+import { DraftBanner } from "@/elements/DraftBanner";
+import { CommittedReadOnlyBanner } from "@/elements/CommittedReadOnlyBanner";
 import { GRADES } from "../../types";
 import type {
   Class,

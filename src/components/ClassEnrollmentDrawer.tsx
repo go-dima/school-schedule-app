@@ -23,7 +23,7 @@ import {
 } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { scheduleApi, classesApi } from "../services/api";
-import { ScheduleService } from "../services/scheduleService";
+import { formatTimeRange } from "../utils/timeSlots";
 import { StaffScheduleService } from "../services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
 import type {
@@ -38,12 +38,12 @@ import { GetGradeName } from "@/utils/grades";
 import { GetDayName } from "@/utils/days";
 import { printClassRoster } from "@/utils/printClassRoster";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
-import { GroupTrackTags } from "./GroupTrackTags";
-import { TeacherPicker } from "./TeacherPicker";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
+import { TeacherPicker } from "@/elements/TeacherPicker";
 import { filterByText } from "@/utils/textSearch";
 import { studentName } from "@/utils/personName";
 import "./ClassEnrollmentDrawer.css";
-import { ScopeTag } from "./ScopeTag";
+import { ScopeTag } from "@/elements/ScopeTag";
 import { isTestScopeEnabled } from "../utils/env";
 
 const { Title, Text } = Typography;
@@ -290,7 +290,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
     return (
       <Space direction="vertical" size={2}>
         {sortedSlots(cls).map(slot => {
-          const timeRange = ScheduleService.formatTimeRange(
+          const timeRange = formatTimeRange(
             slot.timeSlot.startTime,
             slot.timeSlot.endTime
           );

@@ -3,7 +3,7 @@ import { Empty, Form, Input, Segmented, Select, Space } from "antd";
 import { useTranslation } from "react-i18next";
 import { GRADES, type Child } from "../types";
 import { GetGradeName } from "../utils/grades";
-import { GroupTrackSelect } from "./GroupTrackSelect";
+import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
 import type {
   ChildLinkDraft,
   ChildLinkMode,

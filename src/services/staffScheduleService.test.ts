@@ -7,11 +7,7 @@ import type {
 } from "../types";
 import { classesApi, scheduleApi, scheduleOverridesApi, staffApi } from "./api";
 import { ScheduleService } from "./scheduleService";
-import {
-  parseStaffKey,
-  staffKeyToParam,
-  StaffScheduleService,
-} from "./staffScheduleService";
+import { StaffScheduleService } from "./staffScheduleService";
 
 vi.mock("./api", () => ({
   classesApi: {
@@ -291,36 +287,6 @@ describe("StaffScheduleService.buildStaffView", () => {
     const cell = view.weeklySchedule[3][tsFirst.id];
     expect(cell).toHaveLength(2);
     expect(cell.every(cls => conflictsOf(view, cls))).toBe(true);
-  });
-});
-
-describe("staff keys", () => {
-  it("parses a UUID as a user and anything else as a trimmed name", () => {
-    expect(parseStaffKey(USER_ID)).toEqual({ kind: "user", id: USER_ID });
-    expect(parseStaffKey(USER_ID.toUpperCase())).toEqual({
-      kind: "user",
-      id: USER_ID.toUpperCase(),
-    });
-    expect(parseStaffKey(" עידו כץ ")).toEqual({
-      kind: "name",
-      name: "עידו כץ",
-    });
-  });
-
-  it("returns undefined for a missing or blank param", () => {
-    expect(parseStaffKey(null)).toBeUndefined();
-    expect(parseStaffKey(undefined)).toBeUndefined();
-    expect(parseStaffKey("  ")).toBeUndefined();
-  });
-
-  it("round-trips through the URL param", () => {
-    const keys = [
-      { kind: "user", id: USER_ID } as const,
-      { kind: "name", name: "בת שירות 1" } as const,
-    ];
-    keys.forEach(key =>
-      expect(parseStaffKey(staffKeyToParam(key))).toEqual(key)
-    );
   });
 });
 

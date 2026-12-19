@@ -9,9 +9,9 @@ import type {
   TimeSlot,
 } from "../types";
 import { DAYS_OF_WEEK } from "../types";
-import { ScopeSelector } from "./ScopeSelector";
-import { TeacherPicker } from "./TeacherPicker";
-import { renderTimeSlotOption } from "./TimeSlotOption";
+import { ScopeSelector } from "@/elements/ScopeSelector";
+import { TeacherPicker } from "@/elements/TeacherPicker";
+import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
 import { okFirstFooter } from "./modalFooter";
 
 const { Option } = Select;

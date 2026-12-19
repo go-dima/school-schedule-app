@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="app-flow" viewBox="0 0 2796 1220" width="2796" height="1220" role="img" aria-labelledby="af-title">
-<title id="af-title">App flow: 118 modules, 255 imports</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="app-flow" viewBox="0 0 2796 1176" width="2796" height="1176" role="img" aria-labelledby="af-title">
+<title id="af-title">App flow: 118 modules, 251 imports</title>
 <style>
 .app-flow { --af-bg: #ffffff; --af-band: #f3f5f8; --af-band-line: #d9dee6; --af-text: #1f2328; --af-muted: #59636e; --af-edge: #8c959f; }
 @media (prefers-color-scheme: dark) {
@@ -27,7 +27,7 @@
 <marker id="af-arrow-out" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path class="af-arrow-out" d="M0,0.5 L8,4 L0,7.5 z"/></marker>
 <marker id="af-arrow-in" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path class="af-arrow-in" d="M0,0.5 L8,4 L0,7.5 z"/></marker>
 </defs>
-<rect class="af-bg" width="2796" height="1220"/>
+<rect class="af-bg" width="2796" height="1176"/>
 <g class="af-legend">
 <g class="af-k-route"><rect x="24" y="28" width="14" height="14" rx="3"/></g>
 <text x="44" y="40">Routing / layout</text>
@@ -58,292 +58,288 @@
 <text class="af-band-count" x="2756" y="219" text-anchor="end">21 modules</text>
 </g>
 <g class="af-band" data-layer="components">
-<rect x="24" y="368" width="2748" height="178" rx="10"/>
+<rect x="24" y="368" width="2748" height="134" rx="10"/>
 <text class="af-band-title" x="40" y="393">Components</text>
-<text class="af-band-count" x="2756" y="393" text-anchor="end">35 modules</text>
+<text class="af-band-count" x="2756" y="393" text-anchor="end">27 modules</text>
 </g>
 <g class="af-band" data-layer="elements">
-<rect x="24" y="586" width="2748" height="90" rx="10"/>
-<text class="af-band-title" x="40" y="611">Elements</text>
-<text class="af-band-count" x="2756" y="611" text-anchor="end">8 modules</text>
+<rect x="24" y="542" width="2748" height="90" rx="10"/>
+<text class="af-band-title" x="40" y="567">Elements</text>
+<text class="af-band-count" x="2756" y="567" text-anchor="end">16 modules</text>
 </g>
 <g class="af-band" data-layer="hooks">
-<rect x="24" y="716" width="2748" height="90" rx="10"/>
-<text class="af-band-title" x="40" y="741">Hooks</text>
-<text class="af-band-count" x="2756" y="741" text-anchor="end">16 modules</text>
+<rect x="24" y="672" width="2748" height="90" rx="10"/>
+<text class="af-band-title" x="40" y="697">Hooks</text>
+<text class="af-band-count" x="2756" y="697" text-anchor="end">16 modules</text>
 </g>
 <g class="af-band" data-layer="contexts">
-<rect x="24" y="846" width="2748" height="90" rx="10"/>
-<text class="af-band-title" x="40" y="871">Contexts</text>
-<text class="af-band-count" x="2756" y="871" text-anchor="end">5 modules</text>
+<rect x="24" y="802" width="2748" height="90" rx="10"/>
+<text class="af-band-title" x="40" y="827">Contexts</text>
+<text class="af-band-count" x="2756" y="827" text-anchor="end">5 modules</text>
 </g>
 <g class="af-band" data-layer="services">
-<rect x="24" y="976" width="2748" height="90" rx="10"/>
-<text class="af-band-title" x="40" y="1001">Services</text>
-<text class="af-band-count" x="2756" y="1001" text-anchor="end">15 modules</text>
+<rect x="24" y="932" width="2748" height="90" rx="10"/>
+<text class="af-band-title" x="40" y="957">Services</text>
+<text class="af-band-count" x="2756" y="957" text-anchor="end">15 modules</text>
 </g>
 <g class="af-band" data-layer="api">
-<rect x="24" y="1106" width="2748" height="90" rx="10"/>
-<text class="af-band-title" x="40" y="1131">API</text>
-<text class="af-band-count" x="2756" y="1131" text-anchor="end">10 modules</text>
+<rect x="24" y="1062" width="2748" height="90" rx="10"/>
+<text class="af-band-title" x="40" y="1087">API</text>
+<text class="af-band-count" x="2756" y="1087" text-anchor="end">10 modules</text>
 </g>
 </g>
 <g class="af-edges">
-<path class="af-edge" data-from="AddChildButton" data-to="ChildContext" d="M552.5,526 C552.5,688 1050.6,724 1050.6,886"/>
-<path class="af-edge" data-from="AddChildButton" data-to="ChildForm" d="M588.2,496 C588.2,472 1858.1,506 1858.1,482"/>
-<path class="af-edge" data-from="AllChildrenContext" data-to="useAllChildren" d="M1376.9,886 C1376.9,841 1305.5,831 1305.5,786"/>
-<path class="af-edge" data-from="App" data-to="AllChildrenContext" d="M1301.6,134 C1301.6,472.4 1352,547.6 1352,886"/>
-<path class="af-edge" data-from="App" data-to="AuthContext" d="M1294.5,134 C1294.5,472.4 1215.5,547.6 1215.5,886"/>
-<path class="af-edge" data-from="App" data-to="ChildContext" d="M1287.4,134 C1287.4,472.4 1110.4,547.6 1110.4,886"/>
-<path class="af-edge" data-from="App" data-to="ErrorBoundary" d="M1280.2,134 C1280.2,257.3 723.3,284.7 723.3,408"/>
-<path class="af-edge" data-from="App" data-to="UiModeContext" d="M1308.8,134 C1308.8,472.4 1684.9,547.6 1684.9,886"/>
+<path class="af-edge" data-from="AddChildButton" data-to="ChildContext" d="M827.5,438 C827.5,619.8 1065.5,660.2 1065.5,842"/>
+<path class="af-edge" data-from="AddChildButton" data-to="ChildForm" d="M861.2,408 C861.2,352 1972.5,352 1972.5,408"/>
+<path class="af-edge" data-from="AllChildrenContext" data-to="useAllChildren" d="M1352,842 C1352,797 1305.5,787 1305.5,742"/>
+<path class="af-edge" data-from="App" data-to="AllChildrenContext" d="M1301.6,134 C1301.6,452.6 1327.1,523.4 1327.1,842"/>
+<path class="af-edge" data-from="App" data-to="AuthContext" d="M1294.5,134 C1294.5,452.6 1212.3,523.4 1212.3,842"/>
+<path class="af-edge" data-from="App" data-to="ChildContext" d="M1287.4,134 C1287.4,452.6 1110.4,523.4 1110.4,842"/>
+<path class="af-edge" data-from="App" data-to="ErrorBoundary" d="M1280.2,134 C1280.2,277.1 693.7,308.9 693.7,452"/>
+<path class="af-edge" data-from="App" data-to="UiModeContext" d="M1308.8,134 C1308.8,452.6 1684.9,523.4 1684.9,842"/>
 <path class="af-edge" data-from="App" data-to="router" d="M1294.5,104 C1294.5,71.1 1125.7,71.1 1125.7,104"/>
-<path class="af-edge" data-from="AppLayout" data-to="Header" d="M1665.8,104 C1665.8,76 1545.5,76 1545.5,104"/>
-<path class="af-edge" data-from="AppLayout" data-to="Sidebar" d="M1618.2,104 C1618.2,48 1047.5,48 1047.5,104"/>
-<path class="af-edge" data-from="AuthContext" data-to="useAuth" d="M1176.9,886 C1176.9,841 775.5,831 775.5,786"/>
-<path class="af-edge" data-from="ByUiMode" data-to="UiModeContext" d="M1746,134 C1746,472.4 1756.1,547.6 1756.1,886"/>
-<path class="af-edge" data-from="ChildAccountLinkPicker" data-to="GroupTrackSelect" d="M1689,482 C1689,506 374.6,472 374.6,496"/>
-<path class="af-edge" data-from="ChildContext" data-to="AuthContext" d="M1095.4,886 C1095.4,859.6 1199.4,859.6 1199.4,886"/>
-<path class="af-edge" data-from="ChildContext" data-to="useChildren" d="M1080.5,886 C1080.5,841 1142.1,831 1142.1,786"/>
-<path class="af-edge" data-from="ChildForm" data-to="AuthContext" d="M1907.9,482 C1907.9,663.8 1234.8,704.2 1234.8,886"/>
-<path class="af-edge" data-from="ChildForm" data-to="GroupTrackSelect" d="M1833.1,482 C1833.1,506 404.4,472 404.4,496"/>
-<path class="af-edge" data-from="ChildForm" data-to="ScopeSelector" d="M1898.6,452 C1898.6,428 1670.4,462 1670.4,438"/>
-<path class="af-edge" data-from="ChildForm" data-to="childrenApi" d="M1932.9,482 C1932.9,780.8 1664.9,847.2 1664.9,1146"/>
-<path class="af-edge" data-from="ChildForm" data-to="modalFooter" d="M1883,482 C1883,506 707.4,472 707.4,496"/>
-<path class="af-edge" data-from="ChildGroupTrackSelector" data-to="GroupTrackSelect" d="M877.5,482 C877.5,506 344.8,472 344.8,496"/>
-<path class="af-edge" data-from="ChildManagement" data-to="AuthContext" d="M539.1,438 C539.1,639.6 1170.5,684.4 1170.5,886"/>
-<path class="af-edge" data-from="ChildManagement" data-to="ChildContext" d="M512.3,438 C512.3,639.6 1065.5,684.4 1065.5,886"/>
-<path class="af-edge" data-from="ChildManagement" data-to="ChildForm" d="M592.7,438 C592.7,462 1836.3,428 1836.3,452"/>
-<path class="af-edge" data-from="ChildManagement" data-to="GroupTrackTags" d="M565.9,438 C565.9,462 1235.4,428 1235.4,452"/>
-<path class="af-edge" data-from="ChildTabs" data-to="ScheduleTabsBar" d="M699.5,482 C699.5,506 1051.3,472 1051.3,496"/>
-<path class="af-edge" data-from="ClassCard" data-to="ClassCardHeader" d="M2013.1,452 C2013.1,428 389.5,462 389.5,438"/>
-<path class="af-edge" data-from="ClassCard" data-to="DoubleLessonTag" d="M2061.9,482 C2061.9,546.8 1940.5,561.2 1940.5,626"/>
-<path class="af-edge" data-from="ClassCard" data-to="EnrollmentCount" d="M2034,482 C2034,546.8 1518.3,561.2 1518.3,626"/>
-<path class="af-edge" data-from="ClassCard" data-to="GradesRangeTag" d="M2006.1,482 C2006.1,546.8 1378.4,561.2 1378.4,626"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="AddedByTooltip" d="M823.5,438 C823.5,522.6 852.5,541.4 852.5,626"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="GradesRangeTag" d="M885.2,438 C885.2,522.6 1302.6,541.4 1302.6,626"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="GroupTrackTags" d="M854.4,438 C854.4,462 1271.1,428 1271.1,452"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="ScopeTag" d="M869.8,438 C869.8,464.1 1235.4,469.9 1235.4,496"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="TeacherPicker" d="M946.9,438 C946.9,462 2360.8,428 2360.8,452"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="classesApi" d="M838.9,438 C838.9,756.6 1137.8,827.4 1137.8,1146"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="scheduleApi" d="M808.1,438 C808.1,756.6 860.9,827.4 860.9,1146"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="scheduleService" d="M900.6,438 C900.6,698.1 1399.3,755.9 1399.3,1016"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="staffScheduleService" d="M916.1,438 C916.1,698.1 1726.2,755.9 1726.2,1016"/>
-<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="useStaffMembers" d="M931.5,438 C931.5,581.1 1985.8,612.9 1985.8,756"/>
-<path class="af-edge" data-from="ClassForm" data-to="GroupTrackSelect" d="M1999.2,496 C1999.2,440 434.2,440 434.2,496"/>
-<path class="af-edge" data-from="ClassForm" data-to="ScopeSelector" d="M2054.9,496 C2054.9,469.9 1707.6,464.1 1707.6,438"/>
-<path class="af-edge" data-from="ClassForm" data-to="TeacherPicker" d="M2068.8,496 C2068.8,472 2395,506 2395,482"/>
-<path class="af-edge" data-from="ClassForm" data-to="TimeSlotOption" d="M2041,496 C2041,440 1452.8,440 1452.8,496"/>
-<path class="af-edge" data-from="ClassForm" data-to="scheduleService" d="M2006.1,526 C2006.1,746.5 1481.7,795.5 1481.7,1016"/>
-<path class="af-edge" data-from="ClassForm" data-to="staffScheduleService" d="M2034,526 C2034,746.5 1811.7,795.5 1811.7,1016"/>
-<path class="af-edge" data-from="ClassForm" data-to="useStaffMembers" d="M2061.9,526 C2061.9,629.5 2021.5,652.5 2021.5,756"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="AuthContext" d="M1171,264 C1171,543.9 1205.8,606.1 1205.8,886"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="ClassEnrollmentDrawer" d="M1149,264 C1149,328.8 877.5,343.2 877.5,408"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="ClassForm" d="M1269.9,264 C1269.9,368.4 2027,391.6 2027,496"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="EnrollmentCount" d="M1237,264 C1237,426.9 1464.7,463.1 1464.7,626"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="GradesRangeTag" d="M1204,264 C1204,426.9 1327.9,463.1 1327.9,626"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="GroupTrackTags" d="M1182,264 C1182,348.6 1306.9,367.4 1306.9,452"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="ScopeSelector" d="M1259,264 C1259,328.8 1670.4,343.2 1670.4,408"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="ScopeTag" d="M1193,264 C1193,368.4 1271.1,391.6 1271.1,496"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="classesApi" d="M1160,264 C1160,660.9 1147.5,749.1 1147.5,1146"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="enrollmentService" d="M1248,264 C1248,602.4 1573.7,677.6 1573.7,1016"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="modalFooter" d="M1138.1,264 C1138.1,368.4 675.8,391.6 675.8,496"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="scheduleService" d="M1226,264 C1226,602.4 1407.5,677.6 1407.5,1016"/>
-<path class="af-edge" data-from="ClassManagementPage" data-to="timeSlotsApi" d="M1215,264 C1215,660.9 1352.4,749.1 1352.4,1146"/>
-<path class="af-edge" data-from="ClassSelectionCard" data-to="GradesRangeTag" d="M1841.5,526 C1841.5,571 1353.1,581 1353.1,626"/>
-<path class="af-edge" data-from="ClassSelectionCard" data-to="TrackTag" d="M1924.5,526 C1924.5,571 1813,581 1813,626"/>
-<path class="af-edge" data-from="ClassSelectionCard" data-to="scheduleService" d="M1883,526 C1883,746.5 1465.2,795.5 1465.2,1016"/>
-<path class="af-edge" data-from="ClassSelectionDrawer" data-to="ClassSelectionCard" d="M1504.1,438 C1504.1,464.1 1883,469.9 1883,496"/>
-<path class="af-edge" data-from="ClassSelectionDrawer" data-to="CreateClassButton" d="M1435.7,438 C1435.7,462 389.5,428 389.5,452"/>
-<path class="af-edge" data-from="ClassSelectionDrawer" data-to="OverrideSelectionCard" d="M1538.3,438 C1538.3,464.1 2232.7,469.9 2232.7,496"/>
-<path class="af-edge" data-from="ClassSelectionDrawer" data-to="scheduleService" d="M1469.9,438 C1469.9,698.1 1424,755.9 1424,1016"/>
-<path class="af-edge" data-from="CreateClassModal" data-to="ClassForm" d="M916.1,496 C916.1,440 2013.1,440 2013.1,496"/>
-<path class="af-edge" data-from="DayAgendaList" data-to="MobileLessonCard" d="M1374.5,264 C1374.5,328.8 1087,343.2 1087,408"/>
-<path class="af-edge" data-from="Header" data-to="ProfileDropdown" d="M1559,134 C1559,296.9 1726.2,333.1 1726.2,496"/>
-<path class="af-edge" data-from="Header" data-to="usePageInfo" d="M1532,134 C1532,413.9 1461.9,476.1 1461.9,756"/>
-<path class="af-edge" data-from="LoginPage" data-to="AuthContext" d="M638,308 C638,568.1 1173.7,625.9 1173.7,886"/>
-<path class="af-edge" data-from="MobileAppLayout" data-to="ProfileDropdown" d="M1455.5,134 C1455.5,296.9 1651.8,333.1 1651.8,496"/>
-<path class="af-edge" data-from="MobileAppLayout" data-to="useNavItems" d="M1372.5,134 C1372.5,413.9 1073.9,476.1 1073.9,756"/>
-<path class="af-edge" data-from="MobileAppLayout" data-to="usePageInfo" d="M1414,134 C1414,413.9 1420.1,476.1 1420.1,756"/>
-<path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="PendingApprovalCard" d="M1996.3,278 C1996.3,254 2319.3,288 2319.3,264"/>
-<path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="PendingApprovalSheet" d="M1933,278 C1933,242.5 2127.8,242.5 2127.8,278"/>
-<path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="usePendingApprovalsController" d="M1933,308 C1933,509.6 2563.7,554.4 2563.7,756"/>
-<path class="af-edge" data-from="MobileSchedulePage" data-to="AuthContext" d="M1504.2,264 C1504.2,543.9 1225.1,606.1 1225.1,886"/>
-<path class="af-edge" data-from="MobileSchedulePage" data-to="MobileScheduleView" d="M1524.6,264 C1524.6,288 1168.3,254 1168.3,278"/>
-<path class="af-edge" data-from="MobileSchedulePage" data-to="ScheduleCatalogContext" d="M1565.4,264 C1565.4,543.9 1564.6,606.1 1564.6,886"/>
-<path class="af-edge" data-from="MobileSchedulePage" data-to="SchedulePage" d="M1545,264 C1545,288 1398.3,254 1398.3,278"/>
-<path class="af-edge" data-from="MobileSchedulePage" data-to="dayAgenda" d="M1606.2,264 C1606.2,602.4 2365.9,677.6 2365.9,1016"/>
-<path class="af-edge" data-from="MobileSchedulePage" data-to="scheduleCapabilities" d="M1585.8,264 C1585.8,602.4 2231.2,677.6 2231.2,1016"/>
-<path class="af-edge" data-from="MobileSchedulePage" data-to="useChildScheduleController" d="M1483.8,264 C1483.8,485.4 171.9,534.6 171.9,756"/>
-<path class="af-edge" data-from="MobileScheduleView" data-to="AddChildButton" d="M1150.4,308 C1150.4,392.6 516.8,411.4 516.8,496"/>
-<path class="af-edge" data-from="MobileScheduleView" data-to="ChildTabs" d="M1186.1,308 C1186.1,372.8 675.8,387.2 675.8,452"/>
-<path class="af-edge" data-from="MobileScheduleView" data-to="CommittedReadOnlyBanner" d="M1221.9,308 C1221.9,451.1 995.9,482.9 995.9,626"/>
-<path class="af-edge" data-from="MobileScheduleView" data-to="DraftBanner" d="M1257.6,308 C1257.6,451.1 1184.1,482.9 1184.1,626"/>
-<path class="af-edge" data-from="MobileScheduleView" data-to="ScheduleDayView" d="M1239.7,278 C1239.7,254 1683.3,288 1683.3,264"/>
-<path class="af-edge" data-from="OverrideCard" data-to="ClassCardHeader" d="M2161.3,408 C2161.3,352 389.5,352 389.5,408"/>
-<path class="af-edge" data-from="OverrideCard" data-to="OverrideSuffixButton" d="M2197,438 C2197,522.6 1700.2,541.4 1700.2,626"/>
-<path class="af-edge" data-from="OverrideSelectionCard" data-to="modalFooter" d="M2161.3,496 C2161.3,440 723.3,440 723.3,496"/>
-<path class="af-edge" data-from="PendingApprovalCard" data-to="usePendingApprovalsController" d="M2384.7,264 C2384.7,485.4 2690.3,534.6 2690.3,756"/>
-<path class="af-edge" data-from="PendingApprovalForm" data-to="ChildAccountLinkPicker" d="M1869.7,264 C1869.7,348.6 1726.2,367.4 1726.2,452"/>
-<path class="af-edge" data-from="PendingApprovalForm" data-to="ScopeSelector" d="M1933,264 C1933,328.8 1744.9,343.2 1744.9,408"/>
-<path class="af-edge" data-from="PendingApprovalPage" data-to="AuthContext" d="M832,264 C832,543.9 1180.1,606.1 1180.1,886"/>
-<path class="af-edge" data-from="PendingApprovalSheet" data-to="PendingApprovalForm" d="M2196.2,278 C2196.2,254 1996.3,288 1996.3,264"/>
-<path class="af-edge" data-from="PendingApprovalsPage" data-to="PendingApprovalForm" d="M2196.2,234 C2196.2,191.7 1933,191.7 1933,234"/>
-<path class="af-edge" data-from="PendingApprovalsPage" data-to="usePendingApprovalsController" d="M2162,264 C2162,485.4 2627,534.6 2627,756"/>
-<path class="af-edge" data-from="PrintableSchedule" data-to="scheduleService" d="M1487,482 C1487,722.3 1432.3,775.7 1432.3,1016"/>
-<path class="af-edge" data-from="ProfileDropdown" data-to="AuthContext" d="M1651.8,526 C1651.8,688 1231.5,724 1231.5,886"/>
-<path class="af-edge" data-from="ProfileDropdown" data-to="UiModeContext" d="M1726.2,526 C1726.2,688 1732.4,724 1732.4,886"/>
-<path class="af-edge" data-from="ProfileSettingsPage" data-to="AuthContext" d="M487.6,264 C487.6,543.9 1164,606.1 1164,886"/>
-<path class="af-edge" data-from="ProfileSettingsPage" data-to="ChildManagement" d="M400.4,264 C400.4,328.8 552.5,343.2 552.5,408"/>
-<path class="af-edge" data-from="ProfileSettingsPage" data-to="usersApi" d="M444,264 C444,660.9 1025.4,749.1 1025.4,1146"/>
-<path class="af-edge" data-from="ProfileSetupPage" data-to="AuthContext" d="M476.7,308 C476.7,568.1 1167.2,625.9 1167.2,886"/>
-<path class="af-edge" data-from="ProfileSetupPage" data-to="usersApi" d="M411.3,308 C411.3,685.1 1033.6,768.9 1033.6,1146"/>
-<path class="af-edge" data-from="ScheduleCatalogContext" data-to="AuthContext" d="M1490.1,886 C1490.1,843.8 1228.3,843.8 1228.3,886"/>
-<path class="af-edge" data-from="ScheduleCatalogContext" data-to="classesApi" d="M1496.3,916 C1496.3,1019.5 1186.2,1042.5 1186.2,1146"/>
-<path class="af-edge" data-from="ScheduleCatalogContext" data-to="scheduleService" d="M1595.7,916 C1595.7,961 1448.7,971 1448.7,1016"/>
-<path class="af-edge" data-from="ScheduleCatalogContext" data-to="timeSlotsApi" d="M1546,916 C1546,1019.5 1419.6,1042.5 1419.6,1146"/>
-<path class="af-edge" data-from="ScheduleDayView" data-to="DayAgendaList" d="M1723.5,234 C1723.5,183.1 1374.5,183.1 1374.5,234"/>
-<path class="af-edge" data-from="ScheduleDayView" data-to="WeekStrip" d="M1710.1,264 C1710.1,288 1545,254 1545,278"/>
-<path class="af-edge" data-from="ScheduleDayView" data-to="scheduleDays" d="M1763.7,264 C1763.7,602.4 2468,677.6 2468,1016"/>
-<path class="af-edge" data-from="ScheduleDayView" data-to="useSwipe" d="M1736.9,264 C1736.9,485.4 1894,534.6 1894,756"/>
-<path class="af-edge" data-from="ScheduleOverrideForm" data-to="ScopeSelector" d="M2197,452 C2197,428 1744.9,462 1744.9,438"/>
-<path class="af-edge" data-from="ScheduleOverrideForm" data-to="TeacherPicker" d="M2244.6,452 C2244.6,417.5 2429.2,417.5 2429.2,452"/>
-<path class="af-edge" data-from="ScheduleOverrideForm" data-to="TimeSlotOption" d="M2179.1,482 C2179.1,506 1521.2,472 1521.2,496"/>
-<path class="af-edge" data-from="ScheduleOverrideForm" data-to="modalFooter" d="M2143.4,482 C2143.4,506 739.1,472 739.1,496"/>
-<path class="af-edge" data-from="ScheduleOverrideForm" data-to="staffScheduleService" d="M2214.9,482 C2214.9,722.3 1845.9,775.7 1845.9,1016"/>
-<path class="af-edge" data-from="ScheduleOverrideForm" data-to="useStaffMembers" d="M2250.6,482 C2250.6,605.3 2057.2,632.7 2057.2,756"/>
-<path class="af-edge" data-from="ScheduleOverrideModal" data-to="ScheduleOverrideForm" d="M1122.7,452 C1122.7,396 2149.4,396 2149.4,452"/>
-<path class="af-edge" data-from="SchedulePage" data-to="AddChildButton" d="M1333.5,308 C1333.5,392.6 552.5,411.4 552.5,496"/>
-<path class="af-edge" data-from="SchedulePage" data-to="AuthContext" d="M1368,308 C1368,568.1 1221.9,625.9 1221.9,886"/>
-<path class="af-edge" data-from="SchedulePage" data-to="ChildGroupTrackSelector" d="M1342.1,308 C1342.1,372.8 877.5,387.2 877.5,452"/>
-<path class="af-edge" data-from="SchedulePage" data-to="ChildTabs" d="M1337.8,308 C1337.8,372.8 723.3,387.2 723.3,452"/>
-<path class="af-edge" data-from="SchedulePage" data-to="CommittedReadOnlyBanner" d="M1350.8,308 C1350.8,451.1 1073.1,482.9 1073.1,626"/>
-<path class="af-edge" data-from="SchedulePage" data-to="CreateClassModal" d="M1346.4,308 C1346.4,392.6 838.9,411.4 838.9,496"/>
-<path class="af-edge" data-from="SchedulePage" data-to="DraftBanner" d="M1372.3,308 C1372.3,451.1 1225.9,482.9 1225.9,626"/>
-<path class="af-edge" data-from="SchedulePage" data-to="ScheduleCatalogContext" d="M1389.6,308 C1389.6,568.1 1527.4,625.9 1527.4,886"/>
-<path class="af-edge" data-from="SchedulePage" data-to="ScheduleOverrideModal" d="M1355.1,308 C1355.1,372.8 1051.3,387.2 1051.3,452"/>
-<path class="af-edge" data-from="SchedulePage" data-to="ScheduleTable" d="M1406.9,308 C1406.9,353 1841.5,363 1841.5,408"/>
-<path class="af-edge" data-from="SchedulePage" data-to="ScheduleTabsBar" d="M1359.4,308 C1359.4,392.6 1122.7,411.4 1122.7,496"/>
-<path class="af-edge" data-from="SchedulePage" data-to="StaffPicker" d="M1411.2,308 C1411.2,353 2034,363 2034,408"/>
-<path class="af-edge" data-from="SchedulePage" data-to="StudentSearchSelector" d="M1376.7,308 C1376.7,353 1253.3,363 1253.3,408"/>
-<path class="af-edge" data-from="SchedulePage" data-to="UiModeContext" d="M1393.9,308 C1393.9,568.1 1708.6,625.9 1708.6,886"/>
-<path class="af-edge" data-from="SchedulePage" data-to="classesApi" d="M1363.7,308 C1363.7,685.1 1166.8,768.9 1166.8,1146"/>
-<path class="af-edge" data-from="SchedulePage" data-to="scheduleCapabilities" d="M1419.8,308 C1419.8,626.6 2162.8,697.4 2162.8,1016"/>
-<path class="af-edge" data-from="SchedulePage" data-to="scheduleService" d="M1385.3,308 C1385.3,626.6 1415.8,697.4 1415.8,1016"/>
-<path class="af-edge" data-from="SchedulePage" data-to="scheduleView" d="M1415.5,308 C1415.5,626.6 2034,697.4 2034,1016"/>
-<path class="af-edge" data-from="SchedulePage" data-to="staffScheduleService" d="M1402.6,308 C1402.6,626.6 1743.3,697.4 1743.3,1016"/>
-<path class="af-edge" data-from="SchedulePage" data-to="timeSlotsApi" d="M1381,308 C1381,685.1 1397.2,768.9 1397.2,1146"/>
-<path class="af-edge" data-from="SchedulePage" data-to="useChildScheduleController" d="M1329.2,308 C1329.2,509.6 143.1,554.4 143.1,756"/>
-<path class="af-edge" data-from="SchedulePage" data-to="useStaffSchedule" d="M1398.3,308 C1398.3,509.6 1762.5,554.4 1762.5,756"/>
-<path class="af-edge" data-from="ScheduleTable" data-to="ClassCard" d="M1929.7,438 C1929.7,462 2054.9,428 2054.9,452"/>
-<path class="af-edge" data-from="ScheduleTable" data-to="ClassSelectionDrawer" d="M1883,408 C1883,352.4 1487,352.4 1487,408"/>
-<path class="af-edge" data-from="ScheduleTable" data-to="OverrideCard" d="M1924.5,408 C1924.5,361.2 2232.7,361.2 2232.7,408"/>
-<path class="af-edge" data-from="ScheduleTable" data-to="OverrideSuffixButton" d="M1898.6,438 C1898.6,522.6 1631.8,541.4 1631.8,626"/>
-<path class="af-edge" data-from="ScheduleTable" data-to="enrollmentService" d="M1867.4,438 C1867.4,698.1 1633.3,755.9 1633.3,1016"/>
-<path class="af-edge" data-from="ScheduleTable" data-to="scheduleService" d="M1836.3,438 C1836.3,698.1 1473.5,755.9 1473.5,1016"/>
-<path class="af-edge" data-from="ScopeSelector" data-to="ScopeTag" d="M1633.1,438 C1633.1,464.1 1306.9,469.9 1306.9,496"/>
-<path class="af-edge" data-from="Sidebar" data-to="useNavItems" d="M1047.5,134 C1047.5,413.9 1046,476.1 1046,756"/>
-<path class="af-edge" data-from="SignupPage" data-to="AuthContext" d="M832,308 C832,568.1 1183.3,625.9 1183.3,886"/>
-<path class="af-edge" data-from="StaffPicker" data-to="staffScheduleService" d="M2034,438 C2034,698.1 1828.8,755.9 1828.8,1016"/>
-<path class="af-edge" data-from="StudentSearchSelector" data-to="AllChildrenContext" d="M1289,438 C1289,639.6 1327.1,684.4 1327.1,886"/>
-<path class="af-edge" data-from="StudentSearchSelector" data-to="AuthContext" d="M1241.4,438 C1241.4,639.6 1212.3,684.4 1212.3,886"/>
-<path class="af-edge" data-from="StudentSearchSelector" data-to="ChildForm" d="M1336.6,438 C1336.6,462 1867.4,428 1867.4,452"/>
-<path class="af-edge" data-from="StudentsPage" data-to="ChildForm" d="M1754.1,308 C1754.1,372.8 1929.7,387.2 1929.7,452"/>
-<path class="af-edge" data-from="StudentsPage" data-to="GroupTrackTags" d="M1692.9,308 C1692.9,372.8 1342.6,387.2 1342.6,452"/>
-<path class="af-edge" data-from="StudentsPage" data-to="ScopeSelector" d="M1738.8,308 C1738.8,353 1707.6,363 1707.6,408"/>
-<path class="af-edge" data-from="StudentsPage" data-to="ScopeTag" d="M1708.2,308 C1708.2,392.6 1342.6,411.4 1342.6,496"/>
-<path class="af-edge" data-from="StudentsPage" data-to="StudentSearchSelector" d="M1723.5,308 C1723.5,353 1324.7,363 1324.7,408"/>
-<path class="af-edge" data-from="StudentsPage" data-to="modalFooter" d="M1677.6,308 C1677.6,392.6 691.6,411.4 691.6,496"/>
-<path class="af-edge" data-from="StudentsPage" data-to="useStudentsController" d="M1769.4,308 C1769.4,509.6 2394,554.4 2394,756"/>
-<path class="af-edge" data-from="TimeSlotOption" data-to="scheduleService" d="M1487,526 C1487,746.5 1440.5,795.5 1440.5,1016"/>
-<path class="af-edge" data-from="UiModeContext" data-to="uiMode" d="M1720.5,916 C1720.5,961 1925.5,971 1925.5,1016"/>
-<path class="af-edge" data-from="UserListPage" data-to="AuthContext" d="M1045.2,264 C1045.2,543.9 1189.7,606.1 1189.7,886"/>
-<path class="af-edge" data-from="UserListPage" data-to="UserManagementPage" d="M982.8,264 C982.8,288 1014,254 1014,278"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="AuthContext" d="M1021.8,308 C1021.8,568.1 1193,625.9 1193,886"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="ChildAccountLinkPicker" d="M1053,308 C1053,372.8 1651.8,387.2 1651.8,452"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="RoleTagPicker" d="M959.5,308 C959.5,372.8 552.5,387.2 552.5,452"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="ScopeSelector" d="M1068.5,308 C1068.5,353 1633.1,363 1633.1,408"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="childrenApi" d="M1037.4,308 C1037.4,685.1 1617.2,768.9 1617.2,1146"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="modalFooter" d="M975.1,308 C975.1,392.6 659.9,411.4 659.9,496"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="roleRules" d="M990.6,308 C990.6,626.6 984,697.4 984,1016"/>
-<path class="af-edge" data-from="UserManagementPage" data-to="usersApi" d="M1006.2,308 C1006.2,685.1 1058.1,768.9 1058.1,1146"/>
-<path class="af-edge" data-from="authApi" data-to="requestedRole" d="M977.5,1146 C977.5,1101 1269.8,1091 1269.8,1046"/>
-<path class="af-edge" data-from="authApi" data-to="supabase" d="M957.5,1146 C957.5,1101 1247.1,1101 1247.1,1146"/>
-<path class="af-edge" data-from="childrenApi" data-to="supabase" d="M1641.1,1146 C1641.1,1094.5 1286.3,1094.5 1286.3,1146"/>
-<path class="af-edge" data-from="classesApi" data-to="scheduleService" d="M1176.5,1146 C1176.5,1101 1440.5,1091 1440.5,1046"/>
-<path class="af-edge" data-from="classesApi" data-to="supabase" d="M1157.2,1146 C1157.2,1119.7 1260.2,1119.7 1260.2,1146"/>
-<path class="af-edge" data-from="dayAgenda" data-to="scheduleService" d="M2330.1,1016 C2330.1,960 1490,960 1490,1016"/>
-<path class="af-edge" data-from="enrollmentApi" data-to="supabase" d="M1497.8,1146 C1497.8,1108.2 1279.8,1108.2 1279.8,1146"/>
-<path class="af-edge" data-from="enrollmentService" data-to="enrollmentApi" d="M1603.5,1046 C1603.5,1091 1545.3,1101 1545.3,1146"/>
-<path class="af-edge" data-from="groupMandatoryLockService" data-to="scheduleApi" d="M379.5,1046 C379.5,1091 813.2,1101 813.2,1146"/>
-<path class="af-edge" data-from="guards" data-to="AuthContext" d="M1221.5,134 C1221.5,472.4 1209,547.6 1209,886"/>
-<path class="af-edge" data-from="permissions" data-to="roleFlags" d="M780.9,1016 C780.9,988.7 893.9,988.7 893.9,1016"/>
-<path class="af-edge" data-from="router" data-to="AppLayout" d="M1147.3,104 C1147.3,48 1642,48 1642,104"/>
+<path class="af-edge" data-from="AppLayout" data-to="Header" d="M1402.8,104 C1402.8,62.9 1653.5,62.9 1653.5,104"/>
+<path class="af-edge" data-from="AppLayout" data-to="Sidebar" d="M1355.2,104 C1355.2,57.2 1047.5,57.2 1047.5,104"/>
+<path class="af-edge" data-from="AuthContext" data-to="useAuth" d="M1164,842 C1164,797 336.5,787 336.5,742"/>
+<path class="af-edge" data-from="ByUiMode" data-to="UiModeContext" d="M1746,134 C1746,452.6 1732.4,523.4 1732.4,842"/>
+<path class="af-edge" data-from="ChildAccountLinkPicker" data-to="GroupTrackSelect" d="M2186,438 C2186,502.8 2213.7,517.2 2213.7,582"/>
+<path class="af-edge" data-from="ChildContext" data-to="AuthContext" d="M1095.4,842 C1095.4,815.6 1199.4,815.6 1199.4,842"/>
+<path class="af-edge" data-from="ChildContext" data-to="useChildren" d="M1080.5,842 C1080.5,797 1142.1,787 1142.1,742"/>
+<path class="af-edge" data-from="ChildForm" data-to="AuthContext" d="M1933.9,438 C1933.9,619.8 1234.8,660.2 1234.8,842"/>
+<path class="af-edge" data-from="ChildForm" data-to="GroupTrackSelect" d="M2036.8,438 C2036.8,502.8 2157,517.2 2157,582"/>
+<path class="af-edge" data-from="ChildForm" data-to="ScopeSelector" d="M2011.1,438 C2011.1,502.8 2054.4,517.2 2054.4,582"/>
+<path class="af-edge" data-from="ChildForm" data-to="childrenApi" d="M1985.4,438 C1985.4,736.8 1664.9,803.2 1664.9,1102"/>
+<path class="af-edge" data-from="ChildForm" data-to="modalFooter" d="M1908.2,438 C1908.2,462 835.9,428 835.9,452"/>
+<path class="af-edge" data-from="ChildGroupTrackSelector" data-to="GroupTrackSelect" d="M1972.5,482 C1972.5,527 2185.3,537 2185.3,582"/>
+<path class="af-edge" data-from="ChildManagement" data-to="AuthContext" d="M526.2,438 C526.2,619.8 1170.5,660.2 1170.5,842"/>
+<path class="af-edge" data-from="ChildManagement" data-to="ChildContext" d="M454.8,438 C454.8,619.8 1050.6,660.2 1050.6,842"/>
+<path class="af-edge" data-from="ChildManagement" data-to="ChildForm" d="M517.3,408 C517.3,352 1921.1,352 1921.1,408"/>
+<path class="af-edge" data-from="ChildManagement" data-to="GroupTrackTags" d="M490.5,438 C490.5,502.8 1055.6,517.2 1055.6,582"/>
+<path class="af-edge" data-from="ChildTabs" data-to="ScheduleTabsBar" d="M982.5,438 C982.5,462 1129.3,428 1129.3,452"/>
+<path class="af-edge" data-from="ClassCard" data-to="ClassCardHeader" d="M324.6,452 C324.6,428 195.5,462 195.5,438"/>
+<path class="af-edge" data-from="ClassCard" data-to="DoubleLessonTag" d="M317.1,482 C317.1,527 307.5,537 307.5,582"/>
+<path class="af-edge" data-from="ClassCard" data-to="EnrollmentCount" d="M347,482 C347,527 629.7,537 629.7,582"/>
+<path class="af-edge" data-from="ClassCard" data-to="GradesRangeTag" d="M376.9,482 C376.9,527 908.6,537 908.6,582"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="AddedByTooltip" d="M1794.8,482 C1794.8,527 1905.5,537 1905.5,582"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="GradesRangeTag" d="M1699.5,482 C1699.5,527 984.4,537 984.4,582"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="GroupTrackTags" d="M1731.2,482 C1731.2,527 1131.4,537 1131.4,582"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="ScopeTag" d="M1763,482 C1763,527 1690.2,537 1690.2,582"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="TeacherPicker" d="M1826.5,482 C1826.5,527 2318.8,537 2318.8,582"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="classesApi" d="M1747.1,482 C1747.1,761 1557.2,823 1557.2,1102"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="scheduleApi" d="M1715.4,482 C1715.4,761 1104.9,823 1104.9,1102"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="staffScheduleService" d="M1778.9,482 C1778.9,702.5 1859.6,751.5 1859.6,972"/>
+<path class="af-edge" data-from="ClassEnrollmentDrawer" data-to="useStaffMembers" d="M1810.6,482 C1810.6,585.5 2179.8,608.5 2179.8,712"/>
+<path class="af-edge" data-from="ClassForm" data-to="GroupTrackSelect" d="M2186,482 C2186,527 2242,537 2242,582"/>
+<path class="af-edge" data-from="ClassForm" data-to="ScopeSelector" d="M2164.7,482 C2164.7,527 2078.2,537 2078.2,582"/>
+<path class="af-edge" data-from="ClassForm" data-to="TeacherPicker" d="M2228.6,482 C2228.6,527 2350.5,537 2350.5,582"/>
+<path class="af-edge" data-from="ClassForm" data-to="TimeSlotOption" d="M2249.8,482 C2249.8,527 2468.2,537 2468.2,582"/>
+<path class="af-edge" data-from="ClassForm" data-to="scheduleService" d="M2122.2,482 C2122.2,702.5 1464.5,751.5 1464.5,972"/>
+<path class="af-edge" data-from="ClassForm" data-to="staffScheduleService" d="M2143.4,482 C2143.4,702.5 1882.4,751.5 1882.4,972"/>
+<path class="af-edge" data-from="ClassForm" data-to="useStaffMembers" d="M2207.3,482 C2207.3,585.5 2215.5,608.5 2215.5,712"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="AuthContext" d="M957.9,308 C957.9,548.3 1189.7,601.7 1189.7,842"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="ClassEnrollmentDrawer" d="M1008.2,308 C1008.2,372.8 1763,387.2 1763,452"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="ClassForm" d="M1028.3,308 C1028.3,372.8 2148.8,387.2 2148.8,452"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="EnrollmentCount" d="M907.7,308 C907.7,431.3 683.3,458.7 683.3,582"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="GradesRangeTag" d="M937.8,308 C937.8,431.3 933.9,458.7 933.9,582"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="GroupTrackTags" d="M947.9,308 C947.9,431.3 1080.9,458.7 1080.9,582"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="ScopeSelector" d="M1018.3,308 C1018.3,431.3 2006.9,458.7 2006.9,582"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="ScopeTag" d="M998.2,308 C998.2,431.3 1657.5,458.7 1657.5,582"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="classesApi" d="M988.1,308 C988.1,665.3 1499.1,744.7 1499.1,1102"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="enrollmentService" d="M917.7,308 C917.7,606.8 843.3,673.2 843.3,972"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="modalFooter" d="M927.8,308 C927.8,372.8 785.4,387.2 785.4,452"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="scheduleService" d="M978.1,308 C978.1,606.8 1396.3,673.2 1396.3,972"/>
+<path class="af-edge" data-from="ClassManagementPage" data-to="timeSlotsApi" d="M968,308 C968,665.3 1375.4,744.7 1375.4,1102"/>
+<path class="af-edge" data-from="ClassSelectionCard" data-to="GradesRangeTag" d="M1319.4,438 C1319.4,502.8 959.1,517.2 959.1,582"/>
+<path class="af-edge" data-from="ClassSelectionCard" data-to="TrackTag" d="M1414.6,438 C1414.6,502.8 1782,517.2 1782,582"/>
+<path class="af-edge" data-from="ClassSelectionCard" data-to="scheduleService" d="M1367,438 C1367,678.3 1415.8,731.7 1415.8,972"/>
+<path class="af-edge" data-from="ClassSelectionDrawer" data-to="ClassSelectionCard" d="M1565,408 C1565,372.2 1367,372.2 1367,408"/>
+<path class="af-edge" data-from="ClassSelectionDrawer" data-to="CreateClassButton" d="M1513.7,438 C1513.7,462 195.5,428 195.5,452"/>
+<path class="af-edge" data-from="ClassSelectionDrawer" data-to="OverrideSelectionCard" d="M1616.3,438 C1616.3,462 2427.7,428 2427.7,452"/>
+<path class="af-edge" data-from="ClassSelectionDrawer" data-to="scheduleService" d="M1582.1,438 C1582.1,678.3 1435.2,731.7 1435.2,972"/>
+<path class="af-edge" data-from="CreateClassModal" data-to="ClassForm" d="M1010.8,452 C1010.8,396 2223.2,396 2223.2,452"/>
+<path class="af-edge" data-from="DayAgendaList" data-to="MobileLessonCard" d="M1150,308 C1150,353 661,363 661,408"/>
+<path class="af-edge" data-from="Header" data-to="ProfileDropdown" d="M1667,134 C1667,257.3 1798.7,284.7 1798.7,408"/>
+<path class="af-edge" data-from="Header" data-to="usePageInfo" d="M1640,134 C1640,394.1 1461.9,451.9 1461.9,712"/>
+<path class="af-edge" data-from="LoginPage" data-to="AuthContext" d="M650,264 C650,524.1 1173.7,581.9 1173.7,842"/>
+<path class="af-edge" data-from="MobileAppLayout" data-to="ProfileDropdown" d="M1563.5,134 C1563.5,257.3 1727.3,284.7 1727.3,408"/>
+<path class="af-edge" data-from="MobileAppLayout" data-to="useNavItems" d="M1480.5,134 C1480.5,394.1 887.9,451.9 887.9,712"/>
+<path class="af-edge" data-from="MobileAppLayout" data-to="usePageInfo" d="M1522,134 C1522,394.1 1420.1,451.9 1420.1,712"/>
+<path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="PendingApprovalCard" d="M1977.5,234 C1977.5,180.9 2349,180.9 2349,234"/>
+<path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="PendingApprovalSheet" d="M1882.5,264 C1882.5,288 2124.8,254 2124.8,278"/>
+<path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="usePendingApprovalsController" d="M1977.5,264 C1977.5,465.6 2563.7,510.4 2563.7,712"/>
+<path class="af-edge" data-from="MobileSchedulePage" data-to="AuthContext" d="M1506.3,264 C1506.3,524.1 1225.1,581.9 1225.1,842"/>
+<path class="af-edge" data-from="MobileSchedulePage" data-to="MobileScheduleView" d="M1577.7,234 C1577.7,190.7 1304.3,190.7 1304.3,234"/>
+<path class="af-edge" data-from="MobileSchedulePage" data-to="ScheduleCatalogContext" d="M1553.9,264 C1553.9,524.1 1564.6,581.9 1564.6,842"/>
+<path class="af-edge" data-from="MobileSchedulePage" data-to="SchedulePage" d="M1530.1,264 C1530.1,288 1375.7,254 1375.7,278"/>
+<path class="af-edge" data-from="MobileSchedulePage" data-to="dayAgenda" d="M1601.5,264 C1601.5,582.6 2365.9,653.4 2365.9,972"/>
+<path class="af-edge" data-from="MobileSchedulePage" data-to="scheduleCapabilities" d="M1577.7,264 C1577.7,582.6 2231.2,653.4 2231.2,972"/>
+<path class="af-edge" data-from="MobileSchedulePage" data-to="useChildScheduleController" d="M1482.5,264 C1482.5,465.6 171.9,510.4 171.9,712"/>
+<path class="af-edge" data-from="MobileScheduleView" data-to="AddChildButton" d="M1286.4,264 C1286.4,328.8 793.8,343.2 793.8,408"/>
+<path class="af-edge" data-from="MobileScheduleView" data-to="ChildTabs" d="M1322.1,264 C1322.1,328.8 954.2,343.2 954.2,408"/>
+<path class="af-edge" data-from="MobileScheduleView" data-to="CommittedReadOnlyBanner" d="M1357.9,264 C1357.9,407.1 1236.9,438.9 1236.9,582"/>
+<path class="af-edge" data-from="MobileScheduleView" data-to="DraftBanner" d="M1393.6,264 C1393.6,407.1 1425.1,438.9 1425.1,582"/>
+<path class="af-edge" data-from="MobileScheduleView" data-to="ScheduleDayView" d="M1375.7,234 C1375.7,183.5 1720.5,183.5 1720.5,234"/>
+<path class="af-edge" data-from="OverrideCard" data-to="ClassCardHeader" d="M347,408 C347,376.9 195.5,376.9 195.5,408"/>
+<path class="af-edge" data-from="OverrideCard" data-to="OverrideSuffixButton" d="M324.6,438 C324.6,502.8 447.8,517.2 447.8,582"/>
+<path class="af-edge" data-from="OverrideSelectionCard" data-to="modalFooter" d="M2356.3,452 C2356.3,396 852.8,396 852.8,452"/>
+<path class="af-edge" data-from="PendingApprovalCard" data-to="usePendingApprovalsController" d="M2349,264 C2349,465.6 2690.3,510.4 2690.3,712"/>
+<path class="af-edge" data-from="PendingApprovalForm" data-to="ChildAccountLinkPicker" d="M2210.3,264 C2210.3,328.8 2223.2,343.2 2223.2,408"/>
+<path class="af-edge" data-from="PendingApprovalForm" data-to="ScopeSelector" d="M2141.9,264 C2141.9,407.1 2066.3,438.9 2066.3,582"/>
+<path class="af-edge" data-from="PendingApprovalPage" data-to="AuthContext" d="M650,308 C650,548.3 1176.9,601.7 1176.9,842"/>
+<path class="af-edge" data-from="PendingApprovalSheet" data-to="PendingApprovalForm" d="M2193.2,278 C2193.2,254 2176.1,288 2176.1,264"/>
+<path class="af-edge" data-from="PendingApprovalsPage" data-to="PendingApprovalForm" d="M1977.5,278 C1977.5,254 2107.7,288 2107.7,264"/>
+<path class="af-edge" data-from="PendingApprovalsPage" data-to="usePendingApprovalsController" d="M1930,308 C1930,489.8 2627,530.2 2627,712"/>
+<path class="af-edge" data-from="PrintableSchedule" data-to="scheduleService" d="M1565,482 C1565,702.5 1445,751.5 1445,972"/>
+<path class="af-edge" data-from="ProfileDropdown" data-to="AuthContext" d="M1727.3,438 C1727.3,619.8 1231.5,660.2 1231.5,842"/>
+<path class="af-edge" data-from="ProfileDropdown" data-to="UiModeContext" d="M1798.7,438 C1798.7,619.8 1756.1,660.2 1756.1,842"/>
+<path class="af-edge" data-from="ProfileSettingsPage" data-to="AuthContext" d="M456,264 C456,524.1 1167.2,581.9 1167.2,842"/>
+<path class="af-edge" data-from="ProfileSettingsPage" data-to="ChildManagement" d="M408.4,264 C408.4,328.8 463.7,343.2 463.7,408"/>
+<path class="af-edge" data-from="ProfileSettingsPage" data-to="usersApi" d="M503.6,264 C503.6,641.1 1272.6,724.9 1272.6,1102"/>
+<path class="af-edge" data-from="ProfileSetupPage" data-to="AuthContext" d="M935.3,264 C935.3,524.1 1193,581.9 1193,842"/>
+<path class="af-edge" data-from="ProfileSetupPage" data-to="usersApi" d="M1000.7,264 C1000.7,641.1 1280.7,724.9 1280.7,1102"/>
+<path class="af-edge" data-from="ScheduleCatalogContext" data-to="AuthContext" d="M1490.1,842 C1490.1,799.8 1228.3,799.8 1228.3,842"/>
+<path class="af-edge" data-from="ScheduleCatalogContext" data-to="classesApi" d="M1595.7,872 C1595.7,975.5 1547.5,998.5 1547.5,1102"/>
+<path class="af-edge" data-from="ScheduleCatalogContext" data-to="scheduleService" d="M1546,872 C1546,917 1425.5,927 1425.5,972"/>
+<path class="af-edge" data-from="ScheduleCatalogContext" data-to="timeSlotsApi" d="M1496.3,872 C1496.3,975.5 1442.6,998.5 1442.6,1102"/>
+<path class="af-edge" data-from="ScheduleDayView" data-to="DayAgendaList" d="M1680.3,264 C1680.3,288 1150,254 1150,278"/>
+<path class="af-edge" data-from="ScheduleDayView" data-to="WeekStrip" d="M1707.1,264 C1707.1,288 1542,254 1542,278"/>
+<path class="af-edge" data-from="ScheduleDayView" data-to="scheduleDays" d="M1760.7,264 C1760.7,582.6 2468,653.4 2468,972"/>
+<path class="af-edge" data-from="ScheduleDayView" data-to="useSwipe" d="M1733.9,264 C1733.9,465.6 1894,510.4 1894,712"/>
+<path class="af-edge" data-from="ScheduleOverrideForm" data-to="ScopeSelector" d="M2380.1,438 C2380.1,502.8 2090.1,517.2 2090.1,582"/>
+<path class="af-edge" data-from="ScheduleOverrideForm" data-to="TeacherPicker" d="M2427.7,438 C2427.7,502.8 2382.2,517.2 2382.2,582"/>
+<path class="af-edge" data-from="ScheduleOverrideForm" data-to="TimeSlotOption" d="M2451.5,438 C2451.5,502.8 2518.8,517.2 2518.8,582"/>
+<path class="af-edge" data-from="ScheduleOverrideForm" data-to="modalFooter" d="M2332.5,438 C2332.5,462 869.6,428 869.6,452"/>
+<path class="af-edge" data-from="ScheduleOverrideForm" data-to="staffScheduleService" d="M2356.3,438 C2356.3,678.3 1928,731.7 1928,972"/>
+<path class="af-edge" data-from="ScheduleOverrideForm" data-to="useStaffMembers" d="M2403.9,438 C2403.9,561.3 2251.2,588.7 2251.2,712"/>
+<path class="af-edge" data-from="ScheduleOverrideModal" data-to="ScheduleOverrideForm" d="M1200.7,408 C1200.7,352 2392,352 2392,408"/>
+<path class="af-edge" data-from="SchedulePage" data-to="AddChildButton" d="M1285.6,308 C1285.6,353 827.5,363 827.5,408"/>
+<path class="af-edge" data-from="SchedulePage" data-to="AuthContext" d="M1319.6,308 C1319.6,548.3 1218.7,601.7 1218.7,842"/>
+<path class="af-edge" data-from="SchedulePage" data-to="ChildGroupTrackSelector" d="M1394.4,308 C1394.4,372.8 1972.5,387.2 1972.5,452"/>
+<path class="af-edge" data-from="SchedulePage" data-to="ChildTabs" d="M1292.4,308 C1292.4,353 1010.8,363 1010.8,408"/>
+<path class="af-edge" data-from="SchedulePage" data-to="CommittedReadOnlyBanner" d="M1326.4,308 C1326.4,431.3 1314.1,458.7 1314.1,582"/>
+<path class="af-edge" data-from="SchedulePage" data-to="CreateClassModal" d="M1299.2,308 C1299.2,372.8 954.2,387.2 954.2,452"/>
+<path class="af-edge" data-from="SchedulePage" data-to="DraftBanner" d="M1353.6,308 C1353.6,431.3 1466.9,458.7 1466.9,582"/>
+<path class="af-edge" data-from="SchedulePage" data-to="ScheduleCatalogContext" d="M1367.2,308 C1367.2,548.3 1527.4,601.7 1527.4,842"/>
+<path class="af-edge" data-from="SchedulePage" data-to="ScheduleOverrideModal" d="M1306,308 C1306,353 1129.3,363 1129.3,408"/>
+<path class="af-edge" data-from="SchedulePage" data-to="ScheduleTable" d="M1278.8,308 C1278.8,372.8 503.9,387.2 503.9,452"/>
+<path class="af-edge" data-from="SchedulePage" data-to="ScheduleTabsBar" d="M1312.8,308 C1312.8,372.8 1200.7,387.2 1200.7,452"/>
+<path class="af-edge" data-from="SchedulePage" data-to="StaffPicker" d="M1374,308 C1374,431.3 1570,458.7 1570,582"/>
+<path class="af-edge" data-from="SchedulePage" data-to="StudentSearchSelector" d="M1333.2,308 C1333.2,372.8 1319.4,387.2 1319.4,452"/>
+<path class="af-edge" data-from="SchedulePage" data-to="UiModeContext" d="M1380.8,308 C1380.8,548.3 1708.6,601.7 1708.6,842"/>
+<path class="af-edge" data-from="SchedulePage" data-to="classesApi" d="M1360.4,308 C1360.4,665.3 1528.2,744.7 1528.2,1102"/>
+<path class="af-edge" data-from="SchedulePage" data-to="scheduleCapabilities" d="M1408,308 C1408,606.8 2162.8,673.2 2162.8,972"/>
+<path class="af-edge" data-from="SchedulePage" data-to="scheduleService" d="M1346.8,308 C1346.8,606.8 1406,673.2 1406,972"/>
+<path class="af-edge" data-from="SchedulePage" data-to="scheduleView" d="M1401.2,308 C1401.2,606.8 2034,673.2 2034,972"/>
+<path class="af-edge" data-from="SchedulePage" data-to="timeSlotsApi" d="M1340,308 C1340,665.3 1420.2,744.7 1420.2,1102"/>
+<path class="af-edge" data-from="SchedulePage" data-to="useChildScheduleController" d="M1272,308 C1272,489.8 143.1,530.2 143.1,712"/>
+<path class="af-edge" data-from="SchedulePage" data-to="useStaffSchedule" d="M1387.6,308 C1387.6,489.8 1762.5,530.2 1762.5,712"/>
+<path class="af-edge" data-from="ScheduleTable" data-to="ClassCard" d="M450.3,452 C450.3,427.9 369.4,427.9 369.4,452"/>
+<path class="af-edge" data-from="ScheduleTable" data-to="ClassSelectionDrawer" d="M530.7,452 C530.7,428 1547.9,462 1547.9,438"/>
+<path class="af-edge" data-from="ScheduleTable" data-to="OverrideCard" d="M477.1,452 C477.1,428 369.4,462 369.4,438"/>
+<path class="af-edge" data-from="ScheduleTable" data-to="OverrideSuffixButton" d="M454.8,482 C454.8,527 516.2,537 516.2,582"/>
+<path class="af-edge" data-from="ScheduleTable" data-to="enrollmentService" d="M490.5,482 C490.5,702.5 783.7,751.5 783.7,972"/>
+<path class="af-edge" data-from="ScheduleTable" data-to="scheduleService" d="M526.2,482 C526.2,702.5 1386.5,751.5 1386.5,972"/>
+<path class="af-edge" data-from="ScopeSelector" data-to="ScopeTag" d="M2030.7,582 C2030.7,533.6 1706.5,533.6 1706.5,582"/>
+<path class="af-edge" data-from="Sidebar" data-to="useNavItems" d="M1047.5,134 C1047.5,394.1 860,451.9 860,712"/>
+<path class="af-edge" data-from="SignupPage" data-to="AuthContext" d="M809,264 C809,524.1 1180.1,581.9 1180.1,842"/>
+<path class="af-edge" data-from="StudentSearchSelector" data-to="AllChildrenContext" d="M1402.7,482 C1402.7,644 1376.9,680 1376.9,842"/>
+<path class="af-edge" data-from="StudentSearchSelector" data-to="AuthContext" d="M1331.3,482 C1331.3,644 1221.9,680 1221.9,842"/>
+<path class="af-edge" data-from="StudentSearchSelector" data-to="ChildForm" d="M1414.6,452 C1414.6,428 1959.6,462 1959.6,438"/>
+<path class="af-edge" data-from="StudentsPage" data-to="ChildForm" d="M1735.8,308 C1735.8,353 2023.9,363 2023.9,408"/>
+<path class="af-edge" data-from="StudentsPage" data-to="GroupTrackTags" d="M1689.9,308 C1689.9,431.3 1106.1,458.7 1106.1,582"/>
+<path class="af-edge" data-from="StudentsPage" data-to="ScopeSelector" d="M1751.1,308 C1751.1,431.3 2042.6,458.7 2042.6,582"/>
+<path class="af-edge" data-from="StudentsPage" data-to="ScopeTag" d="M1720.5,308 C1720.5,431.3 1673.8,458.7 1673.8,582"/>
+<path class="af-edge" data-from="StudentsPage" data-to="StudentSearchSelector" d="M1705.2,308 C1705.2,372.8 1367,387.2 1367,452"/>
+<path class="af-edge" data-from="StudentsPage" data-to="modalFooter" d="M1674.6,308 C1674.6,372.8 819.1,387.2 819.1,452"/>
+<path class="af-edge" data-from="StudentsPage" data-to="useStudentsController" d="M1766.4,308 C1766.4,489.8 2394,530.2 2394,712"/>
+<path class="af-edge" data-from="UiModeContext" data-to="uiMode" d="M1720.5,872 C1720.5,917 1731.5,927 1731.5,972"/>
+<path class="af-edge" data-from="UserListPage" data-to="AuthContext" d="M809,308 C809,548.3 1183.3,601.7 1183.3,842"/>
+<path class="af-edge" data-from="UserListPage" data-to="UserManagementPage" d="M831.4,278 C831.4,254 1108.5,288 1108.5,264"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="AuthContext" d="M1136.2,264 C1136.2,524.1 1202.6,581.9 1202.6,842"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="ChildAccountLinkPicker" d="M1205.4,264 C1205.4,328.8 2148.8,343.2 2148.8,408"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="RoleTagPicker" d="M1094.6,264 C1094.6,407.1 803.5,438.9 803.5,582"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="ScopeSelector" d="M1191.5,264 C1191.5,407.1 2018.8,438.9 2018.8,582"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="childrenApi" d="M1177.7,264 C1177.7,641.1 1617.2,724.9 1617.2,1102"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="modalFooter" d="M1122.3,264 C1122.3,348.6 802.2,367.4 802.2,452"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="roleRules" d="M1163.8,264 C1163.8,582.6 1294,653.4 1294,972"/>
+<path class="af-edge" data-from="UserManagementPage" data-to="usersApi" d="M1150,264 C1150,641.1 1297.1,724.9 1297.1,1102"/>
+<path class="af-edge" data-from="authApi" data-to="requestedRole" d="M972.5,1102 C972.5,1057 1146.8,1047 1146.8,1002"/>
+<path class="af-edge" data-from="authApi" data-to="supabase" d="M992.5,1102 C992.5,1068.2 1170.1,1068.2 1170.1,1102"/>
+<path class="af-edge" data-from="childrenApi" data-to="supabase" d="M1641.1,1102 C1641.1,1046 1209.3,1046 1209.3,1102"/>
+<path class="af-edge" data-from="classesApi" data-to="scheduleService" d="M1537.8,1102 C1537.8,1057 1425.5,1047 1425.5,1002"/>
+<path class="af-edge" data-from="classesApi" data-to="supabase" d="M1518.5,1102 C1518.5,1054.4 1202.8,1054.4 1202.8,1102"/>
+<path class="af-edge" data-from="dayAgenda" data-to="scheduleService" d="M2330.1,972 C2330.1,916 1474.2,916 1474.2,972"/>
+<path class="af-edge" data-from="enrollmentApi" data-to="supabase" d="M880.3,1102 C880.3,1057.7 1163.6,1057.7 1163.6,1102"/>
+<path class="af-edge" data-from="enrollmentService" data-to="enrollmentApi" d="M813.5,1002 C813.5,1047 832.8,1057 832.8,1102"/>
+<path class="af-edge" data-from="groupMandatoryLockService" data-to="scheduleApi" d="M379.5,1002 C379.5,1047 1045.2,1057 1045.2,1102"/>
+<path class="af-edge" data-from="guards" data-to="AuthContext" d="M1221.5,134 C1221.5,452.6 1209,523.4 1209,842"/>
+<path class="af-edge" data-from="permissions" data-to="roleFlags" d="M578.9,972 C578.9,944.7 691.9,944.7 691.9,972"/>
+<path class="af-edge" data-from="router" data-to="AppLayout" d="M1136.5,104 C1136.5,63.8 1379,63.8 1379,104"/>
 <path class="af-edge" data-from="router" data-to="ByUiMode" d="M1158.1,104 C1158.1,48 1746,48 1746,104"/>
-<path class="af-edge" data-from="router" data-to="ClassManagementPage" d="M1142.3,134 C1142.3,179 1204,189 1204,234"/>
-<path class="af-edge" data-from="router" data-to="ErrorBoundary" d="M1126.9,134 C1126.9,257.3 675.8,284.7 675.8,408"/>
-<path class="af-edge" data-from="router" data-to="LoginPage" d="M1119.2,134 C1119.2,198.8 638,213.2 638,278"/>
-<path class="af-edge" data-from="router" data-to="MobileAppLayout" d="M1136.5,104 C1136.5,60.3 1414,60.3 1414,104"/>
-<path class="af-edge" data-from="router" data-to="MobilePendingApprovalsPage" d="M1157.7,134 C1157.7,198.8 1869.7,213.2 1869.7,278"/>
-<path class="af-edge" data-from="router" data-to="MobileSchedulePage" d="M1150,134 C1150,179 1545,189 1545,234"/>
-<path class="af-edge" data-from="router" data-to="PendingApprovalPage" d="M1130.7,134 C1130.7,179 832,189 832,234"/>
-<path class="af-edge" data-from="router" data-to="PendingApprovalsPage" d="M1161.6,134 C1161.6,179 2127.8,189 2127.8,234"/>
-<path class="af-edge" data-from="router" data-to="ProfileSettingsPage" d="M1111.4,134 C1111.4,179 444,189 444,234"/>
-<path class="af-edge" data-from="router" data-to="ProfileSetupPage" d="M1115.3,134 C1115.3,198.8 444,213.2 444,278"/>
-<path class="af-edge" data-from="router" data-to="SchedulePage" d="M1146.1,134 C1146.1,198.8 1350.8,213.2 1350.8,278"/>
-<path class="af-edge" data-from="router" data-to="SignupPage" d="M1134.6,134 C1134.6,198.8 832,213.2 832,278"/>
-<path class="af-edge" data-from="router" data-to="SignupVerifyEmailPage" d="M1123,134 C1123,179 638,189 638,234"/>
-<path class="af-edge" data-from="router" data-to="StudentsPage" d="M1153.8,134 C1153.8,198.8 1723.5,213.2 1723.5,278"/>
-<path class="af-edge" data-from="router" data-to="UserListPage" d="M1138.4,134 C1138.4,179 1014,189 1014,234"/>
+<path class="af-edge" data-from="router" data-to="ClassManagementPage" d="M1138.4,134 C1138.4,198.8 968,213.2 968,278"/>
+<path class="af-edge" data-from="router" data-to="ErrorBoundary" d="M1126.9,134 C1126.9,277.1 628.3,308.9 628.3,452"/>
+<path class="af-edge" data-from="router" data-to="LoginPage" d="M1119.2,134 C1119.2,179 650,189 650,234"/>
+<path class="af-edge" data-from="router" data-to="MobileAppLayout" d="M1147.3,104 C1147.3,50.5 1522,50.5 1522,104"/>
+<path class="af-edge" data-from="router" data-to="MobilePendingApprovalsPage" d="M1157.7,134 C1157.7,179 1882.5,189 1882.5,234"/>
+<path class="af-edge" data-from="router" data-to="MobileSchedulePage" d="M1150,134 C1150,179 1506.3,189 1506.3,234"/>
+<path class="af-edge" data-from="router" data-to="PendingApprovalPage" d="M1123,134 C1123,198.8 650,213.2 650,278"/>
+<path class="af-edge" data-from="router" data-to="PendingApprovalsPage" d="M1161.6,134 C1161.6,198.8 1882.5,213.2 1882.5,278"/>
+<path class="af-edge" data-from="router" data-to="ProfileSettingsPage" d="M1111.4,134 C1111.4,179 456,189 456,234"/>
+<path class="af-edge" data-from="router" data-to="ProfileSetupPage" d="M1142.3,134 C1142.3,179 968,189 968,234"/>
+<path class="af-edge" data-from="router" data-to="SchedulePage" d="M1146.1,134 C1146.1,198.8 1304.3,213.2 1304.3,278"/>
+<path class="af-edge" data-from="router" data-to="SignupPage" d="M1130.7,134 C1130.7,179 809,189 809,234"/>
+<path class="af-edge" data-from="router" data-to="SignupVerifyEmailPage" d="M1115.3,134 C1115.3,198.8 456,213.2 456,278"/>
+<path class="af-edge" data-from="router" data-to="StudentsPage" d="M1153.8,134 C1153.8,198.8 1720.5,213.2 1720.5,278"/>
+<path class="af-edge" data-from="router" data-to="UserListPage" d="M1134.6,134 C1134.6,198.8 786.6,213.2 786.6,278"/>
 <path class="af-edge" data-from="router" data-to="guards" d="M1114.9,104 C1114.9,77.3 1221.5,77.3 1221.5,104"/>
-<path class="af-edge" data-from="scheduleApi" data-to="supabase" d="M872.9,1146 C872.9,1093.2 1240.6,1093.2 1240.6,1146"/>
-<path class="af-edge" data-from="scheduleOverridesApi" data-to="supabase" d="M1866.4,1146 C1866.4,1090 1299.4,1090 1299.4,1146"/>
-<path class="af-edge" data-from="staffApi" data-to="supabase" d="M1748.7,1146 C1748.7,1090 1292.9,1090 1292.9,1146"/>
-<path class="af-edge" data-from="staffScheduleService" data-to="classesApi" d="M1768.9,1046 C1768.9,1091 1195.9,1101 1195.9,1146"/>
-<path class="af-edge" data-from="staffScheduleService" data-to="scheduleApi" d="M1734.7,1046 C1734.7,1091 884.8,1101 884.8,1146"/>
-<path class="af-edge" data-from="staffScheduleService" data-to="scheduleOverridesApi" d="M1837.3,1046 C1837.3,1091 1912,1101 1912,1146"/>
-<path class="af-edge" data-from="staffScheduleService" data-to="scheduleService" d="M1760.4,1016 C1760.4,969.7 1457,969.7 1457,1016"/>
-<path class="af-edge" data-from="staffScheduleService" data-to="staffApi" d="M1803.1,1046 C1803.1,1091 1781.3,1101 1781.3,1146"/>
-<path class="af-edge" data-from="supabase" data-to="requestedRole" d="M1266.7,1146 C1266.7,1101 1317.3,1091 1317.3,1046"/>
-<path class="af-edge" data-from="timeSlotsApi" data-to="supabase" d="M1374.8,1146 C1374.8,1119.8 1273.3,1119.8 1273.3,1146"/>
-<path class="af-edge" data-from="trackSelectionService" data-to="classesApi" d="M632.7,1046 C632.7,1091 1128.1,1101 1128.1,1146"/>
-<path class="af-edge" data-from="trackSelectionService" data-to="scheduleApi" d="M561.3,1046 C561.3,1091 837.1,1101 837.1,1146"/>
-<path class="af-edge" data-from="useAllChildren" data-to="AuthContext" d="M1271.8,786 C1271.8,831 1218.7,841 1218.7,886"/>
-<path class="af-edge" data-from="useAllChildren" data-to="childrenApi" d="M1339.2,786 C1339.2,948 1653,984 1653,1146"/>
-<path class="af-edge" data-from="useAuth" data-to="authApi" d="M751.5,786 C751.5,948 937.5,984 937.5,1146"/>
-<path class="af-edge" data-from="useAuth" data-to="permissions" d="M727.5,786 C727.5,889.5 739.1,912.5 739.1,1016"/>
-<path class="af-edge" data-from="useAuth" data-to="roleFlags" d="M739.5,786 C739.5,889.5 858.1,912.5 858.1,1016"/>
-<path class="af-edge" data-from="useAuth" data-to="usersApi" d="M763.5,786 C763.5,948 1041.7,984 1041.7,1146"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="AllChildrenContext" d="M200.6,786 C200.6,831 1302.1,841 1302.1,886"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="AuthContext" d="M171.9,786 C171.9,831 1160.8,841 1160.8,886"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="ChildContext" d="M143.1,786 C143.1,831 1035.6,841 1035.6,886"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="groupMandatoryLockService" d="M85.6,786 C85.6,889.5 379.5,912.5 379.5,1016"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="scheduleService" d="M229.4,786 C229.4,889.5 1391,912.5 1391,1016"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="trackSelectionService" d="M114.4,786 C114.4,889.5 597,912.5 597,1016"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="useDraftSelectionAwareness" d="M85.6,756 C85.6,708.7 398.5,708.7 398.5,756"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="useScheduleCatalog" d="M200.6,756 C200.6,700 1592,700 1592,756"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="useScheduleOverrides" d="M229.4,756 C229.4,700 2196,700 2196,756"/>
-<path class="af-edge" data-from="useChildScheduleController" data-to="useSelectedSchedule" d="M114.4,756 C114.4,700 612,700 612,756"/>
-<path class="af-edge" data-from="useChildren" data-to="AuthContext" d="M1170,786 C1170,831 1202.6,841 1202.6,886"/>
-<path class="af-edge" data-from="useChildren" data-to="childrenApi" d="M1197.9,786 C1197.9,948 1629.1,984 1629.1,1146"/>
-<path class="af-edge" data-from="useDraftSelectionAwareness" data-to="scheduleApi" d="M398.5,786 C398.5,948 825.1,984 825.1,1146"/>
-<path class="af-edge" data-from="useNavItems" data-to="AuthContext" d="M1046,786 C1046,831 1196.2,841 1196.2,886"/>
-<path class="af-edge" data-from="useNavItems" data-to="usePendingApprovals" d="M1018.1,756 C1018.1,727.3 891,727.3 891,756"/>
-<path class="af-edge" data-from="usePendingApprovals" data-to="AuthContext" d="M923.7,786 C923.7,831 1186.5,841 1186.5,886"/>
-<path class="af-edge" data-from="usePendingApprovals" data-to="usersApi" d="M858.3,786 C858.3,948 1049.9,984 1049.9,1146"/>
-<path class="af-edge" data-from="usePendingApprovalsController" data-to="AuthContext" d="M2627,786 C2627,831 1241.2,841 1241.2,886"/>
-<path class="af-edge" data-from="usePendingApprovalsController" data-to="childrenApi" d="M2690.3,786 C2690.3,948 1688.8,984 1688.8,1146"/>
-<path class="af-edge" data-from="usePendingApprovalsController" data-to="usersApi" d="M2563.7,786 C2563.7,948 1082.6,984 1082.6,1146"/>
-<path class="af-edge" data-from="useScheduleCatalog" data-to="ScheduleCatalogContext" d="M1592,786 C1592,831 1601.9,841 1601.9,886"/>
-<path class="af-edge" data-from="useScheduleOverrides" data-to="scheduleOverridesApi" d="M2196,786 C2196,948 1957.6,984 1957.6,1146"/>
-<path class="af-edge" data-from="useSelectedSchedule" data-to="scheduleApi" d="M612,786 C612,948 849,984 849,1146"/>
-<path class="af-edge" data-from="useStaffMembers" data-to="staffScheduleService" d="M2021.5,786 C2021.5,889.5 1794.6,912.5 1794.6,1016"/>
-<path class="af-edge" data-from="useStaffSchedule" data-to="staffScheduleService" d="M1762.5,786 C1762.5,889.5 1777.5,912.5 1777.5,1016"/>
-<path class="af-edge" data-from="useStudentsController" data-to="AllChildrenContext" d="M2394,786 C2394,831 1401.9,841 1401.9,886"/>
-<path class="af-edge" data-from="useStudentsController" data-to="AuthContext" d="M2346.4,786 C2346.4,831 1238,841 1238,886"/>
-<path class="af-edge" data-from="useStudentsController" data-to="childrenApi" d="M2441.6,786 C2441.6,948 1676.9,984 1676.9,1146"/>
-<path class="af-edge" data-from="usersApi" data-to="notificationService" d="M1066.3,1146 C1066.3,1101 1131,1091 1131,1046"/>
-<path class="af-edge" data-from="usersApi" data-to="supabase" d="M1074.4,1146 C1074.4,1112.1 1253.7,1112.1 1253.7,1146"/>
+<path class="af-edge" data-from="scheduleApi" data-to="supabase" d="M1092.9,1102 C1092.9,1077.6 1176.7,1077.6 1176.7,1102"/>
+<path class="af-edge" data-from="scheduleOverridesApi" data-to="supabase" d="M1866.4,1102 C1866.4,1046 1222.4,1046 1222.4,1102"/>
+<path class="af-edge" data-from="staffApi" data-to="supabase" d="M1748.7,1102 C1748.7,1046 1215.9,1046 1215.9,1102"/>
+<path class="af-edge" data-from="staffScheduleService" data-to="classesApi" d="M1853.9,1002 C1853.9,1047 1566.9,1057 1566.9,1102"/>
+<path class="af-edge" data-from="staffScheduleService" data-to="scheduleApi" d="M1819.7,1002 C1819.7,1047 1116.8,1057 1116.8,1102"/>
+<path class="af-edge" data-from="staffScheduleService" data-to="scheduleOverridesApi" d="M1922.3,1002 C1922.3,1047 1912,1057 1912,1102"/>
+<path class="af-edge" data-from="staffScheduleService" data-to="scheduleService" d="M1814,972 C1814,920.1 1454.7,920.1 1454.7,972"/>
+<path class="af-edge" data-from="staffScheduleService" data-to="staffApi" d="M1888.1,1002 C1888.1,1047 1781.3,1057 1781.3,1102"/>
+<path class="af-edge" data-from="supabase" data-to="requestedRole" d="M1183.2,1102 C1183.2,1057 1194.3,1047 1194.3,1002"/>
+<path class="af-edge" data-from="timeSlotsApi" data-to="supabase" d="M1397.8,1102 C1397.8,1065.8 1196.3,1065.8 1196.3,1102"/>
+<path class="af-edge" data-from="trackSelectionService" data-to="classesApi" d="M1035.7,1002 C1035.7,1047 1508.8,1057 1508.8,1102"/>
+<path class="af-edge" data-from="trackSelectionService" data-to="scheduleApi" d="M964.3,1002 C964.3,1047 1081,1057 1081,1102"/>
+<path class="af-edge" data-from="useAllChildren" data-to="AuthContext" d="M1271.8,742 C1271.8,787 1215.5,797 1215.5,842"/>
+<path class="af-edge" data-from="useAllChildren" data-to="childrenApi" d="M1339.2,742 C1339.2,904 1653,940 1653,1102"/>
+<path class="af-edge" data-from="useAuth" data-to="authApi" d="M324.5,742 C324.5,904 952.5,940 952.5,1102"/>
+<path class="af-edge" data-from="useAuth" data-to="permissions" d="M300.5,742 C300.5,845.5 537.1,868.5 537.1,972"/>
+<path class="af-edge" data-from="useAuth" data-to="roleFlags" d="M312.5,742 C312.5,845.5 656.1,868.5 656.1,972"/>
+<path class="af-edge" data-from="useAuth" data-to="usersApi" d="M348.5,742 C348.5,904 1264.4,940 1264.4,1102"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="AllChildrenContext" d="M200.6,742 C200.6,787 1302.1,797 1302.1,842"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="AuthContext" d="M171.9,742 C171.9,787 1160.8,797 1160.8,842"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="ChildContext" d="M143.1,742 C143.1,787 1035.6,797 1035.6,842"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="groupMandatoryLockService" d="M85.6,742 C85.6,845.5 379.5,868.5 379.5,972"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="scheduleService" d="M229.4,742 C229.4,845.5 1376.8,868.5 1376.8,972"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="trackSelectionService" d="M114.4,742 C114.4,845.5 1000,868.5 1000,972"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="useDraftSelectionAwareness" d="M85.6,712 C85.6,656 491.5,656 491.5,712"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="useScheduleCatalog" d="M200.6,712 C200.6,656 1592,656 1592,712"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="useScheduleOverrides" d="M229.4,712 C229.4,656 2041,656 2041,712"/>
+<path class="af-edge" data-from="useChildScheduleController" data-to="useSelectedSchedule" d="M114.4,712 C114.4,656 705,656 705,712"/>
+<path class="af-edge" data-from="useChildren" data-to="AuthContext" d="M1170,742 C1170,787 1205.8,797 1205.8,842"/>
+<path class="af-edge" data-from="useChildren" data-to="childrenApi" d="M1197.9,742 C1197.9,904 1629.1,940 1629.1,1102"/>
+<path class="af-edge" data-from="useDraftSelectionAwareness" data-to="scheduleApi" d="M491.5,742 C491.5,904 1057.1,940 1057.1,1102"/>
+<path class="af-edge" data-from="useNavItems" data-to="AuthContext" d="M860,742 C860,787 1186.5,797 1186.5,842"/>
+<path class="af-edge" data-from="useNavItems" data-to="usePendingApprovals" d="M832.1,712 C832.1,677.7 1015,677.7 1015,712"/>
+<path class="af-edge" data-from="usePendingApprovals" data-to="AuthContext" d="M982.3,742 C982.3,787 1196.2,797 1196.2,842"/>
+<path class="af-edge" data-from="usePendingApprovals" data-to="usersApi" d="M1047.7,742 C1047.7,904 1288.9,940 1288.9,1102"/>
+<path class="af-edge" data-from="usePendingApprovalsController" data-to="AuthContext" d="M2563.7,742 C2563.7,787 1241.2,797 1241.2,842"/>
+<path class="af-edge" data-from="usePendingApprovalsController" data-to="childrenApi" d="M2690.3,742 C2690.3,904 1688.8,940 1688.8,1102"/>
+<path class="af-edge" data-from="usePendingApprovalsController" data-to="usersApi" d="M2627,742 C2627,904 1321.6,940 1321.6,1102"/>
+<path class="af-edge" data-from="useScheduleCatalog" data-to="ScheduleCatalogContext" d="M1592,742 C1592,787 1601.9,797 1601.9,842"/>
+<path class="af-edge" data-from="useScheduleOverrides" data-to="scheduleOverridesApi" d="M2041,742 C2041,904 1957.6,940 1957.6,1102"/>
+<path class="af-edge" data-from="useSelectedSchedule" data-to="scheduleApi" d="M705,742 C705,904 1069.1,940 1069.1,1102"/>
+<path class="af-edge" data-from="useStaffMembers" data-to="staffScheduleService" d="M2215.5,742 C2215.5,845.5 1905.2,868.5 1905.2,972"/>
+<path class="af-edge" data-from="useStaffSchedule" data-to="staffScheduleService" d="M1762.5,742 C1762.5,845.5 1836.8,868.5 1836.8,972"/>
+<path class="af-edge" data-from="useStudentsController" data-to="AllChildrenContext" d="M2394,742 C2394,787 1401.9,797 1401.9,842"/>
+<path class="af-edge" data-from="useStudentsController" data-to="AuthContext" d="M2346.4,742 C2346.4,787 1238,797 1238,842"/>
+<path class="af-edge" data-from="useStudentsController" data-to="childrenApi" d="M2441.6,742 C2441.6,904 1676.9,940 1676.9,1102"/>
+<path class="af-edge" data-from="usersApi" data-to="notificationService" d="M1313.4,1102 C1313.4,1057 1596,1047 1596,1002"/>
+<path class="af-edge" data-from="usersApi" data-to="supabase" d="M1305.3,1102 C1305.3,1074.4 1189.7,1074.4 1189.7,1102"/>
 </g>
 <g class="af-nodes">
 <g class="af-node af-k-route" data-node="Sidebar" transform="translate(1008 104)">
@@ -366,572 +362,572 @@
 <rect width="47" height="30" rx="5"/>
 <text x="23.5" y="19.5" text-anchor="middle">App</text>
 </g>
-<g class="af-node af-k-route" data-node="MobileAppLayout" transform="translate(1332 104)">
+<g class="af-node af-k-route" data-node="AppLayout" transform="translate(1332 104)">
+<title>src/layouts/AppLayout.tsx</title>
+<rect width="94" height="30" rx="5"/>
+<text x="47" y="19.5" text-anchor="middle">AppLayout</text>
+</g>
+<g class="af-node af-k-route" data-node="MobileAppLayout" transform="translate(1440 104)">
 <title>src/layouts/MobileAppLayout.tsx</title>
 <rect width="164" height="30" rx="5"/>
 <text x="82" y="19.5" text-anchor="middle">📱 MobileAppLayout</text>
 </g>
-<g class="af-node af-k-route" data-node="Header" transform="translate(1510 104)">
+<g class="af-node af-k-route" data-node="Header" transform="translate(1618 104)">
 <title>src/layouts/Header.tsx</title>
 <rect width="71" height="30" rx="5"/>
 <text x="35.5" y="19.5" text-anchor="middle">Header</text>
-</g>
-<g class="af-node af-k-route" data-node="AppLayout" transform="translate(1595 104)">
-<title>src/layouts/AppLayout.tsx</title>
-<rect width="94" height="30" rx="5"/>
-<text x="47" y="19.5" text-anchor="middle">AppLayout</text>
 </g>
 <g class="af-node af-k-route" data-node="ByUiMode" transform="translate(1703 104)">
 <title>src/routes/ByUiMode.tsx</title>
 <rect width="86" height="30" rx="5"/>
 <text x="43" y="19.5" text-anchor="middle">ByUiMode</text>
 </g>
-<g class="af-node af-k-page" data-node="ProfileSettingsPage" transform="translate(358 234)">
+<g class="af-node af-k-page" data-node="ProfileSettingsPage" transform="translate(362 234)">
 <title>src/pages/ProfileSettingsPage.tsx</title>
-<rect width="172" height="30" rx="5"/>
-<text x="86" y="19.5" text-anchor="middle">ProfileSettingsPage</text>
+<rect width="188" height="30" rx="5"/>
+<text x="94" y="19.5" text-anchor="middle">ProfileSettingsPage</text>
 </g>
-<g class="af-node af-k-page" data-node="ProfileSetupPage" transform="translate(358 278)">
-<title>src/pages/ProfileSetupPage.tsx</title>
-<rect width="172" height="30" rx="5"/>
-<text x="86" y="19.5" text-anchor="middle">ProfileSetupPage</text>
-</g>
-<g class="af-node af-k-page" data-node="SignupVerifyEmailPage" transform="translate(544 234)">
+<g class="af-node af-k-page" data-node="SignupVerifyEmailPage" transform="translate(362 278)">
 <title>src/pages/SignupVerifyEmailPage.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">SignupVerifyEmailPage</text>
 </g>
-<g class="af-node af-k-page" data-node="LoginPage" transform="translate(544 278)">
+<g class="af-node af-k-page" data-node="LoginPage" transform="translate(564 234)">
 <title>src/pages/LoginPage.tsx</title>
-<rect width="188" height="30" rx="5"/>
-<text x="94" y="19.5" text-anchor="middle">LoginPage</text>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">LoginPage</text>
 </g>
-<g class="af-node af-k-page" data-node="PendingApprovalPage" transform="translate(746 234)">
+<g class="af-node af-k-page" data-node="PendingApprovalPage" transform="translate(564 278)">
 <title>src/pages/PendingApprovalPage.tsx</title>
 <rect width="172" height="30" rx="5"/>
 <text x="86" y="19.5" text-anchor="middle">PendingApprovalPage</text>
 </g>
-<g class="af-node af-k-page" data-node="SignupPage" transform="translate(746 278)">
+<g class="af-node af-k-page" data-node="SignupPage" transform="translate(750 234)">
 <title>src/pages/SignupPage.tsx</title>
-<rect width="172" height="30" rx="5"/>
-<text x="86" y="19.5" text-anchor="middle">SignupPage</text>
+<rect width="118" height="30" rx="5"/>
+<text x="59" y="19.5" text-anchor="middle">SignupPage</text>
 </g>
-<g class="af-node af-k-page" data-node="UserListPage" transform="translate(932 234)">
+<g class="af-node af-k-page" data-node="UserListPage" transform="translate(750 278)">
 <title>src/pages/UserListPage.tsx</title>
-<rect width="164" height="30" rx="5"/>
-<text x="82" y="19.5" text-anchor="middle">UserListPage</text>
+<rect width="118" height="30" rx="5"/>
+<text x="59" y="19.5" text-anchor="middle">UserListPage</text>
 </g>
-<g class="af-node af-k-page" data-node="UserManagementPage" transform="translate(932 278)">
+<g class="af-node af-k-page" data-node="ProfileSetupPage" transform="translate(882 234)">
+<title>src/pages/ProfileSetupPage.tsx</title>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">ProfileSetupPage</text>
+</g>
+<g class="af-node af-k-page" data-node="ClassManagementPage" transform="translate(882 278)">
+<title>src/pages/ClassManagementPage.tsx</title>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">ClassManagementPage</text>
+</g>
+<g class="af-node af-k-page" data-node="UserManagementPage" transform="translate(1068 234)">
 <title>src/pages/UserManagementPage.tsx</title>
 <rect width="164" height="30" rx="5"/>
 <text x="82" y="19.5" text-anchor="middle">UserManagementPage</text>
 </g>
-<g class="af-node af-k-page" data-node="ClassManagementPage" transform="translate(1110 234)">
-<title>src/pages/ClassManagementPage.tsx</title>
-<rect width="188" height="30" rx="5"/>
-<text x="94" y="19.5" text-anchor="middle">ClassManagementPage</text>
+<g class="af-node af-k-element" data-node="DayAgendaList" transform="translate(1068 278)">
+<title>src/pages/schedule/DayAgendaList.tsx</title>
+<rect width="164" height="30" rx="5"/>
+<text x="82" y="19.5" text-anchor="middle">DayAgendaList</text>
 </g>
-<g class="af-node af-k-element" data-node="MobileScheduleView" transform="translate(1110 278)">
+<g class="af-node af-k-element" data-node="MobileScheduleView" transform="translate(1246 234)">
 <title>src/pages/schedule/MobileScheduleView.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">📱 MobileScheduleView</text>
 </g>
-<g class="af-node af-k-element" data-node="DayAgendaList" transform="translate(1312 234)">
-<title>src/pages/schedule/DayAgendaList.tsx</title>
-<rect width="125" height="30" rx="5"/>
-<text x="62.5" y="19.5" text-anchor="middle">DayAgendaList</text>
-</g>
-<g class="af-node af-k-page" data-node="SchedulePage" transform="translate(1312 278)">
+<g class="af-node af-k-page" data-node="SchedulePage" transform="translate(1246 278)">
 <title>src/pages/schedule/SchedulePage.tsx</title>
-<rect width="125" height="30" rx="5"/>
-<text x="62.5" y="19.5" text-anchor="middle">SchedulePage</text>
+<rect width="188" height="30" rx="5"/>
+<text x="94" y="19.5" text-anchor="middle">SchedulePage</text>
 </g>
-<g class="af-node af-k-page" data-node="MobileSchedulePage" transform="translate(1451 234)">
+<g class="af-node af-k-page" data-node="MobileSchedulePage" transform="translate(1448 234)">
 <title>src/pages/schedule/MobileSchedulePage.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">📱 MobileSchedulePage</text>
 </g>
-<g class="af-node af-k-element" data-node="WeekStrip" transform="translate(1451 278)">
+<g class="af-node af-k-element" data-node="WeekStrip" transform="translate(1448 278)">
 <title>src/pages/schedule/WeekStrip.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">WeekStrip</text>
 </g>
-<g class="af-node af-k-element" data-node="ScheduleDayView" transform="translate(1653 234)">
+<g class="af-node af-k-element" data-node="ScheduleDayView" transform="translate(1650 234)">
 <title>src/pages/schedule/ScheduleDayView.tsx</title>
 <rect width="141" height="30" rx="5"/>
 <text x="70.5" y="19.5" text-anchor="middle">ScheduleDayView</text>
 </g>
-<g class="af-node af-k-page" data-node="StudentsPage" transform="translate(1653 278)">
+<g class="af-node af-k-page" data-node="StudentsPage" transform="translate(1650 278)">
 <title>src/pages/students/StudentsPage.tsx</title>
 <rect width="141" height="30" rx="5"/>
 <text x="70.5" y="19.5" text-anchor="middle">StudentsPage</text>
 </g>
-<g class="af-node af-k-element" data-node="PendingApprovalForm" transform="translate(1808 234)">
-<title>src/pages/pendingApprovals/PendingApprovalForm.tsx</title>
-<rect width="250" height="30" rx="5"/>
-<text x="125" y="19.5" text-anchor="middle">PendingApprovalForm</text>
-</g>
-<g class="af-node af-k-page" data-node="MobilePendingApprovalsPage" transform="translate(1808 278)">
+<g class="af-node af-k-page" data-node="MobilePendingApprovalsPage" transform="translate(1805 234)">
 <title>src/pages/pendingApprovals/MobilePendingApprovalsPage.tsx</title>
 <rect width="250" height="30" rx="5"/>
 <text x="125" y="19.5" text-anchor="middle">📱 MobilePendingApprovalsPage</text>
 </g>
-<g class="af-node af-k-page" data-node="PendingApprovalsPage" transform="translate(2072 234)">
+<g class="af-node af-k-page" data-node="PendingApprovalsPage" transform="translate(1805 278)">
 <title>src/pages/pendingApprovals/PendingApprovalsPage.tsx</title>
-<rect width="180" height="30" rx="5"/>
-<text x="90" y="19.5" text-anchor="middle">PendingApprovalsPage</text>
+<rect width="250" height="30" rx="5"/>
+<text x="125" y="19.5" text-anchor="middle">PendingApprovalsPage</text>
 </g>
-<g class="af-node af-k-element" data-node="PendingApprovalSheet" transform="translate(2072 278)">
+<g class="af-node af-k-element" data-node="PendingApprovalForm" transform="translate(2069 234)">
+<title>src/pages/pendingApprovals/PendingApprovalForm.tsx</title>
+<rect width="180" height="30" rx="5"/>
+<text x="90" y="19.5" text-anchor="middle">PendingApprovalForm</text>
+</g>
+<g class="af-node af-k-element" data-node="PendingApprovalSheet" transform="translate(2069 278)">
 <title>src/pages/pendingApprovals/PendingApprovalSheet.tsx</title>
 <rect width="180" height="30" rx="5"/>
 <text x="90" y="19.5" text-anchor="middle">PendingApprovalSheet</text>
 </g>
-<g class="af-node af-k-element" data-node="PendingApprovalCard" transform="translate(2266 234)">
+<g class="af-node af-k-element" data-node="PendingApprovalCard" transform="translate(2263 234)">
 <title>src/pages/pendingApprovals/PendingApprovalCard.tsx</title>
 <rect width="172" height="30" rx="5"/>
 <text x="86" y="19.5" text-anchor="middle">PendingApprovalCard</text>
 </g>
-<g class="af-node af-k-element" data-node="ClassCardHeader" transform="translate(311 408)">
+<g class="af-node af-k-element" data-node="ClassCardHeader" transform="translate(117 408)">
 <title>src/components/lessonCard/ClassCardHeader.tsx</title>
 <rect width="157" height="30" rx="5"/>
 <text x="78.5" y="19.5" text-anchor="middle">ClassCardHeader</text>
 </g>
-<g class="af-node af-k-element" data-node="CreateClassButton" transform="translate(311 452)">
+<g class="af-node af-k-element" data-node="CreateClassButton" transform="translate(117 452)">
 <title>src/components/CreateClassButton.tsx</title>
 <rect width="157" height="30" rx="5"/>
 <text x="78.5" y="19.5" text-anchor="middle">CreateClassButton</text>
 </g>
-<g class="af-node af-k-element" data-node="GroupTrackSelect" transform="translate(311 496)">
-<title>src/components/GroupTrackSelect.tsx</title>
-<rect width="157" height="30" rx="5"/>
-<text x="78.5" y="19.5" text-anchor="middle">GroupTrackSelect</text>
+<g class="af-node af-k-element" data-node="OverrideCard" transform="translate(288 408)">
+<title>src/components/lessonCard/OverrideCard.tsx</title>
+<rect width="118" height="30" rx="5"/>
+<text x="59" y="19.5" text-anchor="middle">OverrideCard</text>
 </g>
-<g class="af-node af-k-element" data-node="ChildManagement" transform="translate(482 408)">
+<g class="af-node af-k-element" data-node="ClassCard" transform="translate(288 452)">
+<title>src/components/lessonCard/ClassCard.tsx</title>
+<rect width="118" height="30" rx="5"/>
+<text x="59" y="19.5" text-anchor="middle">ClassCard</text>
+</g>
+<g class="af-node af-k-element" data-node="ChildManagement" transform="translate(420 408)">
 <title>src/components/ChildManagement.tsx</title>
 <rect width="141" height="30" rx="5"/>
 <text x="70.5" y="19.5" text-anchor="middle">ChildManagement</text>
 </g>
-<g class="af-node af-k-element" data-node="RoleTagPicker" transform="translate(482 452)">
-<title>src/components/RoleTagPicker.tsx</title>
+<g class="af-node af-k-element" data-node="ScheduleTable" transform="translate(420 452)">
+<title>src/components/ScheduleTable.tsx</title>
 <rect width="141" height="30" rx="5"/>
-<text x="70.5" y="19.5" text-anchor="middle">RoleTagPicker</text>
+<text x="70.5" y="19.5" text-anchor="middle">ScheduleTable</text>
 </g>
-<g class="af-node af-k-element" data-node="AddChildButton" transform="translate(482 496)">
-<title>src/components/AddChildButton.tsx</title>
-<rect width="141" height="30" rx="5"/>
-<text x="70.5" y="19.5" text-anchor="middle">AddChildButton</text>
-</g>
-<g class="af-node af-k-element" data-node="ErrorBoundary" transform="translate(637 408)">
-<title>src/components/ErrorBoundary.tsx</title>
-<rect width="125" height="30" rx="5"/>
-<text x="62.5" y="19.5" text-anchor="middle">ErrorBoundary</text>
-</g>
-<g class="af-node af-k-element" data-node="ChildTabs" transform="translate(637 452)">
-<title>src/components/ChildTabs.tsx</title>
-<rect width="125" height="30" rx="5"/>
-<text x="62.5" y="19.5" text-anchor="middle">ChildTabs</text>
-</g>
-<g class="af-node af-k-element" data-node="modalFooter" transform="translate(637 496)">
-<title>src/components/modalFooter.tsx</title>
-<rect width="125" height="30" rx="5"/>
-<text x="62.5" y="19.5" text-anchor="middle">modalFooter</text>
-</g>
-<g class="af-node af-k-element" data-node="ClassEnrollmentDrawer" transform="translate(776 408)">
-<title>src/components/ClassEnrollmentDrawer.tsx</title>
-<rect width="203" height="30" rx="5"/>
-<text x="101.5" y="19.5" text-anchor="middle">ClassEnrollmentDrawer</text>
-</g>
-<g class="af-node af-k-element" data-node="ChildGroupTrackSelector" transform="translate(776 452)">
-<title>src/components/ChildGroupTrackSelector.tsx</title>
-<rect width="203" height="30" rx="5"/>
-<text x="101.5" y="19.5" text-anchor="middle">ChildGroupTrackSelector</text>
-</g>
-<g class="af-node af-k-element" data-node="CreateClassModal" transform="translate(776 496)">
-<title>src/components/CreateClassModal.tsx</title>
-<rect width="203" height="30" rx="5"/>
-<text x="101.5" y="19.5" text-anchor="middle">CreateClassModal</text>
-</g>
-<g class="af-node af-k-element" data-node="MobileLessonCard" transform="translate(993 408)">
+<g class="af-node af-k-element" data-node="MobileLessonCard" transform="translate(575 408)">
 <title>src/components/lessonCard/MobileLessonCard.tsx</title>
-<rect width="188" height="30" rx="5"/>
-<text x="94" y="19.5" text-anchor="middle">📱 MobileLessonCard</text>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">📱 MobileLessonCard</text>
 </g>
-<g class="af-node af-k-element" data-node="ScheduleOverrideModal" transform="translate(993 452)">
+<g class="af-node af-k-element" data-node="ErrorBoundary" transform="translate(575 452)">
+<title>src/components/ErrorBoundary.tsx</title>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">ErrorBoundary</text>
+</g>
+<g class="af-node af-k-element" data-node="AddChildButton" transform="translate(761 408)">
+<title>src/components/AddChildButton.tsx</title>
+<rect width="133" height="30" rx="5"/>
+<text x="66.5" y="19.5" text-anchor="middle">AddChildButton</text>
+</g>
+<g class="af-node af-k-element" data-node="modalFooter" transform="translate(761 452)">
+<title>src/components/modalFooter.tsx</title>
+<rect width="133" height="30" rx="5"/>
+<text x="66.5" y="19.5" text-anchor="middle">modalFooter</text>
+</g>
+<g class="af-node af-k-element" data-node="ChildTabs" transform="translate(908 408)">
+<title>src/components/ChildTabs.tsx</title>
+<rect width="149" height="30" rx="5"/>
+<text x="74.5" y="19.5" text-anchor="middle">ChildTabs</text>
+</g>
+<g class="af-node af-k-element" data-node="CreateClassModal" transform="translate(908 452)">
+<title>src/components/CreateClassModal.tsx</title>
+<rect width="149" height="30" rx="5"/>
+<text x="74.5" y="19.5" text-anchor="middle">CreateClassModal</text>
+</g>
+<g class="af-node af-k-element" data-node="ScheduleOverrideModal" transform="translate(1071 408)">
 <title>src/components/ScheduleOverrideModal.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">ScheduleOverrideModal</text>
 </g>
-<g class="af-node af-k-element" data-node="ScheduleTabsBar" transform="translate(993 496)">
+<g class="af-node af-k-element" data-node="ScheduleTabsBar" transform="translate(1071 452)">
 <title>src/components/ScheduleTabsBar.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">ScheduleTabsBar</text>
 </g>
-<g class="af-node af-k-element" data-node="StudentSearchSelector" transform="translate(1195 408)">
+<g class="af-node af-k-element" data-node="ClassSelectionCard" transform="translate(1273 408)">
+<title>src/components/ClassSelectionCard.tsx</title>
+<rect width="188" height="30" rx="5"/>
+<text x="94" y="19.5" text-anchor="middle">ClassSelectionCard</text>
+</g>
+<g class="af-node af-k-element" data-node="StudentSearchSelector" transform="translate(1273 452)">
 <title>src/components/StudentSearchSelector.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">StudentSearchSelector</text>
 </g>
-<g class="af-node af-k-element" data-node="GroupTrackTags" transform="translate(1195 452)">
-<title>src/components/GroupTrackTags.tsx</title>
-<rect width="188" height="30" rx="5"/>
-<text x="94" y="19.5" text-anchor="middle">GroupTrackTags</text>
-</g>
-<g class="af-node af-k-element" data-node="ScopeTag" transform="translate(1195 496)">
-<title>src/components/ScopeTag.tsx</title>
-<rect width="188" height="30" rx="5"/>
-<text x="94" y="19.5" text-anchor="middle">ScopeTag</text>
-</g>
-<g class="af-node af-k-element" data-node="ClassSelectionDrawer" transform="translate(1397 408)">
+<g class="af-node af-k-element" data-node="ClassSelectionDrawer" transform="translate(1475 408)">
 <title>src/components/ClassSelectionDrawer.tsx</title>
 <rect width="180" height="30" rx="5"/>
 <text x="90" y="19.5" text-anchor="middle">ClassSelectionDrawer</text>
 </g>
-<g class="af-node af-k-element" data-node="PrintableSchedule" transform="translate(1397 452)">
+<g class="af-node af-k-element" data-node="PrintableSchedule" transform="translate(1475 452)">
 <title>src/components/PrintableSchedule.tsx</title>
 <rect width="180" height="30" rx="5"/>
 <text x="90" y="19.5" text-anchor="middle">PrintableSchedule</text>
 </g>
-<g class="af-node af-k-element" data-node="TimeSlotOption" transform="translate(1397 496)">
-<title>src/components/TimeSlotOption.tsx</title>
-<rect width="180" height="30" rx="5"/>
-<text x="90" y="19.5" text-anchor="middle">TimeSlotOption</text>
+<g class="af-node af-k-element" data-node="ProfileDropdown" transform="translate(1669 408)">
+<title>src/components/ProfileDropdown.tsx</title>
+<rect width="188" height="30" rx="5"/>
+<text x="94" y="19.5" text-anchor="middle">ProfileDropdown</text>
 </g>
-<g class="af-node af-k-element" data-node="ScopeSelector" transform="translate(1591 408)">
-<title>src/components/ScopeSelector.tsx</title>
-<rect width="196" height="30" rx="5"/>
-<text x="98" y="19.5" text-anchor="middle">ScopeSelector</text>
+<g class="af-node af-k-element" data-node="ClassEnrollmentDrawer" transform="translate(1669 452)">
+<title>src/components/ClassEnrollmentDrawer.tsx</title>
+<rect width="188" height="30" rx="5"/>
+<text x="94" y="19.5" text-anchor="middle">ClassEnrollmentDrawer</text>
 </g>
-<g class="af-node af-k-element" data-node="ChildAccountLinkPicker" transform="translate(1591 452)">
+<g class="af-node af-k-element" data-node="ChildForm" transform="translate(1871 408)">
+<title>src/components/ChildForm.tsx</title>
+<rect width="203" height="30" rx="5"/>
+<text x="101.5" y="19.5" text-anchor="middle">ChildForm</text>
+</g>
+<g class="af-node af-k-element" data-node="ChildGroupTrackSelector" transform="translate(1871 452)">
+<title>src/components/ChildGroupTrackSelector.tsx</title>
+<rect width="203" height="30" rx="5"/>
+<text x="101.5" y="19.5" text-anchor="middle">ChildGroupTrackSelector</text>
+</g>
+<g class="af-node af-k-element" data-node="ChildAccountLinkPicker" transform="translate(2088 408)">
 <title>src/components/ChildAccountLinkPicker.tsx</title>
 <rect width="196" height="30" rx="5"/>
 <text x="98" y="19.5" text-anchor="middle">ChildAccountLinkPicker</text>
 </g>
-<g class="af-node af-k-element" data-node="ProfileDropdown" transform="translate(1591 496)">
-<title>src/components/ProfileDropdown.tsx</title>
-<rect width="196" height="30" rx="5"/>
-<text x="98" y="19.5" text-anchor="middle">ProfileDropdown</text>
-</g>
-<g class="af-node af-k-element" data-node="ScheduleTable" transform="translate(1801 408)">
-<title>src/components/ScheduleTable.tsx</title>
-<rect width="164" height="30" rx="5"/>
-<text x="82" y="19.5" text-anchor="middle">ScheduleTable</text>
-</g>
-<g class="af-node af-k-element" data-node="ChildForm" transform="translate(1801 452)">
-<title>src/components/ChildForm.tsx</title>
-<rect width="164" height="30" rx="5"/>
-<text x="82" y="19.5" text-anchor="middle">ChildForm</text>
-</g>
-<g class="af-node af-k-element" data-node="ClassSelectionCard" transform="translate(1801 496)">
-<title>src/components/ClassSelectionCard.tsx</title>
-<rect width="164" height="30" rx="5"/>
-<text x="82" y="19.5" text-anchor="middle">ClassSelectionCard</text>
-</g>
-<g class="af-node af-k-element" data-node="StaffPicker" transform="translate(1979 408)">
-<title>src/components/StaffPicker.tsx</title>
-<rect width="110" height="30" rx="5"/>
-<text x="55" y="19.5" text-anchor="middle">StaffPicker</text>
-</g>
-<g class="af-node af-k-element" data-node="ClassCard" transform="translate(1979 452)">
-<title>src/components/lessonCard/ClassCard.tsx</title>
-<rect width="110" height="30" rx="5"/>
-<text x="55" y="19.5" text-anchor="middle">ClassCard</text>
-</g>
-<g class="af-node af-k-element" data-node="ClassForm" transform="translate(1979 496)">
+<g class="af-node af-k-element" data-node="ClassForm" transform="translate(2088 452)">
 <title>src/components/ClassForm.tsx</title>
-<rect width="110" height="30" rx="5"/>
-<text x="55" y="19.5" text-anchor="middle">ClassForm</text>
+<rect width="196" height="30" rx="5"/>
+<text x="98" y="19.5" text-anchor="middle">ClassForm</text>
 </g>
-<g class="af-node af-k-element" data-node="OverrideCard" transform="translate(2103 408)">
-<title>src/components/lessonCard/OverrideCard.tsx</title>
-<rect width="188" height="30" rx="5"/>
-<text x="94" y="19.5" text-anchor="middle">OverrideCard</text>
-</g>
-<g class="af-node af-k-element" data-node="ScheduleOverrideForm" transform="translate(2103 452)">
+<g class="af-node af-k-element" data-node="ScheduleOverrideForm" transform="translate(2298 408)">
 <title>src/components/ScheduleOverrideForm.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">ScheduleOverrideForm</text>
 </g>
-<g class="af-node af-k-element" data-node="OverrideSelectionCard" transform="translate(2103 496)">
+<g class="af-node af-k-element" data-node="OverrideSelectionCard" transform="translate(2298 452)">
 <title>src/components/OverrideSelectionCard.tsx</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">OverrideSelectionCard</text>
 </g>
-<g class="af-node af-k-element" data-node="PrintableClassRoster" transform="translate(2305 408)">
+<g class="af-node af-k-element" data-node="PrintableClassRoster" transform="translate(2500 408)">
 <title>src/components/PrintableClassRoster.tsx</title>
 <rect width="180" height="30" rx="5"/>
 <text x="90" y="19.5" text-anchor="middle">PrintableClassRoster</text>
 </g>
-<g class="af-node af-k-element" data-node="TeacherPicker" transform="translate(2305 452)">
-<title>src/components/TeacherPicker.tsx</title>
-<rect width="180" height="30" rx="5"/>
-<text x="90" y="19.5" text-anchor="middle">TeacherPicker</text>
-</g>
-<g class="af-node af-k-element" data-node="AddedByTooltip" transform="translate(786 626)">
-<title>src/elements/AddedByTooltip.tsx</title>
-<rect width="133" height="30" rx="5"/>
-<text x="66.5" y="19.5" text-anchor="middle">AddedByTooltip</text>
-</g>
-<g class="af-node af-k-element" data-node="CommittedReadOnlyBanner" transform="translate(933 626)">
-<title>src/elements/CommittedReadOnlyBanner.tsx</title>
-<rect width="203" height="30" rx="5"/>
-<text x="101.5" y="19.5" text-anchor="middle">CommittedReadOnlyBanner</text>
-</g>
-<g class="af-node af-k-element" data-node="DraftBanner" transform="translate(1150 626)">
-<title>src/elements/DraftBanner.tsx</title>
-<rect width="110" height="30" rx="5"/>
-<text x="55" y="19.5" text-anchor="middle">DraftBanner</text>
-</g>
-<g class="af-node af-k-element" data-node="GradesRangeTag" transform="translate(1274 626)">
-<title>src/elements/GradesRangeTag.tsx</title>
-<rect width="133" height="30" rx="5"/>
-<text x="66.5" y="19.5" text-anchor="middle">GradesRangeTag</text>
-</g>
-<g class="af-node af-k-element" data-node="EnrollmentCount" transform="translate(1421 626)">
-<title>src/elements/EnrollmentCount.tsx</title>
-<rect width="141" height="30" rx="5"/>
-<text x="70.5" y="19.5" text-anchor="middle">EnrollmentCount</text>
-</g>
-<g class="af-node af-k-element" data-node="OverrideSuffixButton" transform="translate(1576 626)">
-<title>src/elements/OverrideSuffixButton.tsx</title>
-<rect width="180" height="30" rx="5"/>
-<text x="90" y="19.5" text-anchor="middle">OverrideSuffixButton</text>
-</g>
-<g class="af-node af-k-element" data-node="TrackTag" transform="translate(1770 626)">
-<title>src/elements/TrackTag.tsx</title>
-<rect width="86" height="30" rx="5"/>
-<text x="43" y="19.5" text-anchor="middle">TrackTag</text>
-</g>
-<g class="af-node af-k-element" data-node="DoubleLessonTag" transform="translate(1870 626)">
+<g class="af-node af-k-element" data-node="DoubleLessonTag" transform="translate(237 582)">
 <title>src/elements/DoubleLessonTag.tsx</title>
 <rect width="141" height="30" rx="5"/>
 <text x="70.5" y="19.5" text-anchor="middle">DoubleLessonTag</text>
 </g>
-<g class="af-node af-k-hook" data-node="useChildScheduleController" transform="translate(44 756)">
+<g class="af-node af-k-element" data-node="OverrideSuffixButton" transform="translate(392 582)">
+<title>src/elements/OverrideSuffixButton.tsx</title>
+<rect width="180" height="30" rx="5"/>
+<text x="90" y="19.5" text-anchor="middle">OverrideSuffixButton</text>
+</g>
+<g class="af-node af-k-element" data-node="EnrollmentCount" transform="translate(586 582)">
+<title>src/elements/EnrollmentCount.tsx</title>
+<rect width="141" height="30" rx="5"/>
+<text x="70.5" y="19.5" text-anchor="middle">EnrollmentCount</text>
+</g>
+<g class="af-node af-k-element" data-node="RoleTagPicker" transform="translate(741 582)">
+<title>src/elements/RoleTagPicker.tsx</title>
+<rect width="125" height="30" rx="5"/>
+<text x="62.5" y="19.5" text-anchor="middle">RoleTagPicker</text>
+</g>
+<g class="af-node af-k-element" data-node="GradesRangeTag" transform="translate(880 582)">
+<title>src/elements/GradesRangeTag.tsx</title>
+<rect width="133" height="30" rx="5"/>
+<text x="66.5" y="19.5" text-anchor="middle">GradesRangeTag</text>
+</g>
+<g class="af-node af-k-element" data-node="GroupTrackTags" transform="translate(1027 582)">
+<title>src/elements/GroupTrackTags.tsx</title>
+<rect width="133" height="30" rx="5"/>
+<text x="66.5" y="19.5" text-anchor="middle">GroupTrackTags</text>
+</g>
+<g class="af-node af-k-element" data-node="CommittedReadOnlyBanner" transform="translate(1174 582)">
+<title>src/elements/CommittedReadOnlyBanner.tsx</title>
+<rect width="203" height="30" rx="5"/>
+<text x="101.5" y="19.5" text-anchor="middle">CommittedReadOnlyBanner</text>
+</g>
+<g class="af-node af-k-element" data-node="DraftBanner" transform="translate(1391 582)">
+<title>src/elements/DraftBanner.tsx</title>
+<rect width="110" height="30" rx="5"/>
+<text x="55" y="19.5" text-anchor="middle">DraftBanner</text>
+</g>
+<g class="af-node af-k-element" data-node="StaffPicker" transform="translate(1515 582)">
+<title>src/elements/StaffPicker.tsx</title>
+<rect width="110" height="30" rx="5"/>
+<text x="55" y="19.5" text-anchor="middle">StaffPicker</text>
+</g>
+<g class="af-node af-k-element" data-node="ScopeTag" transform="translate(1639 582)">
+<title>src/elements/ScopeTag.tsx</title>
+<rect width="86" height="30" rx="5"/>
+<text x="43" y="19.5" text-anchor="middle">ScopeTag</text>
+</g>
+<g class="af-node af-k-element" data-node="TrackTag" transform="translate(1739 582)">
+<title>src/elements/TrackTag.tsx</title>
+<rect width="86" height="30" rx="5"/>
+<text x="43" y="19.5" text-anchor="middle">TrackTag</text>
+</g>
+<g class="af-node af-k-element" data-node="AddedByTooltip" transform="translate(1839 582)">
+<title>src/elements/AddedByTooltip.tsx</title>
+<rect width="133" height="30" rx="5"/>
+<text x="66.5" y="19.5" text-anchor="middle">AddedByTooltip</text>
+</g>
+<g class="af-node af-k-element" data-node="ScopeSelector" transform="translate(1986 582)">
+<title>src/elements/ScopeSelector.tsx</title>
+<rect width="125" height="30" rx="5"/>
+<text x="62.5" y="19.5" text-anchor="middle">ScopeSelector</text>
+</g>
+<g class="af-node af-k-element" data-node="GroupTrackSelect" transform="translate(2125 582)">
+<title>src/elements/GroupTrackSelect.tsx</title>
+<rect width="149" height="30" rx="5"/>
+<text x="74.5" y="19.5" text-anchor="middle">GroupTrackSelect</text>
+</g>
+<g class="af-node af-k-element" data-node="TeacherPicker" transform="translate(2288 582)">
+<title>src/elements/TeacherPicker.tsx</title>
+<rect width="125" height="30" rx="5"/>
+<text x="62.5" y="19.5" text-anchor="middle">TeacherPicker</text>
+</g>
+<g class="af-node af-k-element" data-node="TimeSlotOption" transform="translate(2427 582)">
+<title>src/elements/TimeSlotOption.tsx</title>
+<rect width="133" height="30" rx="5"/>
+<text x="66.5" y="19.5" text-anchor="middle">TimeSlotOption</text>
+</g>
+<g class="af-node af-k-hook" data-node="useChildScheduleController" transform="translate(44 712)">
 <title>src/pages/schedule/useChildScheduleController.ts</title>
 <rect width="227" height="30" rx="5"/>
 <text x="113.5" y="19.5" text-anchor="middle">useChildScheduleController</text>
 </g>
-<g class="af-node af-k-hook" data-node="useDraftSelectionAwareness" transform="translate(285 756)">
-<title>src/hooks/useDraftSelectionAwareness.ts</title>
-<rect width="227" height="30" rx="5"/>
-<text x="113.5" y="19.5" text-anchor="middle">useDraftSelectionAwareness</text>
-</g>
-<g class="af-node af-k-hook" data-node="useSelectedSchedule" transform="translate(526 756)">
-<title>src/hooks/useSelectedSchedule.ts</title>
-<rect width="172" height="30" rx="5"/>
-<text x="86" y="19.5" text-anchor="middle">useSelectedSchedule</text>
-</g>
-<g class="af-node af-k-hook" data-node="useAuth" transform="translate(712 756)">
+<g class="af-node af-k-hook" data-node="useAuth" transform="translate(285 712)">
 <title>src/hooks/useAuth.ts</title>
 <rect width="79" height="30" rx="5"/>
 <text x="39.5" y="19.5" text-anchor="middle">useAuth</text>
 </g>
-<g class="af-node af-k-hook" data-node="usePendingApprovals" transform="translate(805 756)">
-<title>src/hooks/usePendingApprovals.ts</title>
-<rect width="172" height="30" rx="5"/>
-<text x="86" y="19.5" text-anchor="middle">usePendingApprovals</text>
+<g class="af-node af-k-hook" data-node="useDraftSelectionAwareness" transform="translate(378 712)">
+<title>src/hooks/useDraftSelectionAwareness.ts</title>
+<rect width="227" height="30" rx="5"/>
+<text x="113.5" y="19.5" text-anchor="middle">useDraftSelectionAwareness</text>
 </g>
-<g class="af-node af-k-hook" data-node="useNavItems" transform="translate(991 756)">
+<g class="af-node af-k-hook" data-node="useSelectedSchedule" transform="translate(619 712)">
+<title>src/hooks/useSelectedSchedule.ts</title>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">useSelectedSchedule</text>
+</g>
+<g class="af-node af-k-hook" data-node="useNavItems" transform="translate(805 712)">
 <title>src/layouts/useNavItems.tsx</title>
 <rect width="110" height="30" rx="5"/>
 <text x="55" y="19.5" text-anchor="middle">useNavItems</text>
 </g>
-<g class="af-node af-k-hook" data-node="useChildren" transform="translate(1115 756)">
+<g class="af-node af-k-hook" data-node="usePendingApprovals" transform="translate(929 712)">
+<title>src/hooks/usePendingApprovals.ts</title>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">usePendingApprovals</text>
+</g>
+<g class="af-node af-k-hook" data-node="useChildren" transform="translate(1115 712)">
 <title>src/hooks/useChildren.ts</title>
 <rect width="110" height="30" rx="5"/>
 <text x="55" y="19.5" text-anchor="middle">useChildren</text>
 </g>
-<g class="af-node af-k-hook" data-node="useAllChildren" transform="translate(1239 756)">
+<g class="af-node af-k-hook" data-node="useAllChildren" transform="translate(1239 712)">
 <title>src/hooks/useAllChildren.ts</title>
 <rect width="133" height="30" rx="5"/>
 <text x="66.5" y="19.5" text-anchor="middle">useAllChildren</text>
 </g>
-<g class="af-node af-k-hook" data-node="usePageInfo" transform="translate(1386 756)">
+<g class="af-node af-k-hook" data-node="usePageInfo" transform="translate(1386 712)">
 <title>src/layouts/usePageInfo.tsx</title>
 <rect width="110" height="30" rx="5"/>
 <text x="55" y="19.5" text-anchor="middle">usePageInfo</text>
 </g>
-<g class="af-node af-k-hook" data-node="useScheduleCatalog" transform="translate(1510 756)">
+<g class="af-node af-k-hook" data-node="useScheduleCatalog" transform="translate(1510 712)">
 <title>src/hooks/useScheduleCatalog.ts</title>
 <rect width="164" height="30" rx="5"/>
 <text x="82" y="19.5" text-anchor="middle">useScheduleCatalog</text>
 </g>
-<g class="af-node af-k-hook" data-node="useStaffSchedule" transform="translate(1688 756)">
+<g class="af-node af-k-hook" data-node="useStaffSchedule" transform="translate(1688 712)">
 <title>src/hooks/useStaffSchedule.ts</title>
 <rect width="149" height="30" rx="5"/>
 <text x="74.5" y="19.5" text-anchor="middle">useStaffSchedule</text>
 </g>
-<g class="af-node af-k-hook" data-node="useSwipe" transform="translate(1851 756)">
+<g class="af-node af-k-hook" data-node="useSwipe" transform="translate(1851 712)">
 <title>src/hooks/useSwipe.ts</title>
 <rect width="86" height="30" rx="5"/>
 <text x="43" y="19.5" text-anchor="middle">useSwipe</text>
 </g>
-<g class="af-node af-k-hook" data-node="useStaffMembers" transform="translate(1951 756)">
-<title>src/hooks/useStaffMembers.ts</title>
-<rect width="141" height="30" rx="5"/>
-<text x="70.5" y="19.5" text-anchor="middle">useStaffMembers</text>
-</g>
-<g class="af-node af-k-hook" data-node="useScheduleOverrides" transform="translate(2106 756)">
+<g class="af-node af-k-hook" data-node="useScheduleOverrides" transform="translate(1951 712)">
 <title>src/hooks/useScheduleOverrides.ts</title>
 <rect width="180" height="30" rx="5"/>
 <text x="90" y="19.5" text-anchor="middle">useScheduleOverrides</text>
 </g>
-<g class="af-node af-k-hook" data-node="useStudentsController" transform="translate(2300 756)">
+<g class="af-node af-k-hook" data-node="useStaffMembers" transform="translate(2145 712)">
+<title>src/hooks/useStaffMembers.ts</title>
+<rect width="141" height="30" rx="5"/>
+<text x="70.5" y="19.5" text-anchor="middle">useStaffMembers</text>
+</g>
+<g class="af-node af-k-hook" data-node="useStudentsController" transform="translate(2300 712)">
 <title>src/pages/students/useStudentsController.ts</title>
 <rect width="188" height="30" rx="5"/>
 <text x="94" y="19.5" text-anchor="middle">useStudentsController</text>
 </g>
-<g class="af-node af-k-hook" data-node="usePendingApprovalsController" transform="translate(2502 756)">
+<g class="af-node af-k-hook" data-node="usePendingApprovalsController" transform="translate(2502 712)">
 <title>src/pages/pendingApprovals/usePendingApprovalsController.ts</title>
 <rect width="250" height="30" rx="5"/>
 <text x="125" y="19.5" text-anchor="middle">usePendingApprovalsController</text>
 </g>
-<g class="af-node af-k-context" data-node="ChildContext" transform="translate(1014 886)">
+<g class="af-node af-k-context" data-node="ChildContext" transform="translate(1014 842)">
 <title>src/contexts/ChildContext.tsx</title>
 <rect width="118" height="30" rx="5"/>
 <text x="59" y="19.5" text-anchor="middle">ChildContext</text>
 </g>
-<g class="af-node af-k-context" data-node="AuthContext" transform="translate(1146 886)">
+<g class="af-node af-k-context" data-node="AuthContext" transform="translate(1146 842)">
 <title>src/contexts/AuthContext.tsx</title>
 <rect width="110" height="30" rx="5"/>
 <text x="55" y="19.5" text-anchor="middle">AuthContext</text>
 </g>
-<g class="af-node af-k-context" data-node="AllChildrenContext" transform="translate(1270 886)">
+<g class="af-node af-k-context" data-node="AllChildrenContext" transform="translate(1270 842)">
 <title>src/contexts/AllChildrenContext.tsx</title>
 <rect width="164" height="30" rx="5"/>
 <text x="82" y="19.5" text-anchor="middle">AllChildrenContext</text>
 </g>
-<g class="af-node af-k-context" data-node="ScheduleCatalogContext" transform="translate(1448 886)">
+<g class="af-node af-k-context" data-node="ScheduleCatalogContext" transform="translate(1448 842)">
 <title>src/contexts/ScheduleCatalogContext.tsx</title>
 <rect width="196" height="30" rx="5"/>
 <text x="98" y="19.5" text-anchor="middle">ScheduleCatalogContext</text>
 </g>
-<g class="af-node af-k-context" data-node="UiModeContext" transform="translate(1658 886)">
+<g class="af-node af-k-context" data-node="UiModeContext" transform="translate(1658 842)">
 <title>src/contexts/UiModeContext.tsx</title>
 <rect width="125" height="30" rx="5"/>
 <text x="62.5" y="19.5" text-anchor="middle">UiModeContext</text>
 </g>
-<g class="af-node af-k-service" data-node="groupMandatoryLockService" transform="translate(270 1016)">
+<g class="af-node af-k-service" data-node="groupMandatoryLockService" transform="translate(270 972)">
 <title>src/services/groupMandatoryLockService.ts</title>
 <rect width="219" height="30" rx="5"/>
 <text x="109.5" y="19.5" text-anchor="middle">groupMandatoryLockService</text>
 </g>
-<g class="af-node af-k-service" data-node="trackSelectionService" transform="translate(503 1016)">
-<title>src/services/trackSelectionService.ts</title>
-<rect width="188" height="30" rx="5"/>
-<text x="94" y="19.5" text-anchor="middle">trackSelectionService</text>
-</g>
-<g class="af-node af-k-service" data-node="permissions" transform="translate(705 1016)">
+<g class="af-node af-k-service" data-node="permissions" transform="translate(503 972)">
 <title>src/services/permissions.ts</title>
 <rect width="110" height="30" rx="5"/>
 <text x="55" y="19.5" text-anchor="middle">permissions</text>
 </g>
-<g class="af-node af-k-service" data-node="roleFlags" transform="translate(829 1016)">
+<g class="af-node af-k-service" data-node="roleFlags" transform="translate(627 972)">
 <title>src/services/roleFlags.ts</title>
 <rect width="94" height="30" rx="5"/>
 <text x="47" y="19.5" text-anchor="middle">roleFlags</text>
 </g>
-<g class="af-node af-k-service" data-node="roleRules" transform="translate(937 1016)">
-<title>src/services/roleRules.ts</title>
-<rect width="94" height="30" rx="5"/>
-<text x="47" y="19.5" text-anchor="middle">roleRules</text>
-</g>
-<g class="af-node af-k-service" data-node="notificationService" transform="translate(1045 1016)">
-<title>src/services/notificationService.ts</title>
-<rect width="172" height="30" rx="5"/>
-<text x="86" y="19.5" text-anchor="middle">notificationService</text>
-</g>
-<g class="af-node af-k-service" data-node="requestedRole" transform="translate(1231 1016)">
-<title>src/services/requestedRole.ts</title>
-<rect width="125" height="30" rx="5"/>
-<text x="62.5" y="19.5" text-anchor="middle">requestedRole</text>
-</g>
-<g class="af-node af-k-service" data-node="scheduleService" transform="translate(1370 1016)">
-<title>src/services/scheduleService.ts</title>
-<rect width="141" height="30" rx="5"/>
-<text x="70.5" y="19.5" text-anchor="middle">scheduleService</text>
-</g>
-<g class="af-node af-k-service" data-node="enrollmentService" transform="translate(1525 1016)">
+<g class="af-node af-k-service" data-node="enrollmentService" transform="translate(735 972)">
 <title>src/services/enrollmentService.ts</title>
 <rect width="157" height="30" rx="5"/>
 <text x="78.5" y="19.5" text-anchor="middle">enrollmentService</text>
 </g>
-<g class="af-node af-k-service" data-node="staffScheduleService" transform="translate(1696 1016)">
-<title>src/services/staffScheduleService.ts</title>
-<rect width="180" height="30" rx="5"/>
-<text x="90" y="19.5" text-anchor="middle">staffScheduleService</text>
+<g class="af-node af-k-service" data-node="trackSelectionService" transform="translate(906 972)">
+<title>src/services/trackSelectionService.ts</title>
+<rect width="188" height="30" rx="5"/>
+<text x="94" y="19.5" text-anchor="middle">trackSelectionService</text>
 </g>
-<g class="af-node af-k-service" data-node="uiMode" transform="translate(1890 1016)">
+<g class="af-node af-k-service" data-node="requestedRole" transform="translate(1108 972)">
+<title>src/services/requestedRole.ts</title>
+<rect width="125" height="30" rx="5"/>
+<text x="62.5" y="19.5" text-anchor="middle">requestedRole</text>
+</g>
+<g class="af-node af-k-service" data-node="roleRules" transform="translate(1247 972)">
+<title>src/services/roleRules.ts</title>
+<rect width="94" height="30" rx="5"/>
+<text x="47" y="19.5" text-anchor="middle">roleRules</text>
+</g>
+<g class="af-node af-k-service" data-node="scheduleService" transform="translate(1355 972)">
+<title>src/services/scheduleService.ts</title>
+<rect width="141" height="30" rx="5"/>
+<text x="70.5" y="19.5" text-anchor="middle">scheduleService</text>
+</g>
+<g class="af-node af-k-service" data-node="notificationService" transform="translate(1510 972)">
+<title>src/services/notificationService.ts</title>
+<rect width="172" height="30" rx="5"/>
+<text x="86" y="19.5" text-anchor="middle">notificationService</text>
+</g>
+<g class="af-node af-k-service" data-node="uiMode" transform="translate(1696 972)">
 <title>src/services/uiMode.ts</title>
 <rect width="71" height="30" rx="5"/>
 <text x="35.5" y="19.5" text-anchor="middle">uiMode</text>
 </g>
-<g class="af-node af-k-service" data-node="scheduleView" transform="translate(1975 1016)">
+<g class="af-node af-k-service" data-node="staffScheduleService" transform="translate(1781 972)">
+<title>src/services/staffScheduleService.ts</title>
+<rect width="180" height="30" rx="5"/>
+<text x="90" y="19.5" text-anchor="middle">staffScheduleService</text>
+</g>
+<g class="af-node af-k-service" data-node="scheduleView" transform="translate(1975 972)">
 <title>src/pages/schedule/scheduleView.ts</title>
 <rect width="118" height="30" rx="5"/>
 <text x="59" y="19.5" text-anchor="middle">scheduleView</text>
 </g>
-<g class="af-node af-k-service" data-node="scheduleCapabilities" transform="translate(2107 1016)">
+<g class="af-node af-k-service" data-node="scheduleCapabilities" transform="translate(2107 972)">
 <title>src/pages/schedule/scheduleCapabilities.ts</title>
 <rect width="180" height="30" rx="5"/>
 <text x="90" y="19.5" text-anchor="middle">scheduleCapabilities</text>
 </g>
-<g class="af-node af-k-service" data-node="dayAgenda" transform="translate(2301 1016)">
+<g class="af-node af-k-service" data-node="dayAgenda" transform="translate(2301 972)">
 <title>src/pages/schedule/dayAgenda.ts</title>
 <rect width="94" height="30" rx="5"/>
 <text x="47" y="19.5" text-anchor="middle">dayAgenda</text>
 </g>
-<g class="af-node af-k-service" data-node="scheduleDays" transform="translate(2409 1016)">
+<g class="af-node af-k-service" data-node="scheduleDays" transform="translate(2409 972)">
 <title>src/pages/schedule/scheduleDays.ts</title>
 <rect width="118" height="30" rx="5"/>
 <text x="59" y="19.5" text-anchor="middle">scheduleDays</text>
 </g>
-<g class="af-node af-k-api" data-node="scheduleApi" transform="translate(794 1146)">
-<title>src/services/api.ts</title>
-<rect width="110" height="30" rx="5"/>
-<text x="55" y="19.5" text-anchor="middle">scheduleApi</text>
-</g>
-<g class="af-node af-k-api" data-node="authApi" transform="translate(918 1146)">
-<title>src/services/api.ts</title>
-<rect width="79" height="30" rx="5"/>
-<text x="39.5" y="19.5" text-anchor="middle">authApi</text>
-</g>
-<g class="af-node af-k-api" data-node="usersApi" transform="translate(1011 1146)">
-<title>src/services/api.ts</title>
-<rect width="86" height="30" rx="5"/>
-<text x="43" y="19.5" text-anchor="middle">usersApi</text>
-</g>
-<g class="af-node af-k-api" data-node="classesApi" transform="translate(1111 1146)">
-<title>src/services/api.ts</title>
-<rect width="102" height="30" rx="5"/>
-<text x="51" y="19.5" text-anchor="middle">classesApi</text>
-</g>
-<g class="af-node af-k-api" data-node="supabase" transform="translate(1227 1146)">
-<title>src/services/supabase.ts</title>
-<rect width="86" height="30" rx="5"/>
-<text x="43" y="19.5" text-anchor="middle">supabase</text>
-</g>
-<g class="af-node af-k-api" data-node="timeSlotsApi" transform="translate(1327 1146)">
-<title>src/services/api.ts</title>
-<rect width="118" height="30" rx="5"/>
-<text x="59" y="19.5" text-anchor="middle">timeSlotsApi</text>
-</g>
-<g class="af-node af-k-api" data-node="enrollmentApi" transform="translate(1459 1146)">
+<g class="af-node af-k-api" data-node="enrollmentApi" transform="translate(794 1102)">
 <title>src/services/api.ts</title>
 <rect width="125" height="30" rx="5"/>
 <text x="62.5" y="19.5" text-anchor="middle">enrollmentApi</text>
 </g>
-<g class="af-node af-k-api" data-node="childrenApi" transform="translate(1598 1146)">
+<g class="af-node af-k-api" data-node="authApi" transform="translate(933 1102)">
+<title>src/services/api.ts</title>
+<rect width="79" height="30" rx="5"/>
+<text x="39.5" y="19.5" text-anchor="middle">authApi</text>
+</g>
+<g class="af-node af-k-api" data-node="scheduleApi" transform="translate(1026 1102)">
+<title>src/services/api.ts</title>
+<rect width="110" height="30" rx="5"/>
+<text x="55" y="19.5" text-anchor="middle">scheduleApi</text>
+</g>
+<g class="af-node af-k-api" data-node="supabase" transform="translate(1150 1102)">
+<title>src/services/supabase.ts</title>
+<rect width="86" height="30" rx="5"/>
+<text x="43" y="19.5" text-anchor="middle">supabase</text>
+</g>
+<g class="af-node af-k-api" data-node="usersApi" transform="translate(1250 1102)">
+<title>src/services/api.ts</title>
+<rect width="86" height="30" rx="5"/>
+<text x="43" y="19.5" text-anchor="middle">usersApi</text>
+</g>
+<g class="af-node af-k-api" data-node="timeSlotsApi" transform="translate(1350 1102)">
+<title>src/services/api.ts</title>
+<rect width="118" height="30" rx="5"/>
+<text x="59" y="19.5" text-anchor="middle">timeSlotsApi</text>
+</g>
+<g class="af-node af-k-api" data-node="classesApi" transform="translate(1482 1102)">
+<title>src/services/api.ts</title>
+<rect width="102" height="30" rx="5"/>
+<text x="51" y="19.5" text-anchor="middle">classesApi</text>
+</g>
+<g class="af-node af-k-api" data-node="childrenApi" transform="translate(1598 1102)">
 <title>src/services/api.ts</title>
 <rect width="110" height="30" rx="5"/>
 <text x="55" y="19.5" text-anchor="middle">childrenApi</text>
 </g>
-<g class="af-node af-k-api" data-node="staffApi" transform="translate(1722 1146)">
+<g class="af-node af-k-api" data-node="staffApi" transform="translate(1722 1102)">
 <title>src/services/api.ts</title>
 <rect width="86" height="30" rx="5"/>
 <text x="43" y="19.5" text-anchor="middle">staffApi</text>
 </g>
-<g class="af-node af-k-api" data-node="scheduleOverridesApi" transform="translate(1822 1146)">
+<g class="af-node af-k-api" data-node="scheduleOverridesApi" transform="translate(1822 1102)">
 <title>src/services/api.ts</title>
 <rect width="180" height="30" rx="5"/>
 <text x="90" y="19.5" text-anchor="middle">scheduleOverridesApi</text>

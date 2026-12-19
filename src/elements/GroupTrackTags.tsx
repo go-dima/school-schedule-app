@@ -1,4 +1,4 @@
-import { Tag, Space } from "antd";
+import { Tag, Space } from "@/primitives";
 import { useTranslation } from "react-i18next";
 
 interface GroupTrackTagsProps {

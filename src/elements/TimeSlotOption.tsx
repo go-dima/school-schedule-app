@@ -1,11 +1,11 @@
-import { Select } from "antd";
+import { Select } from "@/primitives";
 import { CoffeeOutlined, ReadOutlined, TeamOutlined } from "@ant-design/icons";
-import { ScheduleService } from "../services/scheduleService";
 import type { TimeSlot } from "../types";
 import {
   isBreakTimeSlot,
   isMeetingTimeSlot,
   isNonLessonTimeSlot,
+  formatTimeRange,
 } from "../utils/timeSlots";
 import "./TimeSlotOption.css";
 
@@ -25,7 +25,7 @@ const timeSlotIcon = (slot: TimeSlot) =>
 // closed Select shows, so the Select needs optionFilterProp="label" and
 // optionLabelProp="label".
 export const renderTimeSlotOption = (slot: TimeSlot) => {
-  const label = `${slot.name} - ${ScheduleService.formatTimeRange(
+  const label = `${slot.name} - ${formatTimeRange(
     slot.startTime,
     slot.endTime
   )}`;

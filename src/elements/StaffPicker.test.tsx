@@ -2,7 +2,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import type { StaffMember } from "../services/staffScheduleService";
+import type { StaffMember } from "../types";
 import {
   pressEnter,
   shownText,

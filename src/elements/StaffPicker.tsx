@@ -1,6 +1,6 @@
 import React from "react";
-import { staffKeyToParam } from "../services/staffScheduleService";
-import type { StaffMember } from "../services/staffScheduleService";
+import type { StaffMember } from "../types";
+import { staffKeyToParam } from "../utils/staffKey";
 import { TextSearch } from "@/primitives";
 import "./StaffPicker.css";
 

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Form, Typography } from "antd";
-import { TeacherPicker } from "../components/TeacherPicker";
-import type { StaffMember } from "../services/staffScheduleService";
+import { TeacherPicker } from "@/elements/TeacherPicker";
+import type { StaffMember } from "../types";
 
 const MEMBERS: StaffMember[] = [
   {
