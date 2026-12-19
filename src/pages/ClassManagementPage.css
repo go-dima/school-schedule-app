@@ -55,8 +55,10 @@
   text-align: right;
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
+/* Narrow content area (ADR 0005): 768px = the widest the content area is at
+   a 768px window (a full-width page story; 728px in the desktop shell, 744px
+   in the mobile shell); at 1024px it is 880px or more. */
+@container content (max-width: 768px) {
   .classes-table-card .ant-table {
     font-size: 12px;
   }
