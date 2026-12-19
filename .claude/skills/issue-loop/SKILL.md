@@ -1,6 +1,6 @@
 ---
 name: issue-loop
-description: Use when taking a GitHub issue in this repo from "start on #N" to merged, when coordinating plan, review, implementation and PR subagents for an issue, when writing or adjusting `plans/<N>.md`, when reading the user's approve/discuss ticks on a PR, or when cleaning up after a merge (closing the issue, worktrees, branches, the status table).
+description: Use when taking a GitHub issue in this repo from "start on #N" to merged, when coordinating plan, review, implementation and PR subagents for an issue, when writing or adjusting `plans/<N>.md`, when reading the user's approve/discuss ticks on a PR, or when cleaning up after a merge (closing the issue, removing worktrees and branches).
 ---
 
 # Issue loop
@@ -103,23 +103,20 @@ Merge only on the user's explicit "go". Then:
 
 1. Close the issue with a summary comment (what shipped, PR links). Only
    after merge, never when the PR opens.
-2. Update the status table.
-3. Remove merged worktrees and local branches. First check that each
-   branch's content is in the merged PR:
+2. Remove merged worktrees and local branches. Squash merges make
+   `git log origin/main..<b>` non-empty even when everything shipped, so
+   log or ancestry checks are useless. Instead compare the branch's changed
+   files against the merged PR's head:
 
    ```bash
-   git fetch origin
-   git log --oneline origin/main..<branch>   # empty, or only squashed commits
-   git diff origin/main...<branch> --stat    # nothing outside the merged PR
-   git worktree remove <path> && git branch -D <branch>
+   git fetch origin refs/pull/<N>/head:refs/tmp/p<N>
+   files=$(git diff --name-only $(git merge-base origin/main <b>) <b>)
+   git diff refs/tmp/p<N> <b> -- $files | wc -l
    ```
 
-## Status table
-
-One HTML file (in the coordinator's scratchpad, or published as an
-artifact) with one row per issue: issue, title, step (1 to 8), plan path,
-branches, PR numbers, open questions, last update. Update it after every
-step change.
+   `0` = safe: `git worktree remove <path> && git branch -D <b>`.
+   Anything else = keep the branch and report it to the user.
+   Afterwards delete the temp refs: `git update-ref -d refs/tmp/p<N>`.
 
 ## Standing rules
 
@@ -143,4 +140,4 @@ step change.
 | `Closes #N` in a PR body | `Refs #N`; close after merge |
 | Changing code on a "discuss" tick | Discuss in chat first |
 | Rebasing a lower-layer fix up | Merge it up; restack only with approval |
-| Deleting a branch after merge without checking | Diff it against `origin/main` first |
+| Deleting a branch after merge without checking | Diff its files against the PR head (`refs/pull/<N>/head`) |
