@@ -86,7 +86,10 @@
 
 /* A flex column, so a page-level state (PageLoading) can take the free
    height with flex: 1. */
+/* The named `content` size container, as on desktop (#309, ADR 0005):
+   pages query `@container content`, components query their own root. */
 .mobile-app-content {
+  container: content / inline-size;
   display: flex;
   flex-direction: column;
   padding: 12px calc(12px + env(safe-area-inset-right))
