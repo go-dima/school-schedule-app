@@ -349,7 +349,7 @@ describe('MyComponent', () => {
 ```typescript
 // __tests__/services/api.test.ts
 import { describe, test, expect, beforeEach } from "vitest";
-import { myService } from "../services/myService";
+import { myService } from "@/services/myService";
 
 describe("MyService", () => {
   test("fetches data correctly", async () => {
