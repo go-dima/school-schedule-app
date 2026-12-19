@@ -9,7 +9,8 @@
    a quirky min-width) that would otherwise distort this flex layout, so
    reset it back to an invisible, non-participating wrapper.
    It is also the bar's size container (#309): the bar stacks by the width
-   it has, not by the window. A block-level fieldset, so it always has the
+   it has, not by the window. A block-level fieldset (block, or flex in the
+   flat variant), so it always has the
    full width of its parent. */
 .filters-section {
   margin-bottom: 8px;
