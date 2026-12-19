@@ -457,7 +457,9 @@ const SchedulePageContent: React.FC = () => {
   const showChildTabs = !isStaffView && child.canManage;
   const hasTabBar = showViewTabs || showChildTabs;
   const tabBarActions = (
+    // RTL: first child renders rightmost (print, then refresh).
     <Space>
+      {printButton}
       {caps.canRefresh && (
         <Button
           icon={<ReloadOutlined />}
@@ -467,7 +469,6 @@ const SchedulePageContent: React.FC = () => {
           {t("common.buttons.refresh")}
         </Button>
       )}
-      {printButton}
     </Space>
   );
 
@@ -797,29 +798,39 @@ const SchedulePageContent: React.FC = () => {
               }
               className="selected-classes-summary">
               <Space wrap>
-                {selection.schedule.map(pick => {
-                  const isLocked = selection.lockedIds.has(pick.classId);
-                  const button = (
-                    <Button
-                      key={pick.id}
-                      type="primary"
-                      size="small"
-                      disabled={isLocked}
-                      icon={isLocked ? <LockOutlined /> : undefined}
-                      onClick={() => selection.toggle(pick.classId)}>
-                      {pick.class.title} - {pick.class.teacher}
-                    </Button>
-                  );
-                  return isLocked ? (
-                    <Tooltip
-                      key={pick.id}
-                      title={t("schedule.drawer.lockedClassTooltip")}>
-                      <span style={{ display: "inline-block" }}>{button}</span>
-                    </Tooltip>
-                  ) : (
-                    button
-                  );
-                })}
+                {/* Alphabetical; RTL renders the first rightmost. */}
+                {[...selection.schedule]
+                  .sort((a, b) =>
+                    `${a.class.title} - ${a.class.teacher}`.localeCompare(
+                      `${b.class.title} - ${b.class.teacher}`,
+                      "he"
+                    )
+                  )
+                  .map(pick => {
+                    const isLocked = selection.lockedIds.has(pick.classId);
+                    const button = (
+                      <Button
+                        key={pick.id}
+                        type="primary"
+                        size="small"
+                        disabled={isLocked}
+                        icon={isLocked ? <LockOutlined /> : undefined}
+                        onClick={() => selection.toggle(pick.classId)}>
+                        {pick.class.title} - {pick.class.teacher}
+                      </Button>
+                    );
+                    return isLocked ? (
+                      <Tooltip
+                        key={pick.id}
+                        title={t("schedule.drawer.lockedClassTooltip")}>
+                        <span style={{ display: "inline-block" }}>
+                          {button}
+                        </span>
+                      </Tooltip>
+                    ) : (
+                      button
+                    );
+                  })}
               </Space>
             </Card>
           )}

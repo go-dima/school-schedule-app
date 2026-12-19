@@ -51,11 +51,12 @@ const MobilePendingApprovalsPage: React.FC = () => {
     <div className="mobile-approvals">
       <div className="mobile-approvals-header">
         <Title level={4} className="mobile-approvals-title">
-          <Space>
-            {t("pendingApprovals.page.title")}
+          {/* RTL: first child renders rightmost (badge, then title). */}
+          <Space align="center">
             {pendingApprovals.length > 0 && (
               <Badge count={pendingApprovals.length} color="#ff4d4f" />
             )}
+            {t("pendingApprovals.page.title")}
           </Space>
         </Title>
         <Button

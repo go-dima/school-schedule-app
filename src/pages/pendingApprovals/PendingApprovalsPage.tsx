@@ -179,11 +179,12 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           aria-disabled={loading}>
           <div className="header-main">
             <Title level={2}>
-              <Space>
-                {t("pendingApprovals.page.title")}
+              {/* RTL: first child renders rightmost (badge, then title). */}
+              <Space align="center">
                 {pendingApprovals.length > 0 && (
                   <Badge count={pendingApprovals.length} color="#ff4d4f" />
                 )}
+                {t("pendingApprovals.page.title")}
               </Space>
             </Title>
             <Space>

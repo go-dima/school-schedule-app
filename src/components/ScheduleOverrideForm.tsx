@@ -178,18 +178,19 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
       />
 
       <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
+        {/* RTL: first child renders rightmost (save, delete, cancel). */}
         <Space>
           <Button type="primary" htmlType="submit" loading={loading}>
             {isEdit
               ? t("schedule.override.updateButton")
               : t("schedule.override.createButton")}
           </Button>
-          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
           {isEdit && onDelete && (
             <Button danger onClick={handleDelete}>
               {t("schedule.override.deleteButton")}
             </Button>
           )}
+          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
         </Space>
       </Form.Item>
     </Form>
