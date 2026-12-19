@@ -65,7 +65,7 @@ export const PendingApprovalCard: React.FC<{
           })}
           onConfirm={() => onReject(approval)}
           okText={t("common.actions.reject")}
-          okButtonProps={{ size: "large" }}
+          okButtonProps={{ danger: true, size: "large" }}
           cancelButtonProps={{ size: "large" }}
           placement="top">
           <ActionButton action="reject" loading={busy} />
