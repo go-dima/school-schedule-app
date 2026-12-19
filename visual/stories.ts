@@ -28,10 +28,14 @@ function extraWidths(raw: string | undefined): number[] {
   const value = (raw ?? "").trim();
   if (!value || value === "0") return [];
   if (value === "1") return DEFAULT_EXTRA_WIDTHS;
-  return value
-    .split(",")
-    .map(w => Number(w.trim()))
-    .filter(w => Number.isInteger(w) && w > 0);
+  const widths = value.split(",").map(w => Number(w.trim()));
+  if (widths.some(w => !Number.isInteger(w) || w <= 0)) {
+    // A typo must not pass as a sweep that shot nothing extra.
+    throw new Error(
+      `VISUAL_WIDTHS must be 1 or a comma list of widths in px, got "${value}"`
+    );
+  }
+  return [...new Set(widths)].sort((a, b) => a - b);
 }
 
 export const VIEWPORTS: Viewport[] = [
