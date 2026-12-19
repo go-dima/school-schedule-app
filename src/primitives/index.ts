@@ -91,6 +91,10 @@ export { ActionBar } from "./ActionBar";
 export type { ActionBarActions, ActionBarProps } from "./ActionBar";
 export { confirmDanger, modalFooter, okFirstFooter } from "./modalFooter";
 
+// Small display pieces.
+export { EmailText } from "./EmailText";
+export type { EmailTextProps } from "./EmailText";
+
 // Filter bar and search.
 export { FilterField } from "./FilterField";
 export { FilterSelect } from "./FilterSelect";

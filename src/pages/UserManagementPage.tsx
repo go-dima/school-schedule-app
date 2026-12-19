@@ -13,7 +13,14 @@ import {
 } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { FiltersBar, ToggleGroup, TextSearch } from "@/primitives";
+import {
+  FiltersBar,
+  ToggleGroup,
+  TextSearch,
+  confirmDanger,
+  modalFooter,
+  EmailText,
+} from "@/primitives";
 import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, childrenApi, usersApi } from "../services/api";
@@ -40,7 +47,6 @@ import "./UserManagementPage.css";
 import { ScopeFilter, ScopeSelect } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { filterByText } from "@/utils/textSearch";
-import { confirmDanger, modalFooter } from "@/primitives";
 
 const ROLE_SET_ERROR_KEYS: Record<RoleSetError, string> = {
   noRoles: "userManagement.page.noRolesValidationError",
@@ -388,9 +394,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
       width: 140,
       dataIndex: "email",
       sorter: (a, b) => a.email.localeCompare(b.email),
-      render: (email: string) => (
-        <Text copyable={{ tooltips: false }}>{email}</Text>
-      ),
+      render: (email: string) => <EmailText email={email} copyable />,
     },
     {
       title: t("userManagement.table.createdAtColumn"),
@@ -634,7 +638,10 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         )}>
         <p>
           {t("userManagement.modal.description")}{" "}
-          <strong>{selectedUser?.email}</strong>:
+          <strong>
+            <EmailText email={selectedUser?.email} />
+          </strong>
+          :
         </p>
         <div style={{ marginBottom: 16 }}>
           <RoleTagPicker

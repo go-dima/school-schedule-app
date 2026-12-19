@@ -7,7 +7,7 @@ import {
   DesktopOutlined,
   MobileOutlined,
 } from "@ant-design/icons";
-import { ACTIONS } from "@/primitives";
+import { ACTIONS, EmailText } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
@@ -67,7 +67,7 @@ const ProfileDropdown: React.FC = () => {
             )}
           </div>
           <Text type="secondary" className="profile-dropdown-email">
-            {user?.email}
+            <EmailText email={user?.email} />
           </Text>
         </div>
       ),

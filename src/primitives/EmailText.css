@@ -1,0 +1,10 @@
+/* One line, truncated at the end of the address (its right side, as the
+   span is ltr). */
+.email-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

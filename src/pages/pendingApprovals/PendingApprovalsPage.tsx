@@ -1,18 +1,15 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Typography,
-  Table,
-  Space,
-  Alert,
-  Tag,
-  Popconfirm,
-  Badge,
-  Modal,
-} from "antd";
+import { Typography, Table, Space, Alert, Tag, Popconfirm, Modal } from "antd";
 import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { PageCard, PageLoading, ActionBar, ActionButton } from "@/primitives";
+import {
+  PageCard,
+  PageLoading,
+  ActionBar,
+  ActionButton,
+  EmailText,
+} from "@/primitives";
 import type { PendingApproval, UserRole } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {
@@ -20,6 +17,7 @@ import {
   usePendingApprovalsController,
 } from "./usePendingApprovalsController";
 import { PendingApprovalForm } from "./PendingApprovalForm";
+import { PendingApprovalsTitle } from "./PendingApprovalsTitle";
 import "./PendingApprovalsPage.css";
 
 const { Title, Text } = Typography;
@@ -73,7 +71,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
       dataIndex: ["user", "email"],
       key: "email",
       width: 220,
-      render: (email: string) => <Text>{email}</Text>,
+      render: (email: string) => <EmailText email={email} />,
     },
     {
       title: t("pendingApprovals.table.roleColumn"),
@@ -155,18 +153,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           disabled={loading}
           aria-disabled={loading}>
           <div className="header-main">
-            <Title level={2}>
-              {/* Badge first: rightmost in RTL. Inline (not a flex Space) so its
-                 vertical-align: middle centres it on the letters, not the line box. */}
-              {pendingApprovals.length > 0 && (
-                <Badge
-                  count={pendingApprovals.length}
-                  color="#ff4d4f"
-                  className="pending-approvals-count"
-                />
-              )}
-              {t("pendingApprovals.page.title")}
-            </Title>
+            <PendingApprovalsTitle count={pendingApprovals.length} level={2} />
             <ActionBar
               actions={{
                 refresh: { onClick: loadData, loading, disabled: loading },
