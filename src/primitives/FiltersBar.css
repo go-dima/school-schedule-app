@@ -107,11 +107,3 @@
   font-weight: 500;
   color: #262626;
 }
-
-@media (max-width: 768px) {
-  .filters-section--flat {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-}

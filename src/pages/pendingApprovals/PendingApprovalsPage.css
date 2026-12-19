@@ -76,10 +76,6 @@
 
 /* Responsive design */
 @media (max-width: 768px) {
-  .pending-approvals-content {
-    padding: 16px;
-  }
-
   .header-main {
     flex-direction: column;
     gap: 16px;
