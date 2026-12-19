@@ -1,7 +1,4 @@
 .schedule-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: #f5f5f5;
   direction: rtl;
 }
 
@@ -9,16 +6,6 @@
   padding: 24px;
   max-width: 1400px;
   margin: 0 auto;
-}
-
-.page-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: #f5f5f5;
 }
 
 .schedule-header {

@@ -10,6 +10,7 @@ import {
   Tooltip,
   Radio,
 } from "antd";
+import { PageLoading } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -61,8 +62,6 @@ import {
   trackWithActor,
   AnalyticsEvent,
 } from "../../utils/analytics";
-
-const { Title } = Typography;
 
 const SchedulePageContent: React.FC = () => {
   const { t } = useTranslation();
@@ -472,16 +471,7 @@ const SchedulePageContent: React.FC = () => {
   );
 
   if (status.pageLoading) {
-    return (
-      <div className="page-loading">
-        <Spin size="large" />
-        <Title
-          level={4}
-          style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
-          {t("schedule.page.loading")}
-        </Title>
-      </div>
-    );
+    return <PageLoading label={t("schedule.page.loading")} />;
   }
 
   return (

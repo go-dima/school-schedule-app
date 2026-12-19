@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useMemo } from "react";
 import {
-  Typography,
   Table,
   Button,
   Space,
   Alert,
-  Spin,
   Modal,
   message,
   Tag,
@@ -19,7 +17,7 @@ import {
   MoreOutlined,
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { PageCard } from "@/primitives";
+import { PageCard, PageLoading } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { classesApi, timeSlotsApi } from "../services/api";
@@ -45,8 +43,6 @@ import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
 import { ALL_SCOPES } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
-
-const { Title } = Typography;
 
 // Sentinel track filter value meaning "classes with no track", distinct from
 // `null` which means the track filter is not applied.
@@ -546,18 +542,7 @@ const ClassManagementPage: React.FC = () => {
   }
 
   if (initialLoading) {
-    return (
-      <div className="page-content">
-        <div className="page-loading">
-          <Spin size="large" />
-          <Title
-            level={4}
-            style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
-            {t("classManagement.page.loading")}
-          </Title>
-        </div>
-      </div>
-    );
+    return <PageLoading label={t("classManagement.page.loading")} />;
   }
 
   return (
