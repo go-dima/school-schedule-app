@@ -1,4 +1,4 @@
-import type { UiMode } from "../../services/uiMode";
+import type { UiMode } from "@/services/uiMode";
 
 /** Which view tab of the Schedule page is showing: a student's week, the
  * signed-in staff member's own week (My Schedule), or any staff member's.

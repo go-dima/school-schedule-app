@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { scheduleOverridesApi } from "../services/api";
+import { scheduleOverridesApi } from "@/services/api";
 import type { ScheduleOverride, ScheduleOverrideWithTimeSlot } from "@/types";
 import i18n from "../utils/i18n";
 

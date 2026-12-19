@@ -14,7 +14,7 @@ const api = {
 };
 const trackEvent = vi.fn();
 
-vi.mock("../../services/api", () => ({
+vi.mock("@/services/api", () => ({
   usersApi: {
     getPendingApprovalsWithUsers: () => api.getPendingApprovalsWithUsers(),
     approveUserWithRole: (...a: unknown[]) => api.approveUserWithRole(...a),

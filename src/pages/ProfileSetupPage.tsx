@@ -4,7 +4,7 @@ import { UserOutlined } from "@ant-design/icons";
 import { useAuth } from "../contexts/AuthContext";
 import { ActionButton } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { usersApi } from "../services/api";
+import { usersApi } from "@/services/api";
 import "./AuthPages.css";
 
 const { Title, Text } = Typography;

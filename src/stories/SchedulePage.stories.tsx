@@ -11,7 +11,7 @@ import {
   scheduleApi,
   scheduleOverridesApi,
   timeSlotsApi,
-} from "../services/api";
+} from "@/services/api";
 import { mockParentAuth } from "./fixtures/mockAuth";
 import { mockChildren } from "./fixtures/childFixtures";
 import {

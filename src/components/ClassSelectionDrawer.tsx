@@ -8,7 +8,7 @@ import {
   Typography,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { ScheduleService } from "../services/scheduleService";
+import { ScheduleService } from "@/services/scheduleService";
 import { formatTimeRange } from "../utils/timeSlots";
 import type {
   TimeSlot,

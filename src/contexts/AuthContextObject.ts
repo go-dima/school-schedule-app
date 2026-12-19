@@ -1,6 +1,6 @@
 import { createContext } from "react";
-import type { PermissionsState } from "../services/permissions";
-import type { RoleFlags } from "../services/roleFlags";
+import type { PermissionsState } from "@/services/permissions";
+import type { RoleFlags } from "@/services/roleFlags";
 import type { RequestableRole } from "../constants/roles";
 import type { UserRole, UserRoleData } from "@/types";
 

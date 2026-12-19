@@ -3,7 +3,7 @@
  * Handles running and tracking database migrations
  */
 
-import { supabase } from "../services/supabase";
+import { supabase } from "@/services/supabase";
 import log from "./logger";
 
 interface Migration {

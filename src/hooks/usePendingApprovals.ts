@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { usersApi } from "../services/api";
+import { usersApi } from "@/services/api";
 import { useAuth } from "../contexts/AuthContext";
 
 export function usePendingApprovals() {

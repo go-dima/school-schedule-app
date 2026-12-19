@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import {
   EMPTY_STAFF_VIEW,
   StaffScheduleService,
-} from "../services/staffScheduleService";
-import type { StaffView } from "../services/staffScheduleService";
+} from "@/services/staffScheduleService";
+import type { StaffView } from "@/services/staffScheduleService";
 import type { StaffKey, StaffMember } from "@/types";
 import { staffKeyToParam } from "../utils/staffKey";
 import i18n from "../utils/i18n";

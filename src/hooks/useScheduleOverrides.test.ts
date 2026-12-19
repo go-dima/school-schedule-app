@@ -17,7 +17,7 @@ const updateOverride = vi.fn<
 >();
 const deleteOverride = vi.fn<unknown[], Promise<void>>();
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   scheduleOverridesApi: {
     getOverrides: (...args: unknown[]) => getOverrides(...args),
     createOverride: (...args: unknown[]) => createOverride(...args),

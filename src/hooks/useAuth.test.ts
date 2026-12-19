@@ -6,7 +6,7 @@ type AuthChangeHandler = (user: any) => void;
 
 const authCallbacks: AuthChangeHandler[] = [];
 
-vi.mock("../services/api", () => {
+vi.mock("@/services/api", () => {
   return {
     authApi: {
       onAuthStateChange: vi.fn((cb: AuthChangeHandler) => {

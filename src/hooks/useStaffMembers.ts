@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StaffScheduleService } from "../services/staffScheduleService";
+import { StaffScheduleService } from "@/services/staffScheduleService";
 import type { StaffMember } from "@/types";
 import log from "../utils/logger";
 

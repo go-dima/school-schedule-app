@@ -3,7 +3,7 @@ import { Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { useTranslation } from "react-i18next";
 import { DAYS_OF_WEEK } from "@/types";
-import { ScheduleService } from "../services/scheduleService";
+import { ScheduleService } from "@/services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
   isLessonTimeSlot,

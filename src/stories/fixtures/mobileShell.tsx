@@ -4,7 +4,7 @@ import MobileAppLayout from "../../layouts/MobileAppLayout";
 import { AuthContext } from "../../contexts/AuthContextObject";
 import { mockParentAuth } from "./mockAuth";
 import { UiModeContext } from "../../contexts/UiModeContextObject";
-import type { UiMode } from "../../services/uiMode";
+import type { UiMode } from "@/services/uiMode";
 
 /** Renders `page` as the routed content of the real mobile app shell,
  * signed in as a parent. */
