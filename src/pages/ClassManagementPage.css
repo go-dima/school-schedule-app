@@ -10,11 +10,6 @@
   margin: 0 auto;
 }
 
-.classes-table-card {
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
 /* kept: per-instance value, a theme token would be global */
 .classes-table-card .ant-table-thead > tr > th {
   text-align: right;

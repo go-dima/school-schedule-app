@@ -5,7 +5,7 @@ import type { Scope } from "../types";
 import { ALL_SCOPES, SCOPE_TAG_COLORS } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
 import { ScopeTag } from "./ScopeTag";
-import { ToggleGroup } from "./ToggleGroup";
+import { ToggleGroup } from "@/primitives";
 
 type ScopeSelectProps = Omit<
   SelectProps<Scope>,

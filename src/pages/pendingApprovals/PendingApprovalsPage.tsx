@@ -1,7 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Card,
   Typography,
   Table,
   Button,
@@ -21,6 +20,7 @@ import {
   ClockCircleOutlined,
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
+import { PageCard } from "@/primitives";
 import type { PendingApproval, UserRole } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {
@@ -233,7 +233,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
         />
       )}
 
-      <Card className="pending-approvals-table-card">
+      <PageCard className="pending-approvals-table-card">
         {pendingApprovals.length === 0 ? (
           <div style={{ textAlign: "center", padding: "40px 0" }}>
             <UserOutlined
@@ -267,7 +267,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
             size="small"
           />
         )}
-      </Card>
+      </PageCard>
 
       {/* Role Assignment Modal */}
       <Modal

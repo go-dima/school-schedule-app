@@ -1,6 +1,6 @@
 import React from "react";
 import { GetGradeName, GetGradeNameShort } from "@/utils/grades";
-import { Tag } from "antd";
+import { Tag } from "@/primitives";
 import { useTranslation } from "react-i18next";
 
 export const GradesRangeTag: React.FC<{ grades: number[]; color: string }> = ({

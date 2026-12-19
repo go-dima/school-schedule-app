@@ -37,7 +37,7 @@ const sourceFiles = (): string[] =>
   (fs.readdirSync(SRC, { recursive: true }) as string[])
     .filter(f => /\.(css|ts|tsx)$/.test(f))
     .filter(f => !/\.(test|stories)\./.test(f))
-    .filter(f => f !== "theme.ts");
+    .filter(f => f !== "primitives/theme.ts");
 
 // Blank out comments, keeping line breaks so line numbers stay right.
 const stripComments = (text: string): string =>
