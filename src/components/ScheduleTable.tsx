@@ -382,9 +382,7 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
               isContinuation={false}
               showEnrollmentCount={showEnrollmentCount}
               enrollmentCount={getEnrollmentCount(cls.id)}
-              style={{
-                marginBottom: selectedPrimaryClasses.length > 1 ? 4 : 0,
-              }}
+              stacked={selectedPrimaryClasses.length > 1}
             />
           ))}
         </div>

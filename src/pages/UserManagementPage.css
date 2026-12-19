@@ -30,3 +30,13 @@
 .role-picker-section {
   margin-bottom: 16px;
 }
+
+/* A role tag in the users table; a role waiting for approval is faded. */
+.ant-tag.role-tag {
+  margin: 2px;
+  font-size: 12px;
+}
+
+.role-tag--pending {
+  opacity: 0.6;
+}

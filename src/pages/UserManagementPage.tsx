@@ -484,11 +484,9 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             <Tag
               key={role.id}
               color={ROLE_TAG_COLORS[role.role]}
-              style={{
-                opacity: role.approved ? 1 : 0.6,
-                margin: "2px",
-                fontSize: "12px",
-              }}>
+              className={
+                role.approved ? "role-tag" : "role-tag role-tag--pending"
+              }>
               {t(`roles.${role.role}`, role.role)}
               {!role.approved && t("userManagement.table.pendingSuffix")}
             </Tag>
