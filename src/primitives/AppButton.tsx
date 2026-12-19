@@ -13,9 +13,12 @@ export interface AppButtonProps extends ButtonProps {
  * orange, solid) so callers do not paint colours inline. Every Button prop
  * passes through.
  */
-export const AppButton: React.FC<AppButtonProps> = ({ accent, ...props }) =>
-  accent ? (
-    <Button color="orange" variant="solid" {...props} />
-  ) : (
-    <Button {...props} />
-  );
+export const AppButton = React.forwardRef<HTMLButtonElement, AppButtonProps>(
+  ({ accent, ...props }, ref) =>
+    accent ? (
+      <Button color="orange" variant="solid" {...props} ref={ref} />
+    ) : (
+      <Button {...props} ref={ref} />
+    )
+);
+AppButton.displayName = "AppButton";
