@@ -82,6 +82,15 @@ export type {
   ToggleGroupProps,
 } from "./ToggleGroup";
 
+// Shared actions: one look and one order (#339).
+export { ACTIONS, ACTION_ORDER } from "./actions";
+export type { Action, ActionSpec } from "./actions";
+export { ActionButton } from "./ActionButton";
+export type { ActionButtonProps } from "./ActionButton";
+export { ActionBar } from "./ActionBar";
+export type { ActionBarActions, ActionBarProps } from "./ActionBar";
+export { confirmDanger, modalFooter, okFirstFooter } from "./modalFooter";
+
 // Filter bar and search.
 export { FilterField } from "./FilterField";
 export { FilterSelect } from "./FilterSelect";

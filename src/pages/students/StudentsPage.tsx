@@ -3,14 +3,13 @@ import {
   Card,
   Button,
   Table,
-  Modal,
   Typography,
   Empty,
   Select,
   Dropdown,
   MenuProps,
 } from "antd";
-import { PageLoading, FiltersBar } from "@/primitives";
+import { AppModal, confirmDanger, FiltersBar, PageLoading } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import {
   PlusOutlined,
@@ -35,7 +34,6 @@ import { GetGradeName } from "@/utils/grades";
 import { ScopeTag } from "@/elements/ScopeTag";
 import { ScopeFilter } from "@/elements/ScopeSelector";
 import { isTestScopeEnabled } from "../../utils/env";
-import { okFirstFooter } from "../../components/modalFooter";
 
 const { Text } = Typography;
 
@@ -145,13 +143,11 @@ const StudentsPage: React.FC = () => {
             icon: <DeleteOutlined />,
             danger: true,
             onClick: () => {
-              Modal.confirm({
+              confirmDanger({
                 title: t("students.page.deleteConfirmTitle"),
                 content: t("students.page.deleteConfirmDescription"),
                 okText: t("students.page.confirmDelete"),
-                cancelText: t("common.buttons.cancel"),
                 onOk: () => actions.remove(record.id),
-                footer: okFirstFooter,
               });
             },
           },
@@ -278,16 +274,14 @@ const StudentsPage: React.FC = () => {
         />
       </Card>
 
-      <Modal
+      <AppModal
         title={
           form.editing
             ? t("students.page.editModalTitle")
             : t("students.page.addModalTitle")
         }
         open={form.open}
-        onCancel={form.close}
-        footer={null}
-        destroyOnHidden>
+        onCancel={form.close}>
         <ChildForm
           child={form.editing}
           onSubmit={form.editing ? actions.update : actions.create}
@@ -297,7 +291,7 @@ const StudentsPage: React.FC = () => {
           onDuplicateRedirect={actions.duplicateRedirect}
           canNavigateToEdit
         />
-      </Modal>
+      </AppModal>
     </div>
   );
 };

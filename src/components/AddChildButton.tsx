@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { Button, Modal, message } from "antd";
+import { Button, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
+import { AppModal } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { ChildForm } from "./ChildForm";
 import { useChildContext } from "../contexts/ChildContext";
@@ -52,12 +53,10 @@ export function AddChildButton({
           {t("schedule.page.addChildButton")}
         </Button>
       )}
-      <Modal
+      <AppModal
         title={t("child.management.addModalTitle")}
         open={isModalOpen}
-        onCancel={() => setIsModalOpen(false)}
-        footer={null}
-        destroyOnHidden>
+        onCancel={() => setIsModalOpen(false)}>
         <ChildForm
           onSubmit={handleSubmit}
           onCancel={() => setIsModalOpen(false)}
@@ -68,7 +67,7 @@ export function AddChildButton({
             message.info(t("child.duplicateWarning.sameCreatorMessage"));
           }}
         />
-      </Modal>
+      </AppModal>
     </>
   );
 }

@@ -1,11 +1,11 @@
 import React from "react";
-import { Button, Card, Modal, Typography } from "antd";
+import { Button, Card, Typography } from "antd";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import type { ScheduleOverrideWithTimeSlot } from "../types";
 import "./ClassSelectionDrawer.css";
 import "./OverrideSelectionCard.css";
-import { okFirstFooter } from "./modalFooter";
+import { confirmDanger } from "@/primitives";
 
 const { Title, Text } = Typography;
 
@@ -32,14 +32,11 @@ export const OverrideSelectionCard: React.FC<OverrideSelectionCardProps> = ({
 
   const handleDeleteClick = () => {
     if (!onDelete) return;
-    Modal.confirm({
+    confirmDanger({
       title: t("schedule.override.deleteConfirmTitle"),
       content: t("schedule.override.deleteConfirmDescription"),
       okText: t("schedule.override.confirmDelete"),
-      cancelText: t("schedule.override.confirmCancel"),
-      okButtonProps: { danger: true },
       onOk: () => onDelete(override),
-      footer: okFirstFooter,
     });
   };
 

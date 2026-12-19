@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Alert, Button, Divider, Modal, Select, Space, Typography } from "antd";
-import { CheckOutlined } from "@ant-design/icons";
+import { Alert, Divider, Modal, Select, Typography } from "antd";
+import { ActionBar } from "@/primitives";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,
@@ -62,17 +62,21 @@ function ApprovalModalDemo({
       closable={false}
       width={520}
       footer={
-        <Space>
+        <ActionBar
+          footer
+          actions={{
+            approve: {
+              disabled: !complete,
+              children: t("pendingApprovals.modal.submitButton"),
+            },
+            cancel: {},
+          }}>
           {!complete && (
             <Text type="danger" style={{ fontSize: 13 }}>
               {t("pendingApprovals.childLink.incomplete")}
             </Text>
           )}
-          <Button>{t("common.buttons.cancel")}</Button>
-          <Button type="primary" icon={<CheckOutlined />} disabled={!complete}>
-            {t("pendingApprovals.modal.submitButton")}
-          </Button>
-        </Space>
+        </ActionBar>
       }>
       <Alert
         type="info"

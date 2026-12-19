@@ -124,7 +124,6 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
             })}
             onConfirm={() => reject(record)}
             okText={t("pendingApprovals.table.rejectButton")}
-            cancelText={t("common.buttons.cancel")}
             placement="topRight">
             <Button
               danger

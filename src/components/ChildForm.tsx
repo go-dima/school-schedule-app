@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Form, Input, Select, Button, message, Modal, Space } from "antd";
+import { ActionBar, ActionButton, okFirstFooter } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import type { Child, DuplicateChildMatch, Scope } from "../types";
 import { GRADES } from "../types";
@@ -9,7 +10,6 @@ import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
 import { useAuth } from "../contexts/AuthContext";
 import { childrenApi } from "../services/api";
 import { decideDuplicateWarning } from "./childDuplicateWarning";
-import { okFirstFooter } from "./modalFooter";
 
 interface ChildFormProps {
   child?: Child;
@@ -146,7 +146,6 @@ export function ChildForm({
           grade: GetGradeNameShort(decision.match.grade),
         }),
         okText: t("child.duplicateWarning.continueAnyway"),
-        cancelText: t("child.duplicateWarning.cancel"),
         onOk: () => submitChild(values),
         footer: okFirstFooter,
       });
@@ -207,14 +206,19 @@ export function ChildForm({
       {showScope && <ScopeSelector />}
 
       <Form.Item>
-        <Space className="form-footer">
-          <Button type="primary" htmlType="submit" loading={loading}>
-            {isEditing
-              ? t("form.child.updateButton")
-              : t("form.child.addButton")}
-          </Button>
-          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
+        <ActionBar
+          footer
+          actions={{
+            save: {
+              htmlType: "submit",
+              loading,
+              children: isEditing
+                ? t("form.child.updateButton")
+                : t("form.child.addButton"),
+            },
+            cancel: { onClick: onCancel },
+          }}
+        />
       </Form.Item>
 
       {duplicateDialog && (
@@ -223,19 +227,22 @@ export function ChildForm({
           title={t("child.duplicateWarning.title")}
           onCancel={() => setDuplicateDialog(null)}
           footer={
+            // Hand-ordered: "add new" is not a shared action, so no
+            // ActionBar. RTL: attach (rightmost), add new, cancel.
             <Space className="form-footer">
-              <Button
-                type="primary"
+              <ActionButton
+                action="save"
                 loading={attaching}
                 onClick={handleAttachExisting}>
                 {t("child.duplicateWarning.attachExisting")}
-              </Button>
+              </ActionButton>
               <Button onClick={handleAddNewInstead}>
                 {t("child.duplicateWarning.addNewChild")}
               </Button>
-              <Button onClick={() => setDuplicateDialog(null)}>
-                {t("child.duplicateWarning.cancel")}
-              </Button>
+              <ActionButton
+                action="cancel"
+                onClick={() => setDuplicateDialog(null)}
+              />
             </Space>
           }>
           {duplicateDialog.match.hasLinkedParent

@@ -75,14 +75,3 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
 }
-
-/* Modal and form footers: <Space className="form-footer">. The button group
-   sits on the left edge (flex-end in RTL); the Space's own 8px gap is the
-   only spacing (its item wrappers keep antd's .ant-btn + .ant-btn margins
-   from adding more). The first child renders rightmost, so list the
-   primary action first, then cancel, then any warning text. */
-.form-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}

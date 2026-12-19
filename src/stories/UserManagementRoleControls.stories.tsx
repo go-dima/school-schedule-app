@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Button, Modal, Typography, Space } from "antd";
+import { Button, Modal, Typography } from "antd";
 
 const { Text } = Typography;
-import { ToggleGroup, FiltersBar } from "@/primitives";
+import { ToggleGroup, FiltersBar, modalFooter } from "@/primitives";
 import { ScopeFilter } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { RoleTagPicker } from "@/elements/RoleTagPicker";
@@ -130,20 +130,14 @@ function RoleEditModalDemo({
         onOk={() => setOpen(false)}
         onCancel={() => setOpen(false)}
         okText="שמור"
-        cancelText="ביטול"
         okButtonProps={{ disabled: !canSave }}
-        footer={(_, { OkBtn, CancelBtn }) => (
-          // Left edge, like every footer; RTL: first child rightmost (save,
-          // cancel, then any validation message).
-          <Space className="form-footer">
-            <OkBtn />
-            <CancelBtn />
-            {roleSetError && (
-              <Text type="danger" style={{ fontSize: 13 }}>
-                {ROLE_SET_ERRORS[roleSetError]}
-              </Text>
-            )}
-          </Space>
+        // RTL: save (rightmost), cancel, then any validation message.
+        footer={modalFooter(
+          roleSetError && (
+            <Text type="danger" style={{ fontSize: 13 }}>
+              {ROLE_SET_ERRORS[roleSetError]}
+            </Text>
+          )
         )}>
         <Typography.Paragraph>
           בחר את התפקידים המאושרים עבור המשתמש:{" "}

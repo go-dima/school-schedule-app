@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Modal, message } from "antd";
+import { message } from "antd";
 import { PlusOutlined, UserOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { ChildForm } from "./ChildForm";
-import { TextSearch } from "@/primitives";
+import { AppModal, TextSearch } from "@/primitives";
 import type {
   TextSearchExtraOption,
   TextSearchPresentation,
@@ -185,12 +185,10 @@ export const StudentSearchSelector: React.FC<
         />
       )}
 
-      <Modal
+      <AppModal
         title={t("students.page.addModalTitle")}
         open={isAddModalOpen}
-        onCancel={closeModal}
-        footer={null}
-        destroyOnHidden>
+        onCancel={closeModal}>
         <ChildForm
           child={editingStudent}
           onSubmit={handleCreateStudent}
@@ -202,7 +200,7 @@ export const StudentSearchSelector: React.FC<
             message.info(t("child.duplicateWarning.sameCreatorMessage"));
           }}
         />
-      </Modal>
+      </AppModal>
     </>
   );
 };

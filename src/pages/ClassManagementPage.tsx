@@ -4,7 +4,6 @@ import {
   Button,
   Space,
   Alert,
-  Modal,
   message,
   Tag,
   Dropdown,
@@ -18,11 +17,13 @@ import {
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
+  AppModal,
+  confirmDanger,
+  FilterField,
+  FiltersBar,
+  FilterSelect,
   PageCard,
   PageLoading,
-  FilterField,
-  FilterSelect,
-  FiltersBar,
   TextSearch,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
@@ -47,7 +48,6 @@ import { ScopeFilter } from "@/elements/ScopeSelector";
 import { filterByText } from "@/utils/textSearch";
 import { ALL_SCOPES } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
-import { okFirstFooter } from "../components/modalFooter";
 
 // Sentinel track filter value meaning "classes with no track", distinct from
 // `null` which means the track filter is not applied.
@@ -204,7 +204,7 @@ const ClassManagementPage: React.FC = () => {
   // Shared by the row actions dropdown and the enrollment drawer's delete
   // button, so the confirmation copy only lives in one place.
   const confirmDeleteClass = (classId: string, onDeleted?: () => void) => {
-    Modal.confirm({
+    confirmDanger({
       title: t("classManagement.table.deleteConfirmTitle"),
       // The enrolled-children count tells the admin who the delete affects
       // (#253): the class's Selections are hidden along with it.
@@ -224,7 +224,6 @@ const ClassManagementPage: React.FC = () => {
         await handleDeleteClass(classId);
         onDeleted?.();
       },
-      footer: okFirstFooter,
     });
   };
 
@@ -715,7 +714,7 @@ const ClassManagementPage: React.FC = () => {
         />
       </PageCard>
 
-      <Modal
+      <AppModal
         title={
           editingClass
             ? t("classManagement.table.editModalTitle")
@@ -723,9 +722,7 @@ const ClassManagementPage: React.FC = () => {
         }
         open={modalVisible}
         onCancel={handleModalCancel}
-        footer={null}
-        width={600}
-        destroyOnHidden>
+        width={600}>
         <ClassForm
           initialValues={editingClass}
           timeSlots={timeSlots}
@@ -735,7 +732,7 @@ const ClassManagementPage: React.FC = () => {
           isNewLesson={!editingClass}
           showScope={permissions.canCreateClasses}
         />
-      </Modal>
+      </AppModal>
 
       <ClassEnrollmentDrawer
         open={enrollmentDrawerOpen}

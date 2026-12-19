@@ -1,0 +1,11 @@
+/* Modal and form footers (ActionBar footer, modalFooter, or a hand-built
+   <Space className="form-footer">). The button group sits on the left edge
+   (flex-end in RTL); the Space's own 8px gap is the only spacing (its item
+   wrappers keep antd's .ant-btn + .ant-btn margins from adding more). The
+   first child renders rightmost: primary, delete, cancel, then any warning
+   text. */
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

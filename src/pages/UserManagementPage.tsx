@@ -40,7 +40,7 @@ import "./UserManagementPage.css";
 import { ScopeFilter, ScopeSelect } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { filterByText } from "@/utils/textSearch";
-import { okFirstFooter } from "../components/modalFooter";
+import { confirmDanger, modalFooter } from "@/primitives";
 
 const ROLE_SET_ERROR_KEYS: Record<RoleSetError, string> = {
   noRoles: "userManagement.page.noRolesValidationError",
@@ -299,14 +299,11 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
     };
 
     if (isSelfDemotion) {
-      Modal.confirm({
+      confirmDanger({
         title: t("userManagement.page.selfDemotion.title"),
         content: t("userManagement.page.selfDemotion.description"),
         okText: t("userManagement.page.selfDemotion.confirmButton"),
-        cancelText: t("common.buttons.cancel"),
-        okButtonProps: { danger: true },
         onOk: performSave,
-        footer: okFirstFooter,
       });
       return;
     }
@@ -614,19 +611,15 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           setValidationError(null);
         }}
         confirmLoading={actionLoading}
-        okText={t("common.buttons.save")}
-        cancelText={t("common.buttons.cancel")}
+        okText={t("common.actions.save")}
         okButtonProps={{
           disabled:
             selectedRoles.length === 0 ||
             (needsChildLink && !childLinkComplete),
         }}
-        footer={(_, { OkBtn, CancelBtn }) => (
-          // Left edge, like every footer; RTL: first child rightmost (save,
-          // cancel, then any validation message).
-          <Space className="form-footer">
-            <OkBtn />
-            <CancelBtn />
+        // RTL: save (rightmost), cancel, then any validation message.
+        footer={modalFooter(
+          <>
             {selectedRoles.length === 0 && (
               <Text type="danger" style={{ fontSize: 13 }}>
                 {t("userManagement.page.noRolesValidationError")}
@@ -637,7 +630,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}
-          </Space>
+          </>
         )}>
         <p>
           {t("userManagement.modal.description")}{" "}

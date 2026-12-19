@@ -646,6 +646,17 @@
     "yes": "כן",
     "no": "לא",
     "ok": "אישור",
+    "actions": {
+      "save": "שמור",
+      "approve": "אשר",
+      "print": "הדפס",
+      "refresh": "רענן",
+      "edit": "ערוך",
+      "delete": "מחק",
+      "reject": "דחה",
+      "cancel": "ביטול",
+      "update": "עדכן"
+    },
     "buttons": {
       "save": "שמור",
       "saveChanges": "שמור שינויים",
