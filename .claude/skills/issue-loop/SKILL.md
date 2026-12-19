@@ -59,17 +59,27 @@ authoritative: it wins over earlier sections. Mark user decisions
 
 ### 4. Implement
 
-The implementer works in a new worktree (`git worktree add <path> origin/main -b <branch>`),
-with stacked branches via `gh stack` (`gh stack init`; link PRs with
-`gh stack link <PR#> <PR#> ...` when needed). Per layer, all must pass:
+The trunk is `main`. The implementer works in a new worktree branched from a
+freshly fetched `origin/main`; the first stack layer starts there too:
+
+```bash
+git fetch origin
+git worktree add <path> origin/main -b <branch>
+```
+
+Stack the next layers with `gh stack` (`gh stack init`; link PRs with
+`gh stack link <PR#> <PR#> ...` when needed). Write code against main's
+tooling: import with the `@/` alias (`@/primitives/...`, `@/components/...`).
+Per layer, all must pass:
 
 ```bash
 npx tsc --noEmit
-npm run lint            # eslint + stylelint
+npm run lint            # eslint + stylelint (lint:css)
+npm run check:vh        # no bare vh units
 npx vitest run
 npm run build
 npm run build-storybook
-npm run test:visual -- --base <layer below>   # main for layer 1
+npm run test:visual -- --base <layer below>   # origin/main for layer 1
 ```
 
 Explain every visual diff (expected, and why). An unexplained diff blocks.
