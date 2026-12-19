@@ -587,7 +587,7 @@ describe("ClassManagementPage delete confirmation", () => {
     );
     fireEvent.click(await screen.findByText(i18n.t("common.actions.delete")));
     const titles = await screen.findAllByText(
-      i18n.t("classManagement.table.deleteConfirmTitle")
+      i18n.t("classManagement.table.deleteConfirmDescription")
     );
     return titles[titles.length - 1].closest(".ant-modal") as HTMLElement;
   };
@@ -622,7 +622,7 @@ describe("ClassManagementPage delete confirmation", () => {
 
     fireEvent.click(
       within(dialog).getByRole("button", {
-        name: i18n.t("classManagement.table.confirmYes"),
+        name: i18n.t("common.confirmDelete.ok.delete"),
       })
     );
 

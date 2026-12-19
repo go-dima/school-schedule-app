@@ -6,12 +6,11 @@ import {
   Space,
   Typography,
   message,
-  Popconfirm,
   Spin,
   Empty,
   Tag,
 } from "antd";
-import { AppModal, ActionButton } from "@/primitives";
+import { AppModal, ActionButton, confirmDelete } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { PlusOutlined } from "@ant-design/icons";
 import { ChildForm } from "./ChildForm";
@@ -159,16 +158,22 @@ export function ChildManagement() {
                     type="text"
                     onClick={() => openEditModal(child)}
                   />,
-                  <Popconfirm
+                  <ActionButton
                     key="delete"
-                    title={t("child.management.deleteConfirmTitle")}
-                    description={t("child.management.deleteConfirmDescription")}
-                    onConfirm={() => handleDeleteChild(child.id)}
-                    okText={t("child.management.confirmDelete")}>
-                    <ActionButton action="delete" type="text">
-                      {t("child.management.removeButton")}
-                    </ActionButton>
-                  </Popconfirm>,
+                    action="delete"
+                    type="text"
+                    onClick={() =>
+                      confirmDelete({
+                        entity: t("child.management.deleteEntity"),
+                        description: t(
+                          "child.management.deleteConfirmDescription"
+                        ),
+                        verb: "remove",
+                        onOk: () => handleDeleteChild(child.id),
+                      })
+                    }>
+                    {t("child.management.removeButton")}
+                  </ActionButton>,
                 ]}>
                 <Card.Meta
                   title={

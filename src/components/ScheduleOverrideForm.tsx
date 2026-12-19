@@ -12,7 +12,7 @@ import { DAYS_OF_WEEK } from "@/types";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
-import { ActionBar, confirmDanger } from "@/primitives";
+import { ActionBar, confirmDelete } from "@/primitives";
 
 const { Option } = Select;
 
@@ -79,10 +79,9 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
 
   const handleDelete = () => {
     if (!onDelete) return;
-    confirmDanger({
-      title: t("schedule.override.deleteConfirmTitle"),
-      content: t("schedule.override.deleteConfirmDescription"),
-      okText: t("schedule.override.confirmDelete"),
+    confirmDelete({
+      entity: t("schedule.override.deleteEntity"),
+      description: t("schedule.override.deleteConfirmDescription"),
       onOk: onDelete,
     });
   };

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { ScheduleOverrideWithTimeSlot } from "@/types";
 import "./ClassSelectionDrawer.css";
 import "./OverrideSelectionCard.css";
-import { confirmDanger, ActionButton } from "@/primitives";
+import { confirmDelete, ActionButton } from "@/primitives";
 
 const { Title, Text } = Typography;
 
@@ -31,10 +31,9 @@ export const OverrideSelectionCard: React.FC<OverrideSelectionCardProps> = ({
 
   const handleDeleteClick = () => {
     if (!onDelete) return;
-    confirmDanger({
-      title: t("schedule.override.deleteConfirmTitle"),
-      content: t("schedule.override.deleteConfirmDescription"),
-      okText: t("schedule.override.confirmDelete"),
+    confirmDelete({
+      entity: t("schedule.override.deleteEntity"),
+      description: t("schedule.override.deleteConfirmDescription"),
       onOk: () => onDelete(override),
     });
   };

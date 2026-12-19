@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Modal } from "antd";
 import "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
-import { confirmDanger } from "./modalFooter";
+import { confirmDanger, confirmDelete } from "./modalFooter";
 
 describe("confirmDanger", () => {
   beforeAll(stubMatchMedia);
@@ -26,5 +26,55 @@ describe("confirmDanger", () => {
       "לא",
     ]);
     expect(buttons[0].className).toContain("ant-btn-dangerous");
+  });
+});
+
+describe("confirmDelete", () => {
+  beforeAll(stubMatchMedia);
+  afterEach(() => {
+    Modal.destroyAll();
+    cleanup();
+  });
+
+  // Earlier tests' modals may still be closing: read the footer of the
+  // modal that holds this test's text.
+  const footerButtons = async (text: string) => {
+    const el = await waitFor(() => screen.getByText(text));
+    const footer = el.closest(".ant-modal")?.querySelector(".form-footer");
+    return Array.from(footer?.querySelectorAll("button") ?? []);
+  };
+  const label = (b: HTMLElement) => b.textContent?.replace(/\s/g, "");
+
+  it("puts the entity in the delete title, the description below, a red OK first", async () => {
+    act(() => {
+      confirmDelete({ entity: "השיעור", description: "לצמיתות." });
+    });
+    const buttons = await footerButtons(
+      "האם אתה בטוח שברצונך למחוק את השיעור?"
+    );
+    screen.getByText("לצמיתות.");
+    // OK first, then antd's default cancel (its label comes from the locale).
+    expect(buttons).toHaveLength(2);
+    expect(label(buttons[0])).toBe("כן,מחק");
+    expect(buttons[0].className).toContain("ant-btn-dangerous");
+  });
+
+  it("uses the remove verb and OK label for verb remove", async () => {
+    act(() => {
+      confirmDelete({ entity: "הילד", description: "", verb: "remove" });
+    });
+    const buttons = await footerButtons("האם אתה בטוח שברצונך להסיר את הילד?");
+    expect(label(buttons[0])).toBe("כן,הסר");
+    expect(buttons[0].className).toContain("ant-btn-dangerous");
+  });
+
+  it("calls onOk when OK is clicked", async () => {
+    const onOk = vi.fn();
+    act(() => {
+      confirmDelete({ entity: "התלמיד", description: "תיאור", onOk });
+    });
+    const [ok] = await footerButtons("תיאור");
+    act(() => ok.click());
+    await waitFor(() => expect(onOk).toHaveBeenCalled());
   });
 });
