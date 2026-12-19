@@ -6,18 +6,18 @@
 
 ## Context
 
-115 `style=` attributes in `src` (stories excluded) set margins, widths, font sizes and greys inline. An inline style beats every CSS rule, so it hid dead rules (a ClassSelectionDrawer title margin, a ScheduleTable empty-cell margin), gave alerts two different bottom gaps (16px and 24px), and kept raw greys (`#666`, `#999`) outside the antd theme (ADR 0003).
+115 `style=` attributes in `src` (stories excluded), plus 3 `style` keys in props objects, set margins, widths, font sizes and greys inline. An inline style beats every CSS rule, so it hid dead rules (a ClassSelectionDrawer title margin, a ScheduleTable empty-cell margin), gave alerts two different bottom gaps (16px and 24px), and kept raw greys (`#666`, `#999`) outside the antd theme (ADR 0003).
 
 ## Decision
 
-- **No `style=` in app code.** ESLint `no-restricted-syntax` is an `error` for any `style` JSX attribute in `src`. Stories are already outside the lint (`*.stories.tsx` in `ignorePatterns`) and may use inline styles for their demo frames.
+- **No `style=` in app code.** ESLint `no-restricted-syntax` is an `error` for any `style` JSX attribute in `src`, and for a `style` key in an object (props handed to antd, such as `onRow` or menu items). Stories are already outside the lint (`*.stories.tsx` in `ignorePatterns`) and may use inline styles for their demo frames.
 - **Where a style goes instead:**
   - A primitive default when the look is app-wide: `AppAlert` ends every alert with the theme's `margin` token (16px); `FiltersBar` gives every `TextSearch` in a bar a 200px floor (`filter-control--120/220/250` set other floors); `ActionBar` footers own their warning text size and their Form.Item spacing (`.form-footer-item`).
   - An antd prop: `Flex vertical gap=...` for a full-width vertical stack, `Typography type="secondary"`.
   - A class: shared helpers in `src/index.css` (`.text-small`, `.text-secondary`, `.text-tertiary`, `.full-width`, `.title-flush`, `.form-item-flush`), otherwise the component's or page's own CSS file. Colours are antd tokens (`var(--ant-color-text-secondary)`, ...).
   - A runtime choice between fixed looks is a modifier class: `class-card--stacked`, `sidebar-trigger-bar--collapsed`, `role-tag--pending`, `parent-icon--assigned`.
 - **Components take `className`, not `style`.** `TextSearch` (and the pickers built on it), `GroupTrackSelect` and `CreateClassButton` add the caller's class to their own.
-- **A class overriding an antd rule uses two classes** (`.ant-alert.app-alert`, `.ant-btn.create-class-button`), because antd's own rules sit at one class. Where page CSS already overrides at two (`.ant-modal-body .ant-form-item`), the helper uses three.
+- **A class overriding an antd rule uses two classes** (`.app-alert.ant-alert`, `.ant-btn.create-class-button`), because antd's own rules sit at one class. Where page CSS already overrides at two (`.ant-modal-body .ant-form-item`), the helper uses three.
 
 ## The one exception, for later
 

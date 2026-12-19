@@ -39,18 +39,20 @@ export function useNavItems({
       icon: <CalendarOutlined />,
       label: t("navigation.schedule"),
     },
-    {
-      key: ROUTES.CLASS_MANAGEMENT,
-      icon: <BookOutlined />,
-      label: t("navigation.classManagement"),
-      style: permissions.canManageClasses ? {} : { display: "none" },
-    },
-    {
-      key: ROUTES.STUDENTS,
-      icon: <UsergroupAddOutlined />,
-      label: t("navigation.students"),
-      style: permissions.canManageRoster ? {} : { display: "none" },
-    },
+    permissions.canManageClasses
+      ? {
+          key: ROUTES.CLASS_MANAGEMENT,
+          icon: <BookOutlined />,
+          label: t("navigation.classManagement"),
+        }
+      : null,
+    permissions.canManageRoster
+      ? {
+          key: ROUTES.STUDENTS,
+          icon: <UsergroupAddOutlined />,
+          label: t("navigation.students"),
+        }
+      : null,
     isAdmin
       ? {
           key: USER_MANAGEMENT_SUBMENU_KEY,

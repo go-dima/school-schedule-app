@@ -690,7 +690,7 @@ const ClassManagementPage: React.FC = () => {
           size="small"
           onRow={record => ({
             onClick: () => handleShowEnrollment(record),
-            style: { cursor: "pointer" },
+            className: "class-row--clickable",
           })}
         />
       </PageCard>

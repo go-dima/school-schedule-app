@@ -31,6 +31,10 @@
       {
         "selector": "JSXAttribute[name.name='style']",
         "message": "No inline styles: use a primitive prop, a Typography prop or a CSS class (see docs/adr/0006-no-inline-styles.md)."
+      },
+      {
+        "selector": "Property[key.name='style']",
+        "message": "No inline styles, also as an object prop (antd onRow, menu items): use a className (see docs/adr/0006-no-inline-styles.md)."
       }
     ],
     "react-refresh/only-export-components": [

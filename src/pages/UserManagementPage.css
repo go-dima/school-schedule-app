@@ -32,7 +32,8 @@
 }
 
 /* A role tag in the users table; a role waiting for approval is faded. */
-.ant-tag.role-tag {
+/* Three classes: ClassManagementPage.css sets every table tag's size at two. */
+.ant-table-tbody .ant-tag.role-tag {
   margin: 2px;
   font-size: 12px;
 }
