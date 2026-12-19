@@ -202,8 +202,8 @@ const t = (key: string, options?: Record<string, unknown>) =>
 // colon, whether the colon comes from the i18n string or from FilterField.
 const shownLabel = (labelKey: string) => `${t(labelKey).replace(/:$/, "")}:`;
 
-// Each filter pair in the bar, in DOM order: a Space whose last item is the
-// label. The clear button isn't a pair, so it's skipped.
+// Each filter pair in the bar, in DOM order: a Space whose first item is the
+// label (rightmost in RTL). The clear button isn't a pair, so it's skipped.
 const filterPairs = () =>
   Array.from(
     document.querySelectorAll(
@@ -212,12 +212,12 @@ const filterPairs = () =>
   );
 
 const filterLabels = () =>
-  filterPairs().map(pair => pair.lastElementChild?.textContent?.trim() ?? "");
+  filterPairs().map(pair => pair.firstElementChild?.textContent?.trim() ?? "");
 
 // A filter's control, found through the label rendered beside it.
 const pairFor = (labelKey: string) =>
   filterPairs().find(
-    pair => pair.lastElementChild?.textContent?.trim() === shownLabel(labelKey)
+    pair => pair.firstElementChild?.textContent?.trim() === shownLabel(labelKey)
   );
 
 const comboboxFor = (labelKey: string) =>

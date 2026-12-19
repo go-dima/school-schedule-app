@@ -2,29 +2,5 @@
   "reportNeedlessDisables": true,
   "rules": {
     "property-disallowed-list": [["direction"], { "severity": "warning" }]
-  },
-  "overrides": [
-    {
-      "//": "RTL containers: page roots, layouts, drawers and dropdowns (portals render outside the page root) and print views (printed without the app shell), so each sets direction: rtl itself.",
-      "files": [
-        "src/App.css",
-        "src/index.css",
-        "src/layouts/*.css",
-        "src/styles/print-table-base.css",
-        "src/components/ClassEnrollmentDrawer.css",
-        "src/components/ClassSelectionDrawer.css",
-        "src/components/PrintableClassRoster.css",
-        "src/components/PrintableSchedule.css",
-        "src/components/ProfileDropdown.css",
-        "src/components/ScheduleTable.css",
-        "src/pages/AuthPages.css",
-        "src/pages/schedule/DayAgendaList.css",
-        "src/pages/schedule/SchedulePage.css",
-        "src/pages/schedule/WeekStrip.css"
-      ],
-      "rules": {
-        "property-disallowed-list": null
-      }
-    }
-  ]
+  }
 }

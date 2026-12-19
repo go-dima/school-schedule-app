@@ -41,7 +41,6 @@ export const printClassRoster = async (
   <style>
     body {
       font-family: Arial, Hebrew, sans-serif;
-      direction: rtl;
       margin: 0;
       padding: 0;
     }

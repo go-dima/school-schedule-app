@@ -37,7 +37,7 @@ const combobox = () => screen.getByRole("combobox");
 describe("FilterSelect", () => {
   beforeAll(stubMatchMedia);
 
-  it("renders the control, then its label with one colon (DOM order)", () => {
+  it("renders its label with one colon, then the control (DOM order; RTL puts the label rightmost)", () => {
     const { container } = render(
       <FilterSelect<number>
         label="כיתה"
@@ -50,7 +50,7 @@ describe("FilterSelect", () => {
       container.querySelectorAll(".ant-space > .ant-space-item")
     );
 
-    const [control, label] = items.slice(-2);
+    const [label, control] = items.slice(-2);
 
     expect(label.textContent).toBe("כיתה:");
     expect(control.querySelector("[role=combobox]")).not.toBeNull();

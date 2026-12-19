@@ -5,7 +5,6 @@
 }
 
 .printable-class-roster {
-  direction: rtl;
   font-family: Arial, sans-serif;
   width: 100%;
   max-width: 210mm; /* A4 portrait width minus margins */

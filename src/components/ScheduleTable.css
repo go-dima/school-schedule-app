@@ -2,11 +2,6 @@
 
 .schedule-table-container {
   width: 100%;
-  direction: rtl;
-}
-
-.schedule-table.rtl-table {
-  direction: rtl;
 }
 
 /* kept: per-instance value, a theme token would be global */

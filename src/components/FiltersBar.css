@@ -28,7 +28,7 @@
    built-in refresh (always the last action) ends up rightmost of the
    actions group. This is the bars' long-standing on-screen order (#249),
    pinned here on purpose; it beats antd's `.ant-space-rtl`. Each item's
-   content stays rtl. Label pairs pin their own order (FilterField.css). */
+   content stays rtl. Label pairs list the label first (FilterField.tsx). */
 .filters-row > .ant-space {
   /* stylelint-disable-next-line property-disallowed-list -- pins the bar's on-screen order */
   direction: ltr;

@@ -9,6 +9,9 @@ import "../src/index.css";
 
 // Same as src/main.tsx: expose antd CSS variables to every element.
 document.documentElement.classList.add(THEME_ROOT_CLASS);
+// Same as index.html (<html dir="rtl">): portals (modals, drawers,
+// dropdowns) render under <body>, outside the decorator's dir="rtl" div.
+document.documentElement.dir = "rtl";
 
 const preview: Preview = {
   parameters: {

@@ -16,11 +16,6 @@
 }
 
 /* kept: per-instance value, a theme token would be global */
-.classes-table-card .ant-table {
-  /* stylelint-disable-next-line property-disallowed-list -- rtl container for the table */
-  direction: rtl;
-}
-
 .classes-table-card .ant-table-thead > tr > th {
   text-align: right;
   border-bottom: 2px solid #f0f0f0;
@@ -37,11 +32,6 @@
 
 /* kept: other: form layout for every modal once this page loads */
 /* Form styling */
-.ant-modal .ant-form {
-  /* stylelint-disable-next-line property-disallowed-list -- rtl modal forms (portal) */
-  direction: rtl;
-}
-
 .ant-modal .ant-form-item-label {
   text-align: right;
 }
@@ -54,11 +44,6 @@
 .ant-modal .ant-select-selector,
 .ant-modal .ant-input.ant-input {
   text-align: right;
-}
-
-.ant-modal .ant-select-dropdown {
-  /* stylelint-disable-next-line property-disallowed-list -- rtl dropdowns in modals (portal) */
-  direction: rtl;
 }
 
 .ant-modal .ant-select-item {
@@ -92,18 +77,7 @@
   justify-content: flex-start;
 }
 
-/* Switch component RTL */
-.ant-switch {
-  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
-  direction: ltr;
-}
-
-/* Alert RTL */
-.ant-alert {
-  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
-  direction: rtl;
-}
-
+/* Alert text */
 .ant-alert-message,
 .ant-alert-description {
   text-align: right;

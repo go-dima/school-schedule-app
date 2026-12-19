@@ -50,11 +50,6 @@
 }
 
 /* kept: per-instance value, a theme token would be global */
-.pending-approvals-table-card .ant-table {
-  /* stylelint-disable-next-line property-disallowed-list -- rtl container for the table */
-  direction: rtl;
-}
-
 .pending-approvals-table-card .ant-table-thead > tr > th {
   text-align: right;
   border-bottom: 2px solid #f0f0f0;
@@ -96,29 +91,13 @@
   justify-content: flex-start;
 }
 
-/* Alert RTL */
-.ant-alert {
-  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
-  direction: rtl;
-}
-
+/* Alert text */
 .ant-alert-message,
 .ant-alert-description {
   text-align: right;
 }
 
-/* Badge positioning for RTL */
-.ant-badge {
-  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
-  direction: ltr;
-}
-
-/* Popconfirm RTL */
-.ant-popover {
-  /* stylelint-disable-next-line property-disallowed-list -- unscoped, kept as is; follow-up to scope it */
-  direction: rtl;
-}
-
+/* Popconfirm text */
 .ant-popover-inner-content {
   text-align: right;
 }
@@ -143,9 +122,7 @@
   }
 }
 
-/* Gap between the count badge (rightmost) and the title text to its left.
-   Physical side: the unscoped .ant-badge rule makes the badge ltr, so a
-   logical margin would land on the wrong side. */
+/* Gap between the count badge (rightmost) and the title text to its left. */
 .pending-approvals-count {
-  margin-left: 8px;
+  margin-inline-end: 8px;
 }
