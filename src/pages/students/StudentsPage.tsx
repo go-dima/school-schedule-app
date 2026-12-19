@@ -5,12 +5,12 @@ import {
   Table,
   Modal,
   Typography,
-  Spin,
   Empty,
   Select,
   Dropdown,
   MenuProps,
 } from "antd";
+import { PageLoading } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import {
   PlusOutlined,
@@ -190,11 +190,7 @@ const StudentsPage: React.FC = () => {
   }
 
   if (list.loading) {
-    return (
-      <div style={{ textAlign: "center", padding: "50px" }}>
-        <Spin size="large" />
-      </div>
-    );
+    return <PageLoading />;
   }
 
   return (

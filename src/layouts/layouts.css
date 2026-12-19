@@ -3,13 +3,20 @@
 /* AppLayout */
 .app-layout {
   min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
 }
 
+/* The shell owns the page height and background: pages set neither. A flex
+   column, so a page-level state (PageLoading) can take the free height with
+   flex: 1 instead of its own viewport height. */
 .app-layout-content {
+  display: flex;
+  flex-direction: column;
   padding: 32px;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
   overflow-x: auto;
 }
 
@@ -391,6 +398,7 @@
     position: fixed !important;
     z-index: 1000;
     height: 100vh;
+    height: 100dvh;
   }
 
   .page-content {
@@ -437,6 +445,7 @@
   .app-layout-content {
     padding: 16px;
     min-height: calc(100vh - 60px);
+    min-height: calc(100dvh - 60px);
   }
 }
 
@@ -444,10 +453,12 @@
 .sidebar-container {
   position: relative;
   height: 100vh;
+  height: 100dvh;
 }
 
 .sidebar-container .app-sidebar {
   height: calc(100vh - 50px) !important;
+  height: calc(100dvh - 50px) !important;
 }
 
 /* kept: layout, no token */
@@ -517,6 +528,7 @@
 @media (max-width: 768px) {
   .sidebar-container .app-sidebar {
     height: calc(100vh - 48px) !important;
+    height: calc(100dvh - 48px) !important;
   }
 
   .sidebar-trigger-bar {
@@ -537,6 +549,7 @@
 @media (max-width: 480px) {
   .sidebar-container .app-sidebar {
     height: calc(100vh - 44px) !important;
+    height: calc(100dvh - 44px) !important;
   }
 
   .sidebar-trigger-bar {
@@ -552,11 +565,4 @@
   .sidebar-trigger-text {
     font-size: 11px;
   }
-}
-
-.by-ui-mode-loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
 }

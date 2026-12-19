@@ -46,16 +46,3 @@
   color: #d9d9d9;
   margin-bottom: 16px;
 }
-
-.mobile-approvals-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 64px 0;
-}
-
-/* Gap between the count badge (rightmost) and the title text to its left. */
-.pending-approvals-count {
-  margin-inline-end: 8px;
-}

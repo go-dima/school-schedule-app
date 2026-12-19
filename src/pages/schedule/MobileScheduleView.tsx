@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Radio, Spin, Typography } from "antd";
+import { Alert, Button, Radio, Typography } from "antd";
+import { PageLoading } from "@/primitives";
 import { ReloadOutlined } from "@ant-design/icons";
 import { ChildTabs } from "../../components/ChildTabs";
 import { AddChildButton } from "../../components/AddChildButton";
@@ -59,14 +60,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
   const { t } = useTranslation();
 
   if (pageLoading) {
-    return (
-      <div className="mobile-schedule-loading">
-        <Spin size="large" />
-        <Typography.Text type="secondary">
-          {t("schedule.page.loading")}
-        </Typography.Text>
-      </div>
-    );
+    return <PageLoading label={t("schedule.page.loading")} />;
   }
 
   const hasChildren = userChildren.length > 0;

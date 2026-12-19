@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Badge, Button, Spin, Typography } from "antd";
+import { PageLoading } from "@/primitives";
 import { ReloadOutlined, UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";
@@ -39,12 +40,7 @@ const MobilePendingApprovalsPage: React.FC = () => {
   }
 
   if (initialLoading) {
-    return (
-      <div className="mobile-approvals-loading">
-        <Spin size="large" />
-        <Text type="secondary">{t("pendingApprovals.page.loadingTitle")}</Text>
-      </div>
-    );
+    return <PageLoading label={t("pendingApprovals.page.loadingTitle")} />;
   }
 
   return (

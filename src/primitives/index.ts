@@ -73,6 +73,8 @@ export { BottomSheet } from "./BottomSheet";
 export type { BottomSheetProps } from "./BottomSheet";
 export { PageCard } from "./PageCard";
 export type { PageCardProps } from "./PageCard";
+export { PageLoading } from "./PageLoading";
+export type { PageLoadingProps } from "./PageLoading";
 export { ToggleGroup } from "./ToggleGroup";
 export type {
   ToggleGroupColor,

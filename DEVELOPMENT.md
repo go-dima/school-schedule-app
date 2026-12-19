@@ -60,7 +60,7 @@ npm run migrate          # Check migration status and get instructions
 npm run migrate:status   # Show current migration status
 ```
 
-`check:vh` scans `src` for `.css` and `.tsx` files. In CSS a `vh` line must be followed by the same property with a `dvh` value (`min-height: 100vh;` then `min-height: 100dvh;`); in TSX use `dvh` only. `src/layouts/layouts.css` is allowlisted in `scripts/check-vh.ts` until #307 converts it. The pre-commit hook runs the same check on staged files.
+`check:vh` scans `src` for `.css` and `.tsx` files. In CSS a `vh` line must be followed by the same property with a `dvh` value (`min-height: 100vh;` then `min-height: 100dvh;`); in TSX use `dvh` only. The pre-commit hook runs the same check on staged files.
 
 ### Pre-commit hook
 
