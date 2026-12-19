@@ -37,7 +37,7 @@ const CreateClassButton: React.FC<CreateClassButtonProps> = ({
           <div className="create-class-title">
             {t("schedule.page.createNewClassModal")}
           </div>
-          <div className="create-class-hint">
+          <div className="create-class-hint text-small text-secondary">
             {t("schedule.page.createClassHint")}
           </div>
         </div>

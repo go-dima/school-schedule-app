@@ -16,7 +16,7 @@ export const EnrollmentCount: React.FC<EnrollmentCountProps> = ({
 
   return (
     <span
-      className={`enrollment-count ${className}`}
+      className={`enrollment-count text-small text-secondary ${className}`}
       title={t("schedule.enrollment.students", { count })}>
       <UserOutlined />
       <span>{count}</span>
