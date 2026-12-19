@@ -532,7 +532,6 @@ const SchedulePageContent: React.FC = () => {
         disabled={refreshing}
         actions={
           <>
-            {!hasTabBar && printButton}
             {!isStaffView &&
               caps.canChooseDraft &&
               child.canPick &&
@@ -553,57 +552,31 @@ const SchedulePageContent: React.FC = () => {
                   </Radio.Button>
                 </Radio.Group>
               )}
+            {!hasTabBar && printButton}
           </>
         }>
-        {isStaffTab && (
-          <FilterField label={t("schedule.page.labels.selectStaff")}>
-            <StaffPicker
-              members={staffMembers}
-              loading={staffMembersLoading}
-              value={selectedStaffParam}
-              onChange={handleStaffSelect}
-              disabled={refreshing}
-              placeholder={t("schedule.page.placeholders.selectStaff")}
-              style={{ minWidth: 200 }}
-            />
-          </FilterField>
-        )}
-        {/* The bar's groups are ltr: the first child is leftmost. On screen,
-            right to left: grade, student picker, group/track, class search
-            | refresh, draft/committed, print. Class search sits next to the
-            group/track dropdown; the draft/committed toggle is on the
-            actions side. */}
-        {!isStaffView && (
-          <FilterField label={t("schedule.page.labels.searchClass")}>
-            <TextSearch<string>
-              mode="filter"
-              items={classTitles}
-              getText={title => title}
-              value={searchTerm}
-              onChange={setSearchTerm}
-              placeholder={t("schedule.page.placeholders.searchClass")}
-              style={{ minWidth: 200 }}
-              disabled={refreshing}
-            />
-          </FilterField>
-        )}
-        {!isStaffView && child.canPick && child.list.length > 0 && (
-          <>
-            <ChildGroupTrackSelector
-              child={child.selected}
-              onChange={child.updateField}
-              disabled={refreshing || child.loading || !view.canEdit}
-              canEditGroup={child.canManage}
-            />
-          </>
+        {/* Listed right to left (the first child is rightmost): grade,
+            student picker, group/track, class search; staff picker on the
+            staff tab. Actions, right to left: refresh (FiltersBar adds it
+            first), draft/committed, print. Clearing the grade means "all
+            grades" (undefined). */}
+        {!isStaffView && (staffStudent.active || isAdmin) && (
+          <FilterSelect<number>
+            label={t("schedule.page.labels.filterByGrade")}
+            placeholder={t("schedule.page.placeholders.allGrades")}
+            value={view.grade ?? null}
+            onChange={grade => view.setGrade(grade ?? undefined)}
+            options={GRADES.map(grade => ({
+              value: grade,
+              label: GetGradeName(grade),
+            }))}
+            disabled={
+              refreshing || (staffStudent.active && !!staffStudent.selected)
+            }
+          />
         )}
         {!isStaffView && staffStudent.active && (
           <>
-            <ChildGroupTrackSelector
-              child={staffStudent.selected}
-              onChange={staffStudent.updateField}
-              disabled={refreshing || staffStudent.loading}
-            />
             <FilterField label={t("schedule.page.labels.selectChildForStaff")}>
               <StudentSearchSelector
                 children={staffStudent.list}
@@ -620,25 +593,49 @@ const SchedulePageContent: React.FC = () => {
                 picker={caps.studentPicker}
               />
             </FilterField>
+            <ChildGroupTrackSelector
+              child={staffStudent.selected}
+              onChange={staffStudent.updateField}
+              disabled={refreshing || staffStudent.loading}
+            />
           </>
         )}
-        {/* Last child, so the rightmost filter (the bar's groups are ltr).
-            Inside the pair the label is rightmost.
-            Clearing means "all grades" (undefined). */}
-        {!isStaffView && (staffStudent.active || isAdmin) && (
-          <FilterSelect<number>
-            label={t("schedule.page.labels.filterByGrade")}
-            placeholder={t("schedule.page.placeholders.allGrades")}
-            value={view.grade ?? null}
-            onChange={grade => view.setGrade(grade ?? undefined)}
-            options={GRADES.map(grade => ({
-              value: grade,
-              label: GetGradeName(grade),
-            }))}
-            disabled={
-              refreshing || (staffStudent.active && !!staffStudent.selected)
-            }
-          />
+        {!isStaffView && child.canPick && child.list.length > 0 && (
+          <>
+            <ChildGroupTrackSelector
+              child={child.selected}
+              onChange={child.updateField}
+              disabled={refreshing || child.loading || !view.canEdit}
+              canEditGroup={child.canManage}
+            />
+          </>
+        )}
+        {!isStaffView && (
+          <FilterField label={t("schedule.page.labels.searchClass")}>
+            <TextSearch<string>
+              mode="filter"
+              items={classTitles}
+              getText={title => title}
+              value={searchTerm}
+              onChange={setSearchTerm}
+              placeholder={t("schedule.page.placeholders.searchClass")}
+              style={{ minWidth: 200 }}
+              disabled={refreshing}
+            />
+          </FilterField>
+        )}
+        {isStaffTab && (
+          <FilterField label={t("schedule.page.labels.selectStaff")}>
+            <StaffPicker
+              members={staffMembers}
+              loading={staffMembersLoading}
+              value={selectedStaffParam}
+              onChange={handleStaffSelect}
+              disabled={refreshing}
+              placeholder={t("schedule.page.placeholders.selectStaff")}
+              style={{ minWidth: 200 }}
+            />
+          </FilterField>
         )}
       </FiltersBar>
 

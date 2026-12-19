@@ -351,33 +351,33 @@ describe("ClassManagementPage filters bar", () => {
     expect(document.querySelector(".class-management-controls")).toBeNull();
   });
 
-  // DOM order. The bar's groups are ltr, so the first child is leftmost:
+  // DOM order. The bar's groups are RTL, so the first child is rightmost:
   // on screen, right to left, class search ... track, then clear.
-  it("puts clear first and the class search last (DOM order)", async () => {
+  it("puts the class search first and clear last (DOM order)", async () => {
     await renderPage();
     const [filters] = filterGroups();
 
-    expect(filters.firstElementChild?.textContent?.trim()).toBe(
+    expect(filters.lastElementChild?.textContent?.trim()).toBe(
       t("clearFiltersButton")
     );
     expect(filterLabels()).toEqual([
-      shownLabel("trackFilterLabel"),
-      shownLabel("dayFilterLabel"),
-      shownLabel("gradeFilterLabel"),
-      shownLabel("searchTeacherLabel"),
       shownLabel("searchLabel"),
+      shownLabel("searchTeacherLabel"),
+      shownLabel("gradeFilterLabel"),
+      shownLabel("dayFilterLabel"),
+      shownLabel("trackFilterLabel"),
     ]);
   });
 
-  // Refresh last in the DOM is rightmost of the ltr actions group.
-  it("puts Add, then refresh last, in the actions group (DOM order)", async () => {
+  // Refresh first in the DOM is rightmost of the RTL actions group.
+  it("puts refresh first, then Add, in the actions group (DOM order)", async () => {
     await renderPage();
     const groups = filterGroups();
 
     expect(groups).toHaveLength(2);
     expect(textsOf(groups[1], "button")).toEqual([
-      t("addNewClass"),
       i18n.t("common.buttons.refresh"),
+      t("addNewClass"),
     ]);
   });
 });

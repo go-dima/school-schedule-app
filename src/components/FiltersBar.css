@@ -24,21 +24,10 @@
 }
 
 /* kept: layout, no token */
-/* Both groups lay out left to right: the first child is leftmost, so the
-   built-in refresh (always the last action) ends up rightmost of the
-   actions group. This is the bars' long-standing on-screen order (#249),
-   pinned here on purpose; it beats antd's `.ant-space-rtl`. Each item's
-   content stays rtl. Label pairs list the label first (FilterField.tsx). */
-.filters-row > .ant-space {
-  /* stylelint-disable-next-line property-disallowed-list -- pins the bar's on-screen order */
-  direction: ltr;
-}
-
-.filters-row > .ant-space > .ant-space-item {
-  /* stylelint-disable-next-line property-disallowed-list -- Hebrew content inside the ltr groups */
-  direction: rtl;
-}
-
+/* Both groups are RTL; callers list their items right to left, which keeps
+   the bars' long-standing on-screen order (#249). Packing is mirrored to
+   match the old ltr groups: flex-start is the right edge, flex-end the
+   left. */
 .filters-row > .ant-space:first-child {
   flex: 1;
   min-width: 300px;
@@ -55,11 +44,11 @@
   }
 
   .filters-row > .ant-space {
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 
   .filters-row > .ant-space:last-child {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 }
 
@@ -76,12 +65,11 @@
   border: 1px solid #e2e8f0;
 }
 
-/* The filters group is ltr (see above), so by default its content packs to
-   the *left* of its flex:1 box, right next to the actions group. Pull it to
-   the box's right edge so filters and actions land at opposite ends of the
-   bar, as they always have. */
+/* Pack the filters to the right edge of their flex:1 box (flex-start in
+   RTL), so filters and actions land at opposite ends of the bar, as they
+   always have. */
 .filters-section--boxed .filters-row > .ant-space:first-child {
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .filters-section--disabled {

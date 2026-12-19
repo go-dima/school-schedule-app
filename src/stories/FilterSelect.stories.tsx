@@ -67,9 +67,9 @@ export const Disabled: Story = {
 };
 
 /**
- * The Schedule page's grade filter as the last child of the flat bar. The
- * bar's groups are ltr (first child leftmost), so it's the rightmost filter,
- * as on main. Inside the pair the label is rightmost. Expected, right to
+ * The Schedule page's grade filter as the first child of the flat bar, so
+ * it's the rightmost filter, as on main. Inside the pair the label is
+ * rightmost. Expected, right to
  * left: [סנן לפי כיתה:] [ד׳ ▾] ‖ רענן (leftmost).
  */
 export const InFlatFiltersBar: Story = {

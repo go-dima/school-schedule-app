@@ -17,9 +17,8 @@ const meta: Meta<typeof FiltersBar> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Label pairs as the pages build them: FilterField (control, then label) and
-// FilterSelect (Select, then label). A pair's own Space follows the global
-// ltr rule, so the label renders to the RIGHT of its control.
+// Label pairs as the pages build them: FilterField and FilterSelect list the
+// label first, so in RTL it renders to the RIGHT of its control.
 const gradeFilter = (label: string, placeholder: string) => (
   <FilterSelect<number>
     label={label}
@@ -30,15 +29,15 @@ const gradeFilter = (label: string, placeholder: string) => (
   />
 );
 
-// DOM order is the reverse of the on-screen right-to-left order: the bar's
-// groups are ltr, so the first child is leftmost.
+// Listed right to left, like the on-screen order: the first child is
+// rightmost.
 const boxedFilters = (
   <>
-    <Button>נקה מסננים</Button>
-    {gradeFilter("כיתה", "בחר כיתה")}
     <FilterField label="חיפוש">
       <Input placeholder="חפש שיעור לפי שם" style={{ width: 200 }} />
     </FilterField>
+    {gradeFilter("כיתה", "בחר כיתה")}
+    <Button>נקה מסננים</Button>
   </>
 );
 
@@ -78,7 +77,7 @@ export const BoxedDisabled: Story = {
 
 /**
  * Schedule page, under the tab bar. Expected, right to left (same order as
- * on main; the grade filter is the last child, so it is rightmost):
+ * on main; the grade filter is the first child, so it is rightmost):
  *   [סנן לפי כיתה: label][grade] · search ‖ רענן · print (leftmost).
  */
 export const Flat: Story = {
@@ -86,8 +85,8 @@ export const Flat: Story = {
     variant: "flat",
     children: (
       <>
-        <Input placeholder="חיפוש שיעור" style={{ width: 200 }} />
         {gradeFilter("סנן לפי כיתה", "כל הכיתות")}
+        <Input placeholder="חיפוש שיעור" style={{ width: 200 }} />
       </>
     ),
     actions: <Button icon={<PrinterOutlined />}>הדפסה</Button>,

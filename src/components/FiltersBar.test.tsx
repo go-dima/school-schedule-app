@@ -17,9 +17,9 @@ const refreshButton = () =>
 describe("FiltersBar", () => {
   beforeAll(stubMatchMedia);
 
-  // DOM order. Both groups are ltr, so refresh (last) is rightmost of the
+  // DOM order. Both groups are RTL, so refresh (first) is rightmost of the
   // actions group.
-  it("puts children in the first group and actions, then refresh, in the second (DOM order)", () => {
+  it("puts children in the first group and refresh, then actions, in the second (DOM order)", () => {
     render(
       <FiltersBar actions={<button>action</button>} canRefresh>
         <span>filter-a</span>
@@ -31,8 +31,8 @@ describe("FiltersBar", () => {
     expect(filters.textContent).toBe("filter-afilter-b");
     const buttons = Array.from(actions.querySelectorAll("button"));
     expect(buttons.map(b => b.textContent?.trim())).toEqual([
-      "action",
       i18n.t("common.buttons.refresh"),
+      "action",
     ]);
   });
 
