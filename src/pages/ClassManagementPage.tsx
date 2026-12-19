@@ -45,6 +45,7 @@ import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
 import { ALL_SCOPES } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
+import { okFirstFooter } from "../components/modalFooter";
 
 const { Title } = Typography;
 
@@ -223,6 +224,7 @@ const ClassManagementPage: React.FC = () => {
         await handleDeleteClass(classId);
         onDeleted?.();
       },
+      footer: okFirstFooter,
     });
   };
 
@@ -580,12 +582,6 @@ const ClassManagementPage: React.FC = () => {
         disabled={loading}
         actions={
           <>
-            {roleFlags.isAdmin && (
-              <ScopeFilter
-                value={selectedScopes}
-                onChange={setSelectedScopes}
-              />
-            )}
             <Button
               type="primary"
               icon={<PlusOutlined />}
@@ -593,22 +589,66 @@ const ClassManagementPage: React.FC = () => {
               onClick={handleAddClass}>
               {t("classManagement.page.addNewClass")}
             </Button>
+            {roleFlags.isAdmin && (
+              <ScopeFilter
+                value={selectedScopes}
+                onChange={setSelectedScopes}
+              />
+            )}
           </>
         }>
-        {/* Every filter is a FilterField pair (FilterSelect builds on it):
-            control, then label. The pair's Space follows the global ltr
-            rule, so the label renders to the right of its control. */}
-        <Button
-          onClick={() => {
-            setSearchTerm("");
-            setTeacherSearchTerm("");
-            setSelectedDay(null);
-            setSelectedGrade(null);
-            setSelectedTrack(null);
-            setSelectedScopes([...ALL_SCOPES]);
-          }}>
-          {t("classManagement.page.clearFiltersButton")}
-        </Button>
+        {/* Listed right to left (the first child is rightmost): class
+            search, teacher search, grade, day, track, clear. Each filter is
+            a FilterField pair (FilterSelect builds on it), label first. */}
+        <FilterField label={t("classManagement.page.searchLabel")}>
+          <TextSearch<string>
+            mode="filter"
+            items={classTitles}
+            getText={title => title}
+            value={searchTerm}
+            onChange={setSearchTerm}
+            placeholder={t("classManagement.page.searchPlaceholder")}
+            style={{ width: 200 }}
+            disabled={loading}
+          />
+        </FilterField>
+
+        <FilterField label={t("classManagement.page.searchTeacherLabel")}>
+          <TextSearch<string>
+            mode="filter"
+            items={teacherNames}
+            getText={teacher => teacher}
+            value={teacherSearchTerm}
+            onChange={setTeacherSearchTerm}
+            placeholder={t("classManagement.page.searchTeacherPlaceholder")}
+            style={{ width: 200 }}
+            disabled={loading}
+          />
+        </FilterField>
+
+        <FilterSelect
+          label={t("classManagement.page.gradeFilterLabel")}
+          placeholder={t("classManagement.page.gradeFilterPlaceholder")}
+          value={selectedGrade}
+          onChange={setSelectedGrade}
+          options={GRADES.map(grade => ({
+            value: grade,
+            label: GetGradeName(grade),
+          }))}
+          disabled={loading}
+        />
+
+        <FilterSelect
+          label={t("classManagement.page.dayFilterLabel")}
+          placeholder={t("classManagement.page.dayFilterPlaceholder")}
+          value={selectedDay}
+          onChange={setSelectedDay}
+          options={DAYS_OF_WEEK.map(day => ({
+            value: day.key,
+            label: day.name,
+          }))}
+          disabled={loading}
+        />
 
         <FilterSelect
           label={t("classManagement.page.trackFilterLabel")}
@@ -630,55 +670,17 @@ const ClassManagementPage: React.FC = () => {
           disabled={loading}
         />
 
-        <FilterSelect
-          label={t("classManagement.page.dayFilterLabel")}
-          placeholder={t("classManagement.page.dayFilterPlaceholder")}
-          value={selectedDay}
-          onChange={setSelectedDay}
-          options={DAYS_OF_WEEK.map(day => ({
-            value: day.key,
-            label: day.name,
-          }))}
-          disabled={loading}
-        />
-
-        <FilterSelect
-          label={t("classManagement.page.gradeFilterLabel")}
-          placeholder={t("classManagement.page.gradeFilterPlaceholder")}
-          value={selectedGrade}
-          onChange={setSelectedGrade}
-          options={GRADES.map(grade => ({
-            value: grade,
-            label: GetGradeName(grade),
-          }))}
-          disabled={loading}
-        />
-
-        <FilterField label={t("classManagement.page.searchTeacherLabel")}>
-          <TextSearch<string>
-            mode="filter"
-            items={teacherNames}
-            getText={teacher => teacher}
-            value={teacherSearchTerm}
-            onChange={setTeacherSearchTerm}
-            placeholder={t("classManagement.page.searchTeacherPlaceholder")}
-            style={{ width: 200 }}
-            disabled={loading}
-          />
-        </FilterField>
-
-        <FilterField label={t("classManagement.page.searchLabel")}>
-          <TextSearch<string>
-            mode="filter"
-            items={classTitles}
-            getText={title => title}
-            value={searchTerm}
-            onChange={setSearchTerm}
-            placeholder={t("classManagement.page.searchPlaceholder")}
-            style={{ width: 200 }}
-            disabled={loading}
-          />
-        </FilterField>
+        <Button
+          onClick={() => {
+            setSearchTerm("");
+            setTeacherSearchTerm("");
+            setSelectedDay(null);
+            setSelectedGrade(null);
+            setSelectedTrack(null);
+            setSelectedScopes([...ALL_SCOPES]);
+          }}>
+          {t("classManagement.page.clearFiltersButton")}
+        </Button>
       </FiltersBar>
 
       {error && (

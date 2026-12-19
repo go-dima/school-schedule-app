@@ -321,13 +321,13 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
       }
       extra={
         localClassInfo && (
+          // RTL: first child renders rightmost (print, edit, delete).
           <Space>
             <Button
-              danger
-              icon={<DeleteOutlined />}
-              title={t("classManagement.table.deleteButton")}
-              disabled={!canDelete}
-              onClick={() => onDelete(localClassInfo.id)}
+              icon={<PrinterOutlined />}
+              title={t("schedule.page.exportButton")}
+              disabled={loading || children.length === 0}
+              onClick={handlePrint}
             />
             <Button
               icon={<EditOutlined />}
@@ -335,10 +335,11 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
               onClick={() => onEdit(localClassInfo)}
             />
             <Button
-              icon={<PrinterOutlined />}
-              title={t("schedule.page.exportButton")}
-              disabled={loading || children.length === 0}
-              onClick={handlePrint}
+              danger
+              icon={<DeleteOutlined />}
+              title={t("classManagement.table.deleteButton")}
+              disabled={!canDelete}
+              onClick={() => onDelete(localClassInfo.id)}
             />
           </Space>
         )
@@ -454,17 +455,20 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                 key: "type",
                 label: t("classManagement.table.typeColumn"),
                 children: (
+                  // RTL: first child renders rightmost. Double, then type
+                  // (left of it), then group/track (wraps below), the
+                  // layout before #305.
                   <Space size="small" wrap>
-                    <Tag color={localClassInfo.isMandatory ? "red" : "blue"}>
-                      {localClassInfo.isMandatory
-                        ? t("classManagement.table.mandatoryType")
-                        : t("classManagement.table.electiveType")}
-                    </Tag>
                     {localClassInfo.isDouble && (
                       <Tag color="orange">
                         {t("classManagement.table.doubleLessonLabel")}
                       </Tag>
                     )}
+                    <Tag color={localClassInfo.isMandatory ? "red" : "blue"}>
+                      {localClassInfo.isMandatory
+                        ? t("classManagement.table.mandatoryType")
+                        : t("classManagement.table.electiveType")}
+                    </Tag>
                     <GroupTrackTags
                       groupNumber={localClassInfo.groupNumber}
                       trackNumber={localClassInfo.trackNumber}

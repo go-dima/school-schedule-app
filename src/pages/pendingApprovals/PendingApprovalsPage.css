@@ -50,10 +50,6 @@
 }
 
 /* kept: per-instance value, a theme token would be global */
-.pending-approvals-table-card .ant-table {
-  direction: rtl;
-}
-
 .pending-approvals-table-card .ant-table-thead > tr > th {
   text-align: right;
   border-bottom: 2px solid #f0f0f0;
@@ -79,24 +75,9 @@
   background: #f0f2f5;
 }
 
-/* RTL specific adjustments */
-.ant-space {
-  direction: ltr;
-}
-
-.ant-space-item {
-  direction: rtl;
-}
-
 .ant-tag {
   margin-right: 0;
   margin-left: 4px;
-}
-
-/* kept: RTL hack, moves to #305 */
-.ant-btn + .ant-btn {
-  margin-right: 8px;
-  margin-left: 0;
 }
 
 /* Action buttons alignment */
@@ -104,26 +85,13 @@
   justify-content: flex-start;
 }
 
-/* Alert RTL */
-.ant-alert {
-  direction: rtl;
-}
-
+/* Alert text */
 .ant-alert-message,
 .ant-alert-description {
   text-align: right;
 }
 
-/* Badge positioning for RTL */
-.ant-badge {
-  direction: ltr;
-}
-
-/* Popconfirm RTL */
-.ant-popover {
-  direction: rtl;
-}
-
+/* Popconfirm text */
 .ant-popover-inner-content {
   text-align: right;
 }
@@ -146,4 +114,9 @@
   .pending-approvals-table-card .ant-table {
     font-size: 12px;
   }
+}
+
+/* Gap between the count badge (rightmost) and the title text to its left. */
+.pending-approvals-count {
+  margin-inline-end: 8px;
 }

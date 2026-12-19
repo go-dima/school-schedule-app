@@ -39,12 +39,12 @@ export const PendingApprovalCard: React.FC<{
             {t("pendingApprovals.table.noName")}
           </Text>
         )}
-        <Text
-          type="secondary"
-          className="pending-approval-card-email"
-          title={email}>
+        {/* An email is ltr text: dir="ltr" keeps its characters in order
+            and truncates it at its end. A plain span, since antd's
+            .ant-typography-rtl class would override the attribute. */}
+        <span className="pending-approval-card-email" dir="ltr" title={email}>
           {email}
-        </Text>
+        </span>
         <Tag color={ROLE_TAG_COLORS[approval.role]}>
           {t(`roles.${approval.role}`, approval.role)}
         </Tag>

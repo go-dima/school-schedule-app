@@ -156,16 +156,9 @@ export const PendingApprovalForm: React.FC<{
 
         <Form.Item
           className="pending-approval-form-actions"
-          style={{ marginBottom: 0, textAlign: "left" }}>
-          <Space wrap>
-            {needsChildLink && !childLinkComplete && (
-              <Text type="danger" style={{ fontSize: 13 }}>
-                {t("pendingApprovals.childLink.incomplete")}
-              </Text>
-            )}
-            <Button onClick={close} disabled={submitting}>
-              {t("common.buttons.cancel")}
-            </Button>
+          style={{ marginBottom: 0 }}>
+          {/* Left edge; RTL: first child rightmost (approve, cancel, warning). */}
+          <Space className="form-footer">
             <Button
               type="primary"
               htmlType="submit"
@@ -174,6 +167,14 @@ export const PendingApprovalForm: React.FC<{
               icon={<CheckOutlined />}>
               {t("pendingApprovals.modal.submitButton")}
             </Button>
+            <Button onClick={close} disabled={submitting}>
+              {t("common.buttons.cancel")}
+            </Button>
+            {needsChildLink && !childLinkComplete && (
+              <Text type="danger" style={{ fontSize: 13 }}>
+                {t("pendingApprovals.childLink.incomplete")}
+              </Text>
+            )}
           </Space>
         </Form.Item>
       </Form>

@@ -76,11 +76,6 @@ function ChildScheduleViewDemo({
         canRefresh
         actions={
           <>
-            <Button icon={<PrinterOutlined />}>
-              {t("schedule.page.exportButtonFor", {
-                name: `${student.firstName} ${student.lastName}`,
-              })}
-            </Button>
             <Radio.Group
               className="draft-committed-toggle"
               optionType="button"
@@ -93,8 +88,21 @@ function ChildScheduleViewDemo({
                 {t("schedule.page.labels.committedView")}
               </Radio.Button>
             </Radio.Group>
+            <Button icon={<PrinterOutlined />}>
+              {t("schedule.page.exportButtonFor", {
+                name: `${student.firstName} ${student.lastName}`,
+              })}
+            </Button>
           </>
         }>
+        <ChildGroupTrackSelector
+          child={student}
+          disabled={viewCommitted}
+          canEditGroup={false}
+          onChange={async (field, value) =>
+            setStudent(prev => ({ ...prev, [field]: value }))
+          }
+        />
         <FilterField label={t("schedule.page.labels.searchClass")}>
           <AutoComplete
             value={searchTerm}
@@ -104,14 +112,6 @@ function ChildScheduleViewDemo({
             allowClear
           />
         </FilterField>
-        <ChildGroupTrackSelector
-          child={student}
-          disabled={viewCommitted}
-          canEditGroup={false}
-          onChange={async (field, value) =>
-            setStudent(prev => ({ ...prev, [field]: value }))
-          }
-        />
       </FiltersBar>
 
       <ScheduleTable

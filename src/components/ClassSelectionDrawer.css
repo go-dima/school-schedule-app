@@ -1,10 +1,8 @@
 .class-selection-drawer {
-  direction: rtl;
 }
 
 /* kept: per-instance value, a theme token would be global */
 .class-selection-drawer .ant-drawer-header {
-  direction: rtl;
   text-align: right;
 }
 
@@ -27,10 +25,6 @@
   gap: 6px;
   flex-wrap: wrap;
   margin-top: 4px;
-}
-
-.drawer-content {
-  direction: rtl;
 }
 
 .class-selection-card {
@@ -85,7 +79,6 @@
 }
 
 .class-card-content {
-  direction: rtl;
   text-align: right;
   padding: 0px;
 }
@@ -217,8 +210,8 @@
   border-color: #73d13d;
 }
 
-/* kept: RTL hack, moves to #305 */
-/* RTL specific adjustments */
+/* kept: layout, no token */
+/* Spaces fill the drawer's width. */
 .class-selection-drawer .ant-space {
   width: 100%;
 }

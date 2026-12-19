@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { ScheduleOverrideWithTimeSlot } from "../types";
 import "./ClassSelectionDrawer.css";
 import "./OverrideSelectionCard.css";
+import { okFirstFooter } from "./modalFooter";
 
 const { Title, Text } = Typography;
 
@@ -38,6 +39,7 @@ export const OverrideSelectionCard: React.FC<OverrideSelectionCardProps> = ({
       cancelText: t("schedule.override.confirmCancel"),
       okButtonProps: { danger: true },
       onOk: () => onDelete(override),
+      footer: okFirstFooter,
     });
   };
 

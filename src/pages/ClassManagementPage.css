@@ -16,10 +16,6 @@
 }
 
 /* kept: per-instance value, a theme token would be global */
-.classes-table-card .ant-table {
-  direction: rtl;
-}
-
 .classes-table-card .ant-table-thead > tr > th {
   text-align: right;
   border-bottom: 2px solid #f0f0f0;
@@ -36,10 +32,6 @@
 
 /* kept: other: form layout for every modal once this page loads */
 /* Form styling */
-.ant-modal .ant-form {
-  direction: rtl;
-}
-
 .ant-modal .ant-form-item-label {
   text-align: right;
 }
@@ -52,10 +44,6 @@
 .ant-modal .ant-select-selector,
 .ant-modal .ant-input.ant-input {
   text-align: right;
-}
-
-.ant-modal .ant-select-dropdown {
-  direction: rtl;
 }
 
 .ant-modal .ant-select-item {
@@ -73,24 +61,9 @@
   background: #f0f2f5;
 }
 
-/* RTL specific adjustments */
-.ant-space {
-  direction: ltr;
-}
-
-.ant-space-item {
-  direction: rtl;
-}
-
 .ant-tag {
   margin-right: 0;
   margin-left: 4px;
-}
-
-/* kept: RTL hack, moves to #305 */
-.ant-btn + .ant-btn {
-  margin-right: 8px;
-  margin-left: 0;
 }
 
 /* Action buttons alignment */
@@ -98,16 +71,7 @@
   justify-content: flex-start;
 }
 
-/* Switch component RTL */
-.ant-switch {
-  direction: ltr;
-}
-
-/* Alert RTL */
-.ant-alert {
-  direction: rtl;
-}
-
+/* Alert text */
 .ant-alert-message,
 .ant-alert-description {
   text-align: right;

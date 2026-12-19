@@ -26,16 +26,6 @@
   margin-left: 4px;
 }
 
-/* kept: RTL hack, moves to #305 */
-/* RTL adjustments */
-.user-management-page .ant-space {
-  direction: rtl;
-}
-
-.user-management-page .ant-btn {
-  direction: ltr;
-}
-
 /* Responsive design */
 @media (max-width: 768px) {
   .user-management-page {

@@ -8,7 +8,6 @@
 }
 
 .printable-schedule {
-  direction: rtl;
   font-family: Arial, sans-serif;
   width: 100%;
   max-width: 297mm; /* A4 landscape width minus margins */
@@ -42,12 +41,10 @@
 
 .print-schedule-container {
   width: 100%;
-  direction: rtl;
 }
 
 .print-schedule-table {
   width: 100% !important;
-  direction: rtl;
   font-size: 12px;
 }
 

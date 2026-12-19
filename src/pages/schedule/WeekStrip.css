@@ -1,7 +1,6 @@
 .week-strip {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  direction: rtl;
 }
 
 /* Date number and name on one line (RTL: number rightmost). */

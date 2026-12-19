@@ -36,6 +36,7 @@ import { GetGradeName } from "@/utils/grades";
 import { ScopeTag } from "../../components/ScopeTag";
 import { ScopeFilter } from "../../components/ScopeSelector";
 import { isTestScopeEnabled } from "../../utils/env";
+import { okFirstFooter } from "../../components/modalFooter";
 
 const { Text } = Typography;
 
@@ -151,6 +152,7 @@ const StudentsPage: React.FC = () => {
                 okText: t("students.page.confirmDelete"),
                 cancelText: t("common.buttons.cancel"),
                 onOk: () => actions.remove(record.id),
+                footer: okFirstFooter,
               });
             },
           },
@@ -202,30 +204,22 @@ const StudentsPage: React.FC = () => {
       <FiltersBar
         actions={
           <>
-            {access.isAdmin && (
-              <ScopeFilter
-                value={filters.scopes}
-                onChange={filters.setScopes}
-              />
-            )}
             <Button
               type="primary"
               icon={<PlusOutlined />}
               onClick={form.openCreate}>
               {t("students.page.addButton")}
             </Button>
+            {access.isAdmin && (
+              <ScopeFilter
+                value={filters.scopes}
+                onChange={filters.setScopes}
+              />
+            )}
           </>
         }>
-        <StudentSearchSelector
-          children={list.items}
-          onChildAdded={actions.childAdded}
-          onSearchChange={filters.setSearch}
-          placeholder={t("students.search.placeholder")}
-          style={{ minWidth: 250 }}
-          mode="filter"
-          value={filters.search}
-          defaultGrade={filters.grade || 1}
-        />
+        {/* Listed right to left (the first child is rightmost): grade, then
+            search. Actions, right to left: add, scope. */}
         <Select
           value={filters.grade}
           onChange={filters.setGrade}
@@ -238,6 +232,16 @@ const StudentsPage: React.FC = () => {
             </Select.Option>
           ))}
         </Select>
+        <StudentSearchSelector
+          children={list.items}
+          onChildAdded={actions.childAdded}
+          onSearchChange={filters.setSearch}
+          placeholder={t("students.search.placeholder")}
+          style={{ minWidth: 250 }}
+          mode="filter"
+          value={filters.search}
+          defaultGrade={filters.grade || 1}
+        />
       </FiltersBar>
 
       {list.error && (
