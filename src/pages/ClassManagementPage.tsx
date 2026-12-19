@@ -45,6 +45,7 @@ import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
 import { ALL_SCOPES } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
+import { okFirstFooter } from "../components/modalFooter";
 
 const { Title } = Typography;
 
@@ -223,6 +224,7 @@ const ClassManagementPage: React.FC = () => {
         await handleDeleteClass(classId);
         onDeleted?.();
       },
+      footer: okFirstFooter,
     });
   };
 

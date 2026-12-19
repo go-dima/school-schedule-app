@@ -46,7 +46,7 @@ const meta: Meta = {
   },
   decorators: [
     Story => (
-      <div style={{ direction: "rtl" }}>
+      <div>
         <Story />
       </div>
     ),
@@ -133,9 +133,9 @@ function RoleEditModalDemo({
         cancelText="ביטול"
         okButtonProps={{ disabled: !canSave }}
         footer={(_, { OkBtn, CancelBtn }) => (
-          // Start-aligned like the content (right in RTL); the first child
-          // renders rightmost: save, cancel, then any validation message.
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          // Left edge, like every footer; RTL: first child rightmost (save,
+          // cancel, then any validation message).
+          <div className="form-footer">
             <OkBtn />
             <CancelBtn />
             {roleSetError && (

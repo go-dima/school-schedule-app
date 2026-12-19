@@ -36,6 +36,7 @@ import { GetGradeName } from "@/utils/grades";
 import { ScopeTag } from "../../components/ScopeTag";
 import { ScopeFilter } from "../../components/ScopeSelector";
 import { isTestScopeEnabled } from "../../utils/env";
+import { okFirstFooter } from "../../components/modalFooter";
 
 const { Text } = Typography;
 
@@ -151,6 +152,7 @@ const StudentsPage: React.FC = () => {
                 okText: t("students.page.confirmDelete"),
                 cancelText: t("common.buttons.cancel"),
                 onOk: () => actions.remove(record.id),
+                footer: okFirstFooter,
               });
             },
           },

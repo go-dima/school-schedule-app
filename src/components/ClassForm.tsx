@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Form, Input, Select, Button, Space, Switch, Row, Col } from "antd";
+import { Form, Input, Select, Button, Switch, Row, Col } from "antd";
 import { PlusOutlined, MinusCircleOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { ScheduleService } from "../services/scheduleService";
@@ -426,14 +426,14 @@ const ClassForm: React.FC<ClassFormProps> = ({
       </Form.Item>
 
       <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
-        <Space>
+        <div className="form-footer">
           <Button type="primary" htmlType="submit" loading={loading}>
             {isNewLesson
               ? t("form.class.createButton")
               : t("form.class.updateButton")}
           </Button>
           <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
+        </div>
       </Form.Item>
     </Form>
   );

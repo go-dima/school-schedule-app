@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Form, Input, Select, Button, Space, message, Modal } from "antd";
+import { Form, Input, Select, Button, message, Modal } from "antd";
 import { useTranslation } from "react-i18next";
 import type { Child, DuplicateChildMatch, Scope } from "../types";
 import { GRADES } from "../types";
@@ -9,6 +9,7 @@ import { GroupTrackSelect } from "./GroupTrackSelect";
 import { useAuth } from "../contexts/AuthContext";
 import { childrenApi } from "../services/api";
 import { decideDuplicateWarning } from "./childDuplicateWarning";
+import { okFirstFooter } from "./modalFooter";
 
 interface ChildFormProps {
   child?: Child;
@@ -147,6 +148,7 @@ export function ChildForm({
         okText: t("child.duplicateWarning.continueAnyway"),
         cancelText: t("child.duplicateWarning.cancel"),
         onOk: () => submitChild(values),
+        footer: okFirstFooter,
       });
       return;
     }
@@ -205,14 +207,14 @@ export function ChildForm({
       {showScope && <ScopeSelector />}
 
       <Form.Item>
-        <Space>
+        <div className="form-footer">
           <Button type="primary" htmlType="submit" loading={loading}>
             {isEditing
               ? t("form.child.updateButton")
               : t("form.child.addButton")}
           </Button>
           <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
+        </div>
       </Form.Item>
 
       {duplicateDialog && (
@@ -220,21 +222,22 @@ export function ChildForm({
           open
           title={t("child.duplicateWarning.title")}
           onCancel={() => setDuplicateDialog(null)}
-          footer={[
-            <Button key="cancel" onClick={() => setDuplicateDialog(null)}>
-              {t("child.duplicateWarning.cancel")}
-            </Button>,
-            <Button key="addNew" onClick={handleAddNewInstead}>
-              {t("child.duplicateWarning.addNewChild")}
-            </Button>,
-            <Button
-              key="attach"
-              type="primary"
-              loading={attaching}
-              onClick={handleAttachExisting}>
-              {t("child.duplicateWarning.attachExisting")}
-            </Button>,
-          ]}>
+          footer={
+            <div className="form-footer">
+              <Button
+                type="primary"
+                loading={attaching}
+                onClick={handleAttachExisting}>
+                {t("child.duplicateWarning.attachExisting")}
+              </Button>
+              <Button onClick={handleAddNewInstead}>
+                {t("child.duplicateWarning.addNewChild")}
+              </Button>
+              <Button onClick={() => setDuplicateDialog(null)}>
+                {t("child.duplicateWarning.cancel")}
+              </Button>
+            </div>
+          }>
           {duplicateDialog.match.hasLinkedParent
             ? t("child.duplicateWarning.alreadyAssignedMessage", {
                 name: `${duplicateDialog.values.firstName} ${duplicateDialog.values.lastName}`,

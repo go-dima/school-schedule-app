@@ -42,6 +42,7 @@ import { ScopeFilter, ScopeSelect } from "../components/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
+import { okFirstFooter } from "../components/modalFooter";
 
 const ROLE_SET_ERROR_KEYS: Record<RoleSetError, string> = {
   noRoles: "userManagement.page.noRolesValidationError",
@@ -307,6 +308,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         cancelText: t("common.buttons.cancel"),
         okButtonProps: { danger: true },
         onOk: performSave,
+        footer: okFirstFooter,
       });
       return;
     }
@@ -621,9 +623,9 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             (needsChildLink && !childLinkComplete),
         }}
         footer={(_, { OkBtn, CancelBtn }) => (
-          // Start-aligned like the content (right in RTL); the first child
-          // renders rightmost: save, cancel, then any validation message.
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          // Left edge, like every footer; RTL: first child rightmost (save,
+          // cancel, then any validation message).
+          <div className="form-footer">
             <OkBtn />
             <CancelBtn />
             {selectedRoles.length === 0 && (

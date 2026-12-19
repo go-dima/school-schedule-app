@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, Button, Form, Input, Modal, Select, Space } from "antd";
+import { Alert, Button, Form, Input, Modal, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import { StaffScheduleService } from "../services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
@@ -12,6 +12,7 @@ import { DAYS_OF_WEEK } from "../types";
 import { ScopeSelector } from "./ScopeSelector";
 import { TeacherPicker } from "./TeacherPicker";
 import { renderTimeSlotOption } from "./TimeSlotOption";
+import { okFirstFooter } from "./modalFooter";
 
 const { Option } = Select;
 
@@ -85,6 +86,7 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
       cancelText: t("schedule.override.confirmCancel"),
       okButtonProps: { danger: true },
       onOk: onDelete,
+      footer: okFirstFooter,
     });
   };
 
@@ -178,8 +180,8 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
       />
 
       <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
-        {/* RTL: first child renders rightmost (save, delete, cancel). */}
-        <Space>
+        {/* Left edge; RTL: first child rightmost (save, delete, cancel). */}
+        <div className="form-footer">
           <Button type="primary" htmlType="submit" loading={loading}>
             {isEdit
               ? t("schedule.override.updateButton")
@@ -191,7 +193,7 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
             </Button>
           )}
           <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
+        </div>
       </Form.Item>
     </Form>
   );
