@@ -23,10 +23,9 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   const { t } = useTranslation();
   const { icon, type, danger, labelKey } = ACTIONS[action];
   const label = children ?? t(labelKey);
-  const iconOnlyProps =
-    iconOnly && typeof label === "string"
-      ? { title: label, "aria-label": label }
-      : {};
+  // A non-string label still needs an accessible name: use the default.
+  const name = typeof label === "string" ? label : t(labelKey);
+  const iconOnlyProps = iconOnly ? { title: name, "aria-label": name } : {};
 
   return (
     <AppButton
