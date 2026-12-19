@@ -12,7 +12,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Modal } from "antd";
 import i18n from "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 
 const removeChild = vi.fn(async () => {});
 const child: Child = {
