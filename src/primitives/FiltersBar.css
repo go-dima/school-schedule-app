@@ -7,12 +7,16 @@
    pointer interaction, without threading a `disabled` prop through every
    possible child. <fieldset> has default browser chrome (border, padding,
    a quirky min-width) that would otherwise distort this flex layout, so
-   reset it back to an invisible, non-participating wrapper. */
+   reset it back to an invisible, non-participating wrapper.
+   It is also the bar's size container (#309): the bar stacks by the width
+   it has, not by the window. A block-level fieldset, so it always has the
+   full width of its parent. */
 .filters-section {
   margin-bottom: 8px;
   border: 0;
   padding: 0;
   min-width: 0;
+  container: filters-bar / inline-size;
 }
 
 .filters-row {
@@ -37,7 +41,12 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 768px) {
+/* Stacked bar. 764px = the widest the bar is at a 768px window (the flat
+   bar of a full-width page story; in the app 664px boxed to 690px flat in
+   the desktop shell, 680px in the mobile shell), so every bar that stacked
+   at 768px still does. At a 1024px window the narrowest bar is 816px, so it
+   stays one row there. */
+@container filters-bar (max-width: 764px) {
   .filters-row {
     flex-direction: column;
     align-items: stretch;
