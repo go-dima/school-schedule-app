@@ -78,14 +78,18 @@
   font-weight: 500;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
+/* Narrow content area (ADR 0005). 768px = the widest the content area is at
+   a 768px window (a full-width page story; 728px in the desktop shell); at
+   1024px it is 880px or more. */
+@container content (max-width: 768px) {
   .schedule-card .ant-card-body {
     padding: 8px;
   }
 }
 
-@media (max-width: 480px) {
+/* 480px = the widest the content area is at a 480px window (a full-width
+   page story; 448px in the desktop shell, 456px in the mobile shell); at 768px it is 728px or more. */
+@container content (max-width: 480px) {
   .selected-classes-summary .ant-space-item .ant-btn {
     font-size: 11px;
     height: 26px;
@@ -94,7 +98,7 @@
 }
 
 /* Touch screens (phones and tablets showing this page): full-height chips.
-   After the width queries so it wins over their heights. */
+   After the container queries so it wins over their heights. */
 @media (pointer: coarse) {
   .selected-classes-summary .ant-space-item .ant-btn {
     height: var(--touch-target);
