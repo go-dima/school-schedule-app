@@ -1,5 +1,6 @@
 import React from "react";
 import { Modal, Space, type ModalFuncProps } from "antd";
+import i18next from "i18next";
 import "./ActionBar.css";
 
 /**
@@ -28,4 +29,34 @@ export const confirmDanger = (props: Omit<ModalFuncProps, "footer">) =>
     ...props,
     okButtonProps: { ...props.okButtonProps, danger: true },
     footer: okFirstFooter,
+  });
+
+export interface ConfirmDeleteProps
+  extends Omit<ModalFuncProps, "footer" | "title" | "content" | "okText"> {
+  /** The noun with its article, e.g. t("students.page.deleteEntity"). */
+  entity: string;
+  /** What the delete does, shown under the title. */
+  description: React.ReactNode;
+  /** "remove" for unlinking rather than deleting (a child from a parent). */
+  verb?: "delete" | "remove";
+}
+
+/**
+ * The delete (or remove) confirm: the shared "Are you sure you want to
+ * {verb} {entity}?" title and "Yes, {verb}" OK on top of confirmDanger.
+ */
+export const confirmDelete = ({
+  entity,
+  description,
+  verb = "delete",
+  ...props
+}: ConfirmDeleteProps) =>
+  confirmDanger({
+    ...props,
+    title: i18next.t("common.confirmDelete.title", {
+      verb: i18next.t(`common.confirmDelete.verb.${verb}`),
+      entity,
+    }),
+    content: description,
+    okText: i18next.t(`common.confirmDelete.ok.${verb}`),
   });

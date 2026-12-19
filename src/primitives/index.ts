@@ -89,7 +89,13 @@ export { ActionButton } from "./ActionButton";
 export type { ActionButtonProps } from "./ActionButton";
 export { ActionBar } from "./ActionBar";
 export type { ActionBarActions, ActionBarProps } from "./ActionBar";
-export { confirmDanger, modalFooter, okFirstFooter } from "./modalFooter";
+export {
+  confirmDanger,
+  confirmDelete,
+  modalFooter,
+  okFirstFooter,
+} from "./modalFooter";
+export type { ConfirmDeleteProps } from "./modalFooter";
 
 // Small display pieces.
 export { EmailText } from "./EmailText";

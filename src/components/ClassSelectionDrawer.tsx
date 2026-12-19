@@ -226,8 +226,10 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
         {overridesForSlot.length === 0 &&
           canCreateOverride &&
           onCreateOverride && (
+            // Orange matches the override lessons in the timetable.
             <AppButton
-              accent
+              color="orange"
+              variant="solid"
               style={{ marginTop: 16 }}
               onClick={() => onCreateOverride(timeSlot.id, dayOfWeek)}
               block>

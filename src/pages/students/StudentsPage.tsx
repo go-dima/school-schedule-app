@@ -11,7 +11,7 @@ import {
 } from "antd";
 import {
   AppModal,
-  confirmDanger,
+  confirmDelete,
   FiltersBar,
   PageLoading,
   actionMenuItem,
@@ -139,10 +139,9 @@ const StudentsPage: React.FC = () => {
           actionMenuItem("delete", {
             label: t("students.page.removeButton"),
             onClick: () => {
-              confirmDanger({
-                title: t("students.page.deleteConfirmTitle"),
-                content: t("students.page.deleteConfirmDescription"),
-                okText: t("students.page.confirmDelete"),
+              confirmDelete({
+                entity: t("students.page.deleteEntity"),
+                description: t("students.page.deleteConfirmDescription"),
                 onOk: () => actions.remove(record.id),
               });
             },
