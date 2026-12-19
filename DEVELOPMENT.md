@@ -277,7 +277,7 @@ export function useMyHook(initialValue: string) {
 ```typescript
 // services/myService.ts
 import { supabase } from "./supabase";
-import type { MyDataType } from "../types";
+import type { MyDataType } from "@/types";
 
 export const myService = {
   async getData(): Promise<MyDataType[]> {
