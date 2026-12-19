@@ -10,7 +10,7 @@ import {
   Dropdown,
   MenuProps,
 } from "antd";
-import { PageLoading } from "@/primitives";
+import { PageLoading, FiltersBar } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import {
   PlusOutlined,
@@ -23,7 +23,6 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import { ChildForm } from "../../components/ChildForm";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
-import { FiltersBar } from "../../components/FiltersBar";
 import { GroupTrackTags } from "../../components/GroupTrackTags";
 import type { Scope } from "../../types";
 import {

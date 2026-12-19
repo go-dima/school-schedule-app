@@ -13,8 +13,7 @@ import {
 } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { FiltersBar } from "../components/FiltersBar";
-import { ToggleGroup } from "@/primitives";
+import { FiltersBar, ToggleGroup, TextSearch } from "@/primitives";
 import { RoleTagPicker } from "../components/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, childrenApi, usersApi } from "../services/api";
@@ -40,7 +39,6 @@ import { isTestScopeEnabled } from "../utils/env";
 import "./UserManagementPage.css";
 import { ScopeFilter, ScopeSelect } from "../components/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
-import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
 import { okFirstFooter } from "../components/modalFooter";
 

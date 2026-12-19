@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { FilterSelect } from "../components/FilterSelect";
-import { FiltersBar } from "../components/FiltersBar";
+import { FilterSelect, FiltersBar } from "@/primitives";
 import { GRADES } from "../types";
 import { GetGradeName } from "../utils/grades";
 

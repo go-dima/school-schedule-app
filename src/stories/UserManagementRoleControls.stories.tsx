@@ -3,8 +3,7 @@ import { useState } from "react";
 import { Button, Modal, Typography, Space } from "antd";
 
 const { Text } = Typography;
-import { ToggleGroup } from "@/primitives";
-import { FiltersBar } from "../components/FiltersBar";
+import { ToggleGroup, FiltersBar } from "@/primitives";
 import { ScopeFilter } from "../components/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { RoleTagPicker } from "../components/RoleTagPicker";

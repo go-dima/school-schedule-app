@@ -17,7 +17,14 @@ import {
   MoreOutlined,
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { PageCard, PageLoading } from "@/primitives";
+import {
+  PageCard,
+  PageLoading,
+  FilterField,
+  FilterSelect,
+  FiltersBar,
+  TextSearch,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { classesApi, timeSlotsApi } from "../services/api";
@@ -26,9 +33,6 @@ import type { ClassWithTimeSlot, TimeSlot, Class, Scope } from "../types";
 import { DAYS_OF_WEEK, GRADES } from "../types";
 import ClassForm from "../components/ClassForm";
 import { GroupTrackTags } from "../components/GroupTrackTags";
-import { FilterField } from "../components/FilterField";
-import { FilterSelect } from "../components/FilterSelect";
-import { FiltersBar } from "../components/FiltersBar";
 import { trackEvent, trackWithActor, AnalyticsEvent } from "../utils/analytics";
 import "./ClassManagementPage.css";
 import { GetGradeName, classMatchesGrade } from "@/utils/grades";
@@ -39,7 +43,6 @@ import { EnrollmentService } from "../services/enrollmentService";
 import ClassEnrollmentDrawer from "../components/ClassEnrollmentDrawer";
 import { ScopeTag } from "../components/ScopeTag";
 import { ScopeFilter } from "../components/ScopeSelector";
-import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
 import { ALL_SCOPES } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";

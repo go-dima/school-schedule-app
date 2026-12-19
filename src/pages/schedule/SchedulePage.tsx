@@ -10,7 +10,13 @@ import {
   Tooltip,
   Radio,
 } from "antd";
-import { PageLoading } from "@/primitives";
+import {
+  PageLoading,
+  FiltersBar,
+  FilterField,
+  FilterSelect,
+  TextSearch,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -30,15 +36,11 @@ import ScheduleTable from "../../components/ScheduleTable";
 import { CreateClassModal } from "../../components/CreateClassModal";
 import { ScheduleOverrideModal } from "../../components/ScheduleOverrideModal";
 import type { ScheduleOverrideFormValues } from "../../components/ScheduleOverrideForm";
-import { FiltersBar } from "../../components/FiltersBar";
-import { FilterField } from "../../components/FilterField";
-import { FilterSelect } from "../../components/FilterSelect";
 import { ChildTabs } from "../../components/ChildTabs";
 import { ScheduleTabsBar } from "../../components/ScheduleTabsBar";
 import { AddChildButton } from "../../components/AddChildButton";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
 import { StaffPicker } from "../../components/StaffPicker";
-import { TextSearch } from "../../components/TextSearch";
 import { ChildGroupTrackSelector } from "../../components/ChildGroupTrackSelector";
 import { classesApi, timeSlotsApi } from "../../services/api";
 import { ScheduleService } from "../../services/scheduleService";

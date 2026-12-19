@@ -45,7 +45,6 @@ const MERGE: [RegExp, string][] = [
 // Small helpers owned by one component: the owner takes over their imports,
 // and files that import a helper get no edge (like a utils/ import).
 const ABSORB: [RegExp, string][] = [
-  [/^components\/textSearchOptions\.ts$/, "components/TextSearch.tsx"],
   [
     /^components\/childAccountLink\.ts$/,
     "components/ChildAccountLinkPicker.tsx",
