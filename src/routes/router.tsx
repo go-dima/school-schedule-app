@@ -74,7 +74,11 @@ export const router = createBrowserRouter([
         children: [
           {
             element: (
-              <ByUiMode desktop={<AppLayout />} mobile={<MobileAppLayout />} />
+              <ByUiMode
+                desktop={<AppLayout />}
+                mobile={<MobileAppLayout />}
+                fullScreen
+              />
             ),
             children: [
               {

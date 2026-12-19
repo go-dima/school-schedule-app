@@ -102,25 +102,11 @@ describe("checkVh (TSX)", () => {
   });
 });
 
-describe("checkVh allowlist", () => {
-  it("allows src/layouts/layouts.css", () => {
+describe("checkVh exemptions", () => {
+  // No file is exempt: the shell rules got their dvh pairs in #307.
+  it("checks the shell's layouts.css like any other file", () => {
     expect(
       checkVh("src/layouts/layouts.css", ".a {\n  height: 100vh;\n}\n")
-    ).toEqual([]);
-  });
-
-  it("allows it by absolute path too", () => {
-    expect(
-      checkVh(
-        `${process.cwd()}/src/layouts/layouts.css`,
-        ".a {\n  height: 100vh;\n}\n"
-      )
-    ).toEqual([]);
-  });
-
-  it("does not allow other layout files", () => {
-    expect(
-      checkVh("src/layouts/Other.css", ".a {\n  height: 100vh;\n}\n")
     ).toHaveLength(1);
   });
 });

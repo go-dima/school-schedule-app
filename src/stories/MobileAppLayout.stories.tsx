@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Card } from "antd";
+import { PageLoading } from "@/primitives";
 import MobileAppLayout from "../layouts/MobileAppLayout";
 import { MobileShell } from "./fixtures/mobileShell";
 
@@ -20,6 +21,12 @@ type Story = StoryObj<typeof MobileAppLayout>;
 
 export const Parent: Story = {
   render: () => <MobileShell page={page} />,
+};
+
+export const Loading: Story = {
+  render: () => (
+    <MobileShell page={<PageLoading label="טוען את מערכת השעות..." />} />
+  ),
 };
 
 // A computer with "mobile view" switched on in the profile menu.

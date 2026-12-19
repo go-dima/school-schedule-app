@@ -1,0 +1,15 @@
+.page-loading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px 0;
+}
+
+.page-loading--full-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+}
