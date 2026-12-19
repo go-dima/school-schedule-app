@@ -1,7 +1,7 @@
 import type { UserRole } from "../types";
 
-// The antd preset Tag colors ToggleFilterGroup.css has active-state classes
-// for -- the set any "colored" role UI (Tag, ToggleFilterGroup option) can
+// The antd preset Tag colors ToggleGroup.css has active-state classes
+// for -- the set any "colored" role UI (Tag, ToggleGroup option) can
 // actually render consistently.
 export type RoleTagColor = "red" | "orange" | "blue" | "green" | "purple";
 
