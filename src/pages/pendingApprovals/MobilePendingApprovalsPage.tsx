@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Badge, Button, Space, Spin, Typography } from "antd";
+import { Alert, Badge, Button, Spin, Typography } from "antd";
 import { ReloadOutlined, UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";
@@ -51,12 +51,16 @@ const MobilePendingApprovalsPage: React.FC = () => {
     <div className="mobile-approvals">
       <div className="mobile-approvals-header">
         <Title level={4} className="mobile-approvals-title">
-          <Space>
-            {t("pendingApprovals.page.title")}
-            {pendingApprovals.length > 0 && (
-              <Badge count={pendingApprovals.length} color="#ff4d4f" />
-            )}
-          </Space>
+          {/* Badge first: rightmost in RTL. Inline (not a flex Space) so its
+             vertical-align: middle centres it on the letters, not the line box. */}
+          {pendingApprovals.length > 0 && (
+            <Badge
+              count={pendingApprovals.length}
+              color="#ff4d4f"
+              className="pending-approvals-count"
+            />
+          )}
+          {t("pendingApprovals.page.title")}
         </Title>
         <Button
           icon={<ReloadOutlined />}

@@ -3,7 +3,6 @@
 /* AppLayout */
 .app-layout {
   min-height: 100vh;
-  direction: rtl;
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
 }
 
@@ -24,7 +23,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  direction: rtl;
   position: relative;
 }
 
@@ -190,7 +188,6 @@
 
 /* kept: no token (gradient/transform/shimmer) */
 .sidebar-menu .ant-menu-item {
-  direction: rtl;
   text-align: right;
   margin: 6px 0;
   border-radius: 12px;
@@ -235,7 +232,6 @@
 }
 
 .sidebar-menu .ant-menu-submenu > .ant-menu-submenu-title {
-  direction: rtl;
   text-align: right;
   border-radius: 12px;
   padding: 16px 20px;
@@ -499,7 +495,6 @@
   padding: 0 16px;
   font-size: 16px;
   gap: 12px;
-  direction: rtl;
 }
 
 .sidebar-trigger-text {

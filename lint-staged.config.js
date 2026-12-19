@@ -22,6 +22,10 @@ export default {
     commands.push(`tsx scripts/check-vh.ts ${quote(files)}`);
     return commands;
   },
-  "*.css": ["prettier --write", "tsx scripts/check-vh.ts"],
+  "*.css": [
+    "prettier --write",
+    "stylelint --max-warnings 0",
+    "tsx scripts/check-vh.ts",
+  ],
   "*.{js,jsx,json,md}": "prettier --write",
 };

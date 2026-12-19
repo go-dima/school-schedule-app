@@ -6,7 +6,6 @@
   justify-content: center;
   background: var(--brand-gradient);
   padding: 20px;
-  direction: rtl;
 }
 
 .auth-container {
@@ -35,17 +34,12 @@
   margin-bottom: 8px !important;
 }
 
-.auth-form {
-  direction: rtl;
-}
-
 .auth-form .ant-form-item-label > label {
   font-weight: 600;
   color: #262626;
 }
 
 .auth-form .ant-input-affix-wrapper {
-  direction: rtl;
   text-align: right;
 }
 
@@ -59,7 +53,6 @@
 }
 
 .auth-form .ant-checkbox-group {
-  direction: rtl;
   text-align: right;
 }
 
@@ -67,10 +60,6 @@
   margin-left: 0;
   margin-right: 8px;
   margin-bottom: 8px;
-}
-
-.auth-form .ant-checkbox-wrapper {
-  direction: rtl;
 }
 
 .auth-form .ant-checkbox-wrapper .ant-checkbox {
@@ -172,10 +161,6 @@
 /* RTL specific adjustments */
 .auth-form .ant-form-item-explain-error {
   text-align: right;
-}
-
-.auth-form .ant-input-password {
-  direction: rtl;
 }
 
 .auth-form .ant-input-password .ant-input {

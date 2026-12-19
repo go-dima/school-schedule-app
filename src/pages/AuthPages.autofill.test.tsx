@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import type { ReactElement } from "react";
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -47,7 +48,7 @@ beforeAll(() => {
   });
 });
 
-const renderPage = (page: React.ReactElement) =>
+const renderPage = (page: ReactElement) =>
   render(
     <MemoryRouter>
       <AuthContext.Provider value={authValue}>{page}</AuthContext.Provider>

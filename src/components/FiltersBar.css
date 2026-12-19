@@ -24,19 +24,10 @@
 }
 
 /* kept: layout, no token */
-/* Both groups lay out left to right: the first child is leftmost, so the
-   built-in refresh (always the last action) ends up rightmost of the
-   actions group. This is the bars' long-standing on-screen order, and it is
-   pinned here on purpose so it no longer depends on the leaking global
-   `.ant-space { direction: ltr }` rule in ClassManagementPage.css and
-   PendingApprovalsPage.css (#249). This selector is more specific than both
-   that rule and antd's `.ant-space-rtl`, so the bar renders the same in the
-   app and in Storybook whether or not the leak is present. Nested Spaces
-   (label pairs, FilterSelect) are left alone. */
-.filters-row > .ant-space {
-  direction: ltr;
-}
-
+/* Both groups are RTL; callers list their items right to left, which keeps
+   the bars' long-standing on-screen order (#249). Packing is mirrored to
+   match the old ltr groups: flex-start is the right edge, flex-end the
+   left. */
 .filters-row > .ant-space:first-child {
   flex: 1;
   min-width: 300px;
@@ -53,11 +44,11 @@
   }
 
   .filters-row > .ant-space {
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 
   .filters-row > .ant-space:last-child {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 }
 
@@ -74,12 +65,11 @@
   border: 1px solid #e2e8f0;
 }
 
-/* The filters group is ltr (see above), so by default its content packs to
-   the *left* of its flex:1 box, right next to the actions group. Pull it to
-   the box's right edge so filters and actions land at opposite ends of the
-   bar, as they always have. */
+/* Pack the filters to the right edge of their flex:1 box (flex-start in
+   RTL), so filters and actions land at opposite ends of the bar, as they
+   always have. */
 .filters-section--boxed .filters-row > .ant-space:first-child {
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .filters-section--disabled {

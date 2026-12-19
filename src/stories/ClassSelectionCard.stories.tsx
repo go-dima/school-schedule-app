@@ -12,7 +12,7 @@ const meta: Meta<typeof ClassSelectionCard> = {
   tags: ["autodocs"],
   decorators: [
     Story => (
-      <div style={{ maxWidth: 400, direction: "rtl" }}>
+      <div style={{ maxWidth: 400 }}>
         <Story />
       </div>
     ),

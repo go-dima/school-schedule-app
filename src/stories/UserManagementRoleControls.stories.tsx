@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Button, Modal, Typography } from "antd";
+import { Button, Modal, Typography, Space } from "antd";
 
 const { Text } = Typography;
 import { ToggleFilterGroup } from "../components/ToggleFilterGroup";
@@ -46,7 +46,7 @@ const meta: Meta = {
   },
   decorators: [
     Story => (
-      <div style={{ direction: "rtl" }}>
+      <div>
         <Story />
       </div>
     ),
@@ -133,21 +133,17 @@ function RoleEditModalDemo({
         cancelText="ביטול"
         okButtonProps={{ disabled: !canSave }}
         footer={(_, { OkBtn, CancelBtn }) => (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 12,
-            }}>
+          // Left edge, like every footer; RTL: first child rightmost (save,
+          // cancel, then any validation message).
+          <Space className="form-footer">
+            <OkBtn />
+            <CancelBtn />
             {roleSetError && (
               <Text type="danger" style={{ fontSize: 13 }}>
                 {ROLE_SET_ERRORS[roleSetError]}
               </Text>
             )}
-            <CancelBtn />
-            <OkBtn />
-          </div>
+          </Space>
         )}>
         <Typography.Paragraph>
           בחר את התפקידים המאושרים עבור המשתמש:{" "}

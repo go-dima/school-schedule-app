@@ -27,9 +27,9 @@
 
 /* The email takes the rest of the line and truncates at its end. */
 .pending-approval-card-email {
+  color: var(--ant-color-text-description);
   flex: 1 1 0;
   min-width: 0;
-  direction: ltr;
   text-align: right;
   overflow: hidden;
   text-overflow: ellipsis;

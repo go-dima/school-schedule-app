@@ -8,7 +8,7 @@ interface FilterSelectOption<T extends string | number> {
 }
 
 interface FilterSelectProps<T extends string | number> {
-  /** Shown after the control. Pass it without a colon; FilterField adds one. */
+  /** Shown right of the control. Pass it without a colon; FilterField adds one. */
   label: string;
   placeholder?: string;
   value: T | null;
@@ -22,9 +22,7 @@ interface FilterSelectProps<T extends string | number> {
 // the Select, with its own clear icon (allowClear), then the trailing label
 // from FilterField.
 //
-// DOM order is [Select][label]. The pair is a nested Space, which follows
-// the app-wide `.ant-space { direction: ltr }` rule, so the label renders
-// rightmost.
+// DOM order is [label][Select]: in RTL the label renders rightmost.
 export function FilterSelect<T extends string | number>({
   label,
   placeholder,

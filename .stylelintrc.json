@@ -1,0 +1,6 @@
+{
+  "reportNeedlessDisables": true,
+  "rules": {
+    "property-disallowed-list": [["direction"], { "severity": "warning" }]
+  }
+}

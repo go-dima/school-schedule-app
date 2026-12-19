@@ -4,10 +4,6 @@ import { FilterSelect } from "../components/FilterSelect";
 import { FiltersBar } from "../components/FiltersBar";
 import { GRADES } from "../types";
 import { GetGradeName } from "../utils/grades";
-// Reproduces the app-wide `.ant-space { direction: ltr }` rule. The router
-// imports this page eagerly, so every page in the app carries it; loading it
-// here makes the stories render the same order as the app.
-import "../pages/ClassManagementPage.css";
 
 const gradeOptions = GRADES.map(grade => ({
   value: grade,
@@ -71,9 +67,9 @@ export const Disabled: Story = {
 };
 
 /**
- * The Schedule page's grade filter as the last child of the flat bar. The
- * bar's groups are ltr (first child leftmost), so it's the rightmost filter,
- * as on main. Inside the pair the label is rightmost. Expected, right to
+ * The Schedule page's grade filter as the first child of the flat bar, so
+ * it's the rightmost filter, as on main. Inside the pair the label is
+ * rightmost. Expected, right to
  * left: [סנן לפי כיתה:] [ד׳ ▾] ‖ רענן (leftmost).
  */
 export const InFlatFiltersBar: Story = {

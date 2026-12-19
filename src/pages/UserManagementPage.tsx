@@ -42,6 +42,7 @@ import { ScopeFilter, ScopeSelect } from "../components/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
+import { okFirstFooter } from "../components/modalFooter";
 
 const ROLE_SET_ERROR_KEYS: Record<RoleSetError, string> = {
   noRoles: "userManagement.page.noRolesValidationError",
@@ -307,6 +308,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         cancelText: t("common.buttons.cancel"),
         okButtonProps: { danger: true },
         onOk: performSave,
+        footer: okFirstFooter,
       });
       return;
     }
@@ -558,17 +560,8 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             <ScopeFilter value={scopeFilter} onChange={setScopeFilter} />
           )
         }>
-        {/* The bar's groups are ltr: the first child is leftmost. On screen,
-            right to left: role toggles, name search | refresh, scope. */}
-        <TextSearch<string>
-          mode="filter"
-          items={nameSuggestions}
-          getText={name => name}
-          value={nameSearch}
-          onChange={setNameSearch}
-          placeholder={t("userManagement.search.placeholder")}
-          style={{ minWidth: 220 }}
-        />
+        {/* Listed right to left (the first child is rightmost): role
+            toggles, name search | refresh (FiltersBar adds it first), scope. */}
         <ToggleFilterGroup<UserRole>
           value={roleFilter}
           onChange={setRoleFilter}
@@ -577,6 +570,15 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             label: t(`roles.${role}`, role),
             color: ROLE_TAG_COLORS[role],
           }))}
+        />
+        <TextSearch<string>
+          mode="filter"
+          items={nameSuggestions}
+          getText={name => name}
+          value={nameSearch}
+          onChange={setNameSearch}
+          placeholder={t("userManagement.search.placeholder")}
+          style={{ minWidth: 220 }}
         />
       </FiltersBar>
 
@@ -621,13 +623,11 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             (needsChildLink && !childLinkComplete),
         }}
         footer={(_, { OkBtn, CancelBtn }) => (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 12,
-            }}>
+          // Left edge, like every footer; RTL: first child rightmost (save,
+          // cancel, then any validation message).
+          <Space className="form-footer">
+            <OkBtn />
+            <CancelBtn />
             {selectedRoles.length === 0 && (
               <Text type="danger" style={{ fontSize: 13 }}>
                 {t("userManagement.page.noRolesValidationError")}
@@ -638,9 +638,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}
-            <CancelBtn />
-            <OkBtn />
-          </div>
+          </Space>
         )}>
         <p>
           {t("userManagement.modal.description")}{" "}
