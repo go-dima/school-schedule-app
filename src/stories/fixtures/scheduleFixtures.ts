@@ -338,3 +338,51 @@ export const morningMeetingSelected = [
   ...selectedClassIds,
   morningMeetingClass.id,
 ];
+
+// A staff member's week for the StaffWeek story: every lesson is shown as a
+// selected card (as Staff View renders it), so most rows hold full cards.
+// It adds the dense cells a staff week has: a second lesson in the double
+// lesson's continuation slot (a continuation card plus a lesson card in one
+// cell) and Thursday's two lessons in one slot. Sunday's last slot is left
+// unselected, so it shows the "N lessons, click to select" card.
+const staffExtraClass: ClassWithTimeSlot = {
+  ...mockClasses[0],
+  id: `class-${doubleDayKey}-staff-extra`,
+  title: "תיאטרון",
+  description: "שיעור תיאטרון",
+  teacher: "מורה לילך",
+  grades: [5, 6],
+  isMandatory: false,
+  isDouble: false,
+  room: "חדר דרמה",
+  slots: [
+    {
+      dayOfWeek: doubleDayKey,
+      timeSlotId: doubleSecondSlot.id,
+      timeSlot: doubleSecondSlot,
+    },
+  ],
+};
+export const staffWeekClasses = [...mockClasses, staffExtraClass];
+export const staffWeekWeeklySchedule =
+  ScheduleService.buildWeeklySchedule(staffWeekClasses);
+const sundayLastSlot = lessonSlots[lessonSlots.length - 1];
+export const staffWeekSelectedIds = staffWeekClasses
+  .filter(
+    cls =>
+      !cls.slots.some(
+        s => s.dayOfWeek === 0 && s.timeSlotId === sundayLastSlot.id
+      )
+  )
+  .map(cls => cls.id);
+export const staffWeekUserSelections = staffWeekClasses
+  .filter(cls => staffWeekSelectedIds.includes(cls.id))
+  .map(cls => ({
+    id: `selection-${cls.id}`,
+    userId: "user-1",
+    classId: cls.id,
+    status: "committed" as const,
+    createdAt: "2024-01-01T00:00:00Z",
+    updatedAt: "2024-01-01T00:00:00Z",
+    class: cls,
+  }));
