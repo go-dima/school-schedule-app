@@ -26,7 +26,7 @@ How the app is wired, from the router down to Supabase: which page renders which
 
 - Tests, stories, `src/stories/`, `src/testUtils/` and type-only imports.
 - Leaf helpers: `utils/`, `constants/`, `types/` and `routes/paths.ts`.
-- Small helper modules inside `components/` (`textSearchOptions`, `lessonCardModel`, …) are folded into the component that owns them. The owner shows their imports; files that import a helper get no arrow for it.
+- Small helper modules inside `components/` (`lessonCardModel`, `childAccountLink`, …) are folded into the component that owns them. The owner shows their imports; files that import a helper get no arrow for it.
 - Files that are one concept split in two are drawn as one node: `AuthContextObject` is part of `AuthContext`, `resolveGate` is part of `guards`, and `main` is part of `App`.
 
 ## Updating the chart
