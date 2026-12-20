@@ -22,12 +22,12 @@ export const LessonTypeTags: Story = {
   ),
 };
 
-// In RTL text an email keeps its order (dir="ltr") and truncates at its end.
+// An email truncates at the end of the address; the title shows it in full.
 export const EmailTexts: Story = {
   render: () => (
     <Space direction="vertical">
       <span>
-        משתמש: <EmailText email="noa.levi@example.com" />
+        User: <EmailText email="noa.levi@example.com" />
       </span>
       <div style={{ width: 160 }}>
         <EmailText email="a.very.long.address.for.testing@example.com" />
