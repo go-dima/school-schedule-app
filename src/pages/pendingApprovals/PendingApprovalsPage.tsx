@@ -1,18 +1,15 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Typography,
-  Table,
-  Space,
-  Alert,
-  Tag,
-  Popconfirm,
-  Badge,
-  Modal,
-} from "antd";
+import { Typography, Table, Space, Alert, Tag, Badge, Modal } from "antd";
 import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { PageCard, PageLoading, ActionBar, ActionButton } from "@/primitives";
+import {
+  PageCard,
+  PageLoading,
+  ActionBar,
+  ActionButton,
+  confirmDanger,
+} from "@/primitives";
 import type { PendingApproval, UserRole } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {
@@ -109,21 +106,21 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
             onClick={() => startApproval(record)}>
             {t("pendingApprovals.table.approveButton")}
           </ActionButton>
-          <Popconfirm
-            title={t("pendingApprovals.table.rejectConfirmTitle")}
-            description={t("pendingApprovals.table.rejectConfirmDescription", {
-              email: record.user.email,
-            })}
-            onConfirm={() => reject(record)}
-            okText={t("common.actions.reject")}
-            okButtonProps={{ danger: true }}
-            placement="topRight">
-            <ActionButton
-              action="reject"
-              loading={actionLoading === record.id}
-              size="small"
-            />
-          </Popconfirm>
+          <ActionButton
+            action="reject"
+            loading={actionLoading === record.id}
+            size="small"
+            onClick={() =>
+              confirmDanger({
+                title: t("pendingApprovals.table.rejectConfirmTitle"),
+                content: t("pendingApprovals.table.rejectConfirmDescription", {
+                  email: record.user.email,
+                }),
+                okText: t("common.actions.reject"),
+                onOk: () => reject(record),
+              })
+            }
+          />
         </Space>
       ),
     },
