@@ -20,32 +20,6 @@
   opacity: 0.6;
 }
 
-.header-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.header-main h2 {
-  margin: 0;
-  color: var(--ant-color-primary);
-}
-
-/* Narrow content area (ADR 0005): 768px = the widest the content area is at
-   a 768px window (a full-width page story; 728px in the desktop shell); at
-   1024px it is 880px or more. */
-@container content (max-width: 768px) {
-  .header-main {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .header-main h2 {
-    text-align: center;
-  }
-}
-
 .pending-approvals-last-refresh {
   margin-top: 8px;
   font-size: 12px;
