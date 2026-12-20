@@ -4,7 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Modal } from "antd";
 import "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
-import { confirmDanger, confirmDelete } from "./modalFooter";
+import { confirmDanger, confirmDelete, modalFooter } from "./modalFooter";
 
 describe("confirmDanger", () => {
   beforeAll(stubMatchMedia);
@@ -26,6 +26,27 @@ describe("confirmDanger", () => {
       "לא",
     ]);
     expect(buttons[0].className).toContain("ant-btn-dangerous");
+  });
+});
+
+describe("modalFooter extra", () => {
+  beforeAll(stubMatchMedia);
+  afterEach(() => {
+    Modal.destroyAll();
+    cleanup();
+  });
+
+  it("puts the extra on its own line above the buttons", async () => {
+    act(() => {
+      Modal.confirm({
+        title: "כותרת",
+        footer: modalFooter(<span>אזהרה</span>),
+      });
+    });
+    const warning = await waitFor(() => screen.getByText("אזהרה"));
+    const block = warning.closest(".form-footer-block")!;
+    expect(block.firstElementChild).toBe(warning.closest(".form-footer-note"));
+    expect(block.lastElementChild?.className).toContain("form-footer");
   });
 });
 
