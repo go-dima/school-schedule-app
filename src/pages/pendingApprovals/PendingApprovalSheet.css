@@ -16,24 +16,14 @@
   border-top: 1px solid #f0f0f0;
 }
 
-/* Two equal buttons in a row, the incomplete-link warning on its own row
-   above them. Approve (first) renders rightmost, cancel leftmost,
+/* Two equal buttons in a row; the incomplete-link warning is above them
+   (FormFooter's note). Approve (first) renders rightmost, cancel leftmost,
    matching the desktop modal. */
 .pending-approval-sheet .pending-approval-form-actions .form-footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   width: 100%;
-}
-
-.pending-approval-sheet
-  .pending-approval-form-actions
-  .form-footer
-  > .ant-space-item:has(.ant-typography-danger) {
-  /* Last in the DOM (leftmost on desktop); placed on the first row here. */
-  grid-row: 1;
-  grid-column: 1 / -1;
-  text-align: right;
 }
 
 .pending-approval-sheet .pending-approval-form-actions .ant-btn {
