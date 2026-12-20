@@ -52,6 +52,8 @@ describe("AppTable", () => {
     fireEvent.keyDown(row("b"), { key: "Enter" });
     fireEvent.keyDown(row("c"), { key: " " });
     fireEvent.keyDown(row("c"), { key: "a" });
+    fireEvent.keyDown(row("c"), { key: "Enter", repeat: true });
+    fireEvent.keyDown(row("c"), { key: "Enter", ctrlKey: true });
 
     expect(onRowClick.mock.calls.map(([record]) => record.id)).toEqual([
       "a",
@@ -74,11 +76,13 @@ describe("AppTable", () => {
       />
     );
 
-    fireEvent.keyDown(row("a").querySelector("button") as HTMLElement, {
-      key: "Enter",
-    });
+    const button = row("a").querySelector("button") as HTMLElement;
+    // fireEvent returns false when the default (page scroll) was prevented.
+    expect(fireEvent.keyDown(button, { key: " " })).toBe(true);
+    fireEvent.keyDown(button, { key: "Enter" });
 
     expect(onRowClick).not.toHaveBeenCalled();
+    expect(fireEvent.keyDown(row("a"), { key: " " })).toBe(false);
   });
 
   it("makes no tab stops without onRowClick", () => {

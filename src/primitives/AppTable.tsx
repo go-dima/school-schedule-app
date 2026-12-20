@@ -80,6 +80,9 @@ export function AppTable<T extends object>({
             // Only the row itself: Enter on a button inside it is the
             // button's own.
             if (event.target !== event.currentTarget) return;
+            // A held key or a shortcut with a modifier does not open it.
+            if (event.repeat || event.ctrlKey || event.metaKey || event.altKey)
+              return;
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
               onRowClick(record);
