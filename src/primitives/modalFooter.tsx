@@ -1,20 +1,20 @@
 import React from "react";
-import { Modal, Space, type ModalFuncProps } from "antd";
+import { Modal, type ModalFuncProps } from "antd";
 import i18next from "i18next";
-import "./ActionBar.css";
+import { FormFooter } from "./FormFooter";
 
 /**
  * A Modal or Modal.confirm footer: the shared .form-footer group with OK
- * rightmost, cancel to its left, then `extra` (e.g. a validation message).
+ * rightmost, cancel to its left; `extra` (e.g. a validation message) goes on
+ * its own line above them.
  */
 export const modalFooter =
   (extra?: React.ReactNode): ModalFuncProps["footer"] =>
   (_, { OkBtn, CancelBtn }) => (
-    <Space className="form-footer">
+    <FormFooter note={extra}>
       <OkBtn />
       <CancelBtn />
-      {extra}
-    </Space>
+    </FormFooter>
   );
 
 /** The plain OK-then-cancel footer. */
