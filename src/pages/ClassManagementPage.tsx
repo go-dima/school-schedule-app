@@ -26,7 +26,6 @@ import { DAYS_OF_WEEK, GRADES } from "@/types";
 import ClassForm from "../components/ClassForm";
 import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { trackEvent, trackWithActor, AnalyticsEvent } from "../utils/analytics";
-import "./ClassManagementPage.css";
 import { GetGradeName, classMatchesGrade } from "@/utils/grades";
 import { GetDayName } from "@/utils/days";
 import { EnrollmentCount } from "@/elements/EnrollmentCount";

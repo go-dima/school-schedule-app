@@ -324,22 +324,6 @@
   margin-bottom: 24px;
 }
 
-.page-header {
-  margin-bottom: 32px;
-  border-bottom: 2px solid #f1f5f9;
-  padding-bottom: 20px;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border-radius: 12px;
-  padding: 24px;
-  margin: -32px -32px 32px -32px;
-}
-
-.page-header .page-title {
-  margin: 0 !important;
-  color: #1e293b;
-  font-weight: 700;
-}
-
 .page-title {
   margin: 0 !important;
   color: #334155;
@@ -406,11 +390,6 @@
 
   .page-content {
     border-radius: 12px;
-  }
-
-  .page-header {
-    margin: -20px -20px 24px -20px;
-    padding: 20px;
   }
 }
 
