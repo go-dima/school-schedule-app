@@ -69,11 +69,6 @@
   text-align: right;
 }
 
-/* Popconfirm text */
-.ant-popover-inner-content {
-  text-align: right;
-}
-
 /* Responsive design */
 @media (max-width: 768px) {
   .header-main {

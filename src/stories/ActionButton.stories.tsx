@@ -33,7 +33,8 @@ export const AllActions: Story = {
   ),
 };
 
-// Form footer: save, delete, cancel, then a warning; on the left edge.
+// Form footer: a warning on its own line above; then save, delete, cancel
+// on the left edge.
 export const FormFooter: Story = {
   render: () => (
     <div style={{ width: 480, border: "1px dashed #d9d9d9", padding: 16 }}>
