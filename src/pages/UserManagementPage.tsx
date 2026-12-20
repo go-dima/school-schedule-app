@@ -8,13 +8,13 @@ import {
   Typography,
   message,
   Divider,
-  Modal,
   Alert,
 } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
   AppAlert,
+  AppModal,
   confirmDanger,
   EmailText,
   FiltersBar,
@@ -603,7 +603,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         scroll={{ x: 1170 }}
       />
 
-      <Modal
+      <AppModal
         title={t("userManagement.modal.title")}
         open={modalVisible}
         onOk={saveRoles}
@@ -668,7 +668,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         {validationError && (
           <Alert message={validationError} type="error" showIcon />
         )}
-      </Modal>
+      </AppModal>
     </div>
   );
 };

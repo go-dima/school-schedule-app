@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Button, Modal, Typography } from "antd";
+import { Button, Typography } from "antd";
 
 const { Text } = Typography;
-import { ToggleGroup, FiltersBar, modalFooter } from "@/primitives";
+import { AppModal, ToggleGroup, FiltersBar, modalFooter } from "@/primitives";
 import { ScopeFilter } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { RoleTagPicker } from "@/elements/RoleTagPicker";
@@ -124,7 +124,7 @@ function RoleEditModalDemo({
   return (
     <>
       <Button onClick={() => setOpen(true)}>פתח חלון עריכת תפקידים</Button>
-      <Modal
+      <AppModal
         title="עריכת תפקידים"
         open={open}
         onOk={() => setOpen(false)}
@@ -157,7 +157,7 @@ function RoleEditModalDemo({
             onChange={setLinkDraft}
           />
         )}
-      </Modal>
+      </AppModal>
     </>
   );
 }

@@ -1,12 +1,13 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Typography, Table, Space, Alert, Tag, Modal } from "antd";
+import { Typography, Table, Space, Alert, Tag } from "antd";
 import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
   ActionBar,
   ActionButton,
   AppAlert,
+  AppModal,
   confirmDanger,
   EmailText,
   PageCard,
@@ -229,7 +230,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
       </PageCard>
 
       {/* Role Assignment Modal */}
-      <Modal
+      <AppModal
         title={
           <Space>
             <UserOutlined />
@@ -238,10 +239,9 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
         }
         open={approvalForm.open}
         onCancel={approvalForm.close}
-        footer={null}
         width={500}>
         <PendingApprovalForm controller={approvalForm} />
-      </Modal>
+      </AppModal>
     </div>
   );
 };
