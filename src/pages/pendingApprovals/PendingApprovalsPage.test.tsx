@@ -65,6 +65,7 @@ describe("PendingApprovalsPage approve modal", () => {
     fireEvent.click(approveButton("approval-parent"));
     await waitFor(() => expect(selectedRole()).toBe(i18n.t("roles.parent")));
 
+    // Hidden: AppModal unmounts the form, so the next open mounts a new one.
     fireEvent.click(document.querySelector(".ant-modal-close") as HTMLElement);
     await waitFor(() =>
       expect(document.querySelector(".app-modal form")).toBeNull()
@@ -72,7 +73,6 @@ describe("PendingApprovalsPage approve modal", () => {
 
     fireEvent.click(approveButton("approval-staff"));
     await waitFor(() => expect(selectedRole()).toBe(i18n.t("roles.staff")));
-    await new Promise(resolve => setTimeout(resolve, 50));
 
     expect(
       screen.getByText(i18n.t("pendingApprovals.modal.title"))
