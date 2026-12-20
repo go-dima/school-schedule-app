@@ -4,21 +4,6 @@
   margin: 0 auto;
 }
 
-/* kept: per-instance value, a theme token would be global */
-.classes-table-card .ant-table-thead > tr > th {
-  text-align: right;
-  border-bottom: 2px solid #f0f0f0;
-}
-
-.classes-table-card .ant-table-tbody > tr > td {
-  text-align: right;
-  vertical-align: top;
-}
-
-.classes-table-card .ant-table-tbody > tr:hover > td {
-  background: var(--ant-color-primary-bg);
-}
-
 .ant-tag {
   margin-right: 0;
   margin-left: 4px;
@@ -33,28 +18,4 @@
 .ant-alert-message,
 .ant-alert-description {
   text-align: right;
-}
-
-/* Narrow content area (ADR 0005): 768px = the widest the content area is at
-   a 768px window (a full-width page story; 728px in the desktop shell, 744px
-   in the mobile shell); at 1024px it is 880px or more. */
-@container content (max-width: 768px) {
-  .classes-table-card .ant-table {
-    font-size: 12px;
-  }
-}
-
-/* Table column specific styling */
-.ant-table-tbody > tr > td:first-child {
-  font-weight: 600;
-  color: var(--ant-color-primary);
-}
-
-.ant-table-tbody .ant-tag {
-  font-size: 11px;
-}
-
-/* A class row opens its enrollment drawer. */
-.class-row--clickable {
-  cursor: pointer;
 }

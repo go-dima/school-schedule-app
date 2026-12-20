@@ -2,7 +2,6 @@ import React from "react";
 import {
   Card,
   Button,
-  Table,
   Typography,
   Empty,
   Select,
@@ -11,6 +10,7 @@ import {
 } from "antd";
 import {
   AppModal,
+  AppTable,
   confirmDelete,
   FiltersBar,
   PageLoading,
@@ -237,20 +237,13 @@ const StudentsPage: React.FC = () => {
       )}
 
       <Card>
-        <Table
+        <AppTable
           columns={columns}
           dataSource={list.items}
           rowKey="id"
           pagination={{
             pageSize: 50,
-            showSizeChanger: true,
-            showQuickJumper: true,
-            showTotal: (total, range) =>
-              t("students.table.pagination", {
-                start: range[0],
-                end: range[1],
-                total,
-              }),
+            noun: t("common.table.noun.students"),
           }}
           locale={{
             emptyText: (
