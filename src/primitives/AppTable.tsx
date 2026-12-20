@@ -75,7 +75,14 @@ export function AppTable<T extends object>({
         (record => ({
           className: "app-table__row--clickable",
           tabIndex: 0,
-          onClick: () => onRowClick(record),
+          onClick: (event: React.MouseEvent<HTMLElement>) => {
+            // A click on a control inside the row is the control's own.
+            const control = (event.target as HTMLElement).closest(
+              "button, a, input, select, textarea, [role='button']"
+            );
+            if (control && event.currentTarget.contains(control)) return;
+            onRowClick(record);
+          },
           onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
             // Only the row itself: Enter on a button inside it is the
             // button's own.

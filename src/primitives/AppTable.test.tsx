@@ -64,6 +64,24 @@ describe("AppTable", () => {
     expect(row("a").classList.contains("app-table__row--clickable")).toBe(true);
   });
 
+  it("leaves a click on a button inside the row to the button", () => {
+    const onRowClick = vi.fn();
+    render(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+        onRowClick={onRowClick}
+      />
+    );
+
+    fireEvent.click(row("a").querySelector("button") as HTMLElement);
+    expect(onRowClick).not.toHaveBeenCalled();
+    fireEvent.click(row("a").querySelector("td") as HTMLElement);
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+  });
+
   it("leaves Enter on a button inside the row to the button", () => {
     const onRowClick = vi.fn();
     render(
