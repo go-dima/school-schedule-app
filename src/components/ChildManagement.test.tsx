@@ -42,7 +42,7 @@ vi.mock("../contexts/ChildContext", () => ({
 vi.mock("../contexts/AuthContext", () => ({
   useAuth: () => ({ roleFlags: { isAdmin: false } }),
 }));
-vi.mock("../services/supabase", () => ({ supabase: {} }));
+vi.mock("@/services/supabase", () => ({ supabase: {} }));
 
 const { ChildManagement } = await import("./ChildManagement");
 
