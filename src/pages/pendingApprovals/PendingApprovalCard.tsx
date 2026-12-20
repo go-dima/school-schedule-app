@@ -1,7 +1,7 @@
 import React from "react";
-import { ActionButton, EmailText } from "@/primitives";
+import { ActionButton, EmailText, confirmDanger } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { Card, Popconfirm, Tag, Typography } from "antd";
+import { Card, Tag, Typography } from "antd";
 import { ClockCircleOutlined } from "@ant-design/icons";
 import type { PendingApproval } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
@@ -53,18 +53,22 @@ export const PendingApprovalCard: React.FC<{
           onClick={() => onApprove(approval)}>
           {t("pendingApprovals.table.approveButton")}
         </ActionButton>
-        <Popconfirm
-          title={t("pendingApprovals.table.rejectConfirmTitle")}
-          description={t("pendingApprovals.table.rejectConfirmDescription", {
-            email,
-          })}
-          onConfirm={() => onReject(approval)}
-          okText={t("common.actions.reject")}
-          okButtonProps={{ danger: true, size: "large" }}
-          cancelButtonProps={{ size: "large" }}
-          placement="top">
-          <ActionButton action="reject" loading={busy} />
-        </Popconfirm>
+        <ActionButton
+          action="reject"
+          loading={busy}
+          onClick={() =>
+            confirmDanger({
+              title: t("pendingApprovals.table.rejectConfirmTitle"),
+              content: t("pendingApprovals.table.rejectConfirmDescription", {
+                email,
+              }),
+              okText: t("common.actions.reject"),
+              okButtonProps: { size: "large" },
+              cancelButtonProps: { size: "large" },
+              onOk: () => onReject(approval),
+            })
+          }
+        />
       </div>
     </Card>
   );
