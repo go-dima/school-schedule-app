@@ -10,10 +10,11 @@ export interface EmailTextProps {
 }
 
 /**
- * An email address in RTL text: dir="ltr" keeps its characters in order, it
- * truncates at its end with an ellipsis, and the title shows it in full. A
- * plain span, since antd's .ant-typography-rtl class would override the dir
- * attribute on a Typography element.
+ * An email address on one line: it truncates at the end of the address with an
+ * ellipsis, the title shows it in full, and copyable adds a copy button. A
+ * plain span with dir="ltr", so the ellipsis lands at the end of the address
+ * in an RTL page, and since antd's .ant-typography-rtl class would override
+ * the dir attribute on a Typography element.
  */
 export const EmailText: React.FC<EmailTextProps> = ({
   email,
