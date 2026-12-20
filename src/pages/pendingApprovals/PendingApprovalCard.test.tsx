@@ -11,7 +11,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Modal } from "antd";
 import "../../utils/i18n";
 import { stubMatchMedia } from "../../testUtils/antdDom";
-import type { PendingApproval } from "../../types";
+import type { PendingApproval } from "@/types";
 import { PendingApprovalCard } from "./PendingApprovalCard";
 
 const approval: PendingApproval = {
