@@ -2,6 +2,7 @@ import React from "react";
 import { Space } from "antd";
 import { ActionButton, type ActionButtonProps } from "./ActionButton";
 import { ACTION_ORDER, type Action } from "./actions";
+import { FormFooter } from "./FormFooter";
 import "./ActionBar.css";
 
 export type ActionBarActions = Partial<
@@ -12,7 +13,8 @@ export interface ActionBarProps {
   /** The actions to show; they render in ACTION_ORDER, whatever the key
    * order here. A falsy value skips the action. */
   actions: ActionBarActions;
-  /** Rendered after the actions (leftmost), e.g. a validation message. */
+  /** A toolbar: rendered after the actions (leftmost). A footer: shown on its
+   * own line above the buttons, e.g. a validation message. */
   children?: React.ReactNode;
   /** A modal or form footer: `.form-footer`, on the left edge. */
   footer?: boolean;
@@ -28,18 +30,24 @@ export const ActionBar: React.FC<ActionBarProps> = ({
   children,
   footer,
   className,
-}) => (
-  <Space
-    className={
-      [footer && "form-footer", className].filter(Boolean).join(" ") ||
-      undefined
-    }>
-    {ACTION_ORDER.map(action => {
-      const props = actions[action];
-      return props ? (
-        <ActionButton key={action} action={action} {...props} />
-      ) : null;
-    })}
-    {children}
-  </Space>
-);
+}) => {
+  const buttons = ACTION_ORDER.map(action => {
+    const props = actions[action];
+    return props ? (
+      <ActionButton key={action} action={action} {...props} />
+    ) : null;
+  });
+  if (footer) {
+    return (
+      <FormFooter note={children} className={className}>
+        {buttons}
+      </FormFooter>
+    );
+  }
+  return (
+    <Space className={className}>
+      {buttons}
+      {children}
+    </Space>
+  );
+};
