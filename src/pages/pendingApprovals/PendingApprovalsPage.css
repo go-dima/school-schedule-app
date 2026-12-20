@@ -69,11 +69,6 @@
   text-align: right;
 }
 
-/* Popconfirm text */
-.ant-popover-inner-content {
-  text-align: right;
-}
-
 /* Narrow content area (ADR 0005): 768px = the widest the content area is at
    a 768px window (a full-width page story; 728px in the desktop shell); at
    1024px it is 880px or more. */

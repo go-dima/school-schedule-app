@@ -89,6 +89,23 @@ describe("actions", () => {
       expect(items[items.length - 1].textContent).toBe("!");
     });
 
+    it("a footer puts the note above the buttons; a toolbar puts it last", () => {
+      const { container, rerender } = render(
+        <ActionBar footer actions={{ save: {} }}>
+          <span data-testid="note">!</span>
+        </ActionBar>
+      );
+      const block = container.querySelector(".form-footer-block")!;
+      expect(block.firstElementChild?.className).toBe("form-footer-note");
+      expect(block.lastElementChild?.className).toContain("form-footer");
+      rerender(
+        <ActionBar actions={{ save: {} }}>
+          <span data-testid="note">!</span>
+        </ActionBar>
+      );
+      expect(container.querySelector(".form-footer-note")).toBeNull();
+    });
+
     it("footer adds .form-footer; a toolbar does not", () => {
       const { container, rerender } = render(
         <ActionBar footer actions={{ save: {} }} />
