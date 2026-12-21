@@ -22,12 +22,4 @@ describe("PageTitle", () => {
     expect(text.textContent).toBe("Title");
   });
 
-  it("puts the count badge in the icon slot", () => {
-    const { container } = render(
-      <PageTitle title="Title" icon={icon} count={2} level={5} />
-    );
-    const slot = container.querySelector("h5 .app-page-title__icon")!;
-    expect(slot.querySelector("[data-testid=icon]")).toBeNull();
-    expect(slot.querySelector(".ant-badge")?.textContent).toBe("2");
-  });
 });

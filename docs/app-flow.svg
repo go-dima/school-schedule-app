@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="app-flow" viewBox="0 0 2835 1176" width="2835" height="1176" role="img" aria-labelledby="af-title">
-<title id="af-title">App flow: 119 modules, 251 imports</title>
+<title id="af-title">App flow: 119 modules, 250 imports</title>
 <style>
 .app-flow { --af-bg: #ffffff; --af-band: #f3f5f8; --af-band-line: #d9dee6; --af-text: #1f2328; --af-muted: #59636e; --af-edge: #8c959f; }
 @media (prefers-color-scheme: dark) {
@@ -160,11 +160,11 @@
 <path class="af-edge" data-from="CreateClassModal" data-to="ClassForm" d="M1760.7,408 C1760.7,352 2329.2,352 2329.2,408"/>
 <path class="af-edge" data-from="DayAgendaList" data-to="MobileLessonCard" d="M1350.3,264 C1350.3,328.8 1368,343.2 1368,408"/>
 <path class="af-edge" data-from="Header" data-to="ProfileDropdown" d="M1659,134 C1659,277.1 1573.3,308.9 1573.3,452"/>
-<path class="af-edge" data-from="Header" data-to="usePageInfo" d="M1686,134 C1686,394.1 1635,451.9 1635,712"/>
+<path class="af-edge" data-from="Header" data-to="usePageInfo" d="M1686,134 C1686,394.1 1655.9,451.9 1655.9,712"/>
 <path class="af-edge" data-from="LoginPage" data-to="AuthContext" d="M634,308 C634,548.3 1242.7,601.7 1242.7,842"/>
 <path class="af-edge" data-from="MobileAppLayout" data-to="ProfileDropdown" d="M1541,134 C1541,277.1 1519.7,308.9 1519.7,452"/>
 <path class="af-edge" data-from="MobileAppLayout" data-to="useNavItems" d="M1499.5,134 C1499.5,394.1 1209,451.9 1209,712"/>
-<path class="af-edge" data-from="MobileAppLayout" data-to="usePageInfo" d="M1582.5,134 C1582.5,394.1 1607.1,451.9 1607.1,712"/>
+<path class="af-edge" data-from="MobileAppLayout" data-to="usePageInfo" d="M1582.5,134 C1582.5,394.1 1614.1,451.9 1614.1,712"/>
 <path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="PendingApprovalCard" d="M2023.5,234 C2023.5,180.9 2395,180.9 2395,234"/>
 <path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="PendingApprovalSheet" d="M1928.5,264 C1928.5,288 2170.8,254 2170.8,278"/>
 <path class="af-edge" data-from="MobilePendingApprovalsPage" data-to="usePendingApprovalsController" d="M2023.5,264 C2023.5,465.6 2594.8,510.4 2594.8,712"/>
@@ -323,11 +323,10 @@
 <path class="af-edge" data-from="useChildren" data-to="childrenApi" d="M1360.9,742 C1360.9,904 1573,940 1573,1102"/>
 <path class="af-edge" data-from="useDraftSelectionAwareness" data-to="scheduleApi" d="M600.5,742 C600.5,904 984.1,940 984.1,1102"/>
 <path class="af-edge" data-from="useNavItems" data-to="AuthContext" d="M1209,742 C1209,787 1278,797 1278,842"/>
-<path class="af-edge" data-from="useNavItems" data-to="usePendingApprovalsCount" d="M1236.9,712 C1236.9,656 2019,656 2019,712"/>
-<path class="af-edge" data-from="usePageInfo" data-to="usePendingApprovalsCount" d="M1662.9,712 C1662.9,656 2072.5,656 2072.5,712"/>
+<path class="af-edge" data-from="useNavItems" data-to="usePendingApprovalsCount" d="M1236.9,712 C1236.9,656 2032.4,656 2032.4,712"/>
 <path class="af-edge" data-from="usePendingApprovalsController" data-to="AuthContext" d="M2602.7,742 C2602.7,787 1310.2,797 1310.2,842"/>
 <path class="af-edge" data-from="usePendingApprovalsController" data-to="childrenApi" d="M2729.3,742 C2729.3,904 1608.8,940 1608.8,1102"/>
-<path class="af-edge" data-from="usePendingApprovalsController" data-to="usePendingApprovalsCount" d="M2689.8,712 C2689.8,656 2126,656 2126,712"/>
+<path class="af-edge" data-from="usePendingApprovalsController" data-to="usePendingApprovalsCount" d="M2689.8,712 C2689.8,656 2112.6,656 2112.6,712"/>
 <path class="af-edge" data-from="usePendingApprovalsController" data-to="usersApi" d="M2666,742 C2666,904 1489.6,940 1489.6,1102"/>
 <path class="af-edge" data-from="usePendingApprovalsCount" data-to="PendingApprovalsCountContext" d="M2072.5,742 C2072.5,787 1870.3,797 1870.3,842"/>
 <path class="af-edge" data-from="useScheduleCatalog" data-to="ScheduleCatalogContext" d="M1484,742 C1484,787 1455.6,797 1455.6,842"/>

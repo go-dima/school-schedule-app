@@ -53,7 +53,6 @@ const MobileAppLayout: React.FC = () => {
             className="mobile-app-title-text"
             title={pageInfo.title}
             icon={pageInfo.icon}
-            count={pageInfo.count}
           />
         </div>
         <ProfileDropdown />

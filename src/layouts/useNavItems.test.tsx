@@ -6,7 +6,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import { PendingApprovalsCountContext } from "../contexts/PendingApprovalsCountContextObject";
 import { ROUTES } from "../routes/paths";
-import { usePageInfo } from "./usePageInfo";
 import { useNavItems } from "./useNavItems";
 
 vi.mock("../contexts/AuthContext", () => ({
@@ -30,24 +29,6 @@ const wrapperAt =
       </PendingApprovalsCountContext.Provider>
     </MemoryRouter>
   );
-
-describe("usePageInfo", () => {
-  afterEach(cleanup);
-
-  it("gives the Pending Approvals page the shared count", () => {
-    const { result } = renderHook(() => usePageInfo(), {
-      wrapper: wrapperAt(ROUTES.USER_MANAGEMENT_PENDING_APPROVALS, 4),
-    });
-    expect(result.current.count).toBe(4);
-  });
-
-  it("gives other pages no count", () => {
-    const { result } = renderHook(() => usePageInfo(), {
-      wrapper: wrapperAt(ROUTES.SCHEDULE, 4),
-    });
-    expect(result.current.count).toBeUndefined();
-  });
-});
 
 describe("useNavItems", () => {
   afterEach(cleanup);

@@ -15,8 +15,8 @@ import { StubbedApis } from "./fixtures/stubApis";
 import "../layouts/layouts.css";
 
 // Pending Approvals inside the real app shell, signed in as an admin: the
-// page title (with the count badge in its icon slot) is the shell's, and the
-// count comes from PendingApprovalsCountProvider, as in the app. The page has
+// page title is the shell's (icon only, no count); the count shows on the
+// sidebar item and comes from PendingApprovalsCountProvider, as in the app. The page has
 // no title of its own.
 const approval = (role: UserRole, firstName: string): PendingApproval => ({
   id: `approval-${role}-${firstName}`,

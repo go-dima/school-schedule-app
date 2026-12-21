@@ -28,7 +28,6 @@ const Header: React.FC = () => {
               className="page-title"
               title={pageInfo.title}
               icon={pageInfo.icon}
-              count={pageInfo.count}
             />
           </div>
         </div>
