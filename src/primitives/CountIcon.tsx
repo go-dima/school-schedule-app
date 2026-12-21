@@ -8,7 +8,8 @@ export interface CountIconProps {
   count?: number;
   /** Added to whichever renders, the badge or the icon. antd's Menu sets
    * its item-icon class this way (it clones the icon with a className),
-   * which spaces the label from the icon. */
+   * which spaces the label from the icon. Needs an element `icon`; a bare
+   * string or number icon gets no class. */
   className?: string;
 }
 

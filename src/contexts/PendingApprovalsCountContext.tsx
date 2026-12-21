@@ -1,4 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { usersApi } from "@/services/api";
 import { useAuth } from "./AuthContext";
 import { PendingApprovalsCountContext } from "./PendingApprovalsCountContextObject";
@@ -13,21 +19,29 @@ export const PendingApprovalsCountProvider: React.FC<{
   const { user, permissions } = useAuth();
   const canApproveSignups = permissions.canApproveSignups;
   const userId = user?.id;
-  const [count, setCount] = useState(0);
+  const [count, setCountState] = useState(0);
+  // Set once the page pushes a count: the page's list is newer than this
+  // fetch, so a late result of the fetch must not overwrite it.
+  const pushed = useRef(false);
+  const setCount = useCallback((next: number) => {
+    pushed.current = true;
+    setCountState(next);
+  }, []);
 
   useEffect(() => {
+    pushed.current = false;
     if (!canApproveSignups) {
-      setCount(0);
+      setCountState(0);
       return;
     }
     let active = true;
     (async () => {
       try {
         const data = await usersApi.getPendingApprovalsWithUsers();
-        if (active) setCount(data.length);
+        if (active && !pushed.current) setCountState(data.length);
       } catch (error) {
         console.error("Error fetching pending approvals count:", error);
-        if (active) setCount(0);
+        if (active && !pushed.current) setCountState(0);
       }
     })();
     return () => {
@@ -35,7 +49,7 @@ export const PendingApprovalsCountProvider: React.FC<{
     };
   }, [canApproveSignups, userId]);
 
-  const value = useMemo(() => ({ count, setCount }), [count]);
+  const value = useMemo(() => ({ count, setCount }), [count, setCount]);
   return (
     <PendingApprovalsCountContext.Provider value={value}>
       {children}

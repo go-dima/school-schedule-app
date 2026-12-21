@@ -110,4 +110,17 @@ describe("PendingApprovalsCountProvider", () => {
     act(() => setCount(5));
     expect(screen.getByTestId("count").textContent).toBe("0");
   });
+
+  it("keeps a count the page pushed over its own late fetch", async () => {
+    let resolve: (list: unknown[]) => void = () => undefined;
+    getPendingApprovalsWithUsers.mockReturnValue(
+      new Promise(r => {
+        resolve = r;
+      })
+    );
+    renderProvider();
+    act(() => setCount(1));
+    await act(async () => resolve([{}, {}, {}]));
+    expect(screen.getByTestId("count").textContent).toBe("1");
+  });
 });

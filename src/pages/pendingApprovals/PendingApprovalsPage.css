@@ -11,7 +11,7 @@
 .pending-approvals-controls {
   display: flex;
   border: 0;
-  margin: 0;
+  margin: 0 0 16px;
   padding: 0;
   min-width: 0;
 }
@@ -20,7 +20,6 @@
    the shell's (PageTitle in the header). */
 .pending-approvals-actions {
   margin-inline-start: auto;
-  margin-bottom: 16px;
 }
 
 .pending-approvals-controls--disabled {
