@@ -1,0 +1,8 @@
+/* The footer item of an AppForm (actions or footer): 24px below the last
+   field (margins collapse, so this wins over the field's 16px), nothing
+   after the buttons. Three classes: AppModal.css sets its form items'
+   margin at two. */
+.ant-form .ant-form-item.app-form__footer {
+  margin-top: 24px;
+  margin-bottom: 0;
+}

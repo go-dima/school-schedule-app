@@ -12,7 +12,7 @@
 
 - **No `style=` in app code.** ESLint `no-restricted-syntax` is an `error` for any `style` JSX attribute in `src`, and for a `style` key in an object (props handed to antd, such as `onRow` or menu items). Stories are already outside the lint (`*.stories.tsx` in `ignorePatterns`) and may use inline styles for their demo frames.
 - **Where a style goes instead:**
-  - A primitive default when the look is app-wide: `AppAlert` ends every alert with the theme's `margin` token (16px); `FiltersBar` gives every `TextSearch` in a bar a 200px floor (`filter-control--120/220/250` set other floors); `ActionBar` footers own their warning text size and their Form.Item spacing (`.form-footer-item`).
+  - A primitive default when the look is app-wide: `AppAlert` ends every alert with the theme's `margin` token (16px); `FiltersBar` gives every `TextSearch` in a bar a 200px floor (`filter-control--120/220/250` set other floors); `ActionBar` footers own their warning text size, and `AppForm` owns its footer item's spacing (#365).
   - An antd prop: `Flex vertical gap=...` for a full-width vertical stack, `Typography type="secondary"`.
   - A class: shared helpers in `src/index.css` (`.text-small`, `.text-secondary`, `.text-tertiary`, `.full-width`, `.title-flush`, `.form-item-flush`), otherwise the component's or page's own CSS file. Colours are antd tokens (`var(--ant-color-text-secondary)`, ...).
   - A runtime choice between fixed looks is a modifier class: `class-card--stacked`, `sidebar-trigger-bar--collapsed`, `role-tag--pending`, `parent-icon--assigned`.

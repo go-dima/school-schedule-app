@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Form, Input, Select, Button, Switch, Row, Col } from "antd";
 import { PlusOutlined, MinusCircleOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { ActionBar } from "@/primitives";
+import { AppForm, FormItem } from "@/primitives";
 import { ScheduleService } from "@/services/scheduleService";
 import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
@@ -164,9 +164,8 @@ const ClassForm: React.FC<ClassFormProps> = ({
   })();
 
   return (
-    <Form
+    <AppForm
       form={form}
-      layout="vertical"
       onFinish={handleSubmit}
       onFinishFailed={errorInfo => {
         console.error("Form validation failed:", errorInfo);
@@ -196,7 +195,17 @@ const ClassForm: React.FC<ClassFormProps> = ({
               room: "",
               scope: "prod",
             }
-      }>
+      }
+      actions={{
+        save: {
+          htmlType: "submit",
+          loading,
+          children: isNewLesson
+            ? t("form.class.createButton")
+            : t("form.class.updateButton"),
+        },
+        cancel: { onClick: onCancel },
+      }}>
       <Row gutter={16}>
         <Col span={12}>
           <Form.Item
@@ -412,7 +421,7 @@ const ClassForm: React.FC<ClassFormProps> = ({
                   </Col>
                 </Row>
               ))}
-              <Form.Item className="form-item-flush">
+              <FormItem flush>
                 <Button
                   type="dashed"
                   onClick={() => add()}
@@ -421,28 +430,12 @@ const ClassForm: React.FC<ClassFormProps> = ({
                   {t("form.class.addSlotButton")}
                 </Button>
                 <Form.ErrorList errors={errors} />
-              </Form.Item>
+              </FormItem>
             </>
           )}
         </Form.List>
       </Form.Item>
-
-      <Form.Item className="form-footer-item">
-        <ActionBar
-          footer
-          actions={{
-            save: {
-              htmlType: "submit",
-              loading,
-              children: isNewLesson
-                ? t("form.class.createButton")
-                : t("form.class.updateButton"),
-            },
-            cancel: { onClick: onCancel },
-          }}
-        />
-      </Form.Item>
-    </Form>
+    </AppForm>
   );
 };
 
