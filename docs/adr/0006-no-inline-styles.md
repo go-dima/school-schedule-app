@@ -17,7 +17,7 @@
   - A class: shared helpers in `src/index.css` (`.text-small`, `.text-secondary`, `.text-tertiary`, `.full-width`, `.title-flush`; a flush form item is `FormItem flush`, #365), otherwise the component's or page's own CSS file. Colours are antd tokens (`var(--ant-color-text-secondary)`, ...).
   - A runtime choice between fixed looks is a modifier class: `class-card--stacked`, `sidebar-trigger-bar--collapsed`, `role-tag--pending`, `parent-icon--assigned`.
 - **Components take `className`, not `style`.** `TextSearch` (and the pickers built on it), `GroupTrackSelect` and `CreateClassButton` add the caller's class to their own.
-- **A class overriding an antd rule uses two classes** (`.app-alert.ant-alert`, `.ant-btn.create-class-button`), because antd's own rules sit at one class. Where page CSS already overrides at two (`.ant-modal-body .ant-form-item`), the helper uses three.
+- **A class overriding an antd rule uses two classes** (`.app-alert.ant-alert`, `.ant-btn.create-class-button`), because antd's own rules sit at one class. Where a shared rule already overrides at two (`.app-form .ant-form-item`), the override uses three (`.ant-form .ant-form-item.form-item--flush`, #365).
 
 ## The one exception, for later
 
