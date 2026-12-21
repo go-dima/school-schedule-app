@@ -26,6 +26,9 @@
     ],
     "no-redeclare": "off",
     "no-useless-catch": "warn",
+    // ESLint replaces a rule's options per override: an override that sets
+    // no-restricted-syntax must restate the entries it keeps (the raw <Modal>
+    // and <Form> bans included). src/primitives drops those two on purpose.
     "no-restricted-syntax": [
       "error",
       {
@@ -38,7 +41,11 @@
       },
       {
         "selector": "JSXOpeningElement[name.name='Modal']",
-        "message": "Use AppModal from @/primitives: it owns the dialog defaults and form look (Modal.confirm and Modal.info stay allowed; see docs/adr/0004-ui-primitives-layer.md)."
+        "message": "Use AppModal from @/primitives: it owns the dialog defaults (Modal.confirm and Modal.info stay allowed; see docs/adr/0004-ui-primitives-layer.md)."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Form']",
+        "message": "Use AppForm from @/primitives: it owns the form look and the footer (Form.Item, Form.List and Form.useForm stay allowed; see docs/adr/0004-ui-primitives-layer.md)."
       }
     ],
     "react-refresh/only-export-components": [

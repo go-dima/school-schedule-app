@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Form, Input, Card, Typography, Alert } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { useAuth } from "../contexts/AuthContext";
-import { ActionButton, Flex } from "@/primitives";
+import { ActionButton, AppForm, Flex } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { usersApi } from "@/services/api";
 import "./AuthPages.css";
@@ -68,13 +68,23 @@ const ProfileSetupPage: React.FC = () => {
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="profile-setup"
             onFinish={onFinish}
-            layout="vertical"
             requiredMark={false}
-            className="auth-form">
+            className="auth-form"
+            footer={
+              <ActionButton
+                action="save"
+                htmlType="submit"
+                size="large"
+                loading={loading}
+                block
+                className="auth-submit-btn">
+                {t("profileSetup.submitButton")}
+              </ActionButton>
+            }>
             <Form.Item
               name="firstName"
               label={t("profile.page.firstNameLabel")}
@@ -105,19 +115,7 @@ const ProfileSetupPage: React.FC = () => {
                 size="large"
               />
             </Form.Item>
-
-            <Form.Item>
-              <ActionButton
-                action="save"
-                htmlType="submit"
-                size="large"
-                loading={loading}
-                block
-                className="auth-submit-btn">
-                {t("profileSetup.submitButton")}
-              </ActionButton>
-            </Form.Item>
-          </Form>
+          </AppForm>
 
           <div className="auth-footer">
             <Text type="secondary">{t("profileSetup.footerNote")}</Text>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Form, Input, Button, Card, Typography, Alert, Divider } from "antd";
-import { Flex } from "@/primitives";
+import { AppForm, Flex } from "@/primitives";
 import {
   UserOutlined,
   LockOutlined,
@@ -70,14 +70,25 @@ const LoginPage: React.FC = () => {
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="login"
             onFinish={onFinish}
-            layout="vertical"
             requiredMark={false}
             noValidate
-            className="auth-form">
+            className="auth-form"
+            footer={
+              <Button
+                type="primary"
+                htmlType="submit"
+                size="large"
+                loading={loading}
+                disabled={loading}
+                block
+                className="auth-submit-btn">
+                {t("auth.login.loginButton")}
+              </Button>
+            }>
             <Form.Item
               name="email"
               label={t("auth.login.emailLabel")}
@@ -107,20 +118,7 @@ const LoginPage: React.FC = () => {
                 size="large"
               />
             </Form.Item>
-
-            <Form.Item>
-              <Button
-                type="primary"
-                htmlType="submit"
-                size="large"
-                loading={loading}
-                disabled={loading}
-                block
-                className="auth-submit-btn">
-                {t("auth.login.loginButton")}
-              </Button>
-            </Form.Item>
-          </Form>
+          </AppForm>
 
           <Divider plain>{t("auth.login.or")}</Divider>
 

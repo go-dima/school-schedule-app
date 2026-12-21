@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { ROUTES } from "../routes/paths";
-import { Flex, ToggleGroup } from "@/primitives";
+import { AppForm, Flex, ToggleGroup } from "@/primitives";
 import { REQUESTABLE_ROLES, type RequestableRole } from "../constants/roles";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import "./AuthPages.css";
@@ -125,14 +125,27 @@ const SignupPage: React.FC = () => {
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="signup"
             onFinish={onFinish}
-            layout="vertical"
             requiredMark={false}
             noValidate
-            className="auth-form">
+            className="auth-form"
+            footer={
+              <Tooltip title={roleTooltip}>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  size="large"
+                  loading={loading}
+                  disabled={loading || !requestedRole}
+                  block
+                  className="auth-submit-btn">
+                  {t("auth.signup.signupButton")}
+                </Button>
+              </Tooltip>
+            }>
             <Form.Item
               name="email"
               label={t("auth.signup.emailLabel")}
@@ -200,22 +213,7 @@ const SignupPage: React.FC = () => {
               ]}>
               <Checkbox>{t("auth.signup.termsCheckbox")}</Checkbox>
             </Form.Item>
-
-            <Form.Item>
-              <Tooltip title={roleTooltip}>
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  size="large"
-                  loading={loading}
-                  disabled={loading || !requestedRole}
-                  block
-                  className="auth-submit-btn">
-                  {t("auth.signup.signupButton")}
-                </Button>
-              </Tooltip>
-            </Form.Item>
-          </Form>
+          </AppForm>
 
           <Divider plain>{t("auth.signup.or")}</Divider>
 
