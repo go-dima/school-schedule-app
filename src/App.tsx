@@ -4,6 +4,7 @@ import { ChildProvider } from "./contexts/ChildContext";
 import { AllChildrenProvider } from "./contexts/AllChildrenContext";
 import { ContextErrorBoundary } from "./components/ErrorBoundary";
 import { UiModeProvider } from "./contexts/UiModeContext";
+import { PendingApprovalsCountProvider } from "./contexts/PendingApprovalsCountContext";
 import { router } from "./routes/router";
 import { Button, PageLoading, Result } from "@/primitives";
 import { useTranslation } from "react-i18next";
@@ -46,11 +47,13 @@ function App() {
     <ContextErrorBoundary>
       <UiModeProvider>
         <AuthProvider>
-          <ChildProvider>
-            <AllChildrenProvider>
-              <AppContent />
-            </AllChildrenProvider>
-          </ChildProvider>
+          <PendingApprovalsCountProvider>
+            <ChildProvider>
+              <AllChildrenProvider>
+                <AppContent />
+              </AllChildrenProvider>
+            </ChildProvider>
+          </PendingApprovalsCountProvider>
         </AuthProvider>
       </UiModeProvider>
     </ContextErrorBoundary>

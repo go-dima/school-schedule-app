@@ -1,5 +1,5 @@
 import React from "react";
-import { Layout, Typography } from "@/primitives";
+import { Layout, PageTitle, Typography } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import ProfileDropdown from "../components/ProfileDropdown";
 import { usePageInfo } from "./usePageInfo";
@@ -23,10 +23,13 @@ const Header: React.FC = () => {
         <div className="app-header-divider" />
         <div className="app-header-page-info">
           <div className="page-title-section">
-            {pageInfo.icon}
-            <Title level={3} className="page-title">
-              {pageInfo.title}
-            </Title>
+            <PageTitle
+              level={3}
+              className="page-title"
+              title={pageInfo.title}
+              icon={pageInfo.icon}
+              count={pageInfo.count}
+            />
           </div>
         </div>
       </div>

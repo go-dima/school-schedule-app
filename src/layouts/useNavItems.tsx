@@ -1,4 +1,4 @@
-import { Badge } from "@/primitives";
+import { CountIcon } from "@/primitives";
 import {
   CalendarOutlined,
   BookOutlined,
@@ -11,7 +11,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { usePendingApprovals } from "../hooks/usePendingApprovals";
+import { usePendingApprovalsCount } from "../hooks/usePendingApprovalsCount";
 import { ROUTES } from "../routes/paths";
 import type { MenuProps } from "@/primitives";
 import "./navItems.css";
@@ -30,7 +30,7 @@ export function useNavItems({
   const { t } = useTranslation();
   const { roleFlags, permissions } = useAuth();
   const isAdmin = roleFlags.isAdmin;
-  const { pendingApprovalsCount } = usePendingApprovals();
+  const { count: pendingApprovalsCount } = usePendingApprovalsCount();
   const navigate = useNavigate();
 
   return [
@@ -69,12 +69,12 @@ export function useNavItems({
             },
             {
               key: ROUTES.USER_MANAGEMENT_PENDING_APPROVALS,
-              icon:
-                pendingApprovalsCount > 0 ? (
-                  <Badge count={pendingApprovalsCount} size="small" />
-                ) : (
-                  <CheckCircleOutlined />
-                ),
+              icon: (
+                <CountIcon
+                  icon={<CheckCircleOutlined />}
+                  count={pendingApprovalsCount}
+                />
+              ),
               label: (
                 <div className="nav-item-label">
                   <span>{t("navigation.pendingApprovals")}</span>

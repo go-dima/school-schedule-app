@@ -10,14 +10,24 @@ import {
 } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
+import { usePendingApprovalsCount } from "../hooks/usePendingApprovalsCount";
 import { ROUTES } from "../routes/paths";
 
-// Title and icon of the current page, shared by the desktop and mobile headers.
-export function usePageInfo(): { title: string; icon: React.ReactNode } {
+export interface PageInfo {
+  title: string;
+  icon: React.ReactNode;
+  // Replaces the icon with a badge when above 0 (Pending Approvals).
+  count?: number;
+}
+
+// Title, icon and count of the current page, shared by the desktop and mobile
+// headers.
+export function usePageInfo(): PageInfo {
   const { t } = useTranslation();
   const location = useLocation();
+  const { count: pendingApprovalsCount } = usePendingApprovalsCount();
 
-  const getPageInfo = (pathname: string) => {
+  const getPageInfo = (pathname: string): PageInfo => {
     switch (pathname) {
       case ROUTES.SCHEDULE:
         return { title: t("navigation.schedule"), icon: <CalendarOutlined /> };
@@ -40,6 +50,7 @@ export function usePageInfo(): { title: string; icon: React.ReactNode } {
         return {
           title: t("navigation.pendingApprovals"),
           icon: <CheckCircleOutlined />,
+          count: pendingApprovalsCount,
         };
       case ROUTES.PROFILE_SETTINGS:
         return {
