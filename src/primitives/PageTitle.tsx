@@ -13,7 +13,7 @@ export interface PageTitleProps {
 /**
  * The page title in the app shell (desktop header, mobile top bar): the icon
  * slot first (rightmost in RTL), then the text, which ellipsises while the
- * icon or badge stays visible.
+ * icon stays visible.
  */
 export const PageTitle: React.FC<PageTitleProps> = ({
   title,
