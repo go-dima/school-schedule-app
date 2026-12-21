@@ -6,6 +6,10 @@ export interface CountIconProps {
   icon: React.ReactNode;
   /** A small badge takes the icon's place when above 0. */
   count?: number;
+  /** Added to whichever renders, the badge or the icon. antd's Menu sets
+   * its item-icon class this way (it clones the icon with a className),
+   * which spaces the label from the icon. */
+  className?: string;
 }
 
 /**
@@ -13,5 +17,19 @@ export interface CountIconProps {
  * there is something to count: the sidebar item and the page title of
  * Pending Approvals. The one place for "the badge replaces the icon".
  */
-export const CountIcon: React.FC<CountIconProps> = ({ icon, count = 0 }) =>
-  count > 0 ? <Badge count={count} size="small" /> : <>{icon}</>;
+export const CountIcon: React.FC<CountIconProps> = ({
+  icon,
+  count = 0,
+  className,
+}) => {
+  if (count > 0) {
+    return <Badge count={count} size="small" className={className} />;
+  }
+  if (className && React.isValidElement<{ className?: string }>(icon)) {
+    const own = icon.props.className;
+    return React.cloneElement(icon, {
+      className: own ? `${own} ${className}` : className,
+    });
+  }
+  return <>{icon}</>;
+};

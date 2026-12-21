@@ -28,3 +28,24 @@ describe("CountIcon", () => {
     );
   });
 });
+
+describe("CountIcon className", () => {
+  afterEach(cleanup);
+
+  it("goes on the icon, next to its own class", () => {
+    render(
+      <CountIcon
+        icon={<span data-testid="icon" className="own" />}
+        className="extra"
+      />
+    );
+    expect(screen.getByTestId("icon").className).toBe("own extra");
+  });
+
+  it("goes on the badge", () => {
+    const { container } = render(
+      <CountIcon icon={icon} count={1} className="extra" />
+    );
+    expect(container.querySelector(".ant-badge.extra")).toBeTruthy();
+  });
+});
