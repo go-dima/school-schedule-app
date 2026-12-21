@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Form, Input, Select, Button, message, Modal, Space } from "antd";
-import { ActionBar, ActionButton, AppModal, okFirstFooter } from "@/primitives";
+import { ActionButton, AppForm, AppModal, okFirstFooter } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import type { Child, DuplicateChildMatch, Scope } from "@/types";
 import { GRADES } from "@/types";
@@ -156,9 +156,8 @@ export function ChildForm({
   };
 
   return (
-    <Form
+    <AppForm
       form={form}
-      layout="vertical"
       onFinish={handleSubmit}
       initialValues={{
         firstName: child?.firstName || "",
@@ -166,6 +165,16 @@ export function ChildForm({
         grade: child?.grade || 1,
         groupNumber: child?.groupNumber ?? null,
         scope: child?.scope || "prod",
+      }}
+      actions={{
+        save: {
+          htmlType: "submit",
+          loading,
+          children: isEditing
+            ? t("common.actions.update")
+            : t("form.child.addButton"),
+        },
+        cancel: { onClick: onCancel },
       }}>
       <Form.Item
         label={t("form.child.firstNameLabel")}
@@ -204,22 +213,6 @@ export function ChildForm({
       </Form.Item>
 
       {showScope && <ScopeSelector />}
-
-      <Form.Item>
-        <ActionBar
-          footer
-          actions={{
-            save: {
-              htmlType: "submit",
-              loading,
-              children: isEditing
-                ? t("common.actions.update")
-                : t("form.child.addButton"),
-            },
-            cancel: { onClick: onCancel },
-          }}
-        />
-      </Form.Item>
 
       {duplicateDialog && (
         <AppModal
@@ -261,6 +254,6 @@ export function ChildForm({
               })}
         </AppModal>
       )}
-    </Form>
+    </AppForm>
   );
 }

@@ -99,7 +99,7 @@ body {
   margin: 0;
 }
 
-/* Three classes: AppModal.css sets its form items' margin at two. */
+/* Three classes: AppForm.css sets its form items' margin at two. */
 .ant-form .ant-form-item.form-item-flush {
   margin-bottom: 0;
 }

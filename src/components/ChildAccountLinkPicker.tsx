@@ -1,5 +1,6 @@
 import React from "react";
-import { Empty, Form, Input, Segmented, Select, Space } from "antd";
+import { Empty, Input, Segmented, Select, Space } from "antd";
+import { AppForm, FormItem } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { GRADES, type Child } from "@/types";
 import { GetGradeName } from "../utils/grades";
@@ -56,10 +57,8 @@ export const ChildAccountLinkPicker: React.FC<ChildAccountLinkPickerProps> = ({
       />
 
       {value.mode === "existing" ? (
-        <Form layout="vertical" component="div">
-          <Form.Item
-            label={t("pendingApprovals.childLink.studentLabel")}
-            className="child-account-link-picker__last-field">
+        <AppForm component="div">
+          <FormItem label={t("pendingApprovals.childLink.studentLabel")} flush>
             <Select
               showSearch
               allowClear
@@ -80,25 +79,25 @@ export const ChildAccountLinkPicker: React.FC<ChildAccountLinkPickerProps> = ({
                 label: `${child.firstName} ${child.lastName} · ${GetGradeName(child.grade)}`,
               }))}
             />
-          </Form.Item>
-        </Form>
+          </FormItem>
+        </AppForm>
       ) : (
-        <Form layout="vertical" component="div" disabled={disabled}>
-          <Form.Item label={t("form.child.firstNameLabel")}>
+        <AppForm component="div" disabled={disabled}>
+          <FormItem label={t("form.child.firstNameLabel")}>
             <Input
               value={value.newChild.firstName}
               onChange={e => setNewChild({ firstName: e.target.value })}
               placeholder={t("form.child.firstNamePlaceholder")}
             />
-          </Form.Item>
-          <Form.Item label={t("form.child.lastNameLabel")}>
+          </FormItem>
+          <FormItem label={t("form.child.lastNameLabel")}>
             <Input
               value={value.newChild.lastName}
               onChange={e => setNewChild({ lastName: e.target.value })}
               placeholder={t("form.child.lastNamePlaceholder")}
             />
-          </Form.Item>
-          <Form.Item label={t("form.child.gradeLabel")}>
+          </FormItem>
+          <FormItem label={t("form.child.gradeLabel")}>
             <Select
               value={value.newChild.grade}
               onChange={grade => setNewChild({ grade })}
@@ -108,10 +107,8 @@ export const ChildAccountLinkPicker: React.FC<ChildAccountLinkPickerProps> = ({
                 label: GetGradeName(grade),
               }))}
             />
-          </Form.Item>
-          <Form.Item
-            label={t("form.child.groupLabel")}
-            className="child-account-link-picker__last-field">
+          </FormItem>
+          <FormItem label={t("form.child.groupLabel")} flush>
             <GroupTrackSelect
               value={value.newChild.groupNumber}
               onChange={groupNumber =>
@@ -121,8 +118,8 @@ export const ChildAccountLinkPicker: React.FC<ChildAccountLinkPickerProps> = ({
               placeholder={t("form.child.groupPlaceholder")}
               className="child-account-link-picker__group-track"
             />
-          </Form.Item>
-        </Form>
+          </FormItem>
+        </AppForm>
       )}
     </Space>
   );

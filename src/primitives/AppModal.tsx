@@ -1,7 +1,6 @@
 import React from "react";
 import { Modal } from "antd";
 import type { ModalProps } from "antd";
-import "./AppModal.css";
 
 export type AppModalProps = ModalProps;
 
@@ -10,8 +9,9 @@ export type AppModalProps = ModalProps;
  * form inside starts fresh on every open) and has no footer, because the form
  * inside brings its own buttons. Pass `footer={modalFooter()}` for antd's
  * OK/cancel buttons, or `destroyOnHidden={false}` to keep the content.
- * `rootClassName` is added to its own `app-modal` class, which carries the
- * form look (AppModal.css); every other Modal prop passes through.
+ * `rootClassName` is added to its own `app-modal` class; every other Modal
+ * prop passes through. The form look comes from the form (AppForm), not the
+ * dialog.
  */
 export const AppModal: React.FC<AppModalProps> = ({
   rootClassName,
