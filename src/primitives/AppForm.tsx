@@ -23,8 +23,8 @@ export interface AppFormProps<T> extends Omit<FormProps<T>, "children"> {
 /**
  * The app's form: vertical antd Form with the form look (AppForm.css) and
  * one footer. Callers pass `actions` (or `footer`), never their own button
- * row. Every antd Form prop passes through; `form` and `onFinish` stay typed
- * by the values type.
+ * row. Every antd Form prop passes through; pass the values type
+ * (`AppForm<Values>`) to type `form` and `onFinish` (antd's default is any).
  */
 export function AppForm<T = any>({
   actions,
@@ -35,8 +35,10 @@ export function AppForm<T = any>({
   children,
   ...props
 }: AppFormProps<T>) {
+  // `||`, not `??`: a conditional slot (`footer={cond && <X />}`) that is
+  // false falls back to the actions.
   const footerContent =
-    footer ??
+    footer ||
     (actions ? (
       <ActionBar footer actions={actions}>
         {note}
