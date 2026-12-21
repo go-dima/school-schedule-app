@@ -90,6 +90,11 @@ describe("AppForm", () => {
     expect(footer.querySelector(".form-footer")).toBeNull();
   });
 
+  it("a false footer (a conditional slot) falls back to the actions", () => {
+    render(<AppForm actions={{ save: {} }} footer={false} />);
+    expect(footerItem()?.querySelector(".form-footer")).not.toBeNull();
+  });
+
   it("has no footer item without actions or footer", () => {
     render(
       <AppForm>
