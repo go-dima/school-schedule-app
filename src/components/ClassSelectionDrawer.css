@@ -56,21 +56,21 @@
 }
 
 .class-selection-card.grayed-out .class-title {
-  color: #999 !important;
+  color: #999;
 }
 
 .class-selection-card.grayed-out .class-teacher {
-  color: #999 !important;
+  color: #999;
 }
 
 .class-selection-card.grayed-out .class-details,
 .class-selection-card.grayed-out .class-details .ant-typography {
-  color: #999 !important;
+  color: #999;
 }
 
 .class-selection-card.grayed-out .class-description,
 .class-selection-card.grayed-out .class-description .ant-typography {
-  color: #999 !important;
+  color: #999;
 }
 
 .class-card-content {
