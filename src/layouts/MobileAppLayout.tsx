@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Drawer, Layout, Menu, Typography } from "@/primitives";
+import { Button, Drawer, Layout, Menu, PageTitle } from "@/primitives";
 import { MenuOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -10,7 +10,6 @@ import { usePageInfo } from "./usePageInfo";
 import "./MobileAppLayout.css";
 
 const { Content } = Layout;
-const { Title } = Typography;
 
 // The app shell in mobile UI Mode: a compact header with a menu button that
 // opens the same navigation as the desktop Sidebar. Pages without a mobile
@@ -49,10 +48,12 @@ const MobileAppLayout: React.FC = () => {
           onClick={() => setMenuOpen(true)}
         />
         <div className="mobile-app-title">
-          {pageInfo.icon}
-          <Title level={5} className="mobile-app-title-text">
-            {pageInfo.title}
-          </Title>
+          <PageTitle
+            level={5}
+            className="mobile-app-title-text"
+            title={pageInfo.title}
+            icon={pageInfo.icon}
+          />
         </div>
         <ProfileDropdown />
       </header>

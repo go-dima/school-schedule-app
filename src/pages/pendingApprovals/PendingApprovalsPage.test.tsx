@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ConfigProvider } from "@/primitives";
 import type { PendingApproval } from "@/types";
 import i18n from "../../utils/i18n";
@@ -48,6 +54,8 @@ const approveButton = (rowKey: string) =>
 const selectedRole = () =>
   document.querySelector(".app-modal .ant-select-selection-item")?.textContent;
 
+afterEach(cleanup);
+
 describe("PendingApprovalsPage approve modal", () => {
   beforeAll(stubMatchMedia);
 
@@ -81,5 +89,21 @@ describe("PendingApprovalsPage approve modal", () => {
       errors.mock.calls.some(call => String(call[0]).includes("useForm"))
     ).toBe(false);
     errors.mockRestore();
+  });
+});
+
+describe("PendingApprovalsPage header", () => {
+  beforeAll(stubMatchMedia);
+
+  it("has the refresh action but no title of its own (the shell's)", async () => {
+    render(<PendingApprovalsPage />);
+    await waitFor(() => expect(approveButton("approval-parent")).toBeTruthy());
+    expect(
+      document.querySelector(".pending-approvals-actions button")
+    ).toBeTruthy();
+    expect(
+      screen.queryByText(i18n.t("navigation.pendingApprovals"))
+    ).toBeNull();
+    expect(document.querySelector("h2")).toBeNull();
   });
 });

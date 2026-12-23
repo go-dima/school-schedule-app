@@ -12,12 +12,18 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { ROUTES } from "../routes/paths";
 
-// Title and icon of the current page, shared by the desktop and mobile headers.
-export function usePageInfo(): { title: string; icon: React.ReactNode } {
+export interface PageInfo {
+  title: string;
+  icon: React.ReactNode;
+}
+
+// Title and icon of the current page, shared by the desktop and mobile
+// headers.
+export function usePageInfo(): PageInfo {
   const { t } = useTranslation();
   const location = useLocation();
 
-  const getPageInfo = (pathname: string) => {
+  const getPageInfo = (pathname: string): PageInfo => {
     switch (pathname) {
       case ROUTES.SCHEDULE:
         return { title: t("navigation.schedule"), icon: <CalendarOutlined /> };

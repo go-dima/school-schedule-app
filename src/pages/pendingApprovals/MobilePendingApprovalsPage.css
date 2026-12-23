@@ -11,13 +11,11 @@
   gap: 8px;
 }
 
-.mobile-approvals-title {
-  margin: 0 !important;
-  min-width: 0;
-}
-
+/* The refresh button on the left (the end in RTL); the page title is the
+   top bar's. */
 .mobile-approvals-refresh {
   flex-shrink: 0;
+  margin-inline-start: auto;
   width: var(--touch-target);
   height: var(--touch-target);
 }

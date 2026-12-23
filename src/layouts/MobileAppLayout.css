@@ -40,11 +40,16 @@
   color: #64748b;
 }
 
+/* PageTitle: the icon slot, then the text, which ellipsises. The icon keeps
+   the bar's grey and size (14px), not the heading's. */
 .mobile-app-title-text {
   margin: 0 !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  gap: 8px;
+}
+
+.mobile-app-title-text .anticon {
+  color: #64748b;
+  font-size: 14px;
 }
 
 /* The name next to the avatar, compact and truncated so the page title

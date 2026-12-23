@@ -6,7 +6,6 @@ import { UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";
 import { PendingApprovalSheet } from "./PendingApprovalSheet";
-import { PendingApprovalsTitle } from "./PendingApprovalsTitle";
 import "./MobilePendingApprovalsPage.css";
 
 const { Title, Text } = Typography;
@@ -47,11 +46,6 @@ const MobilePendingApprovalsPage: React.FC = () => {
   return (
     <div className="mobile-approvals">
       <div className="mobile-approvals-header">
-        <PendingApprovalsTitle
-          count={pendingApprovals.length}
-          level={4}
-          className="mobile-approvals-title"
-        />
         <ActionButton
           action="refresh"
           iconOnly

@@ -82,10 +82,12 @@ export { FormItem } from "./FormItem";
 export type { FormItemProps } from "./FormItem";
 export { PageCard } from "./PageCard";
 export type { PageCardProps } from "./PageCard";
-export { PageHeader } from "./PageHeader";
-export type { PageHeaderProps } from "./PageHeader";
 export { PageLoading } from "./PageLoading";
 export type { PageLoadingProps } from "./PageLoading";
+export { PageTitle } from "./PageTitle";
+export type { PageTitleProps } from "./PageTitle";
+export { CountIcon } from "./CountIcon";
+export type { CountIconProps } from "./CountIcon";
 export { ToggleGroup } from "./ToggleGroup";
 export type {
   ToggleGroupColor,

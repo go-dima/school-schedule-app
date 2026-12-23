@@ -12,7 +12,6 @@ import {
   confirmDanger,
   EmailText,
   PageCard,
-  PageHeader,
   PageLoading,
 } from "@/primitives";
 import type { PendingApproval, UserRole } from "@/types";
@@ -22,7 +21,6 @@ import {
   usePendingApprovalsController,
 } from "./usePendingApprovalsController";
 import { PendingApprovalForm } from "./PendingApprovalForm";
-import { PendingApprovalsTitle } from "./PendingApprovalsTitle";
 import "./PendingApprovalsPage.css";
 
 const { Title, Text } = Typography;
@@ -158,20 +156,12 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           }`}
           disabled={loading}
           aria-disabled={loading}>
-          <PageHeader
-            title={
-              <PendingApprovalsTitle
-                count={pendingApprovals.length}
-                level={2}
-              />
-            }
-            actions={
-              <ActionBar
-                actions={{
-                  refresh: { onClick: loadData, loading, disabled: loading },
-                }}
-              />
-            }
+          {/* The title (with the count) is the shell's. */}
+          <ActionBar
+            className="pending-approvals-actions"
+            actions={{
+              refresh: { onClick: loadData, loading, disabled: loading },
+            }}
           />
         </fieldset>
 
