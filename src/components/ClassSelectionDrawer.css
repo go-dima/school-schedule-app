@@ -118,8 +118,8 @@
    (class-card-text.css) never mix in; text-align, the teacher's 12px and
    line-height are what the app rendered when both files were global. */
 .class-selection-card .class-title {
-  margin: 0 !important;
-  color: var(--ant-color-primary) !important;
+  margin: 0;
+  color: var(--ant-color-primary);
   text-align: center;
 }
 
@@ -127,7 +127,7 @@
   padding: 0 8px;
   font-size: 12px;
   font-weight: normal;
-  color: var(--ant-color-primary) !important;
+  color: var(--ant-color-primary);
   line-height: 1.2;
 }
 
