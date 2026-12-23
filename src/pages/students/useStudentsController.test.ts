@@ -33,7 +33,7 @@ vi.mock("../../contexts/AllChildrenContext", () => ({
     refetch: ctx.refetch,
   }),
 }));
-vi.mock("../../services/api", () => ({
+vi.mock("@/services/api", () => ({
   childrenApi: { claimChild: (...a: unknown[]) => claimChild(...a) },
 }));
 vi.mock("../../utils/analytics", () => ({

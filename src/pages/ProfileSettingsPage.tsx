@@ -5,7 +5,7 @@ import { UserOutlined, UserAddOutlined } from "@ant-design/icons";
 import { ActionButton } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
-import { ApiError, usersApi } from "../services/api";
+import { ApiError, usersApi } from "@/services/api";
 import { ChildManagement } from "../components/ChildManagement";
 
 interface ProfileFormValues {

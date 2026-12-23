@@ -8,7 +8,7 @@ const getSelectedSchedule = vi.fn<
   Promise<ScheduleSelectionWithClass[]>
 >();
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   scheduleApi: {
     getSelectedSchedule: (...args: unknown[]) => getSelectedSchedule(...args),
   },

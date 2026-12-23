@@ -1,7 +1,7 @@
 import React from "react";
 import { Alert, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import { StaffScheduleService } from "../services/staffScheduleService";
+import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
 import type {
   ScheduleOverride,

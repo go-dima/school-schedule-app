@@ -8,7 +8,7 @@ import type { ClassWithTimeSlot, EnrolledChild, TimeSlot } from "@/types";
 const getClassEnrolledChildren = vi.fn();
 const printClassRoster = vi.fn();
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   scheduleApi: {
     getClassEnrolledChildren: (id: string) => getClassEnrolledChildren(id),
   },
@@ -23,7 +23,7 @@ vi.mock("../contexts/AuthContext", () => ({
 vi.mock("../contexts/AllChildrenContext", () => ({
   useAllChildrenContext: () => ({ createChild: vi.fn() }),
 }));
-vi.mock("../services/supabase", () => ({ supabase: {} }));
+vi.mock("@/services/supabase", () => ({ supabase: {} }));
 vi.mock("../utils/env", () => ({
   isTestScopeEnabled: () => true,
   getAllowedScopes: () => ["prod", "test"],

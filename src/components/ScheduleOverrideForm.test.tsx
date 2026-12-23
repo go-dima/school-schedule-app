@@ -8,7 +8,7 @@ import type { TimeSlot } from "@/types";
 vi.mock("../hooks/useStaffMembers", () => ({
   useStaffMembers: () => ({ members: [], loading: false }),
 }));
-vi.mock("../services/supabase", () => ({ supabase: {} }));
+vi.mock("@/services/supabase", () => ({ supabase: {} }));
 vi.mock("../utils/env", () => ({
   isTestScopeEnabled: () => true,
   getAllowedScopes: () => ["prod", "test"],

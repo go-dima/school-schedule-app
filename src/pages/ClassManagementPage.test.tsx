@@ -81,11 +81,11 @@ const { getClasses, deleteClass, getClassEnrollmentCounts } = vi.hoisted(
   })
 );
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   classesApi: { getClasses, deleteClass },
   timeSlotsApi: { getTimeSlots: () => Promise.resolve([slot]) },
 }));
-vi.mock("../services/enrollmentService", () => ({
+vi.mock("@/services/enrollmentService", () => ({
   EnrollmentService: { getClassEnrollmentCounts },
 }));
 vi.mock("../contexts/AuthContext", () => ({

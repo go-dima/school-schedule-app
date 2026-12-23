@@ -15,7 +15,7 @@ import {
 } from "../components/childAccountLink";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import { ALL_ROLES } from "../constants/roles";
-import { validateRoleSet, type RoleSetError } from "../services/roleRules";
+import { validateRoleSet, type RoleSetError } from "@/services/roleRules";
 import type { Child, Scope, UserRole } from "@/types";
 
 // UserManagementPage's role filter bar and role-edit modal both need real

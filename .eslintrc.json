@@ -70,6 +70,15 @@
           {
             "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
             "message": "Import from @/types."
+          },
+          {
+            "group": [
+              "**/services",
+              "**/services/*",
+              "!@/services",
+              "!@/services/*"
+            ],
+            "message": "Import from @/services."
           }
         ]
       }
@@ -196,6 +205,15 @@
               {
                 "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
                 "message": "Import from @/types."
+              },
+              {
+                "group": [
+                  "**/services",
+                  "**/services/*",
+                  "!@/services",
+                  "!@/services/*"
+                ],
+                "message": "Import from @/services."
               }
             ]
           }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { authApi, usersApi } from "../services/api";
-import { getPermissions } from "../services/permissions";
-import { getRoleFlags, pickDefaultRole } from "../services/roleFlags";
+import { authApi, usersApi } from "@/services/api";
+import { getPermissions } from "@/services/permissions";
+import { getRoleFlags, pickDefaultRole } from "@/services/roleFlags";
 import type { User, UserRole, UserRoleData } from "@/types";
 import type { RequestableRole } from "../constants/roles";
 import { withTimeout } from "../utils/asyncUtils";

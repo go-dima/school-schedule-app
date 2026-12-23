@@ -1,4 +1,4 @@
-import { ScheduleService } from "../../services/scheduleService";
+import { ScheduleService } from "@/services/scheduleService";
 import {
   getDefaultTimeSlots,
   isLessonTimeSlot,

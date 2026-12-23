@@ -27,7 +27,7 @@ vi.mock("../contexts/AuthContext", () => ({
 vi.mock("../contexts/AllChildrenContext", () => ({
   useAllChildrenContext: () => ({ createChild }),
 }));
-vi.mock("../services/api", () => ({ childrenApi: {} }));
+vi.mock("@/services/api", () => ({ childrenApi: {} }));
 vi.mock("../utils/env", () => ({
   isTestScopeEnabled: () => true,
   getAllowedScopes: () => ["prod", "test"],

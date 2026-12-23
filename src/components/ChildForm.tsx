@@ -8,7 +8,7 @@ import { GetGradeName, GetGradeNameShort } from "@/utils/grades";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
 import { useAuth } from "../contexts/AuthContext";
-import { childrenApi } from "../services/api";
+import { childrenApi } from "@/services/api";
 import { decideDuplicateWarning } from "./childDuplicateWarning";
 
 interface ChildFormProps {

@@ -43,7 +43,7 @@ const users = [
   makeUser("u4", "parent", { firstName: "יואב", lastName: "לוי" }),
 ];
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   ApiError: class ApiError extends Error {},
   childrenApi: {},
   usersApi: { getAllUsersWithRoles: () => Promise.resolve(users) },

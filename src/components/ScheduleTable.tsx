@@ -4,7 +4,7 @@ import type { ColumnsType } from "antd/es/table";
 import { PlusOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { DAYS_OF_WEEK } from "@/types";
-import { ScheduleService } from "../services/scheduleService";
+import { ScheduleService } from "@/services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
   isLessonTimeSlot,
@@ -24,7 +24,7 @@ import ClassSelectionDrawer from "./ClassSelectionDrawer";
 import ClassCard from "./lessonCard/ClassCard";
 import OverrideCard from "./lessonCard/OverrideCard";
 import "./ScheduleTable.css";
-import { EnrollmentService } from "../services/enrollmentService";
+import { EnrollmentService } from "@/services/enrollmentService";
 import { OverrideSuffixButton } from "@/elements/OverrideSuffixButton";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { matchesText } from "@/utils/textSearch";

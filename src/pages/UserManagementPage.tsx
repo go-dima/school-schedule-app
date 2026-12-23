@@ -23,7 +23,7 @@ import {
 } from "@/primitives";
 import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
-import { ApiError, childrenApi, usersApi } from "../services/api";
+import { ApiError, childrenApi, usersApi } from "@/services/api";
 import type {
   Child,
   ChildAccountLink,
@@ -40,7 +40,7 @@ import {
 } from "../components/childAccountLink";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import { ALL_ROLES } from "../constants/roles";
-import { validateRoleSet, type RoleSetError } from "../services/roleRules";
+import { validateRoleSet, type RoleSetError } from "@/services/roleRules";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { isTestScopeEnabled } from "../utils/env";
 import "./UserManagementPage.css";

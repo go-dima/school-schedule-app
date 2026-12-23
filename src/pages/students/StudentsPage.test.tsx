@@ -18,7 +18,7 @@ vi.mock("../../contexts/AuthContext", () => ({
     permissions: { canManageRoster: true },
   }),
 }));
-vi.mock("../../services/api", () => ({ childrenApi: {} }));
+vi.mock("@/services/api", () => ({ childrenApi: {} }));
 vi.mock("../../utils/env", () => ({
   isTestScopeEnabled: () => false,
   getAllowedScopes: () => ["prod"],

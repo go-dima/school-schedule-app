@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { StaffView } from "../services/staffScheduleService";
+import type { StaffView } from "@/services/staffScheduleService";
 import type { StaffKey, StaffMember } from "@/types";
 
 const getStaffMembers = vi.fn<unknown[], Promise<StaffMember[]>>();
 const getStaffView = vi.fn<unknown[], Promise<StaffView>>();
 
-vi.mock("../services/staffScheduleService", () => ({
+vi.mock("@/services/staffScheduleService", () => ({
   EMPTY_STAFF_VIEW: {
     classes: [],
     weeklySchedule: {},

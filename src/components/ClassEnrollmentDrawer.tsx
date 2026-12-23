@@ -19,9 +19,9 @@ import {
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { LessonTypeTag } from "@/elements/LessonTypeTag";
-import { scheduleApi, classesApi } from "../services/api";
+import { scheduleApi, classesApi } from "@/services/api";
 import { formatTimeRange } from "../utils/timeSlots";
-import { StaffScheduleService } from "../services/staffScheduleService";
+import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
 import type {
   ClassWithTimeSlot,
