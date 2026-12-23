@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button, Input } from "antd";
 import { CloseCircleFilled } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { BottomSheet } from "@/primitives";
+import { BottomSheet } from "./BottomSheet";
 import type { TextOption } from "./textSearchOptions";
 import type { TextSearchPickProps } from "./TextSearch";
 import { usePickSearch } from "./usePickSearch";

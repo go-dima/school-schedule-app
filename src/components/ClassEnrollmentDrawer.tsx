@@ -14,6 +14,7 @@ import {
   Select,
   Input,
   message,
+  TextSearch,
 } from "@/primitives";
 import {
   EditOutlined,
@@ -39,7 +40,6 @@ import { printClassRoster } from "@/utils/printClassRoster";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { GroupTrackTags } from "./GroupTrackTags";
 import { TeacherPicker } from "./TeacherPicker";
-import { TextSearch } from "./TextSearch";
 import { filterByText } from "@/utils/textSearch";
 import { studentName } from "@/utils/personName";
 import "./ClassEnrollmentDrawer.css";

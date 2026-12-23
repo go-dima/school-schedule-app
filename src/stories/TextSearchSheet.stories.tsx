@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { PlusOutlined, UserOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { TextSearchSheet } from "../components/TextSearchSheet";
+import { TextSearchSheet } from "@/primitives/TextSearchSheet";
 import { GetGradeName } from "../utils/grades";
 import { studentName } from "../utils/personName";
 import type { Child } from "../types";

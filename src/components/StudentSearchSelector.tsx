@@ -3,11 +3,11 @@ import { Modal, message } from "antd";
 import { PlusOutlined, UserOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { ChildForm } from "./ChildForm";
-import { TextSearch } from "./TextSearch";
+import { TextSearch } from "@/primitives";
 import type {
   TextSearchExtraOption,
   TextSearchPresentation,
-} from "./TextSearch";
+} from "@/primitives";
 import { useAllChildrenContext } from "../contexts/AllChildrenContext";
 import { useAuth } from "../contexts/AuthContext";
 import { GetGradeName } from "@/utils/grades";

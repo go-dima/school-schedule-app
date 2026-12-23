@@ -1,6 +1,6 @@
 import React from "react";
 import type { StaffMember } from "../services/staffScheduleService";
-import { TextSearch } from "./TextSearch";
+import { TextSearch } from "@/primitives";
 
 interface TeacherPickerProps {
   value?: string;

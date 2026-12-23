@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Space, Typography } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { TextSearch } from "../components/TextSearch";
+import { TextSearch } from "@/primitives";
 import { filterByText } from "../utils/textSearch";
 
 interface Person {

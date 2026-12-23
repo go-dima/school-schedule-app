@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button, Input } from "antd";
 import { PlusOutlined, PrinterOutlined } from "@ant-design/icons";
-import { FiltersBar } from "../components/FiltersBar";
-import { FilterField } from "../components/FilterField";
-import { FilterSelect } from "../components/FilterSelect";
+import { FiltersBar, FilterField, FilterSelect } from "@/primitives";
 
 const meta: Meta<typeof FiltersBar> = {
   title: "Components/FiltersBar",

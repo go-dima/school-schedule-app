@@ -81,3 +81,16 @@ export type {
   ToggleGroupOption,
   ToggleGroupProps,
 } from "./ToggleGroup";
+
+// Filter bar and search.
+export { FilterField } from "./FilterField";
+export { FilterSelect } from "./FilterSelect";
+export { FiltersBar } from "./FiltersBar";
+export { TextSearch } from "./TextSearch";
+export type {
+  TextSearchExtraOption,
+  TextSearchFilterProps,
+  TextSearchPickProps,
+  TextSearchPresentation,
+  TextSearchProps,
+} from "./TextSearch";
