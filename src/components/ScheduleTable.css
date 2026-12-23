@@ -21,6 +21,7 @@
   vertical-align: top;
 }
 
+/* kept: !important beats antd's td background */
 .time-column {
   background: var(--schedule-time-col-bg) !important;
   min-width: 120px;
@@ -293,6 +294,7 @@
   border-radius: 4px;
 }
 
+/* kept: state cascade */
 .schedule-cell.double-continuation.conflict {
   border-top: 1px solid var(--schedule-conflict-border) !important;
 }
@@ -407,6 +409,8 @@
 }
 
 /* Double lesson styles */
+/* kept: state cascade (the !important rules down to the search highlight
+   order the cell states among themselves; antd is not involved) */
 .schedule-cell.double-continuation {
   border-top: none !important;
   background: transparent;

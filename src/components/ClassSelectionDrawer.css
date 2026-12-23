@@ -195,7 +195,7 @@
   margin-bottom: 12px;
 }
 
-/* kept: per-instance value, a theme token would be global */
+/* kept: transparent actions on tinted cards (antd's actionsBg is white) */
 /* Action buttons */
 .class-selection-card .ant-card-actions {
   background: transparent;
