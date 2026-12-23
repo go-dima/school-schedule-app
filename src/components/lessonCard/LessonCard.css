@@ -34,11 +34,8 @@
   flex: 1;
 }
 
-/* The title centred above a centred teacher • room row. */
-.class-card .class-title {
-  text-align: center;
-}
-
+/* The title (centred in class-card-text.css) above a centred teacher • room
+   row. */
 .class-teacher-room {
   display: flex;
   justify-content: center;

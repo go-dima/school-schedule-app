@@ -1,7 +1,7 @@
 /* Class text shared by the lesson cards (.class-card: ClassCard,
    OverrideCard, MobileLessonCard) and the drawer cards
    (.class-selection-card: ClassSelectionCard, OverrideSelectionCard).
-   Each card's layout (alignment, the teacher/room row) stays in its own
+   Each card's layout (the teacher/room row, spacing) stays in its own
    stylesheet. Imported once, from index.css. The print popup does not use
    this file (loadPrintStyles.ts).
    Two classes, so the drawer's antd h5 title takes these values too. */
@@ -12,6 +12,7 @@
   font-weight: 600;
   line-height: 1.2;
   color: var(--schedule-primary);
+  text-align: center;
 }
 
 :is(.class-card, .class-selection-card) .class-teacher,
@@ -20,4 +21,9 @@
   font-weight: normal;
   line-height: 1.2;
   color: var(--schedule-text-secondary);
+}
+
+/* The teacher reads in the title's colour. */
+:is(.class-card, .class-selection-card) .class-teacher {
+  color: var(--schedule-primary);
 }
