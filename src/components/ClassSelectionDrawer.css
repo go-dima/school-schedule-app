@@ -192,7 +192,7 @@
 .selected-classes-section > .ant-typography,
 .available-classes-section > .ant-typography {
   color: var(--ant-color-primary);
-  margin-bottom: 12px !important;
+  margin-bottom: 12px;
 }
 
 /* kept: per-instance value, a theme token would be global */
