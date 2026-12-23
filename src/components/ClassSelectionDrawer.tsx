@@ -2,9 +2,9 @@ import React from "react";
 import {
   AppButton,
   AppDrawer,
-  Tag,
   Empty,
   Space,
+  Tag,
   Typography,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
@@ -145,7 +145,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
       <div className="drawer-content">
         {overridesForSlot.length > 0 && (
           <div className="override-selection-section">
-            <Space direction="vertical" size="small" style={{ width: "100%" }}>
+            <Space direction="vertical" size="small">
               {overridesForSlot.map(o => (
                 <OverrideSelectionCard
                   key={o.id}
@@ -172,16 +172,13 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
             )}
           </Empty>
         ) : (
-          <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+          <Space direction="vertical" size="middle">
             {selectedClassesInTimeSlot.length > 0 && (
               <div className="selected-classes-section">
                 <Title level={5}>
                   {t("schedule.drawer.selectedClassesSection")}
                 </Title>
-                <Space
-                  direction="vertical"
-                  size="small"
-                  style={{ width: "100%" }}>
+                <Space direction="vertical" size="small">
                   {selectedClassesInTimeSlot.map(cls =>
                     renderClassCard(cls, false)
                   )}
@@ -196,10 +193,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
                     ? t("schedule.drawer.otherAvailableClasses")
                     : t("schedule.drawer.availableClasses")}
                 </Title>
-                <Space
-                  direction="vertical"
-                  size="small"
-                  style={{ width: "100%" }}>
+                <Space direction="vertical" size="small">
                   {availableClasses.map(cls =>
                     renderClassCard(cls, selectedClassesInTimeSlot.length > 0)
                   )}

@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Divider, Form, Select, Space, Typography } from "antd";
+import { Divider, Form, Select, Space, Typography } from "antd";
 import {
   CrownOutlined,
   HomeOutlined,
@@ -11,7 +11,7 @@ import {
 import type { UserRole } from "@/types";
 import { ChildAccountLinkPicker } from "../../components/ChildAccountLinkPicker";
 import { ScopeSelector } from "@/elements/ScopeSelector";
-import { ActionBar } from "@/primitives";
+import { ActionBar, AppAlert } from "@/primitives";
 import type { ApprovalFormController } from "./usePendingApprovalsController";
 
 const { Text } = Typography;
@@ -89,7 +89,7 @@ export const PendingApprovalForm: React.FC<{
 
   return (
     <>
-      <Alert
+      <AppAlert
         message={t("pendingApprovals.modal.userAlertMessage", {
           email: selectedApproval.user.email,
         })}
@@ -110,7 +110,6 @@ export const PendingApprovalForm: React.FC<{
         }
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
       />
 
       <Form form={form} onFinish={confirm} layout="vertical">

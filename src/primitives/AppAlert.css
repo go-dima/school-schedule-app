@@ -1,0 +1,4 @@
+/* Two classes: antd's own .ant-alert rule resets margin to 0 at one class. */
+.app-alert.ant-alert {
+  margin-block-end: var(--ant-margin);
+}

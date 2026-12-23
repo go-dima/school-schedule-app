@@ -4,12 +4,13 @@ import { Typography, Table, Space, Alert, Tag, Modal } from "antd";
 import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
-  PageCard,
-  PageLoading,
   ActionBar,
   ActionButton,
-  EmailText,
+  AppAlert,
   confirmDanger,
+  EmailText,
+  PageCard,
+  PageLoading,
 } from "@/primitives";
 import type { PendingApproval, UserRole } from "@/types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
@@ -164,7 +165,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           </div>
         </fieldset>
 
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.alertMessage")}
           description={
             <div>
@@ -180,18 +181,16 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           }
           type="info"
           showIcon
-          style={{ marginBottom: 24 }}
         />
       </div>
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.loadErrorAlertMessage")}
           description={error}
           type="error"
           showIcon
           closable
-          style={{ marginBottom: 24 }}
         />
       )}
 

@@ -8,7 +8,6 @@ import {
   Alert,
   Checkbox,
   Divider,
-  Space,
   Tooltip,
 } from "antd";
 import { LockOutlined, MailOutlined, GoogleOutlined } from "@ant-design/icons";
@@ -16,7 +15,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { ROUTES } from "../routes/paths";
-import { ToggleGroup } from "@/primitives";
+import { Flex, ToggleGroup } from "@/primitives";
 import { REQUESTABLE_ROLES, type RequestableRole } from "../constants/roles";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import "./AuthPages.css";
@@ -220,7 +219,7 @@ const SignupPage: React.FC = () => {
 
           <Divider plain>{t("auth.signup.or")}</Divider>
 
-          <Space direction="vertical" size="small" style={{ width: "100%" }}>
+          <Flex vertical gap="small">
             <Tooltip title={roleTooltip}>
               <Button
                 icon={<GoogleOutlined />}
@@ -233,7 +232,7 @@ const SignupPage: React.FC = () => {
                 {t("auth.signup.googleButton")}
               </Button>
             </Tooltip>
-          </Space>
+          </Flex>
 
           <div className="auth-footer">
             <Text>
