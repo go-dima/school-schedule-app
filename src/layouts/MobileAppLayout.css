@@ -43,7 +43,6 @@
 /* PageTitle: the icon slot, then the text, which ellipsises. The icon keeps
    the bar's grey and size (14px), not the heading's. */
 .mobile-app-title-text {
-  margin: 0 !important;
   gap: 8px;
 }
 

@@ -16,7 +16,7 @@ const Header: React.FC = () => {
     <AntHeader className="app-header">
       <div className="app-header-left">
         <div className="app-header-logo">
-          <Title level={4} className="app-logo-text">
+          <Title level={4} className="app-logo-text title-flush">
             {t("app.title")}
           </Title>
         </div>

@@ -50,7 +50,7 @@ const MobileAppLayout: React.FC = () => {
         <div className="mobile-app-title">
           <PageTitle
             level={5}
-            className="mobile-app-title-text"
+            className="mobile-app-title-text title-flush"
             title={pageInfo.title}
             icon={pageInfo.icon}
           />
