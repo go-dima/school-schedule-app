@@ -1,3 +1,5 @@
+@import "../styles/class-card-text.css";
+
 .class-selection-drawer {
 }
 
@@ -111,35 +113,6 @@
   color: #a8071a;
   pointer-events: none;
   z-index: 1;
-}
-
-/* Drawer card title (an antd h5: its 16px/600 and line-height stay antd's)
-   and teacher. Scoped to the card root so the lesson cards' text rules
-   (class-card-text.css) never mix in; text-align, the teacher's 12px and
-   line-height are what the app rendered when both files were global. */
-.class-selection-card .class-title {
-  margin: 0;
-  color: var(--ant-color-primary);
-  text-align: center;
-}
-
-.class-selection-card .class-teacher {
-  padding: 0 8px;
-  font-size: 12px;
-  font-weight: normal;
-  color: var(--ant-color-primary);
-  line-height: 1.2;
-}
-
-/* Pinned (#309): ScheduleTable.css used to shrink every .class-teacher at a
-   768px window or less, these cards included. Its rule now styles the table
-   only, so the card keeps that size here. A drawer renders in a portal with
-   no size container above it, so this one stays a viewport query. */
-/* stylelint-disable-next-line media-feature-name-disallowed-list -- portal, no container ancestor (ADR 0005) */
-@media (max-width: 768px) {
-  .class-selection-card .class-teacher {
-    font-size: 10px;
-  }
 }
 
 .class-details {
