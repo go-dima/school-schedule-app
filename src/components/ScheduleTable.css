@@ -400,7 +400,7 @@
   font-size: 11px;
 }
 
-/* kept: RTL hack, moves to #305 */
+/* kept: RTL hack */
 .schedule-table .ant-tag {
   margin-right: 0;
   margin-left: 4px;
@@ -409,7 +409,6 @@
 /* Double lesson styles */
 .schedule-cell.double-continuation {
   border-top: none !important;
-  /* border-top: 2px solid var(--schedule-accent-orange) !important; */
   background: transparent;
 }
 
