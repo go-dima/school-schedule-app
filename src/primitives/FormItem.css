@@ -1,5 +1,5 @@
-/* A flush form item: no margin below. Three classes: AppForm.css (and, until
-   every modal form is an AppForm, AppModal.css) sets the item margin at two. */
+/* A flush form item: no margin below. Three classes: AppForm.css sets the
+   item margin at two. */
 .ant-form .ant-form-item.form-item--flush {
   margin-bottom: 0;
 }

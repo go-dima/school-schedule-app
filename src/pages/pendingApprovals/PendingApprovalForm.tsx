@@ -11,7 +11,7 @@ import {
 import type { UserRole } from "@/types";
 import { ChildAccountLinkPicker } from "../../components/ChildAccountLinkPicker";
 import { ScopeSelector } from "@/elements/ScopeSelector";
-import { ActionBar, AppAlert } from "@/primitives";
+import { AppAlert, AppForm } from "@/primitives";
 import type { ApprovalFormController } from "./usePendingApprovalsController";
 
 const { Text } = Typography;
@@ -112,7 +112,27 @@ export const PendingApprovalForm: React.FC<{
         showIcon
       />
 
-      <Form form={form} onFinish={confirm} layout="vertical">
+      <AppForm
+        form={form}
+        onFinish={confirm}
+        footerClassName="pending-approval-form-actions"
+        actions={{
+          approve: {
+            htmlType: "submit",
+            disabled: needsChildLink && !childLinkComplete,
+            loading: submitting,
+            children: t("pendingApprovals.modal.submitButton"),
+          },
+          cancel: { onClick: close, disabled: submitting },
+        }}
+        note={
+          needsChildLink &&
+          !childLinkComplete && (
+            <Text type="danger">
+              {t("pendingApprovals.childLink.incomplete")}
+            </Text>
+          )
+        }>
         <Form.Item
           name="role"
           label={t("pendingApprovals.modal.roleFieldLabel")}
@@ -150,27 +170,7 @@ export const PendingApprovalForm: React.FC<{
             />
           </div>
         )}
-
-        <Form.Item className="pending-approval-form-actions form-item-flush">
-          <ActionBar
-            footer
-            actions={{
-              approve: {
-                htmlType: "submit",
-                disabled: needsChildLink && !childLinkComplete,
-                loading: submitting,
-                children: t("pendingApprovals.modal.submitButton"),
-              },
-              cancel: { onClick: close, disabled: submitting },
-            }}>
-            {needsChildLink && !childLinkComplete && (
-              <Text type="danger">
-                {t("pendingApprovals.childLink.incomplete")}
-              </Text>
-            )}
-          </ActionBar>
-        </Form.Item>
-      </Form>
+      </AppForm>
     </>
   );
 };
