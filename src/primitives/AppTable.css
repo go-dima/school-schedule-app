@@ -1,0 +1,47 @@
+/* The app's data table (#360). The rules came from ClassManagementPage.css,
+   where they leaked to every table. :where() keeps the specificity they had
+   there, so the cascade around them is unchanged. */
+
+/* The first column (the row's name) is bold and blue. */
+:where(.app-table) .ant-table-tbody > tr > td:first-child {
+  font-weight: 600;
+  color: var(--ant-color-primary);
+}
+
+/* Tags in the rows are a size smaller. */
+:where(.app-table) .ant-table-tbody .ant-tag {
+  font-size: 11px;
+}
+
+/* A row that opens something (onRowClick). */
+.app-table__row--clickable {
+  cursor: pointer;
+}
+
+.app-table__row--clickable:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: -2px;
+}
+
+/* The card variant: the table inside a PageCard. */
+/* kept: per-instance value, a theme token would be global */
+.app-table--card .ant-table-thead > tr > th {
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.app-table--card .ant-table-tbody > tr > td {
+  vertical-align: top;
+}
+
+.app-table--card .ant-table-tbody > tr:hover > td {
+  background: var(--ant-color-primary-bg);
+}
+
+/* Narrow content area (ADR 0005): 768px = the widest the content area is at
+   a 768px window (a full-width page story; 728px in the desktop shell, 744px
+   in the mobile shell); at 1024px it is 880px or more. */
+@container content (max-width: 768px) {
+  .app-table--card .ant-table {
+    font-size: 12px;
+  }
+}

@@ -1,20 +1,12 @@
 import React, { useState, useEffect, useMemo } from "react";
-import {
-  Table,
-  Button,
-  Space,
-  Alert,
-  message,
-  Tag,
-  Dropdown,
-  MenuProps,
-} from "antd";
+import { Button, Space, Alert, message, Tag, Dropdown, MenuProps } from "antd";
 import { PlusOutlined, MoreOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
   actionMenuItem,
   AppAlert,
   AppModal,
+  AppTable,
   confirmDelete,
   FilterField,
   FiltersBar,
@@ -660,38 +652,20 @@ const ClassManagementPage: React.FC = () => {
         />
       )}
 
-      <PageCard className="classes-table-card">
-        <Table<ClassWithTimeSlot>
+      <PageCard>
+        <AppTable<ClassWithTimeSlot>
+          variant="card"
           columns={columns}
           dataSource={filteredClasses}
           rowKey="id"
           loading={loading}
           pagination={{
             pageSize: 20,
-            showSizeChanger: true,
-            showQuickJumper: true,
-            showTotal: (total, range) => {
-              const totalClasses = classes.length;
-              return total === totalClasses
-                ? t("classManagement.table.paginationText", {
-                    start: range[0],
-                    end: range[1],
-                    total,
-                  })
-                : t("classManagement.table.paginationFilteredText", {
-                    start: range[0],
-                    end: range[1],
-                    total,
-                    totalClasses,
-                  });
-            },
+            noun: t("common.table.noun.classes"),
+            unfilteredTotal: classes.length,
           }}
           scroll={{ x: 1000 }}
-          size="small"
-          onRow={record => ({
-            onClick: () => handleShowEnrollment(record),
-            className: "class-row--clickable",
-          })}
+          onRowClick={handleShowEnrollment}
         />
       </PageCard>
 

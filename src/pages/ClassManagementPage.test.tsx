@@ -99,7 +99,13 @@ vi.mock("../contexts/AuthContext", () => ({
     },
   }),
 }));
-vi.mock("../components/ClassEnrollmentDrawer", () => ({ default: () => null }));
+// Renders the open class's title, so a test can see which row opened it.
+vi.mock("../components/ClassEnrollmentDrawer", () => ({
+  default: (props: { open: boolean; classInfo: { title: string } | null }) =>
+    props.open ? (
+      <div data-testid="enrollment-drawer">{props.classInfo?.title}</div>
+    ) : null,
+}));
 vi.mock("../components/ClassForm", () => ({ default: () => null }));
 vi.mock("../utils/env", () => ({
   isTestScopeEnabled: () => false,
@@ -628,5 +634,43 @@ describe("ClassManagementPage delete confirmation", () => {
 
     await waitFor(() => expect(deleteClass).toHaveBeenCalledWith("k1"));
     await waitFor(() => expect(rowTitles()).not.toContain("א אמנות"));
+  });
+});
+
+describe("ClassManagementPage row opens the enrollment drawer", () => {
+  beforeAll(stubMatchMedia);
+
+  const rowOf = (title: string) =>
+    Array.from(document.querySelectorAll<HTMLElement>(".ant-table-row")).find(
+      row => row.querySelector("td")?.textContent?.trim() === title
+    ) as HTMLElement;
+
+  it("opens on a click", async () => {
+    await renderPage();
+
+    fireEvent.click(rowOf("א אמנות"));
+
+    expect(screen.getByTestId("enrollment-drawer").textContent).toBe("א אמנות");
+  });
+
+  it("opens on Enter from the focused row", async () => {
+    await renderPage();
+    const row = rowOf("א אמנות");
+
+    row.focus();
+    fireEvent.keyDown(row, { key: "Enter" });
+
+    expect(document.activeElement).toBe(row);
+    expect(screen.getByTestId("enrollment-drawer").textContent).toBe("א אמנות");
+  });
+
+  it("does not open from the row's more button", async () => {
+    await renderPage();
+    const more = rowOf("א אמנות").querySelector("button") as HTMLElement;
+
+    fireEvent.click(more);
+    fireEvent.keyDown(more, { key: "Enter" });
+
+    expect(screen.queryByTestId("enrollment-drawer")).toBeNull();
   });
 });

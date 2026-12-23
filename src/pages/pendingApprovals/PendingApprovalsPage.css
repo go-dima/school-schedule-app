@@ -38,21 +38,6 @@
   color: var(--ant-color-primary);
 }
 
-/* kept: per-instance value, a theme token would be global */
-.pending-approvals-table-card .ant-table-thead > tr > th {
-  text-align: right;
-  border-bottom: 2px solid #f0f0f0;
-}
-
-.pending-approvals-table-card .ant-table-tbody > tr > td {
-  text-align: right;
-  vertical-align: top;
-}
-
-.pending-approvals-table-card .ant-table-tbody > tr:hover > td {
-  background: var(--ant-color-primary-bg);
-}
-
 .ant-tag {
   margin-right: 0;
   margin-left: 4px;
@@ -80,10 +65,6 @@
 
   .header-main h2 {
     text-align: center;
-  }
-
-  .pending-approvals-table-card .ant-table {
-    font-size: 12px;
   }
 }
 

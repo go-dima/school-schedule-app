@@ -410,8 +410,6 @@
       },
       "deleteEntity": "השיעור",
       "deleteConfirmDescription": "פעולה זו תמחק את השיעור ואת כל הבחירות הקשורות אליו",
-      "paginationText": "{{start}}-{{end}} מתוך {{total}} שיעורים",
-      "paginationFilteredText": "{{start}}-{{end}} מתוך {{total}} שיעורים ({{totalClasses}} סה\"כ)",
       "editModalTitle": "ערוך שיעור",
       "addModalTitle": "הוסף שיעור חדש",
       "noTimeSlot": "No Time Slot",
@@ -554,7 +552,6 @@
       "pendingSuffix": " (ממתין)",
       "noRoles": "אין תפקידים",
       "manageRolesButton": "ניהול תפקידים",
-      "pagination": "{{start}}-{{end}} מתוך {{total}} משתמשים",
       "emptyText": "לא נמצאו משתמשים"
     },
     "modal": {
@@ -589,8 +586,7 @@
       "noName": "לא הוזן שם",
       "approveButton": "אשר עם תפקיד",
       "rejectConfirmTitle": "דחיית בקשה",
-      "rejectConfirmDescription": "האם אתה בטוח שברצונך לדחות את בקשת {{email}}?",
-      "pagination": "{{start}}-{{end}} מתוך {{total}} בקשות"
+      "rejectConfirmDescription": "האם אתה בטוח שברצונך לדחות את בקשת {{email}}?"
     },
     "modal": {
       "title": "בחירת תפקיד למשתמש",
@@ -655,6 +651,16 @@
       "logout": "התנתק",
       "pendingRequests": "בקשות ממתינות",
       "classManagement": "ניהול שיעורים"
+    },
+    "table": {
+      "pagination": "{{start}}-{{end}} מתוך {{total}} {{noun}}",
+      "paginationFiltered": "{{start}}-{{end}} מתוך {{total}} {{noun}} ({{unfilteredTotal}} סה\"כ)",
+      "noun": {
+        "classes": "שיעורים",
+        "users": "משתמשים",
+        "requests": "בקשות",
+        "students": "תלמידים"
+      }
     }
   },
   "students": {
@@ -686,8 +692,7 @@
       "groupTrack": "קבוצה / מסלול",
       "scope": "סביבה",
       "createdDate": "תאריך יצירה",
-      "actions": "פעולות",
-      "pagination": "{{start}}-{{end}} מתוך {{total}} תלמידים"
+      "actions": "פעולות"
     },
     "search": {
       "placeholder": "חפש תלמיד לפי שם...",

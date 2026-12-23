@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Typography, Table, Space, Alert, Tag } from "antd";
+import { Typography, Space, Alert, Tag } from "antd";
 import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
@@ -8,6 +8,7 @@ import {
   ActionButton,
   AppAlert,
   AppModal,
+  AppTable,
   confirmDanger,
   EmailText,
   PageCard,
@@ -195,7 +196,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
         />
       )}
 
-      <PageCard className="pending-approvals-table-card">
+      <PageCard>
         {pendingApprovals.length === 0 ? (
           <div className="pending-approvals-empty">
             <UserOutlined className="pending-approvals-empty-icon" />
@@ -207,24 +208,17 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
             </Text>
           </div>
         ) : (
-          <Table<PendingApproval>
+          <AppTable<PendingApproval>
+            variant="card"
             columns={columns}
             dataSource={pendingApprovals}
             rowKey="id"
             loading={loading}
             pagination={{
               pageSize: 10,
-              showSizeChanger: true,
-              showQuickJumper: true,
-              showTotal: (total, range) =>
-                t("pendingApprovals.table.pagination", {
-                  start: range[0],
-                  end: range[1],
-                  total,
-                }),
+              noun: t("common.table.noun.requests"),
             }}
             scroll={{ x: 800 }}
-            size="small"
           />
         )}
       </PageCard>

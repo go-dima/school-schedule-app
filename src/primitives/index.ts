@@ -72,6 +72,8 @@ export { AppDrawer } from "./AppDrawer";
 export type { AppDrawerProps } from "./AppDrawer";
 export { AppModal } from "./AppModal";
 export type { AppModalProps } from "./AppModal";
+export { AppTable } from "./AppTable";
+export type { AppTablePagination, AppTableProps } from "./AppTable";
 export { BottomSheet } from "./BottomSheet";
 export type { BottomSheetProps } from "./BottomSheet";
 export { PageCard } from "./PageCard";

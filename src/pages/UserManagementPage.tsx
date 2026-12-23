@@ -1,20 +1,12 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Table,
-  Button,
-  Tag,
-  Space,
-  Typography,
-  message,
-  Divider,
-  Alert,
-} from "antd";
+import { Button, Tag, Space, Typography, message, Divider, Alert } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
   AppAlert,
   AppModal,
+  AppTable,
   confirmDanger,
   EmailText,
   FiltersBar,
@@ -580,22 +572,14 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         />
       </FiltersBar>
 
-      <Table<UserWithRoles>
+      <AppTable<UserWithRoles>
         columns={columns}
         dataSource={filteredUsers}
         rowKey="id"
         loading={loading}
-        size="small"
         pagination={{
           pageSize: 50,
-          showSizeChanger: true,
-          showQuickJumper: true,
-          showTotal: (total, range) =>
-            t("userManagement.table.pagination", {
-              start: range[0],
-              end: range[1],
-              total,
-            }),
+          noun: t("common.table.noun.users"),
         }}
         locale={{
           emptyText: t("userManagement.table.emptyText"),

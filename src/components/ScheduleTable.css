@@ -391,6 +391,18 @@
   text-align: center;
 }
 
+/* The time column is bold and blue, and tags in the cells are 11px. These
+   were global table rules in ClassManagementPage.css (#360); :where() keeps
+   the specificity they had there. */
+:where(.schedule-table) .ant-table-tbody > tr > td:first-child {
+  font-weight: 600;
+  color: var(--ant-color-primary);
+}
+
+:where(.schedule-table) .ant-table-tbody .ant-tag {
+  font-size: 11px;
+}
+
 /* kept: RTL hack, moves to #305 */
 .schedule-table .ant-tag {
   margin-right: 0;
