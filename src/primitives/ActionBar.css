@@ -25,3 +25,9 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
+/* A footer's warning text (a danger Text next to the buttons) is a size
+   smaller than the buttons. */
+.form-footer .ant-typography-danger {
+  font-size: 13px;
+}

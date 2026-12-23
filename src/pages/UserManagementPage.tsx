@@ -406,7 +406,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
       defaultSortOrder: "descend",
       render: (date: string) => (
-        <Text style={{ fontSize: "12px" }}>
+        <Text className="text-small">
           {new Date(date).toLocaleDateString("he-IL")}
         </Text>
       ),
@@ -422,7 +422,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
       render: (date?: string) => {
         if (!date) {
           return (
-            <Text type="secondary" style={{ fontSize: "12px" }}>
+            <Text type="secondary" className="text-small">
               {t("userManagement.table.neverSignedIn")}
             </Text>
           );
@@ -456,7 +456,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
 
         return (
           <Text
-            style={{ fontSize: "12px" }}
+            className="text-small"
             title={signInDate.toLocaleString("he-IL")}>
             {displayText}
           </Text>
@@ -494,7 +494,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             </Tag>
           ))}
           {record.roles.length === 0 && (
-            <Text type="secondary" style={{ fontSize: "12px" }}>
+            <Text type="secondary" className="text-small">
               {t("userManagement.table.noRoles")}
             </Text>
           )}
@@ -625,12 +625,12 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         footer={modalFooter(
           <>
             {selectedRoles.length === 0 && (
-              <Text type="danger" style={{ fontSize: 13 }}>
+              <Text type="danger">
                 {t("userManagement.page.noRolesValidationError")}
               </Text>
             )}
             {needsChildLink && !childLinkComplete && (
-              <Text type="danger" style={{ fontSize: 13 }}>
+              <Text type="danger">
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}

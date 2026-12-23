@@ -1,0 +1,15 @@
+/* The error fallback: the Result centred in half the screen, or in the
+   whole screen (--full) when the auth context failed. */
+.error-boundary-fallback {
+  padding: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  min-height: 50dvh;
+}
+
+.error-boundary-fallback--full {
+  min-height: 100vh;
+  min-height: 100dvh;
+}

@@ -38,6 +38,7 @@ import { GetGradeName } from "@/utils/grades";
 import { ScopeTag } from "@/elements/ScopeTag";
 import { ScopeFilter } from "@/elements/ScopeSelector";
 import { isTestScopeEnabled } from "../../utils/env";
+import "./StudentsPage.css";
 
 const { Text } = Typography;
 
@@ -65,7 +66,7 @@ const StudentsPage: React.FC = () => {
       title: t("students.table.name"),
       key: "name",
       render: (_, record) => (
-        <span style={{ fontWeight: "500" }}>
+        <span className="student-name">
           <ParentIcon assignedParent={record.assignedParent} />{" "}
           {record.firstName} {record.lastName}
         </span>

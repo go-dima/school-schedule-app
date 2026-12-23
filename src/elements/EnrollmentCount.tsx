@@ -1,6 +1,7 @@
 import React from "react";
 import { UserOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
+import "./EnrollmentCount.css";
 
 interface EnrollmentCountProps {
   count: number;
@@ -15,16 +16,9 @@ export const EnrollmentCount: React.FC<EnrollmentCountProps> = ({
 
   return (
     <span
-      className={`enrollment-count ${className}`}
-      title={t("schedule.enrollment.students", { count })}
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "4px",
-        fontSize: "12px",
-        color: "#666",
-      }}>
-      <UserOutlined style={{ fontSize: "12px" }} />
+      className={`enrollment-count text-small text-secondary ${className}`}
+      title={t("schedule.enrollment.students", { count })}>
+      <UserOutlined />
       <span>{count}</span>
     </span>
   );

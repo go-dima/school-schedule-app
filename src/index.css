@@ -75,3 +75,17 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
 }
+
+/* Small and muted text (#310). Colours are antd tokens (ADR 0003):
+   secondary is 65% black, tertiary 45% (antd Typography type="secondary"). */
+.text-small {
+  font-size: 12px;
+}
+
+.text-secondary {
+  color: var(--ant-color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--ant-color-text-tertiary);
+}

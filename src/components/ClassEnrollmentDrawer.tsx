@@ -479,7 +479,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
       )}
 
       {loading ? (
-        <div style={{ textAlign: "center", padding: "20px" }}>
+        <div className="enrollment-drawer-loading">
           <Spin />
         </div>
       ) : error ? (
