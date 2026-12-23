@@ -410,10 +410,6 @@
 }
 
 /* Double lesson styles */
-.schedule-cell.double-main {
-  border-bottom: 2px solid var(--schedule-accent-orange) !important;
-}
-
 .schedule-cell.double-continuation {
   border-top: none !important;
   /* border-top: 2px solid var(--schedule-accent-orange) !important; */
@@ -451,17 +447,6 @@
 
 .schedule-cell.mandatory-cell.double-continuation:hover {
   background: var(--schedule-double-bg) !important;
-}
-
-.double-continuation-indicator {
-  text-align: center;
-  color: var(--schedule-accent-orange);
-}
-
-.class-title-small {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 2px;
 }
 
 /* The only thing left branch-specific once .schedule-cell/.class-card
