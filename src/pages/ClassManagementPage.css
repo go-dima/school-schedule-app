@@ -19,26 +19,6 @@
   background: var(--ant-color-primary-bg);
 }
 
-/* kept: other: form layout for every modal once this page loads */
-/* Form styling */
-.ant-modal .ant-form-item-label {
-  text-align: right;
-}
-
-.ant-modal .ant-form-item-label > label {
-  font-weight: 600;
-}
-
-.ant-modal .ant-input,
-.ant-modal .ant-select-selector,
-.ant-modal .ant-input.ant-input {
-  text-align: right;
-}
-
-.ant-modal .ant-select-item {
-  text-align: right;
-}
-
 .ant-tag {
   margin-right: 0;
   margin-left: 4px;
@@ -72,20 +52,6 @@
 
 .ant-table-tbody .ant-tag {
   font-size: 11px;
-}
-
-/* kept: other: form spacing for every modal once this page loads */
-/* Modal form styling */
-.ant-modal-body .ant-form-item {
-  margin-bottom: 16px;
-}
-
-.ant-modal-body .ant-form-item-explain {
-  text-align: right;
-}
-
-.ant-modal-body .ant-switch {
-  margin-right: 8px;
 }
 
 /* A class row opens its enrollment drawer. */

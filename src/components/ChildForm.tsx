@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Form, Input, Select, Button, message, Modal, Space } from "antd";
-import { ActionBar, ActionButton, okFirstFooter } from "@/primitives";
+import { ActionBar, ActionButton, AppModal, okFirstFooter } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import type { Child, DuplicateChildMatch, Scope } from "@/types";
 import { GRADES } from "@/types";
@@ -222,7 +222,7 @@ export function ChildForm({
       </Form.Item>
 
       {duplicateDialog && (
-        <Modal
+        <AppModal
           open
           title={t("child.duplicateWarning.title")}
           onCancel={() => setDuplicateDialog(null)}
@@ -259,7 +259,7 @@ export function ChildForm({
                   t("child.duplicateWarning.unknownCreator"),
                 grade: GetGradeNameShort(duplicateDialog.match.grade),
               })}
-        </Modal>
+        </AppModal>
       )}
     </Form>
   );

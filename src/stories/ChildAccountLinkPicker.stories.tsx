@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Alert, Divider, Modal, Select, Typography } from "antd";
-import { ActionBar } from "@/primitives";
+import { Alert, Divider, Select, Typography } from "antd";
+import { ActionBar, AppModal } from "@/primitives";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,
@@ -56,7 +56,7 @@ function ApprovalModalDemo({
   const complete = role !== "child" || childLinkValue(draft) !== undefined;
 
   return (
-    <Modal
+    <AppModal
       open
       title={t("pendingApprovals.modal.title")}
       closable={false}
@@ -118,7 +118,7 @@ function ApprovalModalDemo({
           />
         </>
       )}
-    </Modal>
+    </AppModal>
   );
 }
 

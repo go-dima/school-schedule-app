@@ -35,6 +35,10 @@
       {
         "selector": "Property[key.name='style']",
         "message": "No inline styles, also as an object prop (antd onRow, menu items): use a className (see docs/adr/0006-no-inline-styles.md)."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Modal']",
+        "message": "Use AppModal from @/primitives: it owns the dialog defaults and form look (Modal.confirm and Modal.info stay allowed; see docs/adr/0004-ui-primitives-layer.md)."
       }
     ],
     "react-refresh/only-export-components": [
@@ -99,6 +103,17 @@
     {
       "files": ["src/primitives/**"],
       "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "JSXAttribute[name.name='style']",
+            "message": "No inline styles: use a primitive prop, a Typography prop or a CSS class (see docs/adr/0006-no-inline-styles.md)."
+          },
+          {
+            "selector": "Property[key.name='style']",
+            "message": "No inline styles, also as an object prop (antd onRow, menu items): use a className (see docs/adr/0006-no-inline-styles.md)."
+          }
+        ],
         "@typescript-eslint/no-restricted-imports": [
           "error",
           {
