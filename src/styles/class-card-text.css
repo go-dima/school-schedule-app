@@ -1,38 +1,22 @@
-/* Lesson card title/teacher/room text (ClassCard, OverrideCard,
-   MobileLessonCard), scoped to the card root (.class-card) so the drawer's
-   own .class-title/.class-teacher (ClassSelectionDrawer.css) never mix in.
-   The print popup does not use this file (see loadPrintStyles.ts).
-   Values are the ones the app rendered when both files were global and
-   the drawer's !important colour and margin won. */
+/* Class text shared by the lesson cards (.class-card: ClassCard,
+   OverrideCard, MobileLessonCard) and the drawer cards
+   (.class-selection-card: ClassSelectionCard, OverrideSelectionCard).
+   Each card's layout (alignment, the teacher/room row) stays in its own
+   stylesheet. The print popup does not use this file (loadPrintStyles.ts).
+   Two classes, so the drawer's antd h5 title takes these values too. */
 
-.class-card .class-title {
+:is(.class-card, .class-selection-card) .class-title {
   margin: 0;
-  font-weight: 600;
   font-size: 16px;
-  color: var(--ant-color-primary);
+  font-weight: 600;
   line-height: 1.2;
-  text-align: center;
+  color: var(--schedule-primary);
 }
 
-.class-teacher-room {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-
-.class-card .class-teacher {
-  padding: 0 8px;
+:is(.class-card, .class-selection-card) .class-teacher,
+:is(.class-card, .class-selection-card) .class-room {
   font-size: 12px;
   font-weight: normal;
-  color: var(--ant-color-primary);
   line-height: 1.2;
-}
-
-.class-card .class-room {
-  font-size: 12px;
   color: var(--schedule-text-secondary);
-  line-height: 1.2;
 }

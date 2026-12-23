@@ -36,6 +36,20 @@
   flex: 1;
 }
 
+/* The title centred above a centred teacher • room row. */
+.class-card .class-title {
+  text-align: center;
+}
+
+.class-teacher-room {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
 .continuation-suffix {
   font-style: italic;
   color: var(--schedule-accent-orange);
