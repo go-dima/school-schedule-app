@@ -148,7 +148,7 @@
 }
 
 .class-details .ant-typography {
-  color: var(--ant-color-primary) !important;
+  color: var(--ant-color-primary);
 }
 
 .class-details-inline {
@@ -173,11 +173,11 @@
   border-radius: 4px;
   font-size: 13px;
   line-height: 1.4;
-  color: var(--ant-color-primary) !important;
+  color: var(--ant-color-primary);
 }
 
 .class-description .ant-typography {
-  color: var(--ant-color-primary) !important;
+  color: var(--ant-color-primary);
 }
 
 .select-class-button {
