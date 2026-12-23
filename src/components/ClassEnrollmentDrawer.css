@@ -11,8 +11,8 @@
   right: auto;
 }
 
-.roster-item {
-  justify-content: flex-start !important;
+.ant-list .roster-item.ant-list-item {
+  justify-content: flex-start;
   gap: 12px;
 }
 
