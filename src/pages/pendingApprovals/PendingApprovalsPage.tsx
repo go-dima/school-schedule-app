@@ -12,6 +12,7 @@ import {
   confirmDanger,
   EmailText,
   PageCard,
+  PageHeader,
   PageLoading,
 } from "@/primitives";
 import type { PendingApproval, UserRole } from "@/types";
@@ -157,14 +158,21 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           }`}
           disabled={loading}
           aria-disabled={loading}>
-          <div className="header-main">
-            <PendingApprovalsTitle count={pendingApprovals.length} level={2} />
-            <ActionBar
-              actions={{
-                refresh: { onClick: loadData, loading, disabled: loading },
-              }}
-            />
-          </div>
+          <PageHeader
+            title={
+              <PendingApprovalsTitle
+                count={pendingApprovals.length}
+                level={2}
+              />
+            }
+            actions={
+              <ActionBar
+                actions={{
+                  refresh: { onClick: loadData, loading, disabled: loading },
+                }}
+              />
+            }
+          />
         </fieldset>
 
         <AppAlert
