@@ -29,11 +29,6 @@
   margin-bottom: 32px;
 }
 
-.auth-header .ant-typography h2 {
-  color: var(--ant-color-primary);
-  margin-bottom: 8px !important;
-}
-
 .auth-form .ant-form-item-label > label {
   font-weight: 600;
   color: #262626;
@@ -94,16 +89,6 @@
 .google-btn:not(:disabled):hover {
   border-color: #c23321;
   color: #c23321;
-}
-
-.github-btn {
-  border-color: #333;
-  color: #333;
-}
-
-.github-btn:hover {
-  border-color: #24292e;
-  color: #24292e;
 }
 
 .auth-footer {
@@ -184,10 +169,6 @@
 
   .auth-header {
     margin-bottom: 24px;
-  }
-
-  .auth-header .ant-typography h2 {
-    font-size: 20px;
   }
 
   .auth-submit-btn {
