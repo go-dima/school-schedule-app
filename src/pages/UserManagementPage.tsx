@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Tag, Space, Typography, message, Divider, Alert } from "antd";
+import { Button, Tag, Space, Typography, message, Divider } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
@@ -650,7 +650,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           </div>
         )}
         {validationError && (
-          <Alert message={validationError} type="error" showIcon />
+          <AppAlert message={validationError} type="error" showIcon />
         )}
       </AppModal>
     </div>

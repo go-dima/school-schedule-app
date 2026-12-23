@@ -5,7 +5,6 @@
 
 // antd components used as they are.
 export {
-  Alert,
   App,
   AutoComplete,
   Avatar,

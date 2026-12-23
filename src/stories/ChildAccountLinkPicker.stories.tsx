@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Alert, Divider, Select, Typography } from "antd";
-import { ActionBar, AppModal } from "@/primitives";
+import { Divider, Select, Typography } from "antd";
+import { AppAlert, ActionBar, AppModal } from "@/primitives";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,
@@ -78,10 +78,9 @@ function ApprovalModalDemo({
           )}
         </ActionBar>
       }>
-      <Alert
+      <AppAlert
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
         message={t("pendingApprovals.modal.userAlertMessage", {
           email: "noa.student@email.com",
         })}

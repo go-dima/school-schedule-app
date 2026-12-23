@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Form, Input, Card, Typography, Alert } from "antd";
+import { Form, Input, Card, Typography } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { useAuth } from "../contexts/AuthContext";
-import { ActionButton, AppForm, Flex } from "@/primitives";
+import { AppAlert, ActionButton, AppForm, Flex } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { usersApi } from "@/services/api";
 import "./AuthPages.css";
@@ -57,14 +57,13 @@ const ProfileSetupPage: React.FC = () => {
           </div>
 
           {error && (
-            <Alert
+            <AppAlert
               message={t("profile.page.updateError")}
               description={error}
               type="error"
               showIcon
               closable
               onClose={() => setError(null)}
-              className="auth-alert"
             />
           )}
 

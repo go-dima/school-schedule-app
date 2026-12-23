@@ -1,6 +1,6 @@
 import React from "react";
-import { Card, Typography, Button, Alert } from "antd";
-import { Flex } from "@/primitives";
+import { Card, Typography, Button } from "antd";
+import { AppAlert, Flex } from "@/primitives";
 import {
   ClockCircleOutlined,
   LogoutOutlined,
@@ -35,7 +35,7 @@ const PendingApprovalPage: React.FC = () => {
             </Flex>
           </div>
 
-          <Alert
+          <AppAlert
             message={t("auth.pendingApproval.alertTitle")}
             description={
               <div>
@@ -57,7 +57,6 @@ const PendingApprovalPage: React.FC = () => {
             type="warning"
             showIcon
             icon={<UserOutlined />}
-            className="auth-alert"
           />
 
           <Flex vertical gap="middle" align="center">

@@ -1,5 +1,6 @@
 import React from "react";
-import { Card, Button, Tag, Alert, Typography, Tooltip } from "antd";
+import { Card, Button, Tag, Typography, Tooltip } from "antd";
+import { AppAlert } from "@/primitives";
 import {
   CheckOutlined,
   ExclamationCircleOutlined,
@@ -152,13 +153,12 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
         )}
 
         {hasConflict && (
-          <Alert
+          <AppAlert
             message={t("schedule.drawer.timeConflictTitle")}
             description={t("schedule.drawer.timeConflictDescription")}
             type="warning"
             showIcon
             icon={<ExclamationCircleOutlined />}
-            className="conflict-alert"
           />
         )}
       </div>
