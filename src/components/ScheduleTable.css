@@ -1,7 +1,10 @@
 @import "../styles/class-card-text.css";
 
+/* The table's size container (#309): its narrow rules follow the width the
+   table has, not the window. width: 100% keeps it from collapsing. */
 .schedule-table-container {
   width: 100%;
+  container: schedule-table / inline-size;
 }
 
 /* kept: per-instance value, a theme token would be global */
@@ -205,9 +208,15 @@
   line-height: 1.2;
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
-  .schedule-table-container {
+/* Narrow table. 768px = the table's width at a 768px window in Storybook,
+   where it is full width (676px in the desktop shell); at a 1024px window it
+   is 812px or more, so it keeps the wide layout there. The font sizes are
+   scoped to the table: as global selectors they also shrank the drawer's
+   class cards (now pinned in ClassSelectionDrawer.css). A query cannot style
+   its own container, so the scroll moves to the antd wrapper, which fills
+   the container. */
+@container schedule-table (max-width: 768px) {
+  .schedule-table-container > .schedule-table {
     overflow-x: auto;
   }
 
@@ -216,12 +225,12 @@
     max-width: 160px;
   }
 
-  .class-title {
+  .schedule-table-container .class-title {
     font-size: 13px;
   }
 
-  .class-teacher,
-  .class-room {
+  .schedule-table-container .class-teacher,
+  .schedule-table-container .class-room {
     font-size: 10px;
   }
 }
