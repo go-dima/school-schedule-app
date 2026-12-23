@@ -398,8 +398,8 @@
 }
 
 .sidebar-container .app-sidebar {
-  height: calc(100vh - 50px) !important;
-  height: calc(100dvh - 50px) !important;
+  height: calc(100vh - 50px);
+  height: calc(100dvh - 50px);
 }
 
 /* kept: layout, no token */
@@ -474,8 +474,8 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .sidebar-container .app-sidebar {
-    height: calc(100vh - 48px) !important;
-    height: calc(100dvh - 48px) !important;
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
   }
 
   .sidebar-trigger-bar {
@@ -495,8 +495,8 @@
 
 @media (max-width: 480px) {
   .sidebar-container .app-sidebar {
-    height: calc(100vh - 44px) !important;
-    height: calc(100dvh - 44px) !important;
+    height: calc(100vh - 44px);
+    height: calc(100dvh - 44px);
   }
 
   .sidebar-trigger-bar {
