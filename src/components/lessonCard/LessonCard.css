@@ -1,5 +1,3 @@
-@import "../../styles/class-card-text.css";
-
 /* Lesson card styles shared by every lesson card: the desktop grid's
    ClassCard and OverrideCard, and the mobile day view's MobileLessonCard
    (whose one-line layout is in MobileLessonCard.css). Variant classes come

@@ -1,4 +1,5 @@
 @import "./styles/schedule-colors.css";
+@import "./styles/class-card-text.css";
 
 /* Self-hosted Assistant (variable, weights 200-800). Family name "Assistant" keeps the font stacks unchanged. */
 @font-face {
