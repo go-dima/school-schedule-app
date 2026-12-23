@@ -1,8 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Divider, Form, Select, Space, Typography } from "antd";
+import { Alert, Divider, Form, Select, Space, Typography } from "antd";
 import {
-  CheckOutlined,
   CrownOutlined,
   HomeOutlined,
   SafetyCertificateOutlined,
@@ -12,6 +11,7 @@ import {
 import type { UserRole } from "../../types";
 import { ChildAccountLinkPicker } from "../../components/ChildAccountLinkPicker";
 import { ScopeSelector } from "@/elements/ScopeSelector";
+import { ActionBar } from "@/primitives";
 import type { ApprovalFormController } from "./usePendingApprovalsController";
 
 const { Text } = Typography;
@@ -157,25 +157,23 @@ export const PendingApprovalForm: React.FC<{
         <Form.Item
           className="pending-approval-form-actions"
           style={{ marginBottom: 0 }}>
-          {/* Left edge; RTL: first child rightmost (approve, cancel, warning). */}
-          <Space className="form-footer">
-            <Button
-              type="primary"
-              htmlType="submit"
-              disabled={needsChildLink && !childLinkComplete}
-              loading={submitting}
-              icon={<CheckOutlined />}>
-              {t("pendingApprovals.modal.submitButton")}
-            </Button>
-            <Button onClick={close} disabled={submitting}>
-              {t("common.buttons.cancel")}
-            </Button>
+          <ActionBar
+            footer
+            actions={{
+              approve: {
+                htmlType: "submit",
+                disabled: needsChildLink && !childLinkComplete,
+                loading: submitting,
+                children: t("pendingApprovals.modal.submitButton"),
+              },
+              cancel: { onClick: close, disabled: submitting },
+            }}>
             {needsChildLink && !childLinkComplete && (
               <Text type="danger" style={{ fontSize: 13 }}>
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}
-          </Space>
+          </ActionBar>
         </Form.Item>
       </Form>
     </>

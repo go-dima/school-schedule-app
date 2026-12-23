@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, Button, Form, Input, Modal, Select, Space } from "antd";
+import { Alert, Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
 import { StaffScheduleService } from "../services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
@@ -12,7 +12,7 @@ import { DAYS_OF_WEEK } from "../types";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
-import { okFirstFooter } from "./modalFooter";
+import { ActionBar, confirmDelete } from "@/primitives";
 
 const { Option } = Select;
 
@@ -79,14 +79,10 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
 
   const handleDelete = () => {
     if (!onDelete) return;
-    Modal.confirm({
-      title: t("schedule.override.deleteConfirmTitle"),
-      content: t("schedule.override.deleteConfirmDescription"),
-      okText: t("schedule.override.confirmDelete"),
-      cancelText: t("schedule.override.confirmCancel"),
-      okButtonProps: { danger: true },
+    confirmDelete({
+      entity: t("schedule.override.deleteEntity"),
+      description: t("schedule.override.deleteConfirmDescription"),
       onOk: onDelete,
-      footer: okFirstFooter,
     });
   };
 
@@ -180,20 +176,24 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
       />
 
       <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
-        {/* Left edge; RTL: first child rightmost (save, delete, cancel). */}
-        <Space className="form-footer">
-          <Button type="primary" htmlType="submit" loading={loading}>
-            {isEdit
-              ? t("schedule.override.updateButton")
-              : t("schedule.override.createButton")}
-          </Button>
-          {isEdit && onDelete && (
-            <Button danger onClick={handleDelete}>
-              {t("schedule.override.deleteButton")}
-            </Button>
-          )}
-          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
+        <ActionBar
+          footer
+          actions={{
+            save: {
+              htmlType: "submit",
+              loading,
+              children: isEdit
+                ? t("schedule.override.updateButton")
+                : t("schedule.override.createButton"),
+            },
+            delete: isEdit &&
+              !!onDelete && {
+                onClick: handleDelete,
+                children: t("schedule.override.deleteButton"),
+              },
+            cancel: { onClick: onCancel },
+          }}
+        />
       </Form.Item>
     </Form>
   );

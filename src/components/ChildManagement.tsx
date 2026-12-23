@@ -3,7 +3,6 @@ import {
   Card,
   Button,
   List,
-  Modal,
   Space,
   Typography,
   message,
@@ -12,6 +11,7 @@ import {
   Empty,
   Tag,
 } from "antd";
+import { AppModal } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { ChildForm } from "./ChildForm";
@@ -165,8 +165,7 @@ export function ChildManagement() {
                     title={t("child.management.deleteConfirmTitle")}
                     description={t("child.management.deleteConfirmDescription")}
                     onConfirm={() => handleDeleteChild(child.id)}
-                    okText={t("child.management.confirmDelete")}
-                    cancelText={t("common.buttons.cancel")}>
+                    okText={t("child.management.confirmDelete")}>
                     <Button type="text" danger icon={<DeleteOutlined />}>
                       {t("child.management.removeButton")}
                     </Button>
@@ -205,16 +204,14 @@ export function ChildManagement() {
         />
       )}
 
-      <Modal
+      <AppModal
         title={
           editingChild
             ? t("child.management.editModalTitle")
             : t("child.management.addModalTitle")
         }
         open={isFormModalOpen}
-        onCancel={closeModals}
-        footer={null}
-        destroyOnHidden>
+        onCancel={closeModals}>
         <ChildForm
           child={editingChild}
           onSubmit={editingChild ? handleUpdateChild : handleCreateChild}
@@ -227,7 +224,7 @@ export function ChildManagement() {
           }}
           canNavigateToEdit
         />
-      </Modal>
+      </AppModal>
     </div>
   );
 }

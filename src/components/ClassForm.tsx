@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from "react";
-import { Form, Input, Select, Button, Switch, Row, Col, Space } from "antd";
+import { Form, Input, Select, Button, Switch, Row, Col } from "antd";
 import { PlusOutlined, MinusCircleOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
+import { ActionBar } from "@/primitives";
 import { ScheduleService } from "../services/scheduleService";
 import { StaffScheduleService } from "../services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
@@ -426,14 +427,19 @@ const ClassForm: React.FC<ClassFormProps> = ({
       </Form.Item>
 
       <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
-        <Space className="form-footer">
-          <Button type="primary" htmlType="submit" loading={loading}>
-            {isNewLesson
-              ? t("form.class.createButton")
-              : t("form.class.updateButton")}
-          </Button>
-          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
+        <ActionBar
+          footer
+          actions={{
+            save: {
+              htmlType: "submit",
+              loading,
+              children: isNewLesson
+                ? t("form.class.createButton")
+                : t("form.class.updateButton"),
+            },
+            cancel: { onClick: onCancel },
+          }}
+        />
       </Form.Item>
     </Form>
   );
