@@ -15,6 +15,7 @@ services:
     environment:
       HOME: /work/.home
       VISUAL_PASS: ${VISUAL_PASS}
+      VISUAL_WIDTHS: ${VISUAL_WIDTHS:-}
       CI: "1"
     volumes:
       # Read-write scratch folder: @playwright/test is installed here at the

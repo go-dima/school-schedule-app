@@ -79,7 +79,9 @@ fi
 hash_stdin() { shasum -a 256 | cut -c1-16; }
 LOCK_HASH="$(git show "${BASE_SHA}:package-lock.json" | hash_stdin)"
 VISUAL_HASH="$(find visual -type f | sort | xargs shasum -a 256 | hash_stdin)"
-KEY="$(printf '%s %s %s %s %s' "$BASE_SHA" "$PW_VERSION" "$ARCH" "$LOCK_HASH" "$VISUAL_HASH" | hash_stdin)"
+# Extra widths (see visual/stories.ts) need their own base images.
+export VISUAL_WIDTHS="${VISUAL_WIDTHS:-}"
+KEY="$(printf '%s %s %s %s %s %s' "$BASE_SHA" "$PW_VERSION" "$ARCH" "$LOCK_HASH" "$VISUAL_HASH" "$VISUAL_WIDTHS" | hash_stdin)"
 CACHE="$CACHE_ROOT/$KEY"
 mkdir -p "$CACHE_ROOT" visual-report
 

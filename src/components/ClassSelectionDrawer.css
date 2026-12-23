@@ -225,17 +225,6 @@
   margin: 16px 0;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .class-selection-drawer .ant-drawer {
-    width: 90% !important;
-  }
-
-  .time-slot-info {
-    justify-content: flex-start;
-  }
-}
-
 .override-selection-section {
   margin-bottom: 16px;
 }
