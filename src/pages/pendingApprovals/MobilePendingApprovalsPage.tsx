@@ -1,11 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Badge, Spin, Typography } from "antd";
+import { Alert, Spin, Typography } from "antd";
 import { PageLoading, ActionButton } from "@/primitives";
 import { UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";
 import { PendingApprovalSheet } from "./PendingApprovalSheet";
+import { PendingApprovalsTitle } from "./PendingApprovalsTitle";
 import "./MobilePendingApprovalsPage.css";
 
 const { Title, Text } = Typography;
@@ -46,18 +47,11 @@ const MobilePendingApprovalsPage: React.FC = () => {
   return (
     <div className="mobile-approvals">
       <div className="mobile-approvals-header">
-        <Title level={4} className="mobile-approvals-title">
-          {/* Badge first: rightmost in RTL. Inline (not a flex Space) so its
-             vertical-align: middle centres it on the letters, not the line box. */}
-          {pendingApprovals.length > 0 && (
-            <Badge
-              count={pendingApprovals.length}
-              color="#ff4d4f"
-              className="pending-approvals-count"
-            />
-          )}
-          {t("pendingApprovals.page.title")}
-        </Title>
+        <PendingApprovalsTitle
+          count={pendingApprovals.length}
+          level={4}
+          className="mobile-approvals-title"
+        />
         <ActionButton
           action="refresh"
           iconOnly

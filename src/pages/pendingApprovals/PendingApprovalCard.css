@@ -25,15 +25,12 @@
   white-space: nowrap;
 }
 
-/* The email takes the rest of the line and truncates at its end. */
+/* The email takes the rest of the line (EmailText truncates it). */
 .pending-approval-card-email {
   color: var(--ant-color-text-description);
   flex: 1 1 0;
   min-width: 0;
   text-align: right;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .pending-approval-card-date {

@@ -1,5 +1,5 @@
 import React from "react";
-import { ActionButton, confirmDanger } from "@/primitives";
+import { ActionButton, EmailText, confirmDanger } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { Card, Tag, Typography } from "antd";
 import { ClockCircleOutlined } from "@ant-design/icons";
@@ -36,12 +36,7 @@ export const PendingApprovalCard: React.FC<{
             {t("pendingApprovals.table.noName")}
           </Text>
         )}
-        {/* An email is ltr text: dir="ltr" keeps its characters in order
-            and truncates it at its end. A plain span, since antd's
-            .ant-typography-rtl class would override the attribute. */}
-        <span className="pending-approval-card-email" dir="ltr" title={email}>
-          {email}
-        </span>
+        <EmailText email={email} className="pending-approval-card-email" />
         <Tag color={ROLE_TAG_COLORS[approval.role]}>
           {t(`roles.${approval.role}`, approval.role)}
         </Tag>

@@ -18,6 +18,7 @@ import {
   ActionButton,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
+import { LessonTypeTag } from "@/elements/LessonTypeTag";
 import { scheduleApi, classesApi } from "../services/api";
 import { formatTimeRange } from "../utils/timeSlots";
 import { StaffScheduleService } from "../services/staffScheduleService";
@@ -454,11 +455,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                         {t("classManagement.table.doubleLessonLabel")}
                       </Tag>
                     )}
-                    <Tag color={localClassInfo.isMandatory ? "red" : "blue"}>
-                      {localClassInfo.isMandatory
-                        ? t("classManagement.table.mandatoryType")
-                        : t("classManagement.table.electiveType")}
-                    </Tag>
+                    <LessonTypeTag isMandatory={localClassInfo.isMandatory} />
                     <GroupTrackTags
                       groupNumber={localClassInfo.groupNumber}
                       trackNumber={localClassInfo.trackNumber}

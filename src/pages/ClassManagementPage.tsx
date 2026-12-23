@@ -23,6 +23,7 @@ import {
   actionMenuItem,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
+import { LessonTypeTag } from "@/elements/LessonTypeTag";
 import { useAuth } from "../contexts/AuthContext";
 import { classesApi, timeSlotsApi } from "../services/api";
 import { ScheduleService } from "../services/scheduleService";
@@ -446,11 +447,7 @@ const ClassManagementPage: React.FC = () => {
       width: 100,
       render: (_, record) => (
         <Space direction="vertical" size="small">
-          <Tag color={record.isMandatory ? "red" : "blue"}>
-            {record.isMandatory
-              ? t("classManagement.table.mandatoryType")
-              : t("classManagement.table.electiveType")}
-          </Tag>
+          <LessonTypeTag isMandatory={record.isMandatory} />
           {record.isDouble && (
             <Tag color="orange">
               {t("classManagement.table.doubleLessonLabel")}

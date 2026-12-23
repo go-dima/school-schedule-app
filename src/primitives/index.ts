@@ -97,6 +97,10 @@ export {
 } from "./modalFooter";
 export type { ConfirmDeleteProps } from "./modalFooter";
 
+// Small display pieces.
+export { EmailText } from "./EmailText";
+export type { EmailTextProps } from "./EmailText";
+
 // Filter bar and search.
 export { FilterField } from "./FilterField";
 export { FilterSelect } from "./FilterSelect";

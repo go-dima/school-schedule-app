@@ -88,8 +88,3 @@
     font-size: 12px;
   }
 }
-
-/* Gap between the count badge (rightmost) and the title text to its left. */
-.pending-approvals-count {
-  margin-inline-end: 8px;
-}
