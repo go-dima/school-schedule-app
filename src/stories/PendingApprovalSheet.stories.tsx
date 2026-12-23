@@ -11,7 +11,7 @@ import type {
   ApprovalFormController,
   ApprovalFormValues,
 } from "../pages/pendingApprovals/usePendingApprovalsController";
-import type { Child, PendingApproval, UserRole } from "../types";
+import type { Child, PendingApproval, UserRole } from "@/types";
 
 const makeChild = (
   id: string,

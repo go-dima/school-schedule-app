@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { UserRole, UserWithRoles } from "../types";
+import type { UserRole, UserWithRoles } from "@/types";
 import {
   stubMatchMedia,
   visibleOptionElements,

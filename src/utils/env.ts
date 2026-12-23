@@ -3,7 +3,7 @@
  * Provides type-safe access to environment variables
  */
 
-import type { Scope } from "../types";
+import type { Scope } from "@/types";
 
 interface EnvironmentConfig {
   supabaseUrl: string;

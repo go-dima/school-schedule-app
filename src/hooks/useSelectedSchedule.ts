@@ -4,7 +4,7 @@ import type {
   ScheduleSelectionWithClass,
   ScheduleTarget,
   SelectionStatus,
-} from "../types";
+} from "@/types";
 import i18n from "../utils/i18n";
 
 // A student's selected classes (see ScheduleTarget). Replaces the old

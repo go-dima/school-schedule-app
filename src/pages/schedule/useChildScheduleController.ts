@@ -12,7 +12,7 @@ import type { SelectionField } from "../../components/ChildGroupTrackSelector";
 import { TrackSelectionService } from "../../services/trackSelectionService";
 import { GroupMandatoryLockService } from "../../services/groupMandatoryLockService";
 import { ScheduleService } from "../../services/scheduleService";
-import type { Child, ScheduleTarget, SelectionStatus } from "../../types";
+import type { Child, ScheduleTarget, SelectionStatus } from "@/types";
 import { trackWithActor, AnalyticsEvent } from "../../utils/analytics";
 import { classMatchesGrade } from "@/utils/grades";
 

@@ -12,7 +12,7 @@ import { useAllChildrenContext } from "../contexts/AllChildrenContext";
 import { useAuth } from "../contexts/AuthContext";
 import { GetGradeName } from "@/utils/grades";
 import { studentName } from "@/utils/personName";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 
 interface StudentSearchSelectorCommonProps {
   children: Child[];

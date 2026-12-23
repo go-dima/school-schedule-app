@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
 
 export type SelectionField = "groupNumber" | "trackNumber";

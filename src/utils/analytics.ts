@@ -1,5 +1,5 @@
 import { track } from "@vercel/analytics";
-import type { UserRole } from "../types";
+import type { UserRole } from "@/types";
 
 // Single source of truth for event names -- every call site imports from
 // here rather than calling @vercel/analytics's track() directly, so the

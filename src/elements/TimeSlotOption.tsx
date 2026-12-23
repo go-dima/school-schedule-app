@@ -1,6 +1,6 @@
 import { Select } from "@/primitives";
 import { CoffeeOutlined, ReadOutlined, TeamOutlined } from "@ant-design/icons";
-import type { TimeSlot } from "../types";
+import type { TimeSlot } from "@/types";
 import {
   isBreakTimeSlot,
   isMeetingTimeSlot,

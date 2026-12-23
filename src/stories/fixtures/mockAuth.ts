@@ -1,5 +1,5 @@
 import type { AuthContextType } from "../../contexts/AuthContextObject";
-import type { UserRoleData } from "../../types";
+import type { UserRoleData } from "@/types";
 
 // A parent: no admin menu items, so the shell never calls the pending
 // approvals API (there is no Supabase mocking in Storybook).

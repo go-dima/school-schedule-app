@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { TextSearchSheet } from "@/primitives/TextSearchSheet";
 import { GetGradeName } from "../utils/grades";
 import { studentName } from "../utils/personName";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 import { mockStudents } from "./fixtures/studentFixtures";
 
 // The staff student picker's sheet: rows with an icon and the grade

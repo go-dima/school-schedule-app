@@ -1,5 +1,5 @@
 import React from "react";
-import type { StaffMember } from "../types";
+import type { StaffMember } from "@/types";
 import { TextSearch } from "@/primitives";
 
 interface TeacherPickerProps {

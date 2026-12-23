@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { scheduleApi } from "../services/api";
-import type { ScheduleTarget } from "../types";
+import type { ScheduleTarget } from "@/types";
 import i18n from "../utils/i18n";
 
 // Read-only, staff/admin-only awareness of a child's draft (not yet

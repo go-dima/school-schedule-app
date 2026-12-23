@@ -3,7 +3,7 @@ import { ActionButton, EmailText, confirmDanger } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { Card, Tag, Typography } from "antd";
 import { ClockCircleOutlined } from "@ant-design/icons";
-import type { PendingApproval } from "../../types";
+import type { PendingApproval } from "@/types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import { formatApprovalDate } from "./usePendingApprovalsController";
 import "./PendingApprovalCard.css";

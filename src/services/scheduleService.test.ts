@@ -4,7 +4,7 @@ import type {
   ScheduleOverrideWithTimeSlot,
   ScheduleSelectionWithClass,
   TimeSlot,
-} from "../types";
+} from "@/types";
 import { ScheduleService } from "./scheduleService";
 
 const timeSlot = (

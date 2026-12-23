@@ -27,12 +27,12 @@ import type { ColumnsType } from "antd/es/table";
 import { ChildForm } from "../../components/ChildForm";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
 import { GroupTrackTags } from "@/elements/GroupTrackTags";
-import type { Scope } from "../../types";
+import type { Scope } from "@/types";
 import {
   useStudentsController,
   type ChildWithParent,
 } from "./useStudentsController";
-import { GRADES } from "../../types";
+import { GRADES } from "@/types";
 
 import { GetGradeName } from "@/utils/grades";
 import { ScopeTag } from "@/elements/ScopeTag";

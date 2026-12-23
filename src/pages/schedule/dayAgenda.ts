@@ -6,7 +6,7 @@ import type {
   ScheduleSelectionWithClass,
   TimeSlot,
   WeeklySchedule,
-} from "../../types";
+} from "@/types";
 import { classMatchesGrade } from "@/utils/grades";
 
 /** What one time slot of the mobile day view shows. */

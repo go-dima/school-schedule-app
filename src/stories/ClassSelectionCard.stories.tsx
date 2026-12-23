@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import ClassSelectionCard from "../components/ClassSelectionCard";
-import type { TimeSlot, ClassWithTimeSlot } from "../types";
+import type { TimeSlot, ClassWithTimeSlot } from "@/types";
 
 const meta: Meta<typeof ClassSelectionCard> = {
   title: "Components/ClassSelectionCard",

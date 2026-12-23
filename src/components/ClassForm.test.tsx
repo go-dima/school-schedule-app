@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { ClassWithTimeSlot, TimeSlot } from "../types";
+import type { ClassWithTimeSlot, TimeSlot } from "@/types";
 
 vi.mock("../hooks/useStaffMembers", () => ({
   useStaffMembers: () => ({ members: [], loading: false }),

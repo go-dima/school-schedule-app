@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { childrenApi } from "../services/api";
 import { withTimeout } from "../utils/asyncUtils";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 import i18n from "../utils/i18n";
 
 export function useChildren() {

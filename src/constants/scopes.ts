@@ -1,4 +1,4 @@
-import type { Scope } from "../types";
+import type { Scope } from "@/types";
 import type { RoleTagColor } from "./roleColors";
 
 // Every data scope, in display order. The single list scope pickers and

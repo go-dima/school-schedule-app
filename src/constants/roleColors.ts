@@ -1,4 +1,4 @@
-import type { UserRole } from "../types";
+import type { UserRole } from "@/types";
 import type { ToggleGroupColor } from "@/primitives";
 
 // The antd preset Tag colors ToggleGroup.css has active-state classes

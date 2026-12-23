@@ -7,8 +7,8 @@ import type {
   ScheduleOverride,
   ScheduleOverrideWithTimeSlot,
   TimeSlot,
-} from "../types";
-import { DAYS_OF_WEEK } from "../types";
+} from "@/types";
+import { DAYS_OF_WEEK } from "@/types";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import { renderTimeSlotOption } from "@/elements/TimeSlotOption";

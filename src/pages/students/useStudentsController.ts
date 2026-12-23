@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../contexts/AuthContext";
 import { useAllChildrenContext } from "../../contexts/AllChildrenContext";
 import { childrenApi } from "../../services/api";
-import type { Child, Scope } from "../../types";
+import type { Child, Scope } from "@/types";
 import { ALL_SCOPES } from "../../constants/scopes";
 import { trackEvent, AnalyticsEvent } from "../../utils/analytics";
 import { filterByText } from "@/utils/textSearch";

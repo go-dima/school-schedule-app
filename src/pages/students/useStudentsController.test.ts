@@ -2,7 +2,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { message } from "antd";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Child } from "../../types";
+import type { Child } from "@/types";
 
 const auth = { isParent: false };
 

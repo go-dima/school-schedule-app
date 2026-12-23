@@ -1,4 +1,4 @@
-import type { Child } from "../../types";
+import type { Child } from "@/types";
 
 // Shared mock students for stories, with invented names only.
 

@@ -3,7 +3,7 @@ import { Table, Card, Button, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { PlusOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { DAYS_OF_WEEK } from "../types";
+import { DAYS_OF_WEEK } from "@/types";
 import { ScheduleService } from "../services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
@@ -19,7 +19,7 @@ import type {
   ScheduleOverrideWithTimeSlot,
   ScheduleSelectionWithClass,
   WeeklySchedule,
-} from "../types";
+} from "@/types";
 import ClassSelectionDrawer from "./ClassSelectionDrawer";
 import ClassCard from "./lessonCard/ClassCard";
 import OverrideCard from "./lessonCard/OverrideCard";

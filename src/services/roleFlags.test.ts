@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { UserRole, UserRoleData } from "../types";
+import type { UserRole, UserRoleData } from "@/types";
 import { getRoleFlags, pickDefaultRole } from "./roleFlags";
 
 const roleData = (

@@ -1,6 +1,6 @@
 import React from "react";
 import { Card } from "antd";
-import type { ClassWithTimeSlot } from "../../types";
+import type { ClassWithTimeSlot } from "@/types";
 import ClassCardHeader from "./ClassCardHeader";
 import { classLesson, lessonCardClassName } from "./lessonCardModel";
 import { GradesRangeTag } from "@/elements/GradesRangeTag";

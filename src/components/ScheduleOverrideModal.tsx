@@ -3,7 +3,7 @@ import { AppModal } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import ScheduleOverrideForm from "./ScheduleOverrideForm";
 import type { ScheduleOverrideFormValues } from "./ScheduleOverrideForm";
-import type { ScheduleOverrideWithTimeSlot, TimeSlot } from "../types";
+import type { ScheduleOverrideWithTimeSlot, TimeSlot } from "@/types";
 
 interface ScheduleOverrideModalProps {
   open: boolean;

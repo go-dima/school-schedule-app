@@ -31,7 +31,7 @@ import type {
   UserRoleData,
   UserRole,
   UserWithRoles,
-} from "../types";
+} from "@/types";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import {
   pressEnter,

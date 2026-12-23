@@ -1,4 +1,4 @@
-import type { Child } from "../../types";
+import type { Child } from "@/types";
 
 // Fixed students for page stories. Dates are constants, never "now".
 export const makeChild = (

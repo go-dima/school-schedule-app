@@ -8,7 +8,7 @@ import {
   childLinkValue,
   type ChildLinkDraft,
 } from "../components/childAccountLink";
-import type { Child, UserRole } from "../types";
+import type { Child, UserRole } from "@/types";
 import i18n from "../utils/i18n";
 
 const { Text } = Typography;

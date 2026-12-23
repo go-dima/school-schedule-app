@@ -26,7 +26,7 @@ import { LockOutlined } from "@ant-design/icons";
 import { useAuth } from "../../contexts/AuthContext";
 import { ScheduleCatalogProvider } from "../../contexts/ScheduleCatalogContext";
 import { useStaffSchedule } from "../../hooks/useStaffSchedule";
-import type { StaffKey } from "../../types";
+import type { StaffKey } from "@/types";
 import { parseStaffKey, staffKeyToParam } from "../../utils/staffKey";
 import ScheduleTable from "../../components/ScheduleTable";
 import { CreateClassModal } from "../../components/CreateClassModal";
@@ -42,12 +42,8 @@ import { classesApi, timeSlotsApi } from "../../services/api";
 import { ScheduleService } from "../../services/scheduleService";
 import { DraftBanner } from "@/elements/DraftBanner";
 import { CommittedReadOnlyBanner } from "@/elements/CommittedReadOnlyBanner";
-import { GRADES } from "../../types";
-import type {
-  Class,
-  TimeSlot,
-  ScheduleOverrideWithTimeSlot,
-} from "../../types";
+import { GRADES } from "@/types";
+import type { Class, TimeSlot, ScheduleOverrideWithTimeSlot } from "@/types";
 import "./SchedulePage.css";
 import { useChildScheduleController } from "./useChildScheduleController";
 import { scheduleCapabilities } from "./scheduleCapabilities";

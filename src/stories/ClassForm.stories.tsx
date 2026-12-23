@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import ClassForm from "../components/ClassForm";
-import type { ClassWithTimeSlot, TimeSlot } from "../types";
+import type { ClassWithTimeSlot, TimeSlot } from "@/types";
 import { mockTimeSlots as fullDayTimeSlots } from "./fixtures/scheduleFixtures";
 
 const meta: Meta<typeof ClassForm> = {

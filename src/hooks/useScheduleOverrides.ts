@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { scheduleOverridesApi } from "../services/api";
-import type { ScheduleOverride, ScheduleOverrideWithTimeSlot } from "../types";
+import type { ScheduleOverride, ScheduleOverrideWithTimeSlot } from "@/types";
 import i18n from "../utils/i18n";
 
 // A child's staff-authored one-off lessons. Fourth independent data-flow

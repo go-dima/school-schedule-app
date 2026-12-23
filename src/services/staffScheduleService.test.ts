@@ -4,7 +4,7 @@ import type {
   ScheduleOverrideWithChildName,
   StaffSelection,
   TimeSlot,
-} from "../types";
+} from "@/types";
 import { classesApi, scheduleApi, scheduleOverridesApi, staffApi } from "./api";
 import { ScheduleService } from "./scheduleService";
 import { StaffScheduleService } from "./staffScheduleService";
