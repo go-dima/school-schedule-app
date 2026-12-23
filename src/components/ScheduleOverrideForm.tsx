@@ -174,7 +174,7 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
         onChange={value => form.setFieldValue("scope", value)}
       />
 
-      <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
+      <Form.Item className="form-footer-item">
         <ActionBar
           footer
           actions={{

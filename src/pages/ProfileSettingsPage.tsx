@@ -173,7 +173,7 @@ const ProfileSettingsPage: React.FC = () => {
               </Form.Item>
             )}
 
-            <Form.Item style={{ marginBottom: 0 }}>
+            <Form.Item className="form-item-flush">
               <ActionButton action="save" htmlType="submit" loading={loading} />
             </Form.Item>
           </Form>

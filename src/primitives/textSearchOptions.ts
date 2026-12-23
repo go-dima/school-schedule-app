@@ -65,3 +65,8 @@ export function buildOptions<T>(
     content: renderOption ? renderOption(item) : getText(item),
   }));
 }
+
+// Every TextSearch carries `text-search` (FiltersBar gives it a minimum
+// width), plus the caller's class.
+export const textSearchClass = (className?: string) =>
+  className ? `text-search ${className}` : "text-search";

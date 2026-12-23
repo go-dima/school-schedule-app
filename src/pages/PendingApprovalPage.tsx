@@ -70,7 +70,7 @@ const PendingApprovalPage: React.FC = () => {
               icon={<LogoutOutlined />}
               onClick={handleSignOut}
               size="large"
-              style={{ marginTop: 16 }}>
+              className="auth-logout-btn">
               {t("common.buttons.logout")}
             </Button>
           </Flex>

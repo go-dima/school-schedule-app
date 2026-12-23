@@ -12,7 +12,7 @@ interface StaffPickerProps {
   onChange: (param: string | undefined) => void;
   disabled?: boolean;
   placeholder?: string;
-  style?: React.CSSProperties;
+  className?: string;
 }
 
 /** Schedule page Staff View: pick one staff member to show their week. */
@@ -23,7 +23,7 @@ export const StaffPicker: React.FC<StaffPickerProps> = ({
   onChange,
   disabled,
   placeholder,
-  style,
+  className,
 }) => (
   <TextSearch<StaffMember>
     mode="pick"
@@ -44,7 +44,7 @@ export const StaffPicker: React.FC<StaffPickerProps> = ({
       onChange(member ? staffKeyToParam(member.key) : undefined)
     }
     placeholder={placeholder}
-    style={style}
+    className={className}
     loading={loading}
     disabled={disabled}
   />

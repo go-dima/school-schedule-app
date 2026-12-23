@@ -31,3 +31,11 @@
 .form-footer .ant-typography-danger {
   font-size: 13px;
 }
+
+/* The Form.Item that holds a form's footer ActionBar: 24px above the
+   buttons, nothing below. Three classes: page CSS sets modal form items'
+   margin at two (ClassManagementPage.css). */
+.ant-form .ant-form-item.form-footer-item {
+  margin-top: 24px;
+  margin-bottom: 0;
+}

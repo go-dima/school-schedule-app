@@ -15,11 +15,6 @@
   width: 100%;
 }
 
-/* kept: per-instance value, a theme token would be global */
-.drawer-title .ant-typography {
-  margin-bottom: 8px;
-}
-
 .time-slot-info {
   display: flex;
   gap: 6px;
@@ -238,4 +233,19 @@
 
 .override-selection-section {
   margin-bottom: 16px;
+}
+
+/* A disabled toggle inside a Tooltip: the wrapper span takes the button's
+   block layout so the tooltip still opens on hover. */
+.select-class-tooltip-target {
+  display: block;
+}
+
+/* The create-class button under the empty-slot message. */
+.ant-btn.empty-create-class {
+  margin-top: 16px;
+}
+
+.ant-btn.override-create-button {
+  margin-top: 16px;
 }

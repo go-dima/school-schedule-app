@@ -1,0 +1,20 @@
+/* A student row in the search dropdown, and the "add student" row. */
+.student-option {
+  display: flex;
+  align-items: center;
+}
+
+.student-option-icon {
+  margin-inline-end: 8px;
+  color: var(--ant-color-primary);
+}
+
+.student-option--add {
+  color: var(--ant-color-success);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.student-option--add .student-option-icon {
+  color: inherit;
+}

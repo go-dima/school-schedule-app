@@ -116,3 +116,22 @@
   font-weight: 500;
   color: #262626;
 }
+
+/* Filter widths (#310). Every TextSearch in a bar is at least 200px wide;
+   :where keeps this default at one class, so a filter-control--N class on
+   the control (any control, also outside a bar) sets another floor. */
+:where(.filters-section) .text-search {
+  min-width: 200px;
+}
+
+.filter-control--120 {
+  min-width: 120px;
+}
+
+.filter-control--220 {
+  min-width: 220px;
+}
+
+.filter-control--250 {
+  min-width: 250px;
+}

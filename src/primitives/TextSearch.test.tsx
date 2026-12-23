@@ -252,3 +252,38 @@ describe("TextSearch", () => {
     });
   });
 });
+
+describe("TextSearch className", () => {
+  beforeAll(stubMatchMedia);
+
+  it("puts text-search and the caller's class on the control", () => {
+    const { container } = render(
+      <TextSearch<Person>
+        mode="filter"
+        items={people}
+        getText={p => p.name}
+        value=""
+        onChange={() => {}}
+        className="filter-control--220"
+      />
+    );
+    const root = container.querySelector(".ant-select");
+    expect(root?.classList.contains("text-search")).toBe(true);
+    expect(root?.classList.contains("filter-control--220")).toBe(true);
+  });
+
+  it("puts text-search on the pick control without a class", () => {
+    const { container } = render(
+      <TextSearch<Person>
+        mode="pick"
+        items={people}
+        getText={p => p.name}
+        getKey={p => p.id}
+        value={undefined}
+        onSelect={() => {}}
+      />
+    );
+    const root = container.querySelector(".ant-select");
+    expect(root?.className).toContain("text-search");
+  });
+});

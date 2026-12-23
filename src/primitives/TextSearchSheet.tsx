@@ -4,6 +4,7 @@ import { CloseCircleFilled } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { BottomSheet } from "./BottomSheet";
 import type { TextOption } from "./textSearchOptions";
+import { textSearchClass } from "./textSearchOptions";
 import type { TextSearchPickProps } from "./TextSearch";
 import { usePickSearch } from "./usePickSearch";
 import "./TextSearchSheet.css";
@@ -15,7 +16,7 @@ import "./TextSearchSheet.css";
  * Picking a row closes the sheet.
  */
 export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
-  const { value, placeholder, style, disabled, loading } = props;
+  const { value, placeholder, className, disabled, loading } = props;
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const { query, setQuery, options, selectedText, hasSelection, choose } =
@@ -54,11 +55,10 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
   return (
     <>
       <Input
-        className="text-search-sheet-trigger"
+        className={`text-search-sheet-trigger ${textSearchClass(className)}`}
         readOnly
         value={selectedText}
         placeholder={placeholder}
-        style={style}
         disabled={disabled}
         suffix={clearButton}
         onClick={() => setOpen(true)}

@@ -354,7 +354,6 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={t("schedule.table.noClasses")}
-            style={{ margin: "8px 0" }}
           />
         </div>
       );
@@ -454,7 +453,6 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
           description={t("schedule.table.noClasses")}
-          style={{ margin: "8px 0" }}
         />
       </div>
     );

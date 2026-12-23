@@ -37,3 +37,29 @@
   text-align: center;
   padding: 20px;
 }
+
+/* An inline-editable Descriptions row: the value on the label side, the
+   edit pencil at the row's far edge. */
+.editable-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.ant-divider.enrollment-drawer-divider {
+  margin: 16px 0;
+}
+
+/* Roster caption and search, at opposite edges of the drawer. */
+.roster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.roster-search {
+  width: 180px;
+}

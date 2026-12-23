@@ -9,14 +9,15 @@ interface CreateClassButtonProps {
   timeSlotId: string;
   dayOfWeek: number;
   variant?: "full" | "simple";
-  style?: React.CSSProperties;
+  /** Added to the button's own class. */
+  className?: string;
 }
 
 const CreateClassButton: React.FC<CreateClassButtonProps> = ({
   onCreateClass,
   timeSlotId,
   dayOfWeek,
-  style,
+  className,
 }) => {
   const { t } = useTranslation();
   const handleClick = () => {
@@ -29,7 +30,9 @@ const CreateClassButton: React.FC<CreateClassButtonProps> = ({
         type="dashed"
         icon={<PlusOutlined />}
         onClick={handleClick}
-        style={{ height: "auto", padding: "12px 0", ...style }}>
+        className={
+          className ? `create-class-button ${className}` : "create-class-button"
+        }>
         <div>
           <div className="create-class-title">
             {t("schedule.page.createNewClassModal")}

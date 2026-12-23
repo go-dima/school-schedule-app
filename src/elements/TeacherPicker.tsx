@@ -37,6 +37,6 @@ export const TeacherPicker: React.FC<TeacherPickerProps> = ({
     placeholder={placeholder}
     autoFocus={autoFocus}
     onBlur={onBlur}
-    style={{ width: "100%" }}
+    className="full-width"
   />
 );

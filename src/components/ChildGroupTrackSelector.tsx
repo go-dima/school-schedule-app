@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Child } from "@/types";
 import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
@@ -12,7 +12,7 @@ interface ChildGroupTrackSelectorProps {
   /** False shows the group read-only. A child user can change their own
    * track but not their group, which staff or a parent sets. */
   canEditGroup?: boolean;
-  style?: React.CSSProperties;
+  className?: string;
 }
 
 // Group (קבוצה) is grades 1-2; Track (מסלול) is grades 3-6, by
@@ -27,7 +27,7 @@ export function ChildGroupTrackSelector({
   onChange,
   disabled = false,
   canEditGroup = true,
-  style,
+  className,
 }: ChildGroupTrackSelectorProps) {
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
@@ -74,7 +74,7 @@ export function ChildGroupTrackSelector({
         disabled || saving || (field === "groupNumber" && !canEditGroup)
       }
       loading={saving}
-      style={style}
+      className={className}
     />
   );
 }

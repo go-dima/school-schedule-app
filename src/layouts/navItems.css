@@ -1,0 +1,7 @@
+/* A nav item's label row (room for a trailing badge). */
+.nav-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
