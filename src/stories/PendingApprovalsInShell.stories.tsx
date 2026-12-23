@@ -122,3 +122,15 @@ export const MobileNoPending: Story = {
   },
   render: () => <Mobile />,
 };
+
+// The list failed to load: the error alert under the refresh button.
+export const MobileLoadError: Story = {
+  tags: ["visual-mobile"],
+  parameters: {
+    viewport: { defaultViewport: "mobile2" },
+    fetchApprovals: async () => {
+      throw new Error("Failed to fetch");
+    },
+  },
+  render: () => <Mobile />,
+};
