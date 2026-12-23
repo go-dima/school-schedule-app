@@ -19,9 +19,8 @@
   vertical-align: top;
 }
 
-/* kept: !important beats antd's td background */
 .time-column {
-  background: var(--schedule-time-col-bg) !important;
+  background: var(--schedule-time-col-bg);
   min-width: 120px;
   text-align: center;
   /* See .day-column's comment: needed for percentage heights to resolve
