@@ -8,6 +8,8 @@ import {
   ReloadOutlined,
 } from "@ant-design/icons";
 import type { ButtonProps } from "antd";
+import type { MenuItemType } from "antd/es/menu/interface";
+import i18next from "i18next";
 
 /** The shared actions. Each has one look (icon, type, danger) and one label. */
 export type Action =
@@ -67,3 +69,21 @@ export const ACTION_ORDER: readonly Action[] = [
   "reject",
   "cancel",
 ];
+
+/**
+ * A Dropdown/Menu item for an action: its icon, danger and default label
+ * from ACTIONS. `key` defaults to the action; other item props pass through.
+ */
+export const actionMenuItem = (
+  action: Action,
+  item: Partial<MenuItemType> = {}
+): MenuItemType => {
+  const { icon, danger, labelKey } = ACTIONS[action];
+  return {
+    key: action,
+    icon,
+    danger,
+    label: i18next.t(labelKey),
+    ...item,
+  };
+};

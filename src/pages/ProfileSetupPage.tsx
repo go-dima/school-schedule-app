@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Form, Input, Button, Card, Typography, Alert, Space } from "antd";
-import { UserOutlined, SaveOutlined } from "@ant-design/icons";
+import { Form, Input, Card, Typography, Alert, Space } from "antd";
+import { UserOutlined } from "@ant-design/icons";
 import { useAuth } from "../contexts/AuthContext";
+import { ActionButton } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { usersApi } from "../services/api";
 import "./AuthPages.css";
@@ -108,16 +109,15 @@ const ProfileSetupPage: React.FC = () => {
             </Form.Item>
 
             <Form.Item>
-              <Button
-                type="primary"
+              <ActionButton
+                action="save"
                 htmlType="submit"
                 size="large"
                 loading={loading}
-                icon={<SaveOutlined />}
                 block
                 className="auth-submit-btn">
                 {t("profileSetup.submitButton")}
-              </Button>
+              </ActionButton>
             </Form.Item>
           </Form>
 

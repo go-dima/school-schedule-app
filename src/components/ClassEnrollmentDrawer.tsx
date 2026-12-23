@@ -9,18 +9,14 @@ import {
   List,
   Descriptions,
   Space,
-  Button,
   Divider,
   Select,
   Input,
   message,
   TextSearch,
+  ActionBar,
+  ActionButton,
 } from "@/primitives";
-import {
-  EditOutlined,
-  DeleteOutlined,
-  PrinterOutlined,
-} from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { scheduleApi, classesApi } from "../services/api";
 import { formatTimeRange } from "../utils/timeSlots";
@@ -321,27 +317,21 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
       }
       extra={
         localClassInfo && (
-          // RTL: first child renders rightmost (print, edit, delete).
-          <Space>
-            <Button
-              icon={<PrinterOutlined />}
-              title={t("schedule.page.exportButton")}
-              disabled={loading || children.length === 0}
-              onClick={handlePrint}
-            />
-            <Button
-              icon={<EditOutlined />}
-              title={t("classManagement.table.editButton")}
-              onClick={() => onEdit(localClassInfo)}
-            />
-            <Button
-              danger
-              icon={<DeleteOutlined />}
-              title={t("classManagement.table.deleteButton")}
-              disabled={!canDelete}
-              onClick={() => onDelete(localClassInfo.id)}
-            />
-          </Space>
+          <ActionBar
+            actions={{
+              print: {
+                iconOnly: true,
+                disabled: loading || children.length === 0,
+                onClick: handlePrint,
+              },
+              edit: { iconOnly: true, onClick: () => onEdit(localClassInfo) },
+              delete: {
+                iconOnly: true,
+                disabled: !canDelete,
+                onClick: () => onDelete(localClassInfo.id),
+              },
+            }}
+          />
         )
       }
       onClose={onClose}
@@ -369,10 +359,11 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                 ) : (
                   <div style={editableRowStyle}>
                     <Text>{localClassInfo.teacher}</Text>
-                    <Button
+                    <ActionButton
+                      action="edit"
                       type="link"
                       size="small"
-                      icon={<EditOutlined />}
+                      iconOnly
                       onClick={startEditingTeacher}
                     />
                   </div>
@@ -400,10 +391,11 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                       grades={localClassInfo.grades}
                       color="green"
                     />
-                    <Button
+                    <ActionButton
+                      action="edit"
                       type="link"
                       size="small"
-                      icon={<EditOutlined />}
+                      iconOnly
                       onClick={startEditingGrades}
                     />
                   </div>
@@ -434,10 +426,11 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                       {localClassInfo.room ||
                         t("classManagement.table.roomNotSpecified")}
                     </Text>
-                    <Button
+                    <ActionButton
+                      action="edit"
                       type="link"
                       size="small"
-                      icon={<EditOutlined />}
+                      iconOnly
                       onClick={startEditingRoom}
                     />
                   </div>

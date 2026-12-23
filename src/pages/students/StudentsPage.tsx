@@ -9,12 +9,16 @@ import {
   Dropdown,
   MenuProps,
 } from "antd";
-import { AppModal, confirmDelete, FiltersBar, PageLoading } from "@/primitives";
+import {
+  AppModal,
+  confirmDelete,
+  FiltersBar,
+  PageLoading,
+  actionMenuItem,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
 import {
   PlusOutlined,
-  EditOutlined,
-  DeleteOutlined,
   UserOutlined,
   UserDeleteOutlined,
   MoreOutlined,
@@ -118,12 +122,7 @@ const StudentsPage: React.FC = () => {
       width: 60,
       render: (_, record) => {
         const menuItems: MenuProps["items"] = [
-          {
-            key: "edit",
-            label: t("students.page.editButton"),
-            icon: <EditOutlined />,
-            onClick: () => form.openEdit(record),
-          },
+          actionMenuItem("edit", { onClick: () => form.openEdit(record) }),
           ...(access.canClaim(record)
             ? [
                 {
@@ -137,11 +136,8 @@ const StudentsPage: React.FC = () => {
           {
             type: "divider" as const,
           },
-          {
-            key: "delete",
+          actionMenuItem("delete", {
             label: t("students.page.removeButton"),
-            icon: <DeleteOutlined />,
-            danger: true,
             onClick: () => {
               confirmDelete({
                 entity: t("students.page.deleteEntity"),
@@ -149,7 +145,7 @@ const StudentsPage: React.FC = () => {
                 onOk: () => actions.remove(record.id),
               });
             },
-          },
+          }),
         ];
 
         return (

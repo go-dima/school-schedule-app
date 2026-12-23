@@ -1,25 +1,15 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Typography,
-  Table,
-  Button,
-  Space,
-  Alert,
-  Tag,
-  Popconfirm,
-  Badge,
-  Modal,
-} from "antd";
-import {
-  CheckOutlined,
-  CloseOutlined,
-  ReloadOutlined,
-  UserOutlined,
-  ClockCircleOutlined,
-} from "@ant-design/icons";
+import { Typography, Table, Space, Alert, Tag, Badge, Modal } from "antd";
+import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { PageCard, PageLoading } from "@/primitives";
+import {
+  PageCard,
+  PageLoading,
+  ActionBar,
+  ActionButton,
+  confirmDanger,
+} from "@/primitives";
 import type { PendingApproval, UserRole } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {
@@ -109,30 +99,28 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
       width: 200,
       render: (_, record) => (
         <Space>
-          <Button
-            type="primary"
-            icon={<CheckOutlined />}
+          <ActionButton
+            action="approve"
             loading={actionLoading === record.id}
             size="small"
             onClick={() => startApproval(record)}>
             {t("pendingApprovals.table.approveButton")}
-          </Button>
-          <Popconfirm
-            title={t("pendingApprovals.table.rejectConfirmTitle")}
-            description={t("pendingApprovals.table.rejectConfirmDescription", {
-              email: record.user.email,
-            })}
-            onConfirm={() => reject(record)}
-            okText={t("pendingApprovals.table.rejectButton")}
-            placement="topRight">
-            <Button
-              danger
-              icon={<CloseOutlined />}
-              loading={actionLoading === record.id}
-              size="small">
-              {t("pendingApprovals.table.rejectButton")}
-            </Button>
-          </Popconfirm>
+          </ActionButton>
+          <ActionButton
+            action="reject"
+            loading={actionLoading === record.id}
+            size="small"
+            onClick={() =>
+              confirmDanger({
+                title: t("pendingApprovals.table.rejectConfirmTitle"),
+                content: t("pendingApprovals.table.rejectConfirmDescription", {
+                  email: record.user.email,
+                }),
+                okText: t("common.actions.reject"),
+                onOk: () => reject(record),
+              })
+            }
+          />
         </Space>
       ),
     },
@@ -177,15 +165,11 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
               )}
               {t("pendingApprovals.page.title")}
             </Title>
-            <Space>
-              <Button
-                icon={<ReloadOutlined />}
-                onClick={loadData}
-                loading={loading}
-                disabled={loading}>
-                {t("common.buttons.refresh")}
-              </Button>
-            </Space>
+            <ActionBar
+              actions={{
+                refresh: { onClick: loadData, loading, disabled: loading },
+              }}
+            />
           </div>
         </fieldset>
 

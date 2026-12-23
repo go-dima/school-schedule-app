@@ -316,7 +316,7 @@ describe("ClassManagementPage filters (current behavior)", () => {
     );
     const refresh = () =>
       screen.getByRole("button", {
-        name: new RegExp(i18n.t("common.buttons.refresh")),
+        name: new RegExp(i18n.t("common.actions.refresh")),
       }) as HTMLButtonElement;
 
     fireEvent.click(refresh());
@@ -376,7 +376,7 @@ describe("ClassManagementPage filters bar", () => {
 
     expect(groups).toHaveLength(2);
     expect(textsOf(groups[1], "button")).toEqual([
-      i18n.t("common.buttons.refresh"),
+      i18n.t("common.actions.refresh"),
       t("addNewClass"),
     ]);
   });
@@ -585,9 +585,7 @@ describe("ClassManagementPage delete confirmation", () => {
         `button[title="${i18n.t("classManagement.table.actions.more")}"]`
       ) as HTMLElement
     );
-    fireEvent.click(
-      await screen.findByText(i18n.t("classManagement.table.deleteButton"))
-    );
+    fireEvent.click(await screen.findByText(i18n.t("common.actions.delete")));
     const titles = await screen.findAllByText(
       i18n.t("classManagement.table.deleteConfirmDescription")
     );

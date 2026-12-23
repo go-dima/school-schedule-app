@@ -6,14 +6,13 @@ import {
   Space,
   Typography,
   message,
-  Popconfirm,
   Spin,
   Empty,
   Tag,
 } from "antd";
-import { AppModal } from "@/primitives";
+import { AppModal, ActionButton, confirmDelete } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { PlusOutlined } from "@ant-design/icons";
 import { ChildForm } from "./ChildForm";
 import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { useChildContext } from "../contexts/ChildContext";
@@ -153,23 +152,28 @@ export function ChildManagement() {
             <List.Item>
               <Card
                 actions={[
-                  <Button
+                  <ActionButton
                     key="edit"
+                    action="edit"
                     type="text"
-                    icon={<EditOutlined />}
-                    onClick={() => openEditModal(child)}>
-                    {t("child.management.editButton")}
-                  </Button>,
-                  <Popconfirm
+                    onClick={() => openEditModal(child)}
+                  />,
+                  <ActionButton
                     key="delete"
-                    title={t("child.management.deleteConfirmTitle")}
-                    description={t("child.management.deleteConfirmDescription")}
-                    onConfirm={() => handleDeleteChild(child.id)}
-                    okText={t("child.management.confirmDelete")}>
-                    <Button type="text" danger icon={<DeleteOutlined />}>
-                      {t("child.management.removeButton")}
-                    </Button>
-                  </Popconfirm>,
+                    action="delete"
+                    type="text"
+                    onClick={() =>
+                      confirmDelete({
+                        entity: t("child.management.deleteEntity"),
+                        description: t(
+                          "child.management.deleteConfirmDescription"
+                        ),
+                        verb: "remove",
+                        onOk: () => handleDeleteChild(child.id),
+                      })
+                    }>
+                    {t("child.management.removeButton")}
+                  </ActionButton>,
                 ]}>
                 <Card.Meta
                   title={

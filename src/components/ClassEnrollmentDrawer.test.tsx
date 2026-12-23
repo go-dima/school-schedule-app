@@ -230,7 +230,7 @@ describe("ClassEnrollmentDrawer roster search", () => {
     );
     typeSearch("יואב");
 
-    fireEvent.click(screen.getByTitle(i18n.t("schedule.page.exportButton")));
+    fireEvent.click(screen.getByTitle(i18n.t("common.actions.print")));
 
     await waitFor(() => expect(printClassRoster).toHaveBeenCalled());
     expect(printClassRoster.mock.calls[0][0].children).toEqual(roster);

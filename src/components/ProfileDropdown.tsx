@@ -2,12 +2,12 @@ import React from "react";
 import { Dropdown, Avatar, Typography, Space, Switch, Tag } from "antd";
 import {
   UserOutlined,
-  EditOutlined,
   LogoutOutlined,
   DownOutlined,
   DesktopOutlined,
   MobileOutlined,
 } from "@ant-design/icons";
+import { ACTIONS } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
@@ -77,7 +77,7 @@ const ProfileDropdown: React.FC = () => {
       key: "edit-profile",
       label: (
         <Space>
-          <EditOutlined />
+          {ACTIONS.edit.icon}
           {t("profile.dropdown.editProfile")}
         </Space>
       ),

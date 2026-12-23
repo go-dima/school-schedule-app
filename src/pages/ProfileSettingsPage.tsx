@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Card, Form, Input, Button, Alert, Space, Tabs } from "antd";
-import { UserOutlined, SaveOutlined, UserAddOutlined } from "@ant-design/icons";
+import { Card, Form, Input, Alert, Space, Tabs } from "antd";
+import { UserOutlined, UserAddOutlined } from "@ant-design/icons";
+import { ActionButton } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, usersApi } from "../services/api";
@@ -175,13 +176,7 @@ const ProfileSettingsPage: React.FC = () => {
             )}
 
             <Form.Item style={{ marginBottom: 0 }}>
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={loading}
-                icon={<SaveOutlined />}>
-                {t("common.buttons.save")}
-              </Button>
+              <ActionButton action="save" htmlType="submit" loading={loading} />
             </Form.Item>
           </Form>
         </Card>

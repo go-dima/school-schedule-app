@@ -1,8 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Badge, Button, Spin, Typography } from "antd";
-import { PageLoading } from "@/primitives";
-import { ReloadOutlined, UserOutlined } from "@ant-design/icons";
+import { Alert, Badge, Spin, Typography } from "antd";
+import { PageLoading, ActionButton } from "@/primitives";
+import { UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";
 import { PendingApprovalSheet } from "./PendingApprovalSheet";
@@ -58,11 +58,11 @@ const MobilePendingApprovalsPage: React.FC = () => {
           )}
           {t("pendingApprovals.page.title")}
         </Title>
-        <Button
-          icon={<ReloadOutlined />}
+        <ActionButton
+          action="refresh"
+          iconOnly
           onClick={loadData}
           loading={loading}
-          aria-label={t("common.buttons.refresh")}
           className="mobile-approvals-refresh"
         />
       </div>

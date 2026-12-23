@@ -1,7 +1,6 @@
 import React from "react";
-import { Button, Space } from "antd";
-import { ReloadOutlined } from "@ant-design/icons";
-import { useTranslation } from "react-i18next";
+import { Space } from "antd";
+import { ActionButton } from "./ActionButton";
 import "./FiltersBar.css";
 
 interface FiltersBarProps {
@@ -56,8 +55,6 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
   refreshLabel,
   disabled = false,
 }) => {
-  const { t } = useTranslation();
-
   return (
     <fieldset
       className={`filters-section filters-section--${variant}${
@@ -70,13 +67,13 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
         {(actions || canRefresh) && (
           <Space>
             {canRefresh && (
-              <Button
-                icon={<ReloadOutlined />}
+              <ActionButton
+                action="refresh"
                 onClick={onRefresh}
                 disabled={disabled}
                 loading={refreshing}>
-                {refreshLabel ?? t("common.buttons.refresh")}
-              </Button>
+                {refreshLabel}
+              </ActionButton>
             )}
             {actions}
           </Space>

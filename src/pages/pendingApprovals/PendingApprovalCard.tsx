@@ -1,11 +1,8 @@
 import React from "react";
+import { ActionButton, confirmDanger } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { Button, Card, Popconfirm, Tag, Typography } from "antd";
-import {
-  CheckOutlined,
-  ClockCircleOutlined,
-  CloseOutlined,
-} from "@ant-design/icons";
+import { Card, Tag, Typography } from "antd";
+import { ClockCircleOutlined } from "@ant-design/icons";
 import type { PendingApproval } from "../../types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import { formatApprovalDate } from "./usePendingApprovalsController";
@@ -55,27 +52,28 @@ export const PendingApprovalCard: React.FC<{
 
       {/* RTL: approve renders rightmost (first), reject leftmost. */}
       <div className="pending-approval-card-actions">
-        <Button
-          type="primary"
-          icon={<CheckOutlined />}
+        <ActionButton
+          action="approve"
           loading={busy}
           onClick={() => onApprove(approval)}>
           {t("pendingApprovals.table.approveButton")}
-        </Button>
-        <Popconfirm
-          title={t("pendingApprovals.table.rejectConfirmTitle")}
-          description={t("pendingApprovals.table.rejectConfirmDescription", {
-            email,
-          })}
-          onConfirm={() => onReject(approval)}
-          okText={t("pendingApprovals.table.rejectButton")}
-          okButtonProps={{ size: "large" }}
-          cancelButtonProps={{ size: "large" }}
-          placement="top">
-          <Button danger icon={<CloseOutlined />} loading={busy}>
-            {t("pendingApprovals.table.rejectButton")}
-          </Button>
-        </Popconfirm>
+        </ActionButton>
+        <ActionButton
+          action="reject"
+          loading={busy}
+          onClick={() =>
+            confirmDanger({
+              title: t("pendingApprovals.table.rejectConfirmTitle"),
+              content: t("pendingApprovals.table.rejectConfirmDescription", {
+                email,
+              }),
+              okText: t("common.actions.reject"),
+              okButtonProps: { size: "large" },
+              cancelButtonProps: { size: "large" },
+              onOk: () => onReject(approval),
+            })
+          }
+        />
       </div>
     </Card>
   );

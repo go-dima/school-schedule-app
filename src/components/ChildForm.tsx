@@ -213,7 +213,7 @@ export function ChildForm({
               htmlType: "submit",
               loading,
               children: isEditing
-                ? t("form.child.updateButton")
+                ? t("common.actions.update")
                 : t("form.child.addButton"),
             },
             cancel: { onClick: onCancel },
