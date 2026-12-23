@@ -225,12 +225,12 @@
     max-width: 160px;
   }
 
-  .schedule-table-container .class-title {
+  .schedule-table-container .class-card .class-title {
     font-size: 13px;
   }
 
-  .schedule-table-container .class-teacher,
-  .schedule-table-container .class-room {
+  .schedule-table-container .class-card .class-teacher,
+  .schedule-table-container .class-card .class-room {
     font-size: 10px;
   }
 }

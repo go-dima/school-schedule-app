@@ -1,11 +1,15 @@
-/* Shared class title/teacher/room text styles, used by both the schedule
-   table view (ScheduleTable.css) and the print popup (loadPrintStyles.ts) */
+/* Lesson card title/teacher/room text (ClassCard, OverrideCard,
+   MobileLessonCard), scoped to the card root (.class-card) so the drawer's
+   own .class-title/.class-teacher (ClassSelectionDrawer.css) never mix in.
+   The print popup does not use this file (see loadPrintStyles.ts).
+   Values are the ones the app rendered when both files were global and
+   the drawer's !important colour and margin won. */
 
-.class-title {
+.class-card .class-title {
+  margin: 0;
   font-weight: 600;
   font-size: 16px;
-  color: var(--schedule-primary);
-  margin-bottom: 4px;
+  color: var(--ant-color-primary);
   line-height: 1.2;
   text-align: center;
 }
@@ -19,13 +23,15 @@
   margin-bottom: 6px;
 }
 
-.class-teacher {
+.class-card .class-teacher {
+  padding: 0 8px;
   font-size: 12px;
-  color: var(--schedule-text-secondary);
+  font-weight: normal;
+  color: var(--ant-color-primary);
   line-height: 1.2;
 }
 
-.class-room {
+.class-card .class-room {
   font-size: 12px;
   color: var(--schedule-text-secondary);
   line-height: 1.2;
