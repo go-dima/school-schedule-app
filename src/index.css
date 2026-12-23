@@ -99,7 +99,22 @@ body {
   margin: 0;
 }
 
-/* Three classes: page CSS sets modal form items' margin at two. */
+/* Three classes: AppModal.css sets its form items' margin at two. */
 .ant-form .ant-form-item.form-item-flush {
   margin-bottom: 0;
+}
+
+/* App defaults (#360): deliberate app-wide overrides of antd, set once here
+   instead of leaking from page CSS. */
+
+/* A tag keeps 4px from the next one (antd: 8px) and none before it. */
+.ant-tag {
+  margin-inline: 0 4px;
+}
+
+/* Alert text starts at the reading start (right), also inside a centred
+   card (the pending approval screen). */
+.ant-alert-message,
+.ant-alert-description {
+  text-align: start;
 }

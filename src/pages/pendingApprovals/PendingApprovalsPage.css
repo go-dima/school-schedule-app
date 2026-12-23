@@ -1,9 +1,3 @@
-.pending-approvals-content {
-  padding: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
 .pending-approvals-header {
   margin-bottom: 24px;
 }
@@ -36,22 +30,6 @@
 .header-main h2 {
   margin: 0;
   color: var(--ant-color-primary);
-}
-
-.ant-tag {
-  margin-right: 0;
-  margin-left: 4px;
-}
-
-/* Action buttons alignment */
-.ant-table-tbody .ant-space {
-  justify-content: flex-start;
-}
-
-/* Alert text */
-.ant-alert-message,
-.ant-alert-description {
-  text-align: right;
 }
 
 /* Narrow content area (ADR 0005): 768px = the widest the content area is at
