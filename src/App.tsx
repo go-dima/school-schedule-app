@@ -16,14 +16,7 @@ function AppContent() {
   // Show error state with recovery options
   if (error && !loading) {
     return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100dvh",
-          padding: "20px",
-        }}>
+      <div className="app-auth-error">
         <Result
           status="error"
           title={t("errors.auth.title")}

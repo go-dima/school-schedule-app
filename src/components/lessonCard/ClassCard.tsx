@@ -13,7 +13,8 @@ interface ClassCardProps {
   isContinuation: boolean;
   showEnrollmentCount?: boolean;
   enrollmentCount?: number;
-  style?: React.CSSProperties;
+  /** One of several cards in a cell (a conflict): a 4px gap below. */
+  stacked?: boolean;
 }
 
 // The desktop grid's class card: title, teacher and room, and tags.
@@ -22,7 +23,7 @@ const ClassCard: React.FC<ClassCardProps> = ({
   isContinuation,
   showEnrollmentCount = false,
   enrollmentCount = 0,
-  style,
+  stacked = false,
 }) => {
   const lesson = classLesson(cls, { isContinuation });
 
@@ -30,8 +31,9 @@ const ClassCard: React.FC<ClassCardProps> = ({
     <Card
       key={cls.id}
       size="small"
-      className={lessonCardClassName(lesson)}
-      style={style}>
+      className={`${lessonCardClassName(lesson)}${
+        stacked ? " class-card--stacked" : ""
+      }`}>
       {showEnrollmentCount && (
         <div className="class-enrollment-badge">
           <EnrollmentCount count={enrollmentCount} />

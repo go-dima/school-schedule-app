@@ -63,10 +63,9 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
 
       {/* Sidebar trigger bar at bottom */}
       <div
-        className="sidebar-trigger-bar"
-        style={{
-          width: collapsed ? "80px" : "250px",
-        }}
+        className={`sidebar-trigger-bar${
+          collapsed ? " sidebar-trigger-bar--collapsed" : ""
+        }`}
         onClick={onToggle}>
         <div className="sidebar-trigger-content">
           {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}

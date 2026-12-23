@@ -87,3 +87,8 @@
 .ant-modal-body .ant-switch {
   margin-right: 8px;
 }
+
+/* A class row opens its enrollment drawer. */
+.class-row--clickable {
+  cursor: pointer;
+}

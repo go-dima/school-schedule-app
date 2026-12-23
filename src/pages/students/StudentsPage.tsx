@@ -45,13 +45,12 @@ const { Text } = Typography;
 const ParentIcon: React.FC<{ assignedParent: boolean }> = ({
   assignedParent,
 }) => {
-  const color = assignedParent ? "#52c41a" : "#ff4d4f";
   return (
     <span>
       {assignedParent ? (
-        <UserOutlined style={{ color, fontSize: "16px" }} />
+        <UserOutlined className="parent-icon parent-icon--assigned" />
       ) : (
-        <UserDeleteOutlined style={{ color, fontSize: "16px" }} />
+        <UserDeleteOutlined className="parent-icon parent-icon--missing" />
       )}
     </span>
   );
