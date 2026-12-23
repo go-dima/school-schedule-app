@@ -8,6 +8,7 @@ import {
   getTimeSlotDisplayInfo,
   isLessonTimeSlot,
   isNonLessonTimeSlot,
+  formatTimeRange,
 } from "../utils/timeSlots";
 import type {
   TimeSlot,
@@ -199,10 +200,7 @@ const PrintableSchedule: React.FC<PrintableScheduleProps> = ({
       width: 100,
       className: "print-time-column",
       render: (timeSlot: TimeSlot) => {
-        const timeRange = ScheduleService.formatTimeRange(
-          timeSlot.startTime,
-          timeSlot.endTime
-        );
+        const timeRange = formatTimeRange(timeSlot.startTime, timeSlot.endTime);
         const isCompact = isCompactSlot(timeSlot);
 
         return (

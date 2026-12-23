@@ -11,7 +11,7 @@ import {
 } from "@ant-design/icons";
 import type { UserRole } from "../../types";
 import { ChildAccountLinkPicker } from "../../components/ChildAccountLinkPicker";
-import { ScopeSelector } from "../../components/ScopeSelector";
+import { ScopeSelector } from "@/elements/ScopeSelector";
 import type { ApprovalFormController } from "./usePendingApprovalsController";
 
 const { Text } = Typography;

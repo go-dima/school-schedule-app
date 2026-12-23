@@ -29,10 +29,11 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { classesApi, timeSlotsApi } from "../services/api";
 import { ScheduleService } from "../services/scheduleService";
+import { formatTimeRange } from "../utils/timeSlots";
 import type { ClassWithTimeSlot, TimeSlot, Class, Scope } from "../types";
 import { DAYS_OF_WEEK, GRADES } from "../types";
 import ClassForm from "../components/ClassForm";
-import { GroupTrackTags } from "../components/GroupTrackTags";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { trackEvent, trackWithActor, AnalyticsEvent } from "../utils/analytics";
 import "./ClassManagementPage.css";
 import { GetGradeName, classMatchesGrade } from "@/utils/grades";
@@ -41,8 +42,8 @@ import { EnrollmentCount } from "@/elements/EnrollmentCount";
 import { GradesRangeTag } from "@/elements/GradesRangeTag";
 import { EnrollmentService } from "../services/enrollmentService";
 import ClassEnrollmentDrawer from "../components/ClassEnrollmentDrawer";
-import { ScopeTag } from "../components/ScopeTag";
-import { ScopeFilter } from "../components/ScopeSelector";
+import { ScopeTag } from "@/elements/ScopeTag";
+import { ScopeFilter } from "@/elements/ScopeSelector";
 import { filterByText } from "@/utils/textSearch";
 import { ALL_SCOPES } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
@@ -314,7 +315,7 @@ const ClassManagementPage: React.FC = () => {
 
     if (doublePair) {
       const [first, second] = doublePair;
-      const combinedTimeRange = ScheduleService.formatTimeRange(
+      const combinedTimeRange = formatTimeRange(
         first.timeSlot.startTime,
         second.timeSlot.endTime
       );
@@ -337,10 +338,7 @@ const ClassManagementPage: React.FC = () => {
               key={`${slot.dayOfWeek}-${slot.timeSlotId}`}
               style={{ fontSize: "12px", color: "#666" }}>
               {GetDayName(slot.dayOfWeek)}{" "}
-              {ScheduleService.formatTimeRange(
-                slot.timeSlot.startTime,
-                slot.timeSlot.endTime
-              )}
+              {formatTimeRange(slot.timeSlot.startTime, slot.timeSlot.endTime)}
             </div>
           ))}
         </span>
@@ -350,7 +348,7 @@ const ClassManagementPage: React.FC = () => {
     return (
       <span>
         {cls.slots.map(slot => {
-          const timeRange = ScheduleService.formatTimeRange(
+          const timeRange = formatTimeRange(
             slot.timeSlot.startTime,
             slot.timeSlot.endTime
           );

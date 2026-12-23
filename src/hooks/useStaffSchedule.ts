@@ -2,13 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import {
   EMPTY_STAFF_VIEW,
   StaffScheduleService,
-  staffKeyToParam,
 } from "../services/staffScheduleService";
-import type {
-  StaffKey,
-  StaffMember,
-  StaffView,
-} from "../services/staffScheduleService";
+import type { StaffView } from "../services/staffScheduleService";
+import type { StaffKey, StaffMember } from "../types";
+import { staffKeyToParam } from "../utils/staffKey";
 import i18n from "../utils/i18n";
 
 // The Staff View's data flow: the pickable staff members, and one staff

@@ -4,9 +4,9 @@ import { Button, Modal, Typography, Space } from "antd";
 
 const { Text } = Typography;
 import { ToggleGroup, FiltersBar } from "@/primitives";
-import { ScopeFilter } from "../components/ScopeSelector";
+import { ScopeFilter } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
-import { RoleTagPicker } from "../components/RoleTagPicker";
+import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,

@@ -1,11 +1,10 @@
 import React from "react";
-import { Form, Select, type SelectProps } from "antd";
+import { Form, Select, type SelectProps, ToggleGroup } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import type { Scope } from "../types";
 import { ALL_SCOPES, SCOPE_TAG_COLORS } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
 import { ScopeTag } from "./ScopeTag";
-import { ToggleGroup } from "@/primitives";
 
 type ScopeSelectProps = Omit<
   SelectProps<Scope>,

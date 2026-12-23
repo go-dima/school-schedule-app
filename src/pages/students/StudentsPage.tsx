@@ -23,7 +23,7 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import { ChildForm } from "../../components/ChildForm";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
-import { GroupTrackTags } from "../../components/GroupTrackTags";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import type { Scope } from "../../types";
 import {
   useStudentsController,
@@ -32,8 +32,8 @@ import {
 import { GRADES } from "../../types";
 
 import { GetGradeName } from "@/utils/grades";
-import { ScopeTag } from "../../components/ScopeTag";
-import { ScopeFilter } from "../../components/ScopeSelector";
+import { ScopeTag } from "@/elements/ScopeTag";
+import { ScopeFilter } from "@/elements/ScopeSelector";
 import { isTestScopeEnabled } from "../../utils/env";
 import { okFirstFooter } from "../../components/modalFooter";
 

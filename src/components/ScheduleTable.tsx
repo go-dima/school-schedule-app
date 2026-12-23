@@ -11,6 +11,7 @@ import {
   isBreakTimeSlot,
   isMeetingTimeSlot,
   isNonLessonTimeSlot,
+  formatTimeRange,
 } from "../utils/timeSlots";
 import type {
   TimeSlot,
@@ -517,10 +518,7 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
       width: 120,
       className: "time-column",
       render: (timeSlot: TimeSlot) => {
-        const timeRange = ScheduleService.formatTimeRange(
-          timeSlot.startTime,
-          timeSlot.endTime
-        );
+        const timeRange = formatTimeRange(timeSlot.startTime, timeSlot.endTime);
         const isCompact = isCompactSlot(timeSlot);
 
         return (

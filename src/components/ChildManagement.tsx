@@ -15,7 +15,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { ChildForm } from "./ChildForm";
-import { GroupTrackTags } from "./GroupTrackTags";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { useChildContext } from "../contexts/ChildContext";
 import { useAuth } from "../contexts/AuthContext";
 import type { Child, Scope } from "../types";

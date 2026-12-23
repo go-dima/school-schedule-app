@@ -8,10 +8,10 @@ import { useStaffMembers } from "../hooks/useStaffMembers";
 import type { Class, ClassSlot, ClassWithTimeSlot, TimeSlot } from "../types";
 import { GRADES, DAYS_OF_WEEK } from "../types";
 import { GetGradeName } from "@/utils/grades";
-import { ScopeSelector } from "./ScopeSelector";
-import { GroupTrackSelect } from "./GroupTrackSelect";
-import { TeacherPicker } from "./TeacherPicker";
-import { renderTimeSlotOption } from "./TimeSlotOption";
+import { ScopeSelector } from "@/elements/ScopeSelector";
+import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
+import { TeacherPicker } from "@/elements/TeacherPicker";
+import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
 
 const { TextArea } = Input;
 const { Option } = Select;
