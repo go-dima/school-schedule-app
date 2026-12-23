@@ -104,8 +104,9 @@
   gap: 16px;
 }
 
-/* Sidebar */
-.app-sidebar {
+/* Sidebar (two classes: beats antd's one-class .ant-layout-sider rules
+   whatever order the styles load in) */
+.sidebar-container .app-sidebar {
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   border-left: 1px solid #e2e8f0;
   box-shadow: 4px 0 20px rgba(148, 163, 184, 0.08);
@@ -340,7 +341,7 @@
     font-size: 16px;
   }
 
-  .app-sidebar {
+  .sidebar-container .app-sidebar {
     position: fixed;
     z-index: 1000;
     height: 100vh;
