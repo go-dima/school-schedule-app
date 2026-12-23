@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Card, Form, Input, Space, Tabs } from "antd";
 import { UserOutlined, UserAddOutlined } from "@ant-design/icons";
-import { ActionButton, AppAlert } from "@/primitives";
+import { AppAlert, AppForm } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, usersApi } from "@/services/api";
@@ -120,12 +120,12 @@ const ProfileSettingsPage: React.FC = () => {
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="profile-settings"
             onFinish={handleSubmit}
-            layout="vertical"
-            requiredMark={false}>
+            requiredMark={false}
+            actions={{ save: { htmlType: "submit", loading } }}>
             <Form.Item
               name="firstName"
               label={t("profile.page.firstNameLabel")}
@@ -172,11 +172,7 @@ const ProfileSettingsPage: React.FC = () => {
                 />
               </Form.Item>
             )}
-
-            <Form.Item className="form-item-flush">
-              <ActionButton action="save" htmlType="submit" loading={loading} />
-            </Form.Item>
-          </Form>
+          </AppForm>
         </Card>
       ),
     },
