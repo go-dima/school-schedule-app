@@ -9,8 +9,11 @@
 
 /* The shell owns the page height and background: pages set neither. A flex
    column, so a page-level state (PageLoading) can take the free height with
-   flex: 1 instead of its own viewport height. */
+   flex: 1 instead of its own viewport height.
+   It is also the named `content` size container (#309, ADR 0005): pages
+   query `@container content`, components query their own root. */
 .app-layout-content {
+  container: content / inline-size;
   display: flex;
   flex-direction: column;
   padding: 32px;

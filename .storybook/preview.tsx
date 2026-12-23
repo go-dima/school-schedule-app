@@ -16,6 +16,13 @@ document.documentElement.classList.add(THEME_ROOT_CLASS);
 // dropdowns) render under <body>, outside the decorator's dir="rtl" div.
 document.documentElement.dir = "rtl";
 
+// Pages render inside the shell's `content` size container in the app
+// (ADR 0005). The decorator's div is one too, so a page story without the
+// shell gets the same `@container content` rules at its canvas width.
+const contentContainer: React.CSSProperties = {
+  container: "content / inline-size",
+};
+
 const preview: Preview = {
   parameters: {
     controls: {
@@ -28,7 +35,7 @@ const preview: Preview = {
   decorators: [
     Story => (
       <ConfigProvider locale={heIL} direction="rtl" theme={theme}>
-        <div dir="rtl">
+        <div dir="rtl" style={contentContainer}>
           <MemoryRouter>
             <Story />
           </MemoryRouter>
