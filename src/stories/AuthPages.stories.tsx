@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { userEvent, within } from "@storybook/testing-library";
 import LoginPage from "../pages/LoginPage";
 import SignupPage from "../pages/SignupPage";
+import ProfileSetupPage from "../pages/ProfileSetupPage";
 import {
   AuthContext,
   type AuthContextType,
@@ -104,4 +105,9 @@ export const SignupRoleChosen: SignupStory = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("radio", { name: "הורה" }));
   },
+};
+
+// Profile setup (after signup, before approval): first and last name.
+export const ProfileSetupDefault: LoginStory = {
+  render: () => <ProfileSetupPage />,
 };

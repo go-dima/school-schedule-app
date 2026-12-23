@@ -12,7 +12,7 @@ import { DAYS_OF_WEEK } from "@/types";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
-import { ActionBar, AppAlert, confirmDelete } from "@/primitives";
+import { AppAlert, AppForm, confirmDelete } from "@/primitives";
 
 const { Option } = Select;
 
@@ -87,9 +87,8 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
   };
 
   return (
-    <Form
+    <AppForm
       form={form}
-      layout="vertical"
       onFinish={handleSubmit}
       initialValues={
         initialValues
@@ -104,7 +103,22 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
           : {
               scope: "prod",
             }
-      }>
+      }
+      actions={{
+        save: {
+          htmlType: "submit",
+          loading,
+          children: isEdit
+            ? t("schedule.override.updateButton")
+            : t("schedule.override.createButton"),
+        },
+        delete: isEdit &&
+          !!onDelete && {
+            onClick: handleDelete,
+            children: t("schedule.override.deleteButton"),
+          },
+        cancel: { onClick: onCancel },
+      }}>
       <AppAlert
         type="warning"
         showIcon
@@ -173,28 +187,7 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
         value={form.getFieldValue("scope")}
         onChange={value => form.setFieldValue("scope", value)}
       />
-
-      <Form.Item className="form-footer-item">
-        <ActionBar
-          footer
-          actions={{
-            save: {
-              htmlType: "submit",
-              loading,
-              children: isEdit
-                ? t("schedule.override.updateButton")
-                : t("schedule.override.createButton"),
-            },
-            delete: isEdit &&
-              !!onDelete && {
-                onClick: handleDelete,
-                children: t("schedule.override.deleteButton"),
-              },
-            cancel: { onClick: onCancel },
-          }}
-        />
-      </Form.Item>
-    </Form>
+    </AppForm>
   );
 };
 
