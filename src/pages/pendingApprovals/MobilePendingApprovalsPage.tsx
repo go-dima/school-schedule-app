@@ -1,7 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Badge, Button, Space, Spin, Typography } from "antd";
-import { ReloadOutlined, UserOutlined } from "@ant-design/icons";
+import { Spin, Typography } from "antd";
+import { AppAlert, PageLoading, ActionButton } from "@/primitives";
+import { UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";
 import { PendingApprovalSheet } from "./PendingApprovalSheet";
@@ -29,7 +30,7 @@ const MobilePendingApprovalsPage: React.FC = () => {
 
   if (!canApproveSignups) {
     return (
-      <Alert
+      <AppAlert
         message={t("pendingApprovals.page.noPermissionMessage")}
         description={t("pendingApprovals.page.noPermissionDescription")}
         type="error"
@@ -39,30 +40,17 @@ const MobilePendingApprovalsPage: React.FC = () => {
   }
 
   if (initialLoading) {
-    return (
-      <div className="mobile-approvals-loading">
-        <Spin size="large" />
-        <Text type="secondary">{t("pendingApprovals.page.loadingTitle")}</Text>
-      </div>
-    );
+    return <PageLoading label={t("pendingApprovals.page.loadingTitle")} />;
   }
 
   return (
     <div className="mobile-approvals">
       <div className="mobile-approvals-header">
-        <Title level={4} className="mobile-approvals-title">
-          <Space>
-            {t("pendingApprovals.page.title")}
-            {pendingApprovals.length > 0 && (
-              <Badge count={pendingApprovals.length} color="#ff4d4f" />
-            )}
-          </Space>
-        </Title>
-        <Button
-          icon={<ReloadOutlined />}
+        <ActionButton
+          action="refresh"
+          iconOnly
           onClick={loadData}
           loading={loading}
-          aria-label={t("common.buttons.refresh")}
           className="mobile-approvals-refresh"
         />
       </div>
@@ -74,7 +62,7 @@ const MobilePendingApprovalsPage: React.FC = () => {
       )}
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.loadErrorAlertMessage")}
           description={error}
           type="error"

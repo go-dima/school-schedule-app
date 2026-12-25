@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { Form, Input, Select, Button, Space, message, Modal } from "antd";
+import { Form, Input, Select, Button, message, Modal, Space } from "antd";
+import { ActionButton, AppForm, AppModal, okFirstFooter } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import type { Child, DuplicateChildMatch, Scope } from "../types";
-import { GRADES } from "../types";
+import type { Child, DuplicateChildMatch, Scope } from "@/types";
+import { GRADES } from "@/types";
 import { GetGradeName, GetGradeNameShort } from "@/utils/grades";
-import { ScopeSelector } from "./ScopeSelector";
-import { GroupTrackSelect } from "./GroupTrackSelect";
+import { ScopeSelector } from "@/elements/ScopeSelector";
+import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
 import { useAuth } from "../contexts/AuthContext";
-import { childrenApi } from "../services/api";
+import { childrenApi } from "@/services/api";
 import { decideDuplicateWarning } from "./childDuplicateWarning";
 
 interface ChildFormProps {
@@ -145,8 +146,8 @@ export function ChildForm({
           grade: GetGradeNameShort(decision.match.grade),
         }),
         okText: t("child.duplicateWarning.continueAnyway"),
-        cancelText: t("child.duplicateWarning.cancel"),
         onOk: () => submitChild(values),
+        footer: okFirstFooter,
       });
       return;
     }
@@ -155,9 +156,8 @@ export function ChildForm({
   };
 
   return (
-    <Form
+    <AppForm
       form={form}
-      layout="vertical"
       onFinish={handleSubmit}
       initialValues={{
         firstName: child?.firstName || "",
@@ -165,6 +165,16 @@ export function ChildForm({
         grade: child?.grade || 1,
         groupNumber: child?.groupNumber ?? null,
         scope: child?.scope || "prod",
+      }}
+      actions={{
+        save: {
+          htmlType: "submit",
+          loading,
+          children: isEditing
+            ? t("common.actions.update")
+            : t("form.child.addButton"),
+        },
+        cancel: { onClick: onCancel },
       }}>
       <Form.Item
         label={t("form.child.firstNameLabel")}
@@ -204,37 +214,30 @@ export function ChildForm({
 
       {showScope && <ScopeSelector />}
 
-      <Form.Item>
-        <Space>
-          <Button type="primary" htmlType="submit" loading={loading}>
-            {isEditing
-              ? t("form.child.updateButton")
-              : t("form.child.addButton")}
-          </Button>
-          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
-      </Form.Item>
-
       {duplicateDialog && (
-        <Modal
+        <AppModal
           open
           title={t("child.duplicateWarning.title")}
           onCancel={() => setDuplicateDialog(null)}
-          footer={[
-            <Button key="cancel" onClick={() => setDuplicateDialog(null)}>
-              {t("child.duplicateWarning.cancel")}
-            </Button>,
-            <Button key="addNew" onClick={handleAddNewInstead}>
-              {t("child.duplicateWarning.addNewChild")}
-            </Button>,
-            <Button
-              key="attach"
-              type="primary"
-              loading={attaching}
-              onClick={handleAttachExisting}>
-              {t("child.duplicateWarning.attachExisting")}
-            </Button>,
-          ]}>
+          footer={
+            // Hand-ordered: "add new" is not a shared action, so no
+            // ActionBar. RTL: attach (rightmost), add new, cancel.
+            <Space className="form-footer">
+              <ActionButton
+                action="save"
+                loading={attaching}
+                onClick={handleAttachExisting}>
+                {t("child.duplicateWarning.attachExisting")}
+              </ActionButton>
+              <Button onClick={handleAddNewInstead}>
+                {t("child.duplicateWarning.addNewChild")}
+              </Button>
+              <ActionButton
+                action="cancel"
+                onClick={() => setDuplicateDialog(null)}
+              />
+            </Space>
+          }>
           {duplicateDialog.match.hasLinkedParent
             ? t("child.duplicateWarning.alreadyAssignedMessage", {
                 name: `${duplicateDialog.values.firstName} ${duplicateDialog.values.lastName}`,
@@ -249,8 +252,8 @@ export function ChildForm({
                   t("child.duplicateWarning.unknownCreator"),
                 grade: GetGradeNameShort(duplicateDialog.match.grade),
               })}
-        </Modal>
+        </AppModal>
       )}
-    </Form>
+    </AppForm>
   );
 }

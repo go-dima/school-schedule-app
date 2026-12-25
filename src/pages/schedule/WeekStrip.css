@@ -1,7 +1,9 @@
+/* The strip's size container (#309): the narrow rule below follows the
+   strip's own width. A block-level grid, so it has its parent's width. */
 .week-strip {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  direction: rtl;
+  container: week-strip / inline-size;
 }
 
 /* Date number and name on one line (RTL: number rightmost). */
@@ -58,8 +60,10 @@
 }
 
 /* Narrow phones (e.g. 320px): each day is about 64px wide, so a smaller
-   number circle, name and gap keep "חמישי" inside its column. */
-@media (max-width: 360px) {
+   number circle, name and gap keep "חמישי" inside its column. 336px = the
+   strip's width in the mobile shell at a 360px window (the old breakpoint);
+   at 375px it is 351px. */
+@container week-strip (max-width: 336px) {
   .week-strip-day {
     gap: 2px;
     min-width: 0;

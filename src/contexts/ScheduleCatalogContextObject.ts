@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { ClassWithTimeSlot, TimeSlot, WeeklySchedule } from "../types";
+import type { ClassWithTimeSlot, TimeSlot, WeeklySchedule } from "@/types";
 
 export interface ScheduleCatalogContextValue {
   classes: ClassWithTimeSlot[];

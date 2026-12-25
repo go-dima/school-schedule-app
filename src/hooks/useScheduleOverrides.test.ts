@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import type { ScheduleOverrideWithTimeSlot } from "../types";
+import type { ScheduleOverrideWithTimeSlot } from "@/types";
 
 const getOverrides = vi.fn<
   unknown[],
@@ -17,7 +17,7 @@ const updateOverride = vi.fn<
 >();
 const deleteOverride = vi.fn<unknown[], Promise<void>>();
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   scheduleOverridesApi: {
     getOverrides: (...args: unknown[]) => getOverrides(...args),
     createOverride: (...args: unknown[]) => createOverride(...args),

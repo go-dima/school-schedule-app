@@ -1,0 +1,70 @@
+/* The closed-list picker as a bottom sheet, for mobile UI Mode. The shared
+   sheet rules (scroll containment, 16px inputs) are in BottomSheet.css. */
+.text-search-sheet-trigger {
+  width: 100%;
+}
+
+.text-search-sheet-trigger input {
+  cursor: pointer;
+  /* iOS zooms into inputs under 16px. */
+  font-size: 16px;
+}
+
+/* Same tone as antd's own clear icon. */
+.text-search-sheet-trigger .text-search-sheet-clear.ant-btn {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+/* kept: per-instance value, a theme token would be global */
+.text-search-sheet .ant-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+}
+
+/* The listbox and the extra row scroll together, so the extra row sits
+   right under the search box. */
+.text-search-sheet-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.text-search-sheet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows are antd text Buttons, reshaped into full-width list rows: auto
+   height for multi-line content, start-aligned, square, with a divider. */
+.text-search-sheet-option.ant-btn {
+  justify-content: flex-start;
+  height: auto;
+  min-height: 48px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 1px solid #f0f0f0;
+  border-radius: 0;
+  font-size: 16px;
+  text-align: start;
+  white-space: normal;
+}
+
+.text-search-sheet-option.ant-btn > span {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+/* Keep the old flat rows: no hover or press fill. */
+.text-search-sheet-option.ant-btn.ant-btn-text:not(:disabled):hover,
+.text-search-sheet-option.ant-btn.ant-btn-text:not(:disabled):active {
+  background: transparent;
+}
+
+.text-search-sheet-option[aria-selected="true"] {
+  font-weight: 600;
+}

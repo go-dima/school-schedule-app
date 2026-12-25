@@ -1,5 +1,5 @@
 import React from "react";
-import { DAYS_OF_WEEK } from "../../types";
+import { DAYS_OF_WEEK } from "@/types";
 import "./WeekStrip.css";
 
 // Sunday to Thursday, each as its date number then its name, the selected

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from "react";
 import { useAllChildren } from "../hooks/useAllChildren";
-import type { Child, Scope } from "../types";
+import type { Child, Scope } from "@/types";
 
 type ChildWithParent = Child & { assignedParent: boolean };
 

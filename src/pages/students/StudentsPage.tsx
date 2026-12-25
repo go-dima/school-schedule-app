@@ -2,20 +2,23 @@ import React from "react";
 import {
   Card,
   Button,
-  Table,
-  Modal,
   Typography,
-  Spin,
   Empty,
   Select,
   Dropdown,
   MenuProps,
 } from "antd";
+import {
+  AppModal,
+  AppTable,
+  confirmDelete,
+  FiltersBar,
+  PageLoading,
+  actionMenuItem,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
 import {
   PlusOutlined,
-  EditOutlined,
-  DeleteOutlined,
   UserOutlined,
   UserDeleteOutlined,
   MoreOutlined,
@@ -23,32 +26,31 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import { ChildForm } from "../../components/ChildForm";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
-import { FiltersBar } from "../../components/FiltersBar";
-import { GroupTrackTags } from "../../components/GroupTrackTags";
-import type { Scope } from "../../types";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
+import type { Scope } from "@/types";
 import {
   useStudentsController,
   type ChildWithParent,
 } from "./useStudentsController";
-import { GRADES } from "../../types";
+import { GRADES } from "@/types";
 
 import { GetGradeName } from "@/utils/grades";
-import { ScopeTag } from "../../components/ScopeTag";
-import { ScopeFilter } from "../../components/ScopeSelector";
+import { ScopeTag } from "@/elements/ScopeTag";
+import { ScopeFilter } from "@/elements/ScopeSelector";
 import { isTestScopeEnabled } from "../../utils/env";
+import "./StudentsPage.css";
 
 const { Text } = Typography;
 
 const ParentIcon: React.FC<{ assignedParent: boolean }> = ({
   assignedParent,
 }) => {
-  const color = assignedParent ? "#52c41a" : "#ff4d4f";
   return (
     <span>
       {assignedParent ? (
-        <UserOutlined style={{ color, fontSize: "16px" }} />
+        <UserOutlined className="parent-icon parent-icon--assigned" />
       ) : (
-        <UserDeleteOutlined style={{ color, fontSize: "16px" }} />
+        <UserDeleteOutlined className="parent-icon parent-icon--missing" />
       )}
     </span>
   );
@@ -63,7 +65,7 @@ const StudentsPage: React.FC = () => {
       title: t("students.table.name"),
       key: "name",
       render: (_, record) => (
-        <span style={{ fontWeight: "500" }}>
+        <span className="student-name">
           <ParentIcon assignedParent={record.assignedParent} />{" "}
           {record.firstName} {record.lastName}
         </span>
@@ -120,12 +122,7 @@ const StudentsPage: React.FC = () => {
       width: 60,
       render: (_, record) => {
         const menuItems: MenuProps["items"] = [
-          {
-            key: "edit",
-            label: t("students.page.editButton"),
-            icon: <EditOutlined />,
-            onClick: () => form.openEdit(record),
-          },
+          actionMenuItem("edit", { onClick: () => form.openEdit(record) }),
           ...(access.canClaim(record)
             ? [
                 {
@@ -139,21 +136,16 @@ const StudentsPage: React.FC = () => {
           {
             type: "divider" as const,
           },
-          {
-            key: "delete",
+          actionMenuItem("delete", {
             label: t("students.page.removeButton"),
-            icon: <DeleteOutlined />,
-            danger: true,
             onClick: () => {
-              Modal.confirm({
-                title: t("students.page.deleteConfirmTitle"),
-                content: t("students.page.deleteConfirmDescription"),
-                okText: t("students.page.confirmDelete"),
-                cancelText: t("common.buttons.cancel"),
+              confirmDelete({
+                entity: t("students.page.deleteEntity"),
+                description: t("students.page.deleteConfirmDescription"),
                 onOk: () => actions.remove(record.id),
               });
             },
-          },
+          }),
         ];
 
         return (
@@ -188,79 +180,71 @@ const StudentsPage: React.FC = () => {
   }
 
   if (list.loading) {
-    return (
-      <div style={{ textAlign: "center", padding: "50px" }}>
-        <Spin size="large" />
-      </div>
-    );
+    return <PageLoading />;
   }
 
   return (
     <div className="page-content">
-      {/* The bar's groups are ltr: the first child is leftmost. On screen,
-          right to left: grade, name search | Add, scope (admin). */}
+      {/* FiltersBar lists items right to left: the first child is
+          rightmost. On screen, right to left: grade, name search | Add,
+          scope (admin). */}
       <FiltersBar
         actions={
           <>
-            {access.isAdmin && (
-              <ScopeFilter
-                value={filters.scopes}
-                onChange={filters.setScopes}
-              />
-            )}
             <Button
               type="primary"
               icon={<PlusOutlined />}
               onClick={form.openCreate}>
               {t("students.page.addButton")}
             </Button>
+            {access.isAdmin && (
+              <ScopeFilter
+                value={filters.scopes}
+                onChange={filters.setScopes}
+              />
+            )}
           </>
         }>
-        <StudentSearchSelector
-          children={list.items}
-          onChildAdded={actions.childAdded}
-          onSearchChange={filters.setSearch}
-          placeholder={t("students.search.placeholder")}
-          style={{ minWidth: 250 }}
-          mode="filter"
-          value={filters.search}
-          defaultGrade={filters.grade || 1}
-        />
+        {/* Listed right to left (the first child is rightmost): grade, then
+            search. Actions, right to left: add, scope. */}
         <Select
           value={filters.grade}
           onChange={filters.setGrade}
           placeholder={t("students.filter.allGrades")}
           allowClear
-          style={{ minWidth: 120 }}>
+          className="filter-control--120">
           {GRADES.map(grade => (
             <Select.Option key={grade} value={grade}>
               {GetGradeName(grade)}
             </Select.Option>
           ))}
         </Select>
+        <StudentSearchSelector
+          children={list.items}
+          onChildAdded={actions.childAdded}
+          onSearchChange={filters.setSearch}
+          placeholder={t("students.search.placeholder")}
+          className="filter-control--250"
+          mode="filter"
+          value={filters.search}
+          defaultGrade={filters.grade || 1}
+        />
       </FiltersBar>
 
       {list.error && (
-        <div style={{ marginBottom: 16 }}>
+        <div className="students-error">
           <Text type="danger">{list.error}</Text>
         </div>
       )}
 
       <Card>
-        <Table
+        <AppTable
           columns={columns}
           dataSource={list.items}
           rowKey="id"
           pagination={{
             pageSize: 50,
-            showSizeChanger: true,
-            showQuickJumper: true,
-            showTotal: (total, range) =>
-              t("students.table.pagination", {
-                start: range[0],
-                end: range[1],
-                total,
-              }),
+            noun: t("common.table.noun.students"),
           }}
           locale={{
             emptyText: (
@@ -279,16 +263,14 @@ const StudentsPage: React.FC = () => {
         />
       </Card>
 
-      <Modal
+      <AppModal
         title={
           form.editing
             ? t("students.page.editModalTitle")
             : t("students.page.addModalTitle")
         }
         open={form.open}
-        onCancel={form.close}
-        footer={null}
-        destroyOnHidden>
+        onCancel={form.close}>
         <ChildForm
           child={form.editing}
           onSubmit={form.editing ? actions.update : actions.create}
@@ -298,7 +280,7 @@ const StudentsPage: React.FC = () => {
           onDuplicateRedirect={actions.duplicateRedirect}
           canNavigateToEdit
         />
-      </Modal>
+      </AppModal>
     </div>
   );
 };

@@ -18,8 +18,8 @@ import {
 import { Modal } from "antd";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { ClassWithTimeSlot, TimeSlot } from "../types";
-import { DAYS_OF_WEEK } from "../types";
+import type { ClassWithTimeSlot, TimeSlot } from "@/types";
+import { DAYS_OF_WEEK } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import {
   stubMatchMedia,
@@ -81,11 +81,11 @@ const { getClasses, deleteClass, getClassEnrollmentCounts } = vi.hoisted(
   })
 );
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   classesApi: { getClasses, deleteClass },
   timeSlotsApi: { getTimeSlots: () => Promise.resolve([slot]) },
 }));
-vi.mock("../services/enrollmentService", () => ({
+vi.mock("@/services/enrollmentService", () => ({
   EnrollmentService: { getClassEnrollmentCounts },
 }));
 vi.mock("../contexts/AuthContext", () => ({
@@ -99,7 +99,13 @@ vi.mock("../contexts/AuthContext", () => ({
     },
   }),
 }));
-vi.mock("../components/ClassEnrollmentDrawer", () => ({ default: () => null }));
+// Renders the open class's title, so a test can see which row opened it.
+vi.mock("../components/ClassEnrollmentDrawer", () => ({
+  default: (props: { open: boolean; classInfo: { title: string } | null }) =>
+    props.open ? (
+      <div data-testid="enrollment-drawer">{props.classInfo?.title}</div>
+    ) : null,
+}));
 vi.mock("../components/ClassForm", () => ({ default: () => null }));
 vi.mock("../utils/env", () => ({
   isTestScopeEnabled: () => false,
@@ -202,8 +208,8 @@ const t = (key: string, options?: Record<string, unknown>) =>
 // colon, whether the colon comes from the i18n string or from FilterField.
 const shownLabel = (labelKey: string) => `${t(labelKey).replace(/:$/, "")}:`;
 
-// Each filter pair in the bar, in DOM order: a Space whose last item is the
-// label. The clear button isn't a pair, so it's skipped.
+// Each filter pair in the bar, in DOM order: a Space whose first item is the
+// label (rightmost in RTL). The clear button isn't a pair, so it's skipped.
 const filterPairs = () =>
   Array.from(
     document.querySelectorAll(
@@ -212,12 +218,12 @@ const filterPairs = () =>
   );
 
 const filterLabels = () =>
-  filterPairs().map(pair => pair.lastElementChild?.textContent?.trim() ?? "");
+  filterPairs().map(pair => pair.firstElementChild?.textContent?.trim() ?? "");
 
 // A filter's control, found through the label rendered beside it.
 const pairFor = (labelKey: string) =>
   filterPairs().find(
-    pair => pair.lastElementChild?.textContent?.trim() === shownLabel(labelKey)
+    pair => pair.firstElementChild?.textContent?.trim() === shownLabel(labelKey)
   );
 
 const comboboxFor = (labelKey: string) =>
@@ -316,7 +322,7 @@ describe("ClassManagementPage filters (current behavior)", () => {
     );
     const refresh = () =>
       screen.getByRole("button", {
-        name: new RegExp(i18n.t("common.buttons.refresh")),
+        name: new RegExp(i18n.t("common.actions.refresh")),
       }) as HTMLButtonElement;
 
     fireEvent.click(refresh());
@@ -351,33 +357,33 @@ describe("ClassManagementPage filters bar", () => {
     expect(document.querySelector(".class-management-controls")).toBeNull();
   });
 
-  // DOM order. The bar's groups are ltr, so the first child is leftmost:
+  // DOM order. The bar's groups are RTL, so the first child is rightmost:
   // on screen, right to left, class search ... track, then clear.
-  it("puts clear first and the class search last (DOM order)", async () => {
+  it("puts the class search first and clear last (DOM order)", async () => {
     await renderPage();
     const [filters] = filterGroups();
 
-    expect(filters.firstElementChild?.textContent?.trim()).toBe(
+    expect(filters.lastElementChild?.textContent?.trim()).toBe(
       t("clearFiltersButton")
     );
     expect(filterLabels()).toEqual([
-      shownLabel("trackFilterLabel"),
-      shownLabel("dayFilterLabel"),
-      shownLabel("gradeFilterLabel"),
-      shownLabel("searchTeacherLabel"),
       shownLabel("searchLabel"),
+      shownLabel("searchTeacherLabel"),
+      shownLabel("gradeFilterLabel"),
+      shownLabel("dayFilterLabel"),
+      shownLabel("trackFilterLabel"),
     ]);
   });
 
-  // Refresh last in the DOM is rightmost of the ltr actions group.
-  it("puts Add, then refresh last, in the actions group (DOM order)", async () => {
+  // Refresh first in the DOM is rightmost of the RTL actions group.
+  it("puts refresh first, then Add, in the actions group (DOM order)", async () => {
     await renderPage();
     const groups = filterGroups();
 
     expect(groups).toHaveLength(2);
     expect(textsOf(groups[1], "button")).toEqual([
+      i18n.t("common.actions.refresh"),
       t("addNewClass"),
-      i18n.t("common.buttons.refresh"),
     ]);
   });
 });
@@ -585,11 +591,9 @@ describe("ClassManagementPage delete confirmation", () => {
         `button[title="${i18n.t("classManagement.table.actions.more")}"]`
       ) as HTMLElement
     );
-    fireEvent.click(
-      await screen.findByText(i18n.t("classManagement.table.deleteButton"))
-    );
+    fireEvent.click(await screen.findByText(i18n.t("common.actions.delete")));
     const titles = await screen.findAllByText(
-      i18n.t("classManagement.table.deleteConfirmTitle")
+      i18n.t("classManagement.table.deleteConfirmDescription")
     );
     return titles[titles.length - 1].closest(".ant-modal") as HTMLElement;
   };
@@ -624,11 +628,49 @@ describe("ClassManagementPage delete confirmation", () => {
 
     fireEvent.click(
       within(dialog).getByRole("button", {
-        name: i18n.t("classManagement.table.confirmYes"),
+        name: i18n.t("common.confirmDelete.ok.delete"),
       })
     );
 
     await waitFor(() => expect(deleteClass).toHaveBeenCalledWith("k1"));
     await waitFor(() => expect(rowTitles()).not.toContain("א אמנות"));
+  });
+});
+
+describe("ClassManagementPage row opens the enrollment drawer", () => {
+  beforeAll(stubMatchMedia);
+
+  const rowOf = (title: string) =>
+    Array.from(document.querySelectorAll<HTMLElement>(".ant-table-row")).find(
+      row => row.querySelector("td")?.textContent?.trim() === title
+    ) as HTMLElement;
+
+  it("opens on a click", async () => {
+    await renderPage();
+
+    fireEvent.click(rowOf("א אמנות"));
+
+    expect(screen.getByTestId("enrollment-drawer").textContent).toBe("א אמנות");
+  });
+
+  it("opens on Enter from the focused row", async () => {
+    await renderPage();
+    const row = rowOf("א אמנות");
+
+    row.focus();
+    fireEvent.keyDown(row, { key: "Enter" });
+
+    expect(document.activeElement).toBe(row);
+    expect(screen.getByTestId("enrollment-drawer").textContent).toBe("א אמנות");
+  });
+
+  it("does not open from the row's more button", async () => {
+    await renderPage();
+    const more = rowOf("א אמנות").querySelector("button") as HTMLElement;
+
+    fireEvent.click(more);
+    fireEvent.keyDown(more, { key: "Enter" });
+
+    expect(screen.queryByTestId("enrollment-drawer")).toBeNull();
   });
 });

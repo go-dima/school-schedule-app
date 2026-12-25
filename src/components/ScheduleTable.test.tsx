@@ -6,18 +6,18 @@ import type {
   ClassWithTimeSlot,
   ScheduleSelectionWithClass,
   TimeSlot,
-} from "../types";
+} from "@/types";
 import { stubMatchMedia } from "../testUtils/antdDom";
 
-vi.mock("../services/supabase", () => ({ supabase: {} }));
-vi.mock("../services/enrollmentService", () => ({
+vi.mock("@/services/supabase", () => ({ supabase: {} }));
+vi.mock("@/services/enrollmentService", () => ({
   EnrollmentService: {
     getClassEnrollmentCounts: vi.fn().mockResolvedValue(new Map()),
   },
 }));
 
 const { default: ScheduleTable } = await import("./ScheduleTable");
-const { ScheduleService } = await import("../services/scheduleService");
+const { ScheduleService } = await import("@/services/scheduleService");
 
 const timeSlot = (
   id: string,

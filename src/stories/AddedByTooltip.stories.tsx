@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { AddedByTooltip } from "../elements/AddedByTooltip";
+import { AddedByTooltip } from "@/elements/AddedByTooltip";
 
 const meta: Meta<typeof AddedByTooltip> = {
   title: "Elements/AddedByTooltip",

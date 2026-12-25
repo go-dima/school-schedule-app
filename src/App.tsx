@@ -4,8 +4,9 @@ import { ChildProvider } from "./contexts/ChildContext";
 import { AllChildrenProvider } from "./contexts/AllChildrenContext";
 import { ContextErrorBoundary } from "./components/ErrorBoundary";
 import { UiModeProvider } from "./contexts/UiModeContext";
+import { PendingApprovalsCountProvider } from "./contexts/PendingApprovalsCountContext";
 import { router } from "./routes/router";
-import { Spin, Button, Result } from "antd";
+import { Button, PageLoading, Result } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import "./App.css";
 
@@ -16,14 +17,7 @@ function AppContent() {
   // Show error state with recovery options
   if (error && !loading) {
     return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100dvh",
-          padding: "20px",
-        }}>
+      <div className="app-auth-error">
         <Result
           status="error"
           title={t("errors.auth.title")}
@@ -42,17 +36,7 @@ function AppContent() {
   }
 
   if (loading) {
-    return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100dvh",
-        }}>
-        <Spin size="large" />
-      </div>
-    );
+    return <PageLoading fullScreen />;
   }
 
   return <RouterProvider router={router} />;
@@ -63,11 +47,13 @@ function App() {
     <ContextErrorBoundary>
       <UiModeProvider>
         <AuthProvider>
-          <ChildProvider>
-            <AllChildrenProvider>
-              <AppContent />
-            </AllChildrenProvider>
-          </ChildProvider>
+          <PendingApprovalsCountProvider>
+            <ChildProvider>
+              <AllChildrenProvider>
+                <AppContent />
+              </AllChildrenProvider>
+            </ChildProvider>
+          </PendingApprovalsCountProvider>
         </AuthProvider>
       </UiModeProvider>
     </ContextErrorBoundary>

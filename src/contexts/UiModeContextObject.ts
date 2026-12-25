@@ -1,6 +1,6 @@
 import { createContext } from "react";
 import type { DeviceType } from "../utils/device";
-import type { UiMode } from "../services/uiMode";
+import type { UiMode } from "@/services/uiMode";
 
 export interface UiModeContextValue {
   mode: UiMode;

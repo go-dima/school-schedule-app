@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Alert, Button, Divider, Modal, Select, Space, Typography } from "antd";
-import { CheckOutlined } from "@ant-design/icons";
+import { Divider, Select, Typography } from "antd";
+import { AppAlert, ActionBar, AppModal } from "@/primitives";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,
   childLinkValue,
   type ChildLinkDraft,
 } from "../components/childAccountLink";
-import type { Child, UserRole } from "../types";
+import type { Child, UserRole } from "@/types";
 import i18n from "../utils/i18n";
 
 const { Text } = Typography;
@@ -56,28 +56,31 @@ function ApprovalModalDemo({
   const complete = role !== "child" || childLinkValue(draft) !== undefined;
 
   return (
-    <Modal
+    <AppModal
       open
       title={t("pendingApprovals.modal.title")}
       closable={false}
       width={520}
       footer={
-        <Space>
+        <ActionBar
+          footer
+          actions={{
+            approve: {
+              disabled: !complete,
+              children: t("pendingApprovals.modal.submitButton"),
+            },
+            cancel: {},
+          }}>
           {!complete && (
             <Text type="danger" style={{ fontSize: 13 }}>
               {t("pendingApprovals.childLink.incomplete")}
             </Text>
           )}
-          <Button>{t("common.buttons.cancel")}</Button>
-          <Button type="primary" icon={<CheckOutlined />} disabled={!complete}>
-            {t("pendingApprovals.modal.submitButton")}
-          </Button>
-        </Space>
+        </ActionBar>
       }>
-      <Alert
+      <AppAlert
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
         message={t("pendingApprovals.modal.userAlertMessage", {
           email: "noa.student@email.com",
         })}
@@ -114,7 +117,7 @@ function ApprovalModalDemo({
           />
         </>
       )}
-    </Modal>
+    </AppModal>
   );
 }
 

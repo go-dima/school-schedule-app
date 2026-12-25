@@ -1,6 +1,6 @@
 import React from "react";
 import { InfoCircleOutlined } from "@ant-design/icons";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { formatPersonName } from "../utils/personName";
 
@@ -35,7 +35,7 @@ export const AddedByTooltip: React.FC<AddedByTooltipProps> = ({
         name,
         date,
       })}>
-      <InfoCircleOutlined style={{ color: "#999" }} />
+      <InfoCircleOutlined className="text-tertiary" />
     </Tooltip>
   );
 };

@@ -1,27 +1,20 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Card,
-  Typography,
-  Table,
-  Button,
-  Space,
-  Alert,
-  Spin,
-  Tag,
-  Popconfirm,
-  Badge,
-  Modal,
-} from "antd";
-import {
-  CheckOutlined,
-  CloseOutlined,
-  ReloadOutlined,
-  UserOutlined,
-  ClockCircleOutlined,
-} from "@ant-design/icons";
+import { Typography, Space, Tag } from "antd";
+import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import type { PendingApproval, UserRole } from "../../types";
+import {
+  ActionBar,
+  ActionButton,
+  AppAlert,
+  AppModal,
+  AppTable,
+  confirmDanger,
+  EmailText,
+  PageCard,
+  PageLoading,
+} from "@/primitives";
+import type { PendingApproval, UserRole } from "@/types";
 import { ROLE_TAG_COLORS } from "../../constants/roleColors";
 import {
   formatApprovalDate,
@@ -81,7 +74,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
       dataIndex: ["user", "email"],
       key: "email",
       width: 220,
-      render: (email: string) => <Text>{email}</Text>,
+      render: (email: string) => <EmailText email={email} />,
     },
     {
       title: t("pendingApprovals.table.roleColumn"),
@@ -110,31 +103,28 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
       width: 200,
       render: (_, record) => (
         <Space>
-          <Button
-            type="primary"
-            icon={<CheckOutlined />}
+          <ActionButton
+            action="approve"
             loading={actionLoading === record.id}
             size="small"
             onClick={() => startApproval(record)}>
             {t("pendingApprovals.table.approveButton")}
-          </Button>
-          <Popconfirm
-            title={t("pendingApprovals.table.rejectConfirmTitle")}
-            description={t("pendingApprovals.table.rejectConfirmDescription", {
-              email: record.user.email,
-            })}
-            onConfirm={() => reject(record)}
-            okText={t("pendingApprovals.table.rejectButton")}
-            cancelText={t("common.buttons.cancel")}
-            placement="topRight">
-            <Button
-              danger
-              icon={<CloseOutlined />}
-              loading={actionLoading === record.id}
-              size="small">
-              {t("pendingApprovals.table.rejectButton")}
-            </Button>
-          </Popconfirm>
+          </ActionButton>
+          <ActionButton
+            action="reject"
+            loading={actionLoading === record.id}
+            size="small"
+            onClick={() =>
+              confirmDanger({
+                title: t("pendingApprovals.table.rejectConfirmTitle"),
+                content: t("pendingApprovals.table.rejectConfirmDescription", {
+                  email: record.user.email,
+                }),
+                okText: t("common.actions.reject"),
+                onOk: () => reject(record),
+              })
+            }
+          />
         </Space>
       ),
     },
@@ -143,7 +133,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
   if (!canApproveSignups) {
     return (
       <div className="page-content">
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.noPermissionMessage")}
           description={t("pendingApprovals.page.noPermissionDescription")}
           type="error"
@@ -154,18 +144,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
   }
 
   if (initialLoading) {
-    return (
-      <div className="page-content">
-        <div className="page-loading">
-          <Spin size="large" />
-          <Title
-            level={4}
-            style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
-            {t("pendingApprovals.page.loadingTitle")}
-          </Title>
-        </div>
-      </div>
-    );
+    return <PageLoading label={t("pendingApprovals.page.loadingTitle")} />;
   }
 
   return (
@@ -177,34 +156,22 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           }`}
           disabled={loading}
           aria-disabled={loading}>
-          <div className="header-main">
-            <Title level={2}>
-              <Space>
-                {t("pendingApprovals.page.title")}
-                {pendingApprovals.length > 0 && (
-                  <Badge count={pendingApprovals.length} color="#ff4d4f" />
-                )}
-              </Space>
-            </Title>
-            <Space>
-              <Button
-                icon={<ReloadOutlined />}
-                onClick={loadData}
-                loading={loading}
-                disabled={loading}>
-                {t("common.buttons.refresh")}
-              </Button>
-            </Space>
-          </div>
+          {/* The title (with the count) is the shell's. */}
+          <ActionBar
+            className="pending-approvals-actions"
+            actions={{
+              refresh: { onClick: loadData, loading, disabled: loading },
+            }}
+          />
         </fieldset>
 
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.alertMessage")}
           description={
             <div>
               {t("pendingApprovals.page.alertDescription")}
               {lastRefresh && (
-                <div style={{ marginTop: 8, fontSize: "12px", opacity: 0.8 }}>
+                <div className="pending-approvals-last-refresh">
                   <ClockCircleOutlined />{" "}
                   {t("pendingApprovals.page.lastRefreshLabel")}
                   {lastRefresh.toLocaleTimeString("he-IL")}
@@ -214,28 +181,24 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
           }
           type="info"
           showIcon
-          style={{ marginBottom: 24 }}
         />
       </div>
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.loadErrorAlertMessage")}
           description={error}
           type="error"
           showIcon
           closable
-          style={{ marginBottom: 24 }}
         />
       )}
 
-      <Card className="pending-approvals-table-card">
+      <PageCard>
         {pendingApprovals.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "40px 0" }}>
-            <UserOutlined
-              style={{ fontSize: 48, color: "#d9d9d9", marginBottom: 16 }}
-            />
-            <Title level={4} style={{ color: "#999" }}>
+          <div className="pending-approvals-empty">
+            <UserOutlined className="pending-approvals-empty-icon" />
+            <Title level={4} type="secondary">
               {t("pendingApprovals.page.emptyTitle")}
             </Title>
             <Text type="secondary">
@@ -243,30 +206,23 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
             </Text>
           </div>
         ) : (
-          <Table<PendingApproval>
+          <AppTable<PendingApproval>
+            variant="card"
             columns={columns}
             dataSource={pendingApprovals}
             rowKey="id"
             loading={loading}
             pagination={{
               pageSize: 10,
-              showSizeChanger: true,
-              showQuickJumper: true,
-              showTotal: (total, range) =>
-                t("pendingApprovals.table.pagination", {
-                  start: range[0],
-                  end: range[1],
-                  total,
-                }),
+              noun: t("common.table.noun.requests"),
             }}
             scroll={{ x: 800 }}
-            size="small"
           />
         )}
-      </Card>
+      </PageCard>
 
       {/* Role Assignment Modal */}
-      <Modal
+      <AppModal
         title={
           <Space>
             <UserOutlined />
@@ -275,10 +231,9 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
         }
         open={approvalForm.open}
         onCancel={approvalForm.close}
-        footer={null}
         width={500}>
         <PendingApprovalForm controller={approvalForm} />
-      </Modal>
+      </AppModal>
     </div>
   );
 };

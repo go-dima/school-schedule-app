@@ -1,61 +1,49 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Drawer,
+  AppAlert,
+  AppDrawer,
   Typography,
   Tag,
   Empty,
-  Alert,
   Spin,
   List,
   Descriptions,
   Space,
-  Button,
   Divider,
   Select,
   Input,
   message,
-} from "antd";
-import {
-  EditOutlined,
-  DeleteOutlined,
-  PrinterOutlined,
-} from "@ant-design/icons";
+  TextSearch,
+  ActionBar,
+  ActionButton,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { scheduleApi, classesApi } from "../services/api";
-import { ScheduleService } from "../services/scheduleService";
-import { StaffScheduleService } from "../services/staffScheduleService";
+import { LessonTypeTag } from "@/elements/LessonTypeTag";
+import { scheduleApi, classesApi } from "@/services/api";
+import { formatTimeRange } from "../utils/timeSlots";
+import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
 import type {
   ClassWithTimeSlot,
   EnrolledChild,
   ClassSlotWithTimeSlot,
-} from "../types";
-import { GRADES } from "../types";
+} from "@/types";
+import { GRADES } from "@/types";
 import { GradesRangeTag } from "@/elements/GradesRangeTag";
 import { AddedByTooltip } from "@/elements/AddedByTooltip";
 import { GetGradeName } from "@/utils/grades";
 import { GetDayName } from "@/utils/days";
 import { printClassRoster } from "@/utils/printClassRoster";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
-import { GroupTrackTags } from "./GroupTrackTags";
-import { TeacherPicker } from "./TeacherPicker";
-import { TextSearch } from "./TextSearch";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
+import { TeacherPicker } from "@/elements/TeacherPicker";
 import { filterByText } from "@/utils/textSearch";
 import { studentName } from "@/utils/personName";
 import "./ClassEnrollmentDrawer.css";
-import { ScopeTag } from "./ScopeTag";
+import { ScopeTag } from "@/elements/ScopeTag";
 import { isTestScopeEnabled } from "../utils/env";
 
 const { Title, Text } = Typography;
-
-// Shared layout for every inline-editable Descriptions row: value on the
-// label-adjacent side, edit pencil pushed to the row's far edge.
-const editableRowStyle: React.CSSProperties = {
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  width: "100%",
-};
 
 interface ClassEnrollmentDrawerProps {
   open: boolean;
@@ -290,7 +278,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
     return (
       <Space direction="vertical" size={2}>
         {sortedSlots(cls).map(slot => {
-          const timeRange = ScheduleService.formatTimeRange(
+          const timeRange = formatTimeRange(
             slot.timeSlot.startTime,
             slot.timeSlot.endTime
           );
@@ -308,12 +296,12 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
   };
 
   return (
-    <Drawer
+    <AppDrawer
       title={
         localClassInfo && (
           <Title
             level={4}
-            style={{ margin: 0 }}
+            className="title-flush"
             editable={{ onChange: handleTitleChange }}>
             {localClassInfo.title}
           </Title>
@@ -321,34 +309,26 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
       }
       extra={
         localClassInfo && (
-          <Space>
-            <Button
-              danger
-              icon={<DeleteOutlined />}
-              title={t("classManagement.table.deleteButton")}
-              disabled={!canDelete}
-              onClick={() => onDelete(localClassInfo.id)}
-            />
-            <Button
-              icon={<EditOutlined />}
-              title={t("classManagement.table.editButton")}
-              onClick={() => onEdit(localClassInfo)}
-            />
-            <Button
-              icon={<PrinterOutlined />}
-              title={t("schedule.page.exportButton")}
-              disabled={loading || children.length === 0}
-              onClick={handlePrint}
-            />
-          </Space>
+          <ActionBar
+            actions={{
+              print: {
+                iconOnly: true,
+                disabled: loading || children.length === 0,
+                onClick: handlePrint,
+              },
+              edit: { iconOnly: true, onClick: () => onEdit(localClassInfo) },
+              delete: {
+                iconOnly: true,
+                disabled: !canDelete,
+                onClick: () => onDelete(localClassInfo.id),
+              },
+            }}
+          />
         )
       }
-      placement="left"
-      width={400}
       onClose={onClose}
       open={open}
-      className="class-enrollment-drawer"
-      styles={{ body: { padding: "16px" } }}>
+      className="class-enrollment-drawer">
       {localClassInfo && (
         <>
           <Descriptions
@@ -369,12 +349,13 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                     onBlur={handleTeacherSave}
                   />
                 ) : (
-                  <div style={editableRowStyle}>
+                  <div className="editable-row">
                     <Text>{localClassInfo.teacher}</Text>
-                    <Button
+                    <ActionButton
+                      action="edit"
                       type="link"
                       size="small"
-                      icon={<EditOutlined />}
+                      iconOnly
                       onClick={startEditingTeacher}
                     />
                   </div>
@@ -387,7 +368,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                   <Select
                     mode="multiple"
                     autoFocus
-                    style={{ width: "100%" }}
+                    className="full-width"
                     value={draftGrades}
                     onChange={setDraftGrades}
                     onBlur={handleGradesSave}
@@ -397,15 +378,16 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                     }))}
                   />
                 ) : (
-                  <div style={editableRowStyle}>
+                  <div className="editable-row">
                     <GradesRangeTag
                       grades={localClassInfo.grades}
                       color="green"
                     />
-                    <Button
+                    <ActionButton
+                      action="edit"
                       type="link"
                       size="small"
-                      icon={<EditOutlined />}
+                      iconOnly
                       onClick={startEditingGrades}
                     />
                   </div>
@@ -431,15 +413,16 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                     onBlur={handleRoomSave}
                   />
                 ) : (
-                  <div style={editableRowStyle}>
+                  <div className="editable-row">
                     <Text>
                       {localClassInfo.room ||
                         t("classManagement.table.roomNotSpecified")}
                     </Text>
-                    <Button
+                    <ActionButton
+                      action="edit"
                       type="link"
                       size="small"
-                      icon={<EditOutlined />}
+                      iconOnly
                       onClick={startEditingRoom}
                     />
                   </div>
@@ -454,17 +437,16 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                 key: "type",
                 label: t("classManagement.table.typeColumn"),
                 children: (
+                  // RTL: first child renders rightmost. Double, then type
+                  // (left of it), then group/track (wraps below), the
+                  // layout before #305.
                   <Space size="small" wrap>
-                    <Tag color={localClassInfo.isMandatory ? "red" : "blue"}>
-                      {localClassInfo.isMandatory
-                        ? t("classManagement.table.mandatoryType")
-                        : t("classManagement.table.electiveType")}
-                    </Tag>
                     {localClassInfo.isDouble && (
                       <Tag color="orange">
                         {t("classManagement.table.doubleLessonLabel")}
                       </Tag>
                     )}
+                    <LessonTypeTag isMandatory={localClassInfo.isMandatory} />
                     <GroupTrackTags
                       groupNumber={localClassInfo.groupNumber}
                       trackNumber={localClassInfo.trackNumber}
@@ -483,16 +465,16 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
                 : []),
             ]}
           />
-          <Divider style={{ margin: "16px 0" }} />
+          <Divider className="enrollment-drawer-divider" />
         </>
       )}
 
       {loading ? (
-        <div style={{ textAlign: "center", padding: "20px" }}>
+        <div className="enrollment-drawer-loading">
           <Spin />
         </div>
       ) : error ? (
-        <Alert
+        <AppAlert
           message={t("classManagement.page.dataLoadingError")}
           description={error}
           type="error"
@@ -507,14 +489,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
         <>
           {/* Caption first in the DOM: in RTL it renders on the right and the
               search on the left, at opposite edges of the drawer. */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 12,
-            }}>
+          <div className="roster-header">
             <Text>
               {isFiltering
                 ? t("classManagement.enrollmentDrawer.filteredCount", {
@@ -532,7 +507,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
               value={rosterSearch}
               onChange={setRosterSearch}
               placeholder={t("students.search.placeholder")}
-              style={{ width: 180 }}
+              className="roster-search"
             />
           </div>
           <List
@@ -569,7 +544,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
           />
         </>
       )}
-    </Drawer>
+    </AppDrawer>
   );
 };
 

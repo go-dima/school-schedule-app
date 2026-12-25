@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
+import type { ReactElement } from "react";
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import type { AuthContextType } from "../contexts/AuthContextObject";
 
-vi.mock("../services/supabase", () => ({ supabase: {} }));
+vi.mock("@/services/supabase", () => ({ supabase: {} }));
 vi.mock("../utils/env", () => ({
   isTestScopeEnabled: () => true,
   getAllowedScopes: () => ["prod", "test"],
@@ -47,7 +48,7 @@ beforeAll(() => {
   });
 });
 
-const renderPage = (page: React.ReactElement) =>
+const renderPage = (page: ReactElement) =>
   render(
     <MemoryRouter>
       <AuthContext.Provider value={authValue}>{page}</AuthContext.Provider>

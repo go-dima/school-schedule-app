@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import UserManagementPage from "../pages/UserManagementPage";
 import { AuthContext } from "../contexts/AuthContextObject";
-import { usersApi } from "../services/api";
-import type { UserRole, UserWithRoles } from "../types";
+import { usersApi } from "@/services/api";
+import type { UserRole, UserWithRoles } from "@/types";
 import { mockAdminAuth } from "./fixtures/mockAuth";
 import { StubbedApis } from "./fixtures/stubApis";
 import { never } from "./fixtures/never";

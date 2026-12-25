@@ -1,52 +1,42 @@
 import React, { useState, useEffect, useMemo } from "react";
-import {
-  Card,
-  Typography,
-  Table,
-  Button,
-  Space,
-  Alert,
-  Spin,
-  Modal,
-  message,
-  Tag,
-  Dropdown,
-  MenuProps,
-} from "antd";
-import {
-  PlusOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  MoreOutlined,
-} from "@ant-design/icons";
+import { Button, Space, message, Tag, Dropdown, MenuProps } from "antd";
+import { PlusOutlined, MoreOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
+import {
+  actionMenuItem,
+  AppAlert,
+  AppModal,
+  AppTable,
+  confirmDelete,
+  FilterField,
+  FiltersBar,
+  FilterSelect,
+  PageCard,
+  PageLoading,
+  TextSearch,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
+import { LessonTypeTag } from "@/elements/LessonTypeTag";
 import { useAuth } from "../contexts/AuthContext";
-import { classesApi, timeSlotsApi } from "../services/api";
-import { ScheduleService } from "../services/scheduleService";
-import type { ClassWithTimeSlot, TimeSlot, Class, Scope } from "../types";
-import { DAYS_OF_WEEK, GRADES } from "../types";
+import { classesApi, timeSlotsApi } from "@/services/api";
+import { ScheduleService } from "@/services/scheduleService";
+import { formatTimeRange } from "../utils/timeSlots";
+import type { ClassWithTimeSlot, TimeSlot, Class, Scope } from "@/types";
+import { DAYS_OF_WEEK, GRADES } from "@/types";
 import ClassForm from "../components/ClassForm";
-import { GroupTrackTags } from "../components/GroupTrackTags";
-import { FilterField } from "../components/FilterField";
-import { FilterSelect } from "../components/FilterSelect";
-import { FiltersBar } from "../components/FiltersBar";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { trackEvent, trackWithActor, AnalyticsEvent } from "../utils/analytics";
-import "./ClassManagementPage.css";
 import { GetGradeName, classMatchesGrade } from "@/utils/grades";
 import { GetDayName } from "@/utils/days";
 import { EnrollmentCount } from "@/elements/EnrollmentCount";
 import { GradesRangeTag } from "@/elements/GradesRangeTag";
-import { EnrollmentService } from "../services/enrollmentService";
+import { EnrollmentService } from "@/services/enrollmentService";
 import ClassEnrollmentDrawer from "../components/ClassEnrollmentDrawer";
-import { ScopeTag } from "../components/ScopeTag";
-import { ScopeFilter } from "../components/ScopeSelector";
-import { TextSearch } from "../components/TextSearch";
+import { ScopeTag } from "@/elements/ScopeTag";
+import { ScopeFilter } from "@/elements/ScopeSelector";
 import { filterByText } from "@/utils/textSearch";
 import { ALL_SCOPES } from "../constants/scopes";
 import { isTestScopeEnabled } from "../utils/env";
-
-const { Title } = Typography;
 
 // Sentinel track filter value meaning "classes with no track", distinct from
 // `null` which means the track filter is not applied.
@@ -84,7 +74,7 @@ const ClassManagementPage: React.FC = () => {
   // 1 | 2 select an actual track; NO_TRACK_FILTER selects classes with no
   // track set; null means the filter is not applied at all.
   const [selectedTrack, setSelectedTrack] = useState<number | null>(null);
-  // Admin-only (see the ToggleFilterGroup below) -- staff never see this
+  // Admin-only (see the ToggleGroup below) -- staff never see this
   // filter. Both scopes start ON, equivalent to "no filter".
   const [selectedScopes, setSelectedScopes] = useState<Scope[]>([
     ...ALL_SCOPES,
@@ -203,11 +193,11 @@ const ClassManagementPage: React.FC = () => {
   // Shared by the row actions dropdown and the enrollment drawer's delete
   // button, so the confirmation copy only lives in one place.
   const confirmDeleteClass = (classId: string, onDeleted?: () => void) => {
-    Modal.confirm({
-      title: t("classManagement.table.deleteConfirmTitle"),
+    confirmDelete({
+      entity: t("classManagement.table.deleteEntity"),
       // The enrolled-children count tells the admin who the delete affects
       // (#253): the class's Selections are hidden along with it.
-      content: (
+      description: (
         <>
           <div>{t("classManagement.table.deleteConfirmDescription")}</div>
           <div className="class-delete-confirm-enrollment">
@@ -217,8 +207,6 @@ const ClassManagementPage: React.FC = () => {
           </div>
         </>
       ),
-      okText: t("classManagement.table.confirmYes"),
-      cancelText: t("classManagement.table.confirmNo"),
       onOk: async () => {
         await handleDeleteClass(classId);
         onDeleted?.();
@@ -313,7 +301,7 @@ const ClassManagementPage: React.FC = () => {
 
     if (doublePair) {
       const [first, second] = doublePair;
-      const combinedTimeRange = ScheduleService.formatTimeRange(
+      const combinedTimeRange = formatTimeRange(
         first.timeSlot.startTime,
         second.timeSlot.endTime
       );
@@ -328,18 +316,15 @@ const ClassManagementPage: React.FC = () => {
             })}
             {combinedTimeRange && ` ${combinedTimeRange}`}
           </div>
-          <div style={{ fontSize: "12px", color: "#666" }}>
+          <div className="text-small text-secondary">
             {first.timeSlot.name} + {second.timeSlot.name}
           </div>
           {otherSlots.map(slot => (
             <div
               key={`${slot.dayOfWeek}-${slot.timeSlotId}`}
-              style={{ fontSize: "12px", color: "#666" }}>
+              className="text-small text-secondary">
               {GetDayName(slot.dayOfWeek)}{" "}
-              {ScheduleService.formatTimeRange(
-                slot.timeSlot.startTime,
-                slot.timeSlot.endTime
-              )}
+              {formatTimeRange(slot.timeSlot.startTime, slot.timeSlot.endTime)}
             </div>
           ))}
         </span>
@@ -349,7 +334,7 @@ const ClassManagementPage: React.FC = () => {
     return (
       <span>
         {cls.slots.map(slot => {
-          const timeRange = ScheduleService.formatTimeRange(
+          const timeRange = formatTimeRange(
             slot.timeSlot.startTime,
             slot.timeSlot.endTime
           );
@@ -361,7 +346,7 @@ const ClassManagementPage: React.FC = () => {
                 })}
                 {timeRange && ` ${timeRange}`}
               </div>
-              <div style={{ fontSize: "12px", color: "#666" }}>
+              <div className="text-small text-secondary">
                 {slot.timeSlot.name}
               </div>
             </div>
@@ -454,11 +439,7 @@ const ClassManagementPage: React.FC = () => {
       width: 100,
       render: (_, record) => (
         <Space direction="vertical" size="small">
-          <Tag color={record.isMandatory ? "red" : "blue"}>
-            {record.isMandatory
-              ? t("classManagement.table.mandatoryType")
-              : t("classManagement.table.electiveType")}
-          </Tag>
+          <LessonTypeTag isMandatory={record.isMandatory} />
           {record.isDouble && (
             <Tag color="orange">
               {t("classManagement.table.doubleLessonLabel")}
@@ -489,29 +470,22 @@ const ClassManagementPage: React.FC = () => {
       width: 60,
       render: (_, record) => {
         const menuItems: MenuProps["items"] = [
-          {
-            key: "edit",
-            label: t("classManagement.table.editButton"),
-            icon: <EditOutlined />,
+          actionMenuItem("edit", {
             onClick: ({ domEvent }) => {
               domEvent.stopPropagation();
               handleEditClass(record);
             },
-          },
+          }),
           {
             type: "divider",
           },
-          {
-            key: "delete",
-            label: t("classManagement.table.deleteButton"),
-            icon: <DeleteOutlined />,
-            danger: true,
+          actionMenuItem("delete", {
             disabled: !permissions.canDeleteClasses,
             onClick: ({ domEvent }) => {
               domEvent.stopPropagation();
               confirmDeleteClass(record.id);
             },
-          },
+          }),
         ];
 
         return (
@@ -535,7 +509,7 @@ const ClassManagementPage: React.FC = () => {
   if (!permissions.canManageClasses) {
     return (
       <div className="page-content">
-        <Alert
+        <AppAlert
           message={t("classManagement.page.noPermissionTitle")}
           description={t("classManagement.page.adminOnlyAccess")}
           type="error"
@@ -546,33 +520,21 @@ const ClassManagementPage: React.FC = () => {
   }
 
   if (initialLoading) {
-    return (
-      <div className="page-content">
-        <div className="page-loading">
-          <Spin size="large" />
-          <Title
-            level={4}
-            style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
-            {t("classManagement.page.loading")}
-          </Title>
-        </div>
-      </div>
-    );
+    return <PageLoading label={t("classManagement.page.loading")} />;
   }
 
   return (
     <div className="page-content">
-      <Alert
+      <AppAlert
         message={t("classManagement.page.managementAlertTitle")}
         description={t("classManagement.page.managementDescription")}
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
       />
 
-      {/* The bar's groups are ltr: the first child is leftmost. On screen,
-          right to left: class search, teacher search, grade, day, track,
-          clear | refresh, Add, scope (admin). */}
+      {/* FiltersBar lists items right to left: the first child is
+          rightmost. On screen, right to left: class search, teacher search,
+          grade, day, track, clear | refresh, Add, scope (admin). */}
       <FiltersBar
         canRefresh
         onRefresh={loadData}
@@ -580,12 +542,6 @@ const ClassManagementPage: React.FC = () => {
         disabled={loading}
         actions={
           <>
-            {roleFlags.isAdmin && (
-              <ScopeFilter
-                value={selectedScopes}
-                onChange={setSelectedScopes}
-              />
-            )}
             <Button
               type="primary"
               icon={<PlusOutlined />}
@@ -593,22 +549,64 @@ const ClassManagementPage: React.FC = () => {
               onClick={handleAddClass}>
               {t("classManagement.page.addNewClass")}
             </Button>
+            {roleFlags.isAdmin && (
+              <ScopeFilter
+                value={selectedScopes}
+                onChange={setSelectedScopes}
+              />
+            )}
           </>
         }>
-        {/* Every filter is a FilterField pair (FilterSelect builds on it):
-            control, then label. The pair's Space follows the global ltr
-            rule, so the label renders to the right of its control. */}
-        <Button
-          onClick={() => {
-            setSearchTerm("");
-            setTeacherSearchTerm("");
-            setSelectedDay(null);
-            setSelectedGrade(null);
-            setSelectedTrack(null);
-            setSelectedScopes([...ALL_SCOPES]);
-          }}>
-          {t("classManagement.page.clearFiltersButton")}
-        </Button>
+        {/* Listed right to left (the first child is rightmost): class
+            search, teacher search, grade, day, track, clear. Each filter is
+            a FilterField pair (FilterSelect builds on it), label first. */}
+        <FilterField label={t("classManagement.page.searchLabel")}>
+          <TextSearch<string>
+            mode="filter"
+            items={classTitles}
+            getText={title => title}
+            value={searchTerm}
+            onChange={setSearchTerm}
+            placeholder={t("classManagement.page.searchPlaceholder")}
+            disabled={loading}
+          />
+        </FilterField>
+
+        <FilterField label={t("classManagement.page.searchTeacherLabel")}>
+          <TextSearch<string>
+            mode="filter"
+            items={teacherNames}
+            getText={teacher => teacher}
+            value={teacherSearchTerm}
+            onChange={setTeacherSearchTerm}
+            placeholder={t("classManagement.page.searchTeacherPlaceholder")}
+            disabled={loading}
+          />
+        </FilterField>
+
+        <FilterSelect
+          label={t("classManagement.page.gradeFilterLabel")}
+          placeholder={t("classManagement.page.gradeFilterPlaceholder")}
+          value={selectedGrade}
+          onChange={setSelectedGrade}
+          options={GRADES.map(grade => ({
+            value: grade,
+            label: GetGradeName(grade),
+          }))}
+          disabled={loading}
+        />
+
+        <FilterSelect
+          label={t("classManagement.page.dayFilterLabel")}
+          placeholder={t("classManagement.page.dayFilterPlaceholder")}
+          value={selectedDay}
+          onChange={setSelectedDay}
+          options={DAYS_OF_WEEK.map(day => ({
+            value: day.key,
+            label: day.name,
+          }))}
+          disabled={loading}
+        />
 
         <FilterSelect
           label={t("classManagement.page.trackFilterLabel")}
@@ -630,104 +628,47 @@ const ClassManagementPage: React.FC = () => {
           disabled={loading}
         />
 
-        <FilterSelect
-          label={t("classManagement.page.dayFilterLabel")}
-          placeholder={t("classManagement.page.dayFilterPlaceholder")}
-          value={selectedDay}
-          onChange={setSelectedDay}
-          options={DAYS_OF_WEEK.map(day => ({
-            value: day.key,
-            label: day.name,
-          }))}
-          disabled={loading}
-        />
-
-        <FilterSelect
-          label={t("classManagement.page.gradeFilterLabel")}
-          placeholder={t("classManagement.page.gradeFilterPlaceholder")}
-          value={selectedGrade}
-          onChange={setSelectedGrade}
-          options={GRADES.map(grade => ({
-            value: grade,
-            label: GetGradeName(grade),
-          }))}
-          disabled={loading}
-        />
-
-        <FilterField label={t("classManagement.page.searchTeacherLabel")}>
-          <TextSearch<string>
-            mode="filter"
-            items={teacherNames}
-            getText={teacher => teacher}
-            value={teacherSearchTerm}
-            onChange={setTeacherSearchTerm}
-            placeholder={t("classManagement.page.searchTeacherPlaceholder")}
-            style={{ width: 200 }}
-            disabled={loading}
-          />
-        </FilterField>
-
-        <FilterField label={t("classManagement.page.searchLabel")}>
-          <TextSearch<string>
-            mode="filter"
-            items={classTitles}
-            getText={title => title}
-            value={searchTerm}
-            onChange={setSearchTerm}
-            placeholder={t("classManagement.page.searchPlaceholder")}
-            style={{ width: 200 }}
-            disabled={loading}
-          />
-        </FilterField>
+        <Button
+          onClick={() => {
+            setSearchTerm("");
+            setTeacherSearchTerm("");
+            setSelectedDay(null);
+            setSelectedGrade(null);
+            setSelectedTrack(null);
+            setSelectedScopes([...ALL_SCOPES]);
+          }}>
+          {t("classManagement.page.clearFiltersButton")}
+        </Button>
       </FiltersBar>
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("classManagement.page.dataLoadingError")}
           description={error}
           type="error"
           showIcon
           closable
-          style={{ marginBottom: 24 }}
         />
       )}
 
-      <Card className="classes-table-card">
-        <Table<ClassWithTimeSlot>
+      <PageCard>
+        <AppTable<ClassWithTimeSlot>
+          variant="card"
           columns={columns}
           dataSource={filteredClasses}
           rowKey="id"
           loading={loading}
           pagination={{
             pageSize: 20,
-            showSizeChanger: true,
-            showQuickJumper: true,
-            showTotal: (total, range) => {
-              const totalClasses = classes.length;
-              return total === totalClasses
-                ? t("classManagement.table.paginationText", {
-                    start: range[0],
-                    end: range[1],
-                    total,
-                  })
-                : t("classManagement.table.paginationFilteredText", {
-                    start: range[0],
-                    end: range[1],
-                    total,
-                    totalClasses,
-                  });
-            },
+            noun: t("common.table.noun.classes"),
+            unfilteredTotal: classes.length,
           }}
           scroll={{ x: 1000 }}
-          size="small"
-          onRow={record => ({
-            onClick: () => handleShowEnrollment(record),
-            style: { cursor: "pointer" },
-          })}
+          onRowClick={handleShowEnrollment}
         />
-      </Card>
+      </PageCard>
 
-      <Modal
+      <AppModal
         title={
           editingClass
             ? t("classManagement.table.editModalTitle")
@@ -735,9 +676,7 @@ const ClassManagementPage: React.FC = () => {
         }
         open={modalVisible}
         onCancel={handleModalCancel}
-        footer={null}
-        width={600}
-        destroyOnHidden>
+        width={600}>
         <ClassForm
           initialValues={editingClass}
           timeSlots={timeSlots}
@@ -747,7 +686,7 @@ const ClassManagementPage: React.FC = () => {
           isNewLesson={!editingClass}
           showScope={permissions.canCreateClasses}
         />
-      </Modal>
+      </AppModal>
 
       <ClassEnrollmentDrawer
         open={enrollmentDrawerOpen}

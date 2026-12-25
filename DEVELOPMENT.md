@@ -60,7 +60,7 @@ npm run migrate          # Check migration status and get instructions
 npm run migrate:status   # Show current migration status
 ```
 
-`check:vh` scans `src` for `.css` and `.tsx` files. In CSS a `vh` line must be followed by the same property with a `dvh` value (`min-height: 100vh;` then `min-height: 100dvh;`); in TSX use `dvh` only. `src/layouts/layouts.css` is allowlisted in `scripts/check-vh.ts` until #307 converts it. The pre-commit hook runs the same check on staged files.
+`check:vh` scans `src` for `.css` and `.tsx` files. In CSS a `vh` line must be followed by the same property with a `dvh` value (`min-height: 100vh;` then `min-height: 100dvh;`); in TSX use `dvh` only. The pre-commit hook runs the same check on staged files.
 
 ### Pre-commit hook
 
@@ -277,7 +277,7 @@ export function useMyHook(initialValue: string) {
 ```typescript
 // services/myService.ts
 import { supabase } from "./supabase";
-import type { MyDataType } from "../types";
+import type { MyDataType } from "@/types";
 
 export const myService = {
   async getData(): Promise<MyDataType[]> {
@@ -349,7 +349,7 @@ describe('MyComponent', () => {
 ```typescript
 // __tests__/services/api.test.ts
 import { describe, test, expect, beforeEach } from "vitest";
-import { myService } from "../services/myService";
+import { myService } from "@/services/myService";
 
 describe("MyService", () => {
   test("fetches data correctly", async () => {
@@ -369,7 +369,7 @@ describe("MyService", () => {
 
 1. Builds Storybook for the base ref (default `main`) in a temporary git worktree outside the repo, with that ref's own lockfile and `.storybook` config.
 2. Builds Storybook for your working tree, uncommitted changes included.
-3. Starts the pinned Playwright container and screenshots every story at 1280x800 and 375x812. A story tagged `visual-mobile` is shot only at 375x812, one tagged `visual-desktop` only at 1280x800.
+3. Starts the pinned Playwright container and screenshots every story at 1280x800 and 375x812. A story tagged `visual-mobile` is shot only at 375x812, one tagged `visual-desktop` only at 1280x800. For responsive work, `VISUAL_WIDTHS=1 npm run test:visual` also shoots 320, 768, 1024 and 1440px wide (or pass your own list: `VISUAL_WIDTHS=320,600`). A `visual-mobile` story gets the extra widths up to 768px, a `visual-desktop` story those from 768px.
 4. Compares the images and prints a summary. Nothing is committed.
 
 The browser clock is frozen, the timezone is `Asia/Jerusalem`, animations are off and `Math.random` is seeded. Any request that leaves localhost is blocked and fails the run.
@@ -393,7 +393,7 @@ The browser clock is frozen, the timezone is `Asia/Jerusalem`, animations are of
 
 **Reading the result.** The summary counts changed, new, removed and unstable stories. A renamed story is one removed plus one new. An unstable story gave two different images on the base side, so it is listed but cannot fail the run: run again. The HTML report is in `visual-report/` (reopen it with `npx playwright show-report visual-report`).
 
-**Cache.** The base build and base images are cached in `.visual-cache/`, keyed by base SHA, Playwright version, CPU architecture, the base ref's `package-lock.json` and the `visual/` folder. Delete `.visual-cache/` to clear it, or pass `--fresh`.
+**Cache.** The base build and base images are cached in `.visual-cache/`, keyed by base SHA, Playwright version, CPU architecture, the base ref's `package-lock.json`, the `visual/` folder and `VISUAL_WIDTHS`. Delete `.visual-cache/` to clear it, or pass `--fresh`.
 
 **Reviewing a sweep.** A PR that changes most images on purpose (for example the antd theme-token move, #304) fails the run by design. Review it from the report. For a stacked PR, run `npm run test:visual -- --base <parent-branch>` so only the differences this layer adds show up.
 
@@ -436,7 +436,7 @@ The browser clock is frozen, the timezone is `Asia/Jerusalem`, animations are of
 
 ### Theming
 
-The antd theme in `src/theme.ts` is the one source of the app's blue. Why it works this way: [ADR 0003](docs/adr/0003-antd-theme-is-the-color-source.md).
+The antd theme in `src/primitives/theme.ts` is the one source of the app's blue. Why it works this way: [ADR 0003](docs/adr/0003-antd-theme-is-the-color-source.md).
 
 - Use antd's CSS variables for blue, never a literal: `var(--ant-color-primary)`, `-hover`, `-active`, `-bg`, `-bg-hover`, `-border`. They work in any CSS file and in inline `style` strings.
 - For a translucent blue, use `color-mix(in srgb, var(--ant-color-primary) 20%, transparent)`.

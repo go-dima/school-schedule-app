@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import type { ScheduleSelectionWithClass } from "../types";
+import type { ScheduleSelectionWithClass } from "@/types";
 
 const getSelectedSchedule = vi.fn<
   unknown[],
   Promise<ScheduleSelectionWithClass[]>
 >();
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   scheduleApi: {
     getSelectedSchedule: (...args: unknown[]) => getSelectedSchedule(...args),
   },

@@ -3,7 +3,7 @@
  * Provides functions for managing and categorizing time slots
  */
 
-import type { TimeSlot } from "../types";
+import type { TimeSlot } from "@/types";
 import i18n from "./i18n";
 
 // Time slot categories based on PRD requirements
@@ -163,4 +163,37 @@ export function getTimeSlotDisplayInfo(timeSlot: TimeSlot): {
         description: i18n.t("timeSlots.unknownDescription"),
       };
   }
+}
+
+/**
+ * "HH:MM:SS" pair -> "end - start" (HH:MM), read right to left. One side
+ * missing: the other one alone.
+ */
+export function formatTimeRange(startTime: string, endTime: string): string {
+  const formatTime = (time: string): string => {
+    if (!time) return "";
+
+    // If time is in HH:MM:SS format, convert to HH:MM
+    if (time.includes(":")) {
+      const parts = time.split(":");
+      return `${parts[0]}:${parts[1]}`;
+    }
+
+    return time;
+  };
+
+  const formattedStart = formatTime(startTime);
+  const formattedEnd = formatTime(endTime);
+
+  // If both times are missing, return empty string
+  if (!formattedStart && !formattedEnd) {
+    return "";
+  }
+
+  // If only one time is missing, return the available one
+  if (!formattedStart) return formattedEnd;
+  if (!formattedEnd) return formattedStart;
+
+  // Both times available, return range
+  return `${formattedEnd} - ${formattedStart}`;
 }

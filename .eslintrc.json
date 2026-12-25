@@ -19,13 +19,244 @@
     "no-unused-vars": "off",
     "@typescript-eslint/no-unused-vars": [
       "error",
-      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
     ],
     "no-redeclare": "off",
     "no-useless-catch": "warn",
+    // ESLint replaces a rule's options per override: an override that sets
+    // no-restricted-syntax must restate the entries it keeps (the raw <Modal>,
+    // <Form> and <Alert> bans included). src/primitives drops those three on
+    // purpose.
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "JSXAttribute[name.name='style']",
+        "message": "No inline styles: use a primitive prop, a Typography prop or a CSS class (see docs/adr/0006-no-inline-styles.md)."
+      },
+      {
+        "selector": "Property[key.name='style']",
+        "message": "No inline styles, also as an object prop (antd onRow, menu items): use a className (see docs/adr/0006-no-inline-styles.md)."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Modal']",
+        "message": "Use AppModal from @/primitives: it owns the dialog defaults (Modal.confirm and Modal.info stay allowed; see docs/adr/0004-ui-primitives-layer.md)."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Form']",
+        "message": "Use AppForm from @/primitives: it owns the form look and the footer (Form.Item, Form.List and Form.useForm stay allowed; see docs/adr/0004-ui-primitives-layer.md)."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Alert']",
+        "message": "Use AppAlert from @/primitives: it owns the alert gap (see docs/adr/0004-ui-primitives-layer.md)."
+      }
+    ],
     "react-refresh/only-export-components": [
       "warn",
-      { "allowConstantExport": true }
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "no-restricted-imports": "off",
+    "@typescript-eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "antd",
+            "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+          },
+          {
+            "name": "@ant-design/icons",
+            "importNames": [
+              "EditOutlined",
+              "DeleteOutlined",
+              "PrinterOutlined",
+              "ReloadOutlined",
+              "SaveOutlined"
+            ],
+            "message": "Use ActionButton, ActionBar or actionMenuItem from @/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["antd/*"],
+            "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+          },
+          {
+            "group": [
+              "**/primitives",
+              "**/primitives/*",
+              "!@/primitives",
+              "!@/primitives/*"
+            ],
+            "message": "Import from @/primitives."
+          },
+          {
+            "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
+            "message": "Import from @/types."
+          },
+          {
+            "group": [
+              "**/services",
+              "**/services/*",
+              "!@/services",
+              "!@/services/*"
+            ],
+            "message": "Import from @/services."
+          }
+        ]
+      }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/primitives/**"],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "JSXAttribute[name.name='style']",
+            "message": "No inline styles: use a primitive prop, a Typography prop or a CSS class (see docs/adr/0006-no-inline-styles.md)."
+          },
+          {
+            "selector": "Property[key.name='style']",
+            "message": "No inline styles, also as an object prop (antd onRow, menu items): use a className (see docs/adr/0006-no-inline-styles.md)."
+          }
+        ],
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/services",
+                  "**/services/*",
+                  "**/elements",
+                  "**/elements/*",
+                  "**/types",
+                  "**/types/*",
+                  "**/constants",
+                  "**/constants/*",
+                  "**/contexts",
+                  "**/contexts/*",
+                  "**/hooks",
+                  "**/hooks/*"
+                ],
+                "message": "src/primitives stays domain-free: no services, elements, types, constants, contexts or hooks."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/elements/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "antd",
+                "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+              },
+              {
+                "name": "@ant-design/icons",
+                "importNames": [
+                  "EditOutlined",
+                  "DeleteOutlined",
+                  "PrinterOutlined",
+                  "ReloadOutlined",
+                  "SaveOutlined"
+                ],
+                "message": "Use ActionButton, ActionBar or actionMenuItem from @/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["antd/*"],
+                "message": "Import antd through src/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+              },
+              {
+                "group": [
+                  "**/primitives",
+                  "**/primitives/*",
+                  "!@/primitives",
+                  "!@/primitives/*"
+                ],
+                "message": "Import from @/primitives."
+              },
+              {
+                "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
+                "message": "Import from @/types."
+              },
+              {
+                "group": [
+                  "**/services",
+                  "**/services/*",
+                  "**/contexts",
+                  "**/contexts/*",
+                  "**/components",
+                  "**/components/*",
+                  "**/pages",
+                  "**/pages/*"
+                ],
+                "message": "src/elements stays service-free: data comes in as props; no services, contexts, components or pages."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/**", "src/pages/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@ant-design/icons",
+                "importNames": [
+                  "EditOutlined",
+                  "DeleteOutlined",
+                  "PrinterOutlined",
+                  "ReloadOutlined",
+                  "SaveOutlined"
+                ],
+                "message": "Use ActionButton, ActionBar or actionMenuItem from @/primitives (see docs/adr/0004-ui-primitives-layer.md)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "**/primitives",
+                  "**/primitives/*",
+                  "!@/primitives",
+                  "!@/primitives/*"
+                ],
+                "message": "Import from @/primitives."
+              },
+              {
+                "group": ["**/types", "**/types/*", "!@/types", "!@/types/*"],
+                "message": "Import from @/types."
+              },
+              {
+                "group": [
+                  "**/services",
+                  "**/services/*",
+                  "!@/services",
+                  "!@/services/*"
+                ],
+                "message": "Import from @/services."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

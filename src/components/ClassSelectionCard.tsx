@@ -1,13 +1,14 @@
 import React from "react";
-import { Card, Button, Tag, Alert, Typography, Tooltip } from "antd";
+import { Card, Button, Tag, Typography, Tooltip } from "antd";
+import { AppAlert } from "@/primitives";
 import {
   CheckOutlined,
   ExclamationCircleOutlined,
   HeartFilled,
 } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { ScheduleService } from "../services/scheduleService";
-import type { TimeSlot, ClassWithTimeSlot } from "../types";
+import { ScheduleService } from "@/services/scheduleService";
+import type { TimeSlot, ClassWithTimeSlot } from "@/types";
 import { getDoubleTimeRange } from "../utils/doubleTimeRange";
 import "./ClassSelectionDrawer.css";
 import { GradesRangeTag } from "@/elements/GradesRangeTag";
@@ -73,14 +74,18 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
                         ? "schedule.drawer.lockedClassTooltip"
                         : "schedule.drawer.lockedClassUnselectableTooltip"
                     )}>
-                    <span style={{ display: "block" }}>{toggleButton}</span>
+                    <span className="select-class-tooltip-target">
+                      {toggleButton}
+                    </span>
                   </Tooltip>
                 ) : hasConflict ? (
                   <Tooltip
                     title={t(
                       "schedule.drawer.timeConflictUnselectableTooltip"
                     )}>
-                    <span style={{ display: "block" }}>{toggleButton}</span>
+                    <span className="select-class-tooltip-target">
+                      {toggleButton}
+                    </span>
                   </Tooltip>
                 ) : (
                   toggleButton
@@ -119,7 +124,7 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
 
             {cls.isDouble && (
               <div className="class-details class-details-secondary">
-                <Text type="secondary" style={{ fontSize: "12px" }}>
+                <Text type="secondary" className="text-small">
                   ({t("schedule.drawer.doubleLessonTag")} -{" "}
                   {ScheduleService.getPrimarySlot(cls).timeSlot.name} +{" "}
                   {ScheduleService.getNextConsecutiveTimeSlot(
@@ -148,13 +153,12 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
         )}
 
         {hasConflict && (
-          <Alert
+          <AppAlert
             message={t("schedule.drawer.timeConflictTitle")}
             description={t("schedule.drawer.timeConflictDescription")}
             type="warning"
             showIcon
             icon={<ExclamationCircleOutlined />}
-            className="conflict-alert"
           />
         )}
       </div>

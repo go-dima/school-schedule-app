@@ -1,4 +1,4 @@
-import type { UserRole } from "../types";
+import type { UserRole } from "@/types";
 
 // Every role, in the order role UI lists them (User Management filter and
 // role picker).

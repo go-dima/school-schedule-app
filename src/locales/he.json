@@ -149,7 +149,6 @@
       "selectedClassesForChild": "השיעורים שנבחרו עבור {{firstName}} {{lastName}}",
       "selectedClassesTitle": "השיעורים שנבחרו",
       "createNewClassModal": "צור שיעור חדש",
-      "exportButton": "הדפס",
       "exportButtonFor": "הדפס מערכת של {{name}}",
       "exportMyButton": "הדפס את המערכת שלי",
       "error": {
@@ -229,12 +228,9 @@
       "timePlaceholder": "בחר שעה",
       "createButton": "צור שיעור חורג",
       "updateButton": "עדכן שיעור חורג",
-      "editButton": "ערוך",
       "deleteButton": "מחק שיעור חורג",
-      "deleteConfirmTitle": "האם אתה בטוח שברצונך למחוק את השיעור החורג?",
+      "deleteEntity": "השיעור החורג",
       "deleteConfirmDescription": "פעולה זו תמחק את השיעור החורג לצמיתות.",
-      "confirmDelete": "כן, מחק",
-      "confirmCancel": "ביטול",
       "createSuccess": "השיעור החורג נוצר בהצלחה",
       "createError": "שגיאה ביצירת השיעור החורג",
       "updateSuccess": "השיעור החורג עודכן בהצלחה",
@@ -325,7 +321,6 @@
       "groupRequired": "נא לבחור קבוצה",
       "groupPlaceholder": "ללא קבוצה",
       "groupOption": "קבוצה {{group}}",
-      "updateButton": "עדכן",
       "addButton": "הוסף",
       "updateSuccess": "הילד עודכן בהצלחה",
       "addSuccess": "הילד נוסף בהצלחה",
@@ -338,11 +333,9 @@
       "addButton": "הוסף ילד",
       "noChildren": "אין ילדים רשומים",
       "addFirstChild": "הוסף את הילד הראשון",
-      "editButton": "ערוך",
       "removeButton": "הסר",
-      "deleteConfirmTitle": "האם אתה בטוח שברצונך להסיר את הילד?",
+      "deleteEntity": "הילד",
       "deleteConfirmDescription": "פעולה זו תסיר את הילד מהחשבון שלך. אם אין הורים נוספים המקושרים לילד, הילד וכל בחירות השעורים שלו יימחקו.",
-      "confirmDelete": "כן, הסר",
       "createdDate": "נוצר: {{date}}",
       "editModalTitle": "עריכת פרטי ילד",
       "addModalTitle": "הוספת ילד חדש",
@@ -356,7 +349,6 @@
       "attachExisting": "הוסף אותי כהורה",
       "addNewChild": "הוסף ילד חדש",
       "continueAnyway": "המשך בכל זאת",
-      "cancel": "ביטול",
       "sameCreatorMessage": "ניתן לערוך פרטי ילד/ה במסך עריכת תלמיד",
       "goToEdit": "מעבר לעריכה",
       "unknownCreator": "משתמש אחר",
@@ -413,17 +405,11 @@
       "testEnvironment": "בדיקות",
       "productionEnvironment": "מערכת",
       "actionsColumn": "פעולות",
-      "editButton": "ערוך",
-      "deleteButton": "מחק",
       "actions": {
         "more": "פעולות"
       },
-      "deleteConfirmTitle": "האם אתה בטוח שברצונך למחוק את השיעור?",
+      "deleteEntity": "השיעור",
       "deleteConfirmDescription": "פעולה זו תמחק את השיעור ואת כל הבחירות הקשורות אליו",
-      "confirmYes": "כן",
-      "confirmNo": "לא",
-      "paginationText": "{{start}}-{{end}} מתוך {{total}} שיעורים",
-      "paginationFilteredText": "{{start}}-{{end}} מתוך {{total}} שיעורים ({{totalClasses}} סה\"כ)",
       "editModalTitle": "ערוך שיעור",
       "addModalTitle": "הוסף שיעור חדש",
       "noTimeSlot": "No Time Slot",
@@ -566,7 +552,6 @@
       "pendingSuffix": " (ממתין)",
       "noRoles": "אין תפקידים",
       "manageRolesButton": "ניהול תפקידים",
-      "pagination": "{{start}}-{{end}} מתוך {{total}} משתמשים",
       "emptyText": "לא נמצאו משתמשים"
     },
     "modal": {
@@ -583,7 +568,6 @@
       "noPermissionMessage": "אין הרשאה",
       "noPermissionDescription": "רק מנהלים יכולים לגשת לדף זה",
       "loadingTitle": "טוען בקשות ממתינות...",
-      "title": "בקשות ממתינות לאישור",
       "alertMessage": "ניהול בקשות אישור",
       "alertDescription": "כאן תוכל לאשר או לדחות בקשות של משתמשים חדשים להצטרף למערכת. לאחר אישור, המשתמש יוכל להיכנס למערכת ולהשתמש בתפקיד המבוקש.",
       "lastRefreshLabel": "עדכון אחרון: ",
@@ -600,10 +584,8 @@
       "actionsColumn": "פעולות",
       "noName": "לא הוזן שם",
       "approveButton": "אשר עם תפקיד",
-      "rejectButton": "דחה",
       "rejectConfirmTitle": "דחיית בקשה",
-      "rejectConfirmDescription": "האם אתה בטוח שברצונך לדחות את בקשת {{email}}?",
-      "pagination": "{{start}}-{{end}} מתוך {{total}} בקשות"
+      "rejectConfirmDescription": "האם אתה בטוח שברצונך לדחות את בקשת {{email}}?"
     },
     "modal": {
       "title": "בחירת תפקיד למשתמש",
@@ -634,42 +616,63 @@
     "loading": "טוען...",
     "error": "שגיאה",
     "success": "הצלחה",
-    "edit": "ערוך",
-    "delete": "מחק",
-    "add": "הוסף",
-    "update": "עדכן",
     "close": "סגור",
     "clear": "נקה",
     "back": "חזור",
     "next": "הבא",
     "previous": "הקודם",
-    "yes": "כן",
-    "no": "לא",
     "ok": "אישור",
-    "buttons": {
+    "confirmDelete": {
+      "title": "האם אתה בטוח שברצונך {{verb}} את {{entity}}?",
+      "verb": {
+        "delete": "למחוק",
+        "remove": "להסיר"
+      },
+      "ok": {
+        "delete": "כן, מחק",
+        "remove": "כן, הסר"
+      }
+    },
+    "actions": {
       "save": "שמור",
+      "approve": "אשר",
+      "print": "הדפס",
+      "refresh": "רענן",
+      "edit": "ערוך",
+      "delete": "מחק",
+      "reject": "דחה",
+      "cancel": "ביטול",
+      "update": "עדכן"
+    },
+    "buttons": {
       "saveChanges": "שמור שינויים",
       "saveAllChanges": "שמור כל השינויים ({{count}}})",
-      "refresh": "רענן",
-      "cancel": "ביטול",
       "logout": "התנתק",
       "pendingRequests": "בקשות ממתינות",
       "classManagement": "ניהול שיעורים"
+    },
+    "table": {
+      "pagination": "{{start}}-{{end}} מתוך {{total}} {{noun}}",
+      "paginationFiltered": "{{start}}-{{end}} מתוך {{total}} {{noun}} ({{unfilteredTotal}} סה\"כ)",
+      "noun": {
+        "classes": "שיעורים",
+        "users": "משתמשים",
+        "requests": "בקשות",
+        "students": "תלמידים"
+      }
     }
   },
   "students": {
     "page": {
       "addButton": "הוסף תלמיד",
-      "editButton": "ערוך",
       "removeButton": "הסר",
       "noStudents": "אין תלמידים במערכת",
       "addFirstStudent": "הוסף תלמיד ראשון",
       "noPermission": "אין לך הרשאה לצפות בעמוד זה",
       "addModalTitle": "הוספת תלמיד חדש",
       "editModalTitle": "עריכת תלמיד",
-      "deleteConfirmTitle": "האם אתה בטוח שברצונך למחוק את התלמיד?",
+      "deleteEntity": "התלמיד",
       "deleteConfirmDescription": "פעולה זו אינה ניתנת לביטול.",
-      "confirmDelete": "כן, מחק",
       "addSuccess": "התלמיד נוסף בהצלחה",
       "updateSuccess": "התלמיד עודכן בהצלחה",
       "deleteSuccess": "התלמיד נמחק בהצלחה",
@@ -688,8 +691,7 @@
       "groupTrack": "קבוצה / מסלול",
       "scope": "סביבה",
       "createdDate": "תאריך יצירה",
-      "actions": "פעולות",
-      "pagination": "{{start}}-{{end}} מתוך {{total}} תלמידים"
+      "actions": "פעולות"
     },
     "search": {
       "placeholder": "חפש תלמיד לפי שם...",

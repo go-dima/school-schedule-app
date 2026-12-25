@@ -3,22 +3,21 @@ import {
   Card,
   Button,
   List,
-  Modal,
   Space,
   Typography,
   message,
-  Popconfirm,
   Spin,
   Empty,
   Tag,
 } from "antd";
+import { AppModal, ActionButton, confirmDelete } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { PlusOutlined } from "@ant-design/icons";
 import { ChildForm } from "./ChildForm";
-import { GroupTrackTags } from "./GroupTrackTags";
+import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { useChildContext } from "../contexts/ChildContext";
 import { useAuth } from "../contexts/AuthContext";
-import type { Child, Scope } from "../types";
+import type { Child, Scope } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import "./ChildManagement.css";
 
@@ -153,24 +152,28 @@ export function ChildManagement() {
             <List.Item>
               <Card
                 actions={[
-                  <Button
+                  <ActionButton
                     key="edit"
+                    action="edit"
                     type="text"
-                    icon={<EditOutlined />}
-                    onClick={() => openEditModal(child)}>
-                    {t("child.management.editButton")}
-                  </Button>,
-                  <Popconfirm
+                    onClick={() => openEditModal(child)}
+                  />,
+                  <ActionButton
                     key="delete"
-                    title={t("child.management.deleteConfirmTitle")}
-                    description={t("child.management.deleteConfirmDescription")}
-                    onConfirm={() => handleDeleteChild(child.id)}
-                    okText={t("child.management.confirmDelete")}
-                    cancelText={t("common.buttons.cancel")}>
-                    <Button type="text" danger icon={<DeleteOutlined />}>
-                      {t("child.management.removeButton")}
-                    </Button>
-                  </Popconfirm>,
+                    action="delete"
+                    type="text"
+                    onClick={() =>
+                      confirmDelete({
+                        entity: t("child.management.deleteEntity"),
+                        description: t(
+                          "child.management.deleteConfirmDescription"
+                        ),
+                        verb: "remove",
+                        onOk: () => handleDeleteChild(child.id),
+                      })
+                    }>
+                    {t("child.management.removeButton")}
+                  </ActionButton>,
                 ]}>
                 <Card.Meta
                   title={
@@ -205,16 +208,14 @@ export function ChildManagement() {
         />
       )}
 
-      <Modal
+      <AppModal
         title={
           editingChild
             ? t("child.management.editModalTitle")
             : t("child.management.addModalTitle")
         }
         open={isFormModalOpen}
-        onCancel={closeModals}
-        footer={null}
-        destroyOnHidden>
+        onCancel={closeModals}>
         <ChildForm
           child={editingChild}
           onSubmit={editingChild ? handleUpdateChild : handleCreateChild}
@@ -227,7 +228,7 @@ export function ChildManagement() {
           }}
           canNavigateToEdit
         />
-      </Modal>
+      </AppModal>
     </div>
   );
 }

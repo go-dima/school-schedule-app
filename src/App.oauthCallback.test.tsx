@@ -16,7 +16,7 @@ const authCallbacks: AuthChangeHandler[] = [];
 // Approved roles returned for the signed-in user; set per test.
 let mockRoles: any[] = [];
 
-vi.mock("./services/api", () => ({
+vi.mock("@/services/api", () => ({
   authApi: {
     onAuthStateChange: vi.fn((cb: AuthChangeHandler) => {
       authCallbacks.push(cb);

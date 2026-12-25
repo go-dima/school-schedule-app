@@ -5,10 +5,8 @@ import {
   Button,
   Card,
   Typography,
-  Alert,
   Checkbox,
   Divider,
-  Space,
   Tooltip,
 } from "antd";
 import { LockOutlined, MailOutlined, GoogleOutlined } from "@ant-design/icons";
@@ -16,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { ROUTES } from "../routes/paths";
-import { ToggleRadioGroup } from "../components/ToggleRadioGroup";
+import { AppAlert, AppForm, Flex, ToggleGroup } from "@/primitives";
 import { REQUESTABLE_ROLES, type RequestableRole } from "../constants/roles";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import "./AuthPages.css";
@@ -100,7 +98,7 @@ const SignupPage: React.FC = () => {
             <Text strong id="signup-role-label">
               {t("auth.signup.roleLabel")}
             </Text>
-            <ToggleRadioGroup<RequestableRole>
+            <ToggleGroup<RequestableRole>
               options={roleOptions}
               value={requestedRole}
               onChange={setRequestedRole}
@@ -115,25 +113,37 @@ const SignupPage: React.FC = () => {
           </div>
 
           {localError && (
-            <Alert
+            <AppAlert
               message={t("auth.signup.error")}
               description={localError}
               type="error"
               showIcon
               closable
               onClose={() => setLocalError(null)}
-              className="auth-alert"
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="signup"
             onFinish={onFinish}
-            layout="vertical"
             requiredMark={false}
             noValidate
-            className="auth-form">
+            className="auth-form"
+            footer={
+              <Tooltip title={roleTooltip}>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  size="large"
+                  loading={loading}
+                  disabled={loading || !requestedRole}
+                  block
+                  className="auth-submit-btn">
+                  {t("auth.signup.signupButton")}
+                </Button>
+              </Tooltip>
+            }>
             <Form.Item
               name="email"
               label={t("auth.signup.emailLabel")}
@@ -201,26 +211,11 @@ const SignupPage: React.FC = () => {
               ]}>
               <Checkbox>{t("auth.signup.termsCheckbox")}</Checkbox>
             </Form.Item>
-
-            <Form.Item>
-              <Tooltip title={roleTooltip}>
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  size="large"
-                  loading={loading}
-                  disabled={loading || !requestedRole}
-                  block
-                  className="auth-submit-btn">
-                  {t("auth.signup.signupButton")}
-                </Button>
-              </Tooltip>
-            </Form.Item>
-          </Form>
+          </AppForm>
 
           <Divider plain>{t("auth.signup.or")}</Divider>
 
-          <Space direction="vertical" size="small" style={{ width: "100%" }}>
+          <Flex vertical gap="small">
             <Tooltip title={roleTooltip}>
               <Button
                 icon={<GoogleOutlined />}
@@ -233,7 +228,7 @@ const SignupPage: React.FC = () => {
                 {t("auth.signup.googleButton")}
               </Button>
             </Tooltip>
-          </Space>
+          </Flex>
 
           <div className="auth-footer">
             <Text>

@@ -1,12 +1,20 @@
 import React from "react";
-import { Drawer, Tag, Empty, Button, Space, Typography } from "antd";
+import {
+  AppButton,
+  AppDrawer,
+  Empty,
+  Space,
+  Tag,
+  Typography,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { ScheduleService } from "../services/scheduleService";
+import { ScheduleService } from "@/services/scheduleService";
+import { formatTimeRange } from "../utils/timeSlots";
 import type {
   TimeSlot,
   ClassWithTimeSlot,
   ScheduleOverrideWithTimeSlot,
-} from "../types";
+} from "@/types";
 import CreateClassButton from "./CreateClassButton";
 import ClassSelectionCard from "./ClassSelectionCard";
 import { OverrideSelectionCard } from "./OverrideSelectionCard";
@@ -61,10 +69,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   onDeleteOverride,
 }) => {
   const { t } = useTranslation();
-  const timeRange = ScheduleService.formatTimeRange(
-    timeSlot.startTime,
-    timeSlot.endTime
-  );
+  const timeRange = formatTimeRange(timeSlot.startTime, timeSlot.endTime);
 
   // Use passed timeSlots or extract from classes as fallback
   const allTimeSlots =
@@ -115,10 +120,10 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   );
 
   return (
-    <Drawer
+    <AppDrawer
       title={
         <div className="drawer-title">
-          <Title level={4} style={{ margin: 0 }}>
+          <Title level={4} className="title-flush">
             {canSelectClasses
               ? t("schedule.drawer.selectionTitle")
               : t("schedule.drawer.viewTitle")}
@@ -134,16 +139,13 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
           </div>
         </div>
       }
-      placement="left"
-      width={400}
       onClose={onClose}
       open={open}
-      className="class-selection-drawer rtl-drawer"
-      styles={{ body: { padding: "16px" } }}>
+      className="class-selection-drawer rtl-drawer">
       <div className="drawer-content">
         {overridesForSlot.length > 0 && (
           <div className="override-selection-section">
-            <Space direction="vertical" size="small" style={{ width: "100%" }}>
+            <Space direction="vertical" size="small">
               {overridesForSlot.map(o => (
                 <OverrideSelectionCard
                   key={o.id}
@@ -165,21 +167,18 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
                 onCreateClass={onCreateClass}
                 timeSlotId={timeSlot.id}
                 dayOfWeek={dayOfWeek}
-                style={{ marginTop: 16 }}
+                className="empty-create-class"
               />
             )}
           </Empty>
         ) : (
-          <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+          <Space direction="vertical" size="middle">
             {selectedClassesInTimeSlot.length > 0 && (
               <div className="selected-classes-section">
                 <Title level={5}>
                   {t("schedule.drawer.selectedClassesSection")}
                 </Title>
-                <Space
-                  direction="vertical"
-                  size="small"
-                  style={{ width: "100%" }}>
+                <Space direction="vertical" size="small">
                   {selectedClassesInTimeSlot.map(cls =>
                     renderClassCard(cls, false)
                   )}
@@ -194,10 +193,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
                     ? t("schedule.drawer.otherAvailableClasses")
                     : t("schedule.drawer.availableClasses")}
                 </Title>
-                <Space
-                  direction="vertical"
-                  size="small"
-                  style={{ width: "100%" }}>
+                <Space direction="vertical" size="small">
                   {availableClasses.map(cls =>
                     renderClassCard(cls, selectedClassesInTimeSlot.length > 0)
                   )}
@@ -224,20 +220,18 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
         {overridesForSlot.length === 0 &&
           canCreateOverride &&
           onCreateOverride && (
-            <Button
-              type="primary"
-              style={{
-                backgroundColor: "#fa8c16",
-                borderColor: "#fa8c16",
-                marginTop: 16,
-              }}
+            // Orange matches the override lessons in the timetable.
+            <AppButton
+              color="orange"
+              variant="solid"
+              className="override-create-button"
               onClick={() => onCreateOverride(timeSlot.id, dayOfWeek)}
               block>
               {t("schedule.override.buttonLabel")}
-            </Button>
+            </AppButton>
           )}
       </div>
-    </Drawer>
+    </AppDrawer>
   );
 };
 

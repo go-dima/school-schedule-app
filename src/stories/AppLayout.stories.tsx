@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Route, Routes } from "react-router-dom";
 import { Card } from "antd";
+import { PageLoading } from "@/primitives";
 import AppLayout from "../layouts/AppLayout";
 import { AuthContext } from "../contexts/AuthContextObject";
 import { UiModeContext } from "../contexts/UiModeContextObject";
@@ -17,7 +18,7 @@ const meta: Meta<typeof AppLayout> = {
   tags: ["visual-desktop"],
   parameters: { layout: "fullscreen" },
   decorators: [
-    () => (
+    Story => (
       <AuthContext.Provider value={mockParentAuth}>
         <UiModeContext.Provider
           value={{
@@ -28,10 +29,7 @@ const meta: Meta<typeof AppLayout> = {
           }}>
           <Routes>
             <Route element={<AppLayout />}>
-              <Route
-                path="*"
-                element={<Card title="דף לדוגמה">תוכן העמוד</Card>}
-              />
+              <Route path="*" element={<Story />} />
             </Route>
           </Routes>
         </UiModeContext.Provider>
@@ -43,4 +41,12 @@ const meta: Meta<typeof AppLayout> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  render: () => <Card title="דף לדוגמה">תוכן העמוד</Card>,
+};
+
+// A page still loading: the shell's content area centres the loader and the
+// page does not scroll.
+export const Loading: Story = {
+  render: () => <PageLoading label="טוען את מערכת השעות..." />,
+};

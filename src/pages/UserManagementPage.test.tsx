@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { ConfigProvider } from "@/primitives";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { UserRole, UserWithRoles } from "../types";
+import type { UserRole, UserWithRoles } from "@/types";
 import {
   stubMatchMedia,
   visibleOptionElements,
@@ -43,7 +44,7 @@ const users = [
   makeUser("u4", "parent", { firstName: "יואב", lastName: "לוי" }),
 ];
 
-vi.mock("../services/api", () => ({
+vi.mock("@/services/api", () => ({
   ApiError: class ApiError extends Error {},
   childrenApi: {},
   usersApi: { getAllUsersWithRoles: () => Promise.resolve(users) },
@@ -142,5 +143,52 @@ describe("UserManagementPage name filter", () => {
     );
 
     expect(rowIds()).toEqual(["u2", "u4"]);
+  });
+});
+
+describe("UserManagementPage roles modal", () => {
+  beforeAll(stubMatchMedia);
+
+  const checkedRoles = () =>
+    Array.from(
+      document.querySelectorAll(".app-modal .role-picker-tag-checked")
+    ).map(tag => tag.textContent);
+  const manageRoles = (rowKey: string) =>
+    fireEvent.click(
+      Array.from(
+        document.querySelectorAll(
+          `.ant-table-row[data-row-key="${rowKey}"] button`
+        )
+      ).find(
+        button =>
+          button.textContent ===
+          i18n.t("userManagement.table.manageRolesButton")
+      ) as HTMLElement
+    );
+
+  it("is an AppModal that starts fresh for each user", async () => {
+    // No motion: jsdom never ends the close animation that unmounts the
+    // modal content.
+    render(
+      <ConfigProvider theme={{ token: { motion: false } }}>
+        <UserManagementPage />
+      </ConfigProvider>
+    );
+    await waitFor(() => expect(rowIds()).toHaveLength(4));
+
+    manageRoles("u1");
+    expect(checkedRoles()).toEqual([i18n.t("roles.staff")]);
+    fireEvent.click(
+      screen.getByText(i18n.t("roles.parent"), {
+        selector: ".app-modal .role-picker-tag",
+      })
+    );
+    expect(checkedRoles()).toHaveLength(2);
+
+    fireEvent.click(document.querySelector(".ant-modal-close") as HTMLElement);
+    await waitFor(() => expect(checkedRoles()).toEqual([]));
+
+    manageRoles("u2");
+    expect(checkedRoles()).toEqual([i18n.t("roles.parent")]);
   });
 });

@@ -1,16 +1,16 @@
-import { ScheduleService } from "../../services/scheduleService";
+import { ScheduleService } from "@/services/scheduleService";
 import {
   getDefaultTimeSlots,
   isLessonTimeSlot,
   isMeetingTimeSlot,
 } from "../../utils/timeSlots";
-import { DAYS_OF_WEEK } from "../../types";
+import { DAYS_OF_WEEK } from "@/types";
 import type {
   TimeSlot,
   ClassWithTimeSlot,
   ScheduleOverrideWithTimeSlot,
   ScheduleSelectionWithClass,
-} from "../../types";
+} from "@/types";
 
 // Shared mock schedule data for stories (ScheduleTable, PrintableSchedule),
 // so both render the exact same week and stay in sync as it evolves.

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { classesApi, timeSlotsApi } from "../services/api";
-import { ScheduleService } from "../services/scheduleService";
-import type { ClassWithTimeSlot, TimeSlot, WeeklySchedule } from "../types";
+import { classesApi, timeSlotsApi } from "@/services/api";
+import { ScheduleService } from "@/services/scheduleService";
+import type { ClassWithTimeSlot, TimeSlot, WeeklySchedule } from "@/types";
 import log from "../utils/logger";
 import { useAuth } from "./AuthContext";
 import { ScheduleCatalogContext } from "./ScheduleCatalogContextObject";

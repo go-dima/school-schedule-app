@@ -1,0 +1,7 @@
+/* Size and colour come from .text-small .text-secondary; the icon
+   inherits the 12px size. */
+.enrollment-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

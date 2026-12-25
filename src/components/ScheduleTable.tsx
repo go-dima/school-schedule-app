@@ -3,14 +3,15 @@ import { Table, Card, Button, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { PlusOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { DAYS_OF_WEEK } from "../types";
-import { ScheduleService } from "../services/scheduleService";
+import { DAYS_OF_WEEK } from "@/types";
+import { ScheduleService } from "@/services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
   isLessonTimeSlot,
   isBreakTimeSlot,
   isMeetingTimeSlot,
   isNonLessonTimeSlot,
+  formatTimeRange,
 } from "../utils/timeSlots";
 import type {
   TimeSlot,
@@ -18,12 +19,12 @@ import type {
   ScheduleOverrideWithTimeSlot,
   ScheduleSelectionWithClass,
   WeeklySchedule,
-} from "../types";
+} from "@/types";
 import ClassSelectionDrawer from "./ClassSelectionDrawer";
 import ClassCard from "./lessonCard/ClassCard";
 import OverrideCard from "./lessonCard/OverrideCard";
 import "./ScheduleTable.css";
-import { EnrollmentService } from "../services/enrollmentService";
+import { EnrollmentService } from "@/services/enrollmentService";
 import { OverrideSuffixButton } from "@/elements/OverrideSuffixButton";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { matchesText } from "@/utils/textSearch";
@@ -353,7 +354,6 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={t("schedule.table.noClasses")}
-            style={{ margin: "8px 0" }}
           />
         </div>
       );
@@ -382,9 +382,7 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
               isContinuation={false}
               showEnrollmentCount={showEnrollmentCount}
               enrollmentCount={getEnrollmentCount(cls.id)}
-              style={{
-                marginBottom: selectedPrimaryClasses.length > 1 ? 4 : 0,
-              }}
+              stacked={selectedPrimaryClasses.length > 1}
             />
           ))}
         </div>
@@ -453,7 +451,6 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
           description={t("schedule.table.noClasses")}
-          style={{ margin: "8px 0" }}
         />
       </div>
     );
@@ -517,10 +514,7 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
       width: 120,
       className: "time-column",
       render: (timeSlot: TimeSlot) => {
-        const timeRange = ScheduleService.formatTimeRange(
-          timeSlot.startTime,
-          timeSlot.endTime
-        );
+        const timeRange = formatTimeRange(timeSlot.startTime, timeSlot.endTime);
         const isCompact = isCompactSlot(timeSlot);
 
         return (
