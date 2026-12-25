@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Typography, Space, Alert, Tag } from "antd";
+import { Typography, Space, Tag } from "antd";
 import { UserOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
@@ -133,7 +133,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
   if (!canApproveSignups) {
     return (
       <div className="page-content">
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.noPermissionMessage")}
           description={t("pendingApprovals.page.noPermissionDescription")}
           type="error"

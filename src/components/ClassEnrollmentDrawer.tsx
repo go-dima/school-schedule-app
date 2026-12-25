@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  AppAlert,
   AppDrawer,
   Typography,
   Tag,
   Empty,
-  Alert,
   Spin,
   List,
   Descriptions,
@@ -474,7 +474,7 @@ const ClassEnrollmentDrawer: React.FC<ClassEnrollmentDrawerProps> = ({
           <Spin />
         </div>
       ) : error ? (
-        <Alert
+        <AppAlert
           message={t("classManagement.page.dataLoadingError")}
           description={error}
           type="error"

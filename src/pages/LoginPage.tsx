@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Form, Input, Button, Card, Typography, Alert, Divider } from "antd";
-import { AppForm, Flex } from "@/primitives";
+import { Form, Input, Button, Card, Typography, Divider } from "antd";
+import { AppAlert, AppForm, Flex } from "@/primitives";
 import {
   UserOutlined,
   LockOutlined,
@@ -59,14 +59,13 @@ const LoginPage: React.FC = () => {
           </div>
 
           {localError && (
-            <Alert
+            <AppAlert
               message={t("auth.login.error")}
               description={localError}
               type="error"
               showIcon
               closable
               onClose={() => setLocalError(null)}
-              className="auth-alert"
             />
           )}
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Button, Space, Alert, message, Tag, Dropdown, MenuProps } from "antd";
+import { Button, Space, message, Tag, Dropdown, MenuProps } from "antd";
 import { PlusOutlined, MoreOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
@@ -509,7 +509,7 @@ const ClassManagementPage: React.FC = () => {
   if (!permissions.canManageClasses) {
     return (
       <div className="page-content">
-        <Alert
+        <AppAlert
           message={t("classManagement.page.noPermissionTitle")}
           description={t("classManagement.page.adminOnlyAccess")}
           type="error"

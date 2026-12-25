@@ -4,8 +4,8 @@
   gap: 12px;
 }
 
-/* The banners carry their own bottom margin for the desktop page; three
-   classes beat AppAlert's .app-alert.ant-alert margin. */
+/* The column's gap spaces the alerts; three classes beat AppAlert's
+   two-class margin (ADR 0006). */
 .mobile-schedule .app-alert.ant-alert {
   margin-bottom: 0;
 }

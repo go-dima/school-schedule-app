@@ -27,8 +27,9 @@
     "no-redeclare": "off",
     "no-useless-catch": "warn",
     // ESLint replaces a rule's options per override: an override that sets
-    // no-restricted-syntax must restate the entries it keeps (the raw <Modal>
-    // and <Form> bans included). src/primitives drops those two on purpose.
+    // no-restricted-syntax must restate the entries it keeps (the raw <Modal>,
+    // <Form> and <Alert> bans included). src/primitives drops those three on
+    // purpose.
     "no-restricted-syntax": [
       "error",
       {
@@ -46,6 +47,10 @@
       {
         "selector": "JSXOpeningElement[name.name='Form']",
         "message": "Use AppForm from @/primitives: it owns the form look and the footer (Form.Item, Form.List and Form.useForm stay allowed; see docs/adr/0004-ui-primitives-layer.md)."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Alert']",
+        "message": "Use AppAlert from @/primitives: it owns the alert gap (see docs/adr/0004-ui-primitives-layer.md)."
       }
     ],
     "react-refresh/only-export-components": [

@@ -127,16 +127,6 @@
   font-size: 13px;
 }
 
-.auth-alert {
-  margin-bottom: 24px;
-  text-align: right;
-}
-
-.success-alert {
-  margin-bottom: 32px;
-  text-align: right;
-}
-
 .success-alert .ant-alert-description p {
   margin-bottom: 8px;
   line-height: 1.6;

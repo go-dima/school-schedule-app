@@ -4,6 +4,12 @@
   gap: 12px;
 }
 
+/* The column's gap spaces the error alert; three classes beat AppAlert's
+   two-class margin (ADR 0006). */
+.mobile-approvals .app-alert.ant-alert {
+  margin-bottom: 0;
+}
+
 .mobile-approvals-header {
   display: flex;
   align-items: center;

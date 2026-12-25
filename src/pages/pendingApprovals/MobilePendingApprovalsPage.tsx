@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Spin, Typography } from "antd";
-import { PageLoading, ActionButton } from "@/primitives";
+import { Spin, Typography } from "antd";
+import { AppAlert, PageLoading, ActionButton } from "@/primitives";
 import { UserOutlined } from "@ant-design/icons";
 import { usePendingApprovalsController } from "./usePendingApprovalsController";
 import { PendingApprovalCard } from "./PendingApprovalCard";
@@ -30,7 +30,7 @@ const MobilePendingApprovalsPage: React.FC = () => {
 
   if (!canApproveSignups) {
     return (
-      <Alert
+      <AppAlert
         message={t("pendingApprovals.page.noPermissionMessage")}
         description={t("pendingApprovals.page.noPermissionDescription")}
         type="error"
@@ -62,7 +62,7 @@ const MobilePendingApprovalsPage: React.FC = () => {
       )}
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("pendingApprovals.page.loadErrorAlertMessage")}
           description={error}
           type="error"

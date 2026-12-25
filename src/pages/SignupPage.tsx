@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Typography,
-  Alert,
   Checkbox,
   Divider,
   Tooltip,
@@ -15,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { ROUTES } from "../routes/paths";
-import { AppForm, Flex, ToggleGroup } from "@/primitives";
+import { AppAlert, AppForm, Flex, ToggleGroup } from "@/primitives";
 import { REQUESTABLE_ROLES, type RequestableRole } from "../constants/roles";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import "./AuthPages.css";
@@ -114,14 +113,13 @@ const SignupPage: React.FC = () => {
           </div>
 
           {localError && (
-            <Alert
+            <AppAlert
               message={t("auth.signup.error")}
               description={localError}
               type="error"
               showIcon
               closable
               onClose={() => setLocalError(null)}
-              className="auth-alert"
             />
           )}
 

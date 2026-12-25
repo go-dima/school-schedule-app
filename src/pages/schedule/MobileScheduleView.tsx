@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Radio, Typography } from "antd";
-import { PageLoading, ActionButton } from "@/primitives";
+import { Radio, Typography } from "antd";
+import { AppAlert, PageLoading, ActionButton } from "@/primitives";
 import { ChildTabs } from "../../components/ChildTabs";
 import { AddChildButton } from "../../components/AddChildButton";
 import { DraftBanner } from "@/elements/DraftBanner";
@@ -119,7 +119,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         )}
 
       {canManageChildren && !hasChildren && (
-        <Alert
+        <AppAlert
           type="info"
           showIcon
           message={t("schedule.page.alerts.noChildrenFound.title")}
@@ -142,7 +142,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         />
       )}
       {!canManageChildren && !childrenLoading && !hasChildren && (
-        <Alert
+        <AppAlert
           type="info"
           showIcon
           message={t("schedule.page.alerts.childNotLinked.title")}
@@ -150,7 +150,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         />
       )}
       {canManageChildren && hasChildren && !selectedChild && (
-        <Alert
+        <AppAlert
           type="warning"
           showIcon
           message={t("schedule.page.alerts.noChildSelected.title")}
@@ -158,7 +158,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         />
       )}
       {error && (
-        <Alert
+        <AppAlert
           type="error"
           showIcon
           closable
