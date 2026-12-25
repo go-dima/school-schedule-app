@@ -76,8 +76,19 @@ const isLiteral = (node: ts.Node) =>
 
 // A literal written straight into JSX: an attribute value (`title="..."`,
 // `title={"..."}`) or a child (`{"..."}`).
-const isJsxSlot = (node: ts.Node) =>
-  ts.isJsxAttribute(node.parent) || ts.isJsxExpression(node.parent);
+// A literal lands in a JSX slot directly, or through `a ? "x" : "y"`,
+// `a || "x"`, `a && "x"` or parentheses.
+const isJsxSlot = (node: ts.Node): boolean => {
+  let parent = node.parent;
+  while (
+    ts.isConditionalExpression(parent) ||
+    ts.isBinaryExpression(parent) ||
+    ts.isParenthesizedExpression(parent)
+  ) {
+    parent = parent.parent;
+  }
+  return ts.isJsxAttribute(parent) || ts.isJsxExpression(parent);
+};
 
 /** `line: text` for each piece of Hebrew copy written into a story's JSX:
  * JSX text and literals that are JSX attribute values or children. Fixture
@@ -143,12 +154,16 @@ describe("Hebrew literals", () => {
       'const f = [makeChild("c1", "נועה", "לוי", 3)];',
       'const g = <Story args={{ title: "מתמטיקה" }} />;',
       'const h = <p>{t("roles.child")}</p>;',
+      'const i = <Card title={on ? "פעיל" : ""} />;',
+      'const j = <p>{(name || "אורח")}</p>;',
     ].join("\n");
     expect(findHebrewStoryCopy("x.stories.tsx", source)).toEqual([
       "2: פתח",
       '3: "חיפוש"',
       '4: "כותרת"',
       "5: `נבחר: ${x}`",
+      '10: "פעיל"',
+      '11: "אורח"',
     ]);
   });
 
