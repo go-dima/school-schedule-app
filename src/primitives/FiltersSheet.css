@@ -73,6 +73,8 @@
 }
 
 .filters-sheet__item .toggle-group__option {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   min-height: var(--touch-target);
+  padding-inline: 4px;
 }
