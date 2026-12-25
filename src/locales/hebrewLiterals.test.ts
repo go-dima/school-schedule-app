@@ -29,15 +29,19 @@ const sourceFiles = (): string[] =>
     .filter(f => !f.startsWith("locales/") && !f.startsWith("stories/"))
     .filter(f => !ALLOWED.has(f));
 
-const isTextNode = (node: ts.Node): node is ts.LiteralLikeNode | ts.JsxText =>
+const isTextNode = (
+  node: ts.Node
+): node is ts.LiteralLikeNode | ts.JsxText | ts.Identifier =>
   ts.isStringLiteral(node) ||
+  ts.isRegularExpressionLiteral(node) ||
+  ts.isIdentifier(node) ||
   ts.isNoSubstitutionTemplateLiteral(node) ||
   ts.isTemplateHead(node) ||
   ts.isTemplateMiddle(node) ||
   ts.isTemplateTail(node) ||
   ts.isJsxText(node);
 
-/** `line: text` for each Hebrew string literal or JSX text in the source. */
+/** `line: text` for each Hebrew literal, identifier or JSX text in the source. */
 const findHebrewLiterals = (fileName: string, source: string): string[] => {
   const file = ts.createSourceFile(
     fileName,
@@ -66,12 +70,26 @@ describe("Hebrew literals", () => {
       "const b = `יום ${a}`;",
       "const c = <p>שלום</p>;",
       'const d = "hello";',
+      'const e = <input placeholder="חיפוש" />;',
+      "const f = tag`ראשון`;",
+      "const g = /שני/;",
+      "const h = { כותרת: 1 };",
     ].join("\n");
     expect(findHebrewLiterals("x.tsx", source)).toEqual([
       "2: שלום",
       "3: יום",
       "4: שלום",
+      "6: חיפוש",
+      "7: ראשון",
+      "8: /שני/",
+      "9: כותרת",
     ]);
+  });
+
+  it("every allowlisted file exists", () => {
+    for (const f of ALLOWED) {
+      expect(fs.existsSync(path.join(SRC, f)), f).toBe(true);
+    }
   });
 
   it("source outside locales has no Hebrew UI copy", () => {
@@ -81,5 +99,5 @@ describe("Hebrew literals", () => {
       )
     );
     expect(hits).toEqual([]);
-  });
+  }, 20_000);
 });
