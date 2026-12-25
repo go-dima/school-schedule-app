@@ -34,14 +34,20 @@ built, reviewed or shipped.
 | ------------------------------------------------------------------------------------------------------------- | ----------------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Planning starts (1)                                                                                           | `in-progress`     |                                              |                                                                                     |
 | Planning done, before the user approves implementation (3, after the adjustments; with `to-spec` when it ran) | `ready`           | add `ready-for-agent`, remove `needs-triage` | The plan in short: TLDR, user decisions, PR shape (or the spec, when `to-spec` ran) |
-| Implementation starts (4)                                                                                     | `in-progress`     |                                              |                                                                                     |
+| Implementation starts (4)                                                                                     | `in-progress`     |                                              | `Working in worktree <path>, branch <branch>, from origin/main <sha>`               |
 | PR opens (5)                                                                                                  | `in-review`       |                                              | `In review: #<PR>` (and the stack, e.g. `stack #393: #387 → #391 → #392`)           |
+| Branch updated from main (merge commit, any time before merge)                                                | unchanged         |                                              | `Updated from main <main sha> (merge <sha>)`, plus conflicts resolved, if any       |
 | A "discuss" item sends work back (7)                                                                          | stays `in-review` |                                              | Only when the scope changes: what changed and why                                   |
 | PR merged (8)                                                                                                 | `done`            |                                              | Close with `gh issue close <N> --comment "Done in #<PR> (merged as <sha>)."`        |
 | Dropped or superseded                                                                                         | `rejected`        | `wontfix` when it will not be done           | Close with `--reason "not planned"` and the reason (or `Duplicate of #M`)           |
 
 One issue, several PRs (a stack layer per issue is the norm): the issue moves
 to `in-review` when its own PR opens and to `done` when that PR merges.
+
+The worktree and branch in the start comment tell anyone where the work
+lives on disk and on GitHub. A stacked layer names its base branch instead of
+`origin/main`. Updating from `main` is a merge commit (never a rebase), so
+the logged shas stay valid.
 
 ## Linking PRs to issues
 
