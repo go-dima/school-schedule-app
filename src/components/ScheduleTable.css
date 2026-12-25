@@ -20,7 +20,7 @@
 }
 
 .time-column {
-  background: var(--schedule-time-col-bg) !important;
+  background: var(--schedule-time-col-bg);
   min-width: 120px;
   text-align: center;
   /* See .day-column's comment: needed for percentage heights to resolve
@@ -62,7 +62,7 @@
 }
 
 .day-column {
-  width: 160px !important;
+  width: 160px;
   min-width: 160px;
   max-width: 160px;
   /* Lets .schedule-cell's height: 100% fill the cell's real height, so a
@@ -291,6 +291,7 @@
   border-radius: 4px;
 }
 
+/* kept: state cascade */
 .schedule-cell.double-continuation.conflict {
   border-top: 1px solid var(--schedule-conflict-border) !important;
 }
@@ -376,10 +377,7 @@
 }
 
 /* RTL specific adjustments */
-.schedule-table .ant-table-thead > tr > th {
-  text-align: center;
-}
-
+/* kept: beats .time-column (0,2,0) on the <td>; start in RTL */
 .schedule-table .ant-table-tbody > tr > td {
   text-align: right;
 }
@@ -401,16 +399,17 @@
   font-size: 11px;
 }
 
-/* kept: RTL hack, moves to #305 */
+/* kept: RTL hack */
 .schedule-table .ant-tag {
   margin-right: 0;
   margin-left: 4px;
 }
 
 /* Double lesson styles */
+/* kept: state cascade (the !important rules down to the search highlight
+   order the cell states among themselves; antd is not involved) */
 .schedule-cell.double-continuation {
   border-top: none !important;
-  /* border-top: 2px solid var(--schedule-accent-orange) !important; */
   background: transparent;
 }
 

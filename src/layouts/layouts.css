@@ -59,7 +59,6 @@
 }
 
 .app-logo-text {
-  margin: 0 !important;
   background: var(--brand-gradient);
   background-clip: text;
   -webkit-background-clip: text;
@@ -105,9 +104,10 @@
   gap: 16px;
 }
 
-/* Sidebar */
-.app-sidebar {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+/* Sidebar (two classes: beats antd's one-class .ant-layout-sider rules
+   whatever order the styles load in) */
+.sidebar-container .app-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   border-left: 1px solid #e2e8f0;
   box-shadow: 4px 0 20px rgba(148, 163, 184, 0.08);
 }
@@ -327,6 +327,7 @@
     height: 30px;
   }
 
+  /* kept: !important beats antd's h4 font-size */
   .app-logo-text {
     font-size: 14px !important;
   }
@@ -340,8 +341,8 @@
     font-size: 16px;
   }
 
-  .app-sidebar {
-    position: fixed !important;
+  .sidebar-container .app-sidebar {
+    position: fixed;
     z-index: 1000;
     height: 100vh;
     height: 100dvh;
@@ -379,6 +380,7 @@
     font-size: 14px;
   }
 
+  /* kept: !important beats antd's h4 font-size */
   .app-logo-text {
     font-size: 12px !important;
   }
@@ -398,8 +400,8 @@
 }
 
 .sidebar-container .app-sidebar {
-  height: calc(100vh - 50px) !important;
-  height: calc(100dvh - 50px) !important;
+  height: calc(100vh - 50px);
+  height: calc(100dvh - 50px);
 }
 
 /* kept: layout, no token */
@@ -407,7 +409,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
 }
 
 .sidebar-trigger-bar {
@@ -474,8 +476,8 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .sidebar-container .app-sidebar {
-    height: calc(100vh - 48px) !important;
-    height: calc(100dvh - 48px) !important;
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
   }
 
   .sidebar-trigger-bar {
@@ -495,8 +497,8 @@
 
 @media (max-width: 480px) {
   .sidebar-container .app-sidebar {
-    height: calc(100vh - 44px) !important;
-    height: calc(100dvh - 44px) !important;
+    height: calc(100vh - 44px);
+    height: calc(100dvh - 44px);
   }
 
   .sidebar-trigger-bar {

@@ -4,10 +4,10 @@
   gap: 12px;
 }
 
-/* kept: per-instance value, a theme token would be global */
-/* The banners carry their own bottom margin for the desktop page. */
-.mobile-schedule .ant-alert {
-  margin-bottom: 0 !important;
+/* The banners carry their own bottom margin for the desktop page; three
+   classes beat AppAlert's .app-alert.ant-alert margin. */
+.mobile-schedule .app-alert.ant-alert {
+  margin-bottom: 0;
 }
 
 .mobile-schedule-toolbar {

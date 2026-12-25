@@ -142,7 +142,7 @@
   line-height: 1.6;
 }
 
-/* kept: RTL hack, moves to #305 */
+/* kept: RTL hack */
 /* RTL specific adjustments */
 .auth-form .ant-form-item-explain-error {
   text-align: right;
