@@ -36,7 +36,6 @@ export function useStaffStudentPicker({
     }
     const child = list.find(c => c.id === childId);
     if (child) {
-      // Use React's batching by updating states together
       setSelected(child);
       setGrade(child.grade);
     } else {

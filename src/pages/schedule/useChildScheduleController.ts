@@ -18,10 +18,10 @@ import { useStaffStudentPicker } from "./useStaffStudentPicker";
 
 // The Schedule page's student view -- whose schedule is shown (a parent's
 // or child's own child, or the student staff picked -- see
-// useStaffStudentPicker), the draft/committed
-// toggle, the catalog and selections, locks, the Group/Mandatory auto-sync
-// and select/unselect -- shared by the desktop page and the mobile page so
-// selection rules live in one place. Staff View (one staff member's week)
+// useStaffStudentPicker), the draft/committed toggle, the catalog and
+// selections, locks, the Group/Mandatory auto-sync and select/unselect --
+// shared by the desktop page and the mobile page so selection rules live in
+// one place. Staff View (one staff member's week)
 // and the staff-only modals stay in SchedulePage. Must be used inside
 // ScheduleCatalogProvider.
 export function useChildScheduleController() {
