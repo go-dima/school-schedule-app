@@ -1,20 +1,17 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Tag, Space, Typography, message, Divider } from "antd";
+import { Button, Tag, Space, Typography, message } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import {
   AppAlert,
-  AppModal,
   AppTable,
   confirmDanger,
   EmailText,
   FiltersBar,
-  modalFooter,
   TextSearch,
   ToggleGroup,
 } from "@/primitives";
-import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError, childrenApi, usersApi } from "@/services/api";
 import type {
@@ -25,7 +22,8 @@ import type {
   UserRole,
   UserWithRoles,
 } from "@/types";
-import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
+import { RoleEditModal } from "../components/RoleEditModal";
+import { ROLE_SET_ERROR_KEYS } from "../components/roleSetErrors";
 import {
   EMPTY_CHILD_LINK_DRAFT,
   childLinkValue,
@@ -33,19 +31,13 @@ import {
 } from "../components/childAccountLink";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import { ALL_ROLES } from "../constants/roles";
-import { validateRoleSet, type RoleSetError } from "@/services/roleRules";
+import { validateRoleSet } from "@/services/roleRules";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { isTestScopeEnabled } from "../utils/env";
 import "./UserManagementPage.css";
 import { ScopeFilter, ScopeSelect } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
 import { filterByText } from "@/utils/textSearch";
-
-const ROLE_SET_ERROR_KEYS: Record<RoleSetError, string> = {
-  noRoles: "userManagement.page.noRolesValidationError",
-  exclusiveCombined: "userManagement.page.childExclusiveValidationError",
-  elevatedWithoutBase: "userManagement.page.baseRoleValidationError",
-};
 
 const { Text } = Typography;
 
@@ -587,72 +579,26 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         scroll={{ x: 1170 }}
       />
 
-      <AppModal
-        title={t("userManagement.modal.title")}
+      <RoleEditModal
         open={modalVisible}
-        onOk={saveRoles}
+        email={selectedUser?.email}
+        selectedRoles={selectedRoles}
+        onToggleRole={toggleRole}
+        needsChildLink={needsChildLink}
+        childLinkComplete={childLinkComplete}
+        childLink={childLink}
+        onChildLinkChange={setChildLink}
+        students={unlinkedStudents}
+        studentsLoading={unlinkedLoading}
+        saving={actionLoading}
+        validationError={validationError}
+        onSave={saveRoles}
         onCancel={() => {
           setModalVisible(false);
           setSelectedUser(null);
           setValidationError(null);
         }}
-        confirmLoading={actionLoading}
-        okText={t("common.actions.save")}
-        okButtonProps={{
-          disabled:
-            selectedRoles.length === 0 ||
-            (needsChildLink && !childLinkComplete),
-        }}
-        // RTL: save (rightmost), cancel, then any validation message.
-        footer={modalFooter(
-          <>
-            {selectedRoles.length === 0 && (
-              <Text type="danger">
-                {t("userManagement.page.noRolesValidationError")}
-              </Text>
-            )}
-            {needsChildLink && !childLinkComplete && (
-              <Text type="danger">
-                {t("pendingApprovals.childLink.incomplete")}
-              </Text>
-            )}
-          </>
-        )}>
-        <p>
-          {t("userManagement.modal.description")}{" "}
-          <strong>
-            <EmailText email={selectedUser?.email} />
-          </strong>
-          :
-        </p>
-        <div className="role-picker-section">
-          <RoleTagPicker
-            roles={ALL_ROLES}
-            selected={selectedRoles}
-            onToggle={toggleRole}
-          />
-        </div>
-        {needsChildLink && (
-          <div className="child-link-section child-link-section--compact">
-            <Divider orientation="right" plain>
-              <Text strong>{t("pendingApprovals.childLink.title")}</Text>
-            </Divider>
-            <Text type="secondary" className="child-link-description">
-              {t("pendingApprovals.childLink.description")}
-            </Text>
-            <ChildAccountLinkPicker
-              students={unlinkedStudents}
-              value={childLink}
-              onChange={setChildLink}
-              loading={unlinkedLoading}
-              disabled={actionLoading}
-            />
-          </div>
-        )}
-        {validationError && (
-          <AppAlert message={validationError} type="error" showIcon />
-        )}
-      </AppModal>
+      />
     </div>
   );
 };
