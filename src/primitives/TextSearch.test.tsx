@@ -9,6 +9,7 @@ import {
   visibleOptionElements,
   visibleOptions,
 } from "../testUtils/antdDom";
+import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 import { TextSearch } from "./TextSearch";
 import type { TextSearchExtraOption } from "./TextSearch";
 
@@ -285,5 +286,63 @@ describe("TextSearch className", () => {
     );
     const root = container.querySelector(".ant-select");
     expect(root?.className).toContain("text-search");
+  });
+});
+
+describe("TextSearch follows the mode", () => {
+  beforeAll(stubMatchMedia);
+
+  const pick = (
+    <TextSearch<Person>
+      mode="pick"
+      items={people}
+      getText={p => p.name}
+      getKey={p => p.id}
+      value={undefined}
+      placeholder="בחר"
+      onSelect={() => {}}
+    />
+  );
+  const filter = (
+    <TextSearch<Person>
+      mode="filter"
+      items={people}
+      getText={p => p.name}
+      value=""
+      onChange={() => {}}
+    />
+  );
+
+  it("pick mode is the dropdown on desktop and with no provider", () => {
+    const { container, unmount } = render(pick);
+    expect(container.querySelector(".ant-select")).not.toBeNull();
+    unmount();
+    const desktop = render(
+      <PrimitivesModeProvider mode="desktop">{pick}</PrimitivesModeProvider>
+    );
+    expect(desktop.container.querySelector(".ant-select")).not.toBeNull();
+  });
+
+  it("pick mode is the sheet view in mobile mode", () => {
+    const { container } = render(
+      <PrimitivesModeProvider mode="mobile">{pick}</PrimitivesModeProvider>
+    );
+    expect(container.querySelector(".ant-select")).toBeNull();
+    expect(
+      container.querySelector(".text-search-sheet-trigger")
+    ).not.toBeNull();
+  });
+
+  it("filter mode is the AutoComplete in both modes", () => {
+    for (const mode of ["desktop", "mobile"] as const) {
+      const { container, unmount } = render(
+        <PrimitivesModeProvider mode={mode}>{filter}</PrimitivesModeProvider>
+      );
+      expect(
+        container.querySelector(".ant-select-auto-complete")
+      ).not.toBeNull();
+      expect(container.querySelector(".text-search-sheet-trigger")).toBeNull();
+      unmount();
+    }
   });
 });

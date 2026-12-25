@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
+import { PrimitivesModeProvider } from "@/primitives";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
@@ -71,25 +72,26 @@ const addRowText = (name: string) =>
 const Picker = ({
   initial,
   onChildSelect,
-  picker,
+  mode = "desktop",
 }: {
   initial?: string;
   onChildSelect?: (id: string | undefined) => void;
-  picker?: "dropdown" | "sheet";
+  mode?: "desktop" | "mobile";
 }) => {
   const [selected, setSelected] = useState<string | undefined>(initial);
   return (
-    <StudentSearchSelector
-      children={children}
-      selectedChildId={selected ?? null}
-      onChildSelect={id => {
-        setSelected(id);
-        onChildSelect?.(id);
-      }}
-      mode="pick"
-      picker={picker}
-      placeholder="בחר"
-    />
+    <PrimitivesModeProvider mode={mode}>
+      <StudentSearchSelector
+        children={children}
+        selectedChildId={selected ?? null}
+        onChildSelect={id => {
+          setSelected(id);
+          onChildSelect?.(id);
+        }}
+        mode="pick"
+        placeholder="בחר"
+      />
+    </PrimitivesModeProvider>
   );
 };
 
@@ -279,10 +281,10 @@ describe("StudentSearchSelector", () => {
     });
   });
 
-  describe('picker="sheet"', () => {
+  describe("in mobile mode (a bottom sheet)", () => {
     it("opens a bottom sheet instead of the dropdown", () => {
       const onSelect = vi.fn();
-      render(<Picker onChildSelect={onSelect} picker="sheet" />);
+      render(<Picker onChildSelect={onSelect} mode="mobile" />);
       fireEvent.click(screen.getByRole("button", { name: /בחר/ }));
 
       expect(document.querySelector(".ant-select")).toBeNull();
@@ -293,7 +295,7 @@ describe("StudentSearchSelector", () => {
 
     it("shows the picked student on the button and clears it with נקה", () => {
       const onSelect = vi.fn();
-      render(<Picker initial="c3" onChildSelect={onSelect} picker="sheet" />);
+      render(<Picker initial="c3" onChildSelect={onSelect} mode="mobile" />);
       expect(screen.getByRole("button", { name: /Dana Levi/ })).toBeTruthy();
 
       fireEvent.click(

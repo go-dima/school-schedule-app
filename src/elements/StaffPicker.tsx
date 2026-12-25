@@ -2,7 +2,6 @@ import React from "react";
 import type { StaffMember } from "@/types";
 import { staffKeyToParam } from "../utils/staffKey";
 import { TextSearch } from "@/primitives";
-import type { TextSearchPresentation } from "@/primitives";
 import "./StaffPicker.css";
 
 interface StaffPickerProps {
@@ -14,8 +13,6 @@ interface StaffPickerProps {
   disabled?: boolean;
   placeholder?: string;
   className?: string;
-  /** From the page's capabilities; defaults to the dropdown. */
-  picker?: TextSearchPresentation;
 }
 
 /** Schedule page Staff View: pick one staff member to show their week. */
@@ -27,11 +24,9 @@ export const StaffPicker: React.FC<StaffPickerProps> = ({
   disabled,
   placeholder,
   className,
-  picker,
 }) => (
   <TextSearch<StaffMember>
     mode="pick"
-    presentation={picker}
     items={members}
     getText={member => member.label}
     getKey={member => staffKeyToParam(member.key)}

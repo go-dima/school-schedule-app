@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
+import { PrimitivesModeProvider } from "@/primitives";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { StaffMember } from "@/types";
 import i18n from "../utils/i18n";
@@ -27,24 +28,25 @@ const members: StaffMember[] = [
 const Controlled = ({
   initial,
   onChange,
-  picker,
+  mode = "desktop",
 }: {
   initial?: string;
   onChange?: (v: string | undefined) => void;
-  picker?: "dropdown" | "sheet";
+  mode?: "desktop" | "mobile";
 }) => {
   const [value, setValue] = useState<string | undefined>(initial);
   return (
-    <StaffPicker
-      members={members}
-      value={value}
-      onChange={v => {
-        setValue(v);
-        onChange?.(v);
-      }}
-      placeholder="בחר איש צוות"
-      picker={picker}
-    />
+    <PrimitivesModeProvider mode={mode}>
+      <StaffPicker
+        members={members}
+        value={value}
+        onChange={v => {
+          setValue(v);
+          onChange?.(v);
+        }}
+        placeholder="בחר איש צוות"
+      />
+    </PrimitivesModeProvider>
   );
 };
 
@@ -148,7 +150,7 @@ describe("StaffPicker", () => {
     expect(shownText()).toBe("מורה שלא ברשימה");
   });
 
-  describe('picker="sheet"', () => {
+  describe("in mobile mode (a bottom sheet)", () => {
     const nameButton = (name: string | RegExp = /בחר איש צוות/) =>
       screen.getByRole("button", { name });
     const clearButton = () =>
@@ -159,7 +161,7 @@ describe("StaffPicker", () => {
       screen.getAllByRole("option").map(o => o.textContent);
 
     it("opens a bottom sheet listing the members in service order", () => {
-      render(<Controlled picker="sheet" />);
+      render(<Controlled mode="mobile" />);
       fireEvent.click(nameButton());
 
       expect(document.querySelector(".ant-select")).toBeNull();
@@ -172,7 +174,7 @@ describe("StaffPicker", () => {
     });
 
     it("narrows by the typed text, case-insensitive", () => {
-      render(<Controlled picker="sheet" />);
+      render(<Controlled mode="mobile" />);
       fireEvent.click(nameButton());
       const search = screen.getByPlaceholderText("בחר איש צוות");
 
@@ -184,7 +186,7 @@ describe("StaffPicker", () => {
 
     it("reports the picked member's param and shows the name", () => {
       const onChange = vi.fn();
-      render(<Controlled picker="sheet" onChange={onChange} />);
+      render(<Controlled mode="mobile" onChange={onChange} />);
       fireEvent.click(nameButton());
       fireEvent.click(screen.getByRole("option", { name: "אורית שמש" }));
       expect(onChange).toHaveBeenLastCalledWith("user-1");
@@ -198,9 +200,7 @@ describe("StaffPicker", () => {
 
     it("clears to undefined with נקה", () => {
       const onChange = vi.fn();
-      render(
-        <Controlled picker="sheet" initial="user-1" onChange={onChange} />
-      );
+      render(<Controlled mode="mobile" initial="user-1" onChange={onChange} />);
       fireEvent.click(clearButton());
 
       expect(onChange).toHaveBeenLastCalledWith(undefined);

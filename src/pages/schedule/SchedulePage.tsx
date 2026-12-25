@@ -567,7 +567,6 @@ const SchedulePageContent: React.FC = () => {
                 disabled={refreshing || staffStudent.loading}
                 defaultGrade={view.grade || 1}
                 mode="pick"
-                picker={caps.studentPicker}
               />
             </FilterField>
             <ChildGroupTrackSelector
@@ -608,7 +607,6 @@ const SchedulePageContent: React.FC = () => {
               value={selectedStaffParam}
               onChange={handleStaffSelect}
               disabled={refreshing}
-              picker={caps.studentPicker}
               placeholder={t("schedule.page.placeholders.selectStaff")}
             />
           </FilterField>
