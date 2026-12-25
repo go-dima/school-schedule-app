@@ -187,6 +187,12 @@ export function useStudentsController() {
       setGrade: setSelectedGrade,
       scopes: selectedScopes,
       setScopes: setSelectedScopes,
+      // Back to everyone: no search, no grade, every scope.
+      clear: () => {
+        setSearchTerm("");
+        setSelectedGrade(undefined);
+        setSelectedScopes([...ALL_SCOPES]);
+      },
     },
     // The add/edit modal.
     form: {

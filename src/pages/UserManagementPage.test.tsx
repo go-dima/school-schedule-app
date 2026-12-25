@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { ConfigProvider } from "@/primitives";
+import { ConfigProvider, PrimitivesModeProvider } from "@/primitives";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
 import type { UserRole, UserWithRoles } from "@/types";
@@ -190,5 +196,50 @@ describe("UserManagementPage roles modal", () => {
 
     manageRoles("u2");
     expect(checkedRoles()).toEqual([i18n.t("roles.parent")]);
+  });
+});
+
+// Mobile mode (#381): the role toggles are in a sheet behind "סינון"; the
+// name search stays on the bar.
+describe("UserManagementPage filters on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  const filtersButton = () =>
+    screen.getByRole("button", {
+      name: new RegExp(i18n.t("filtersBar.title")),
+    });
+
+  it("filters by a role chosen in the sheet, counts it, and clears everything", async () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <UserManagementPage />
+      </PrimitivesModeProvider>
+    );
+    await waitFor(() => expect(rowIds()).toHaveLength(4));
+    const bar = document.querySelector(".filters-section") as HTMLElement;
+    const search = within(bar).getByRole("combobox") as HTMLInputElement;
+    // The roles are not on the bar.
+    expect(
+      within(bar).queryByRole("button", { name: i18n.t("roles.parent") })
+    ).toBeNull();
+    fireEvent.change(search, { target: { value: "ו" } });
+    expect(rowIds()).toEqual(["u1", "u2", "u4"]);
+
+    fireEvent.click(filtersButton());
+    const sheet = screen.getByRole("dialog");
+    fireEvent.doubleClick(
+      within(sheet).getByRole("button", { name: i18n.t("roles.parent") })
+    );
+
+    expect(rowIds()).toEqual(["u2", "u4"]);
+    expect(filtersButton().textContent).toContain("(1)");
+
+    fireEvent.click(
+      within(sheet).getByRole("button", { name: i18n.t("common.clear") })
+    );
+
+    expect(rowIds()).toHaveLength(4);
+    expect(filtersButton().textContent).not.toMatch(/\(/);
+    expect(search.value).toBe("");
   });
 });

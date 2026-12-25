@@ -123,6 +123,20 @@ describe("useStudentsController", () => {
     expect(ids(result.current.list.items)).toEqual(["a"]);
   });
 
+  it("clears the search, the grade and the scopes in one call", () => {
+    const { result } = renderHook(() => useStudentsController());
+    act(() => result.current.filters.setSearch("a"));
+    act(() => result.current.filters.setGrade(3));
+    act(() => result.current.filters.setScopes(["prod"]));
+
+    act(() => result.current.filters.clear());
+
+    expect(result.current.filters.search).toBe("");
+    expect(result.current.filters.grade).toBeUndefined();
+    expect(result.current.filters.scopes).toEqual(["prod", "test"]);
+    expect(result.current.list.items).toHaveLength(4);
+  });
+
   it("opens and closes the form modal", () => {
     const { result } = renderHook(() => useStudentsController());
     act(() => result.current.form.openEdit(students[0]));

@@ -12,6 +12,7 @@ import {
   AppModal,
   AppTable,
   confirmDelete,
+  FilterPlace,
   FiltersBar,
   PageLoading,
   actionMenuItem,
@@ -38,6 +39,7 @@ import { GetGradeName } from "@/utils/grades";
 import { ScopeTag } from "@/elements/ScopeTag";
 import { ScopeFilter } from "@/elements/ScopeSelector";
 import { isTestScopeEnabled } from "../../utils/env";
+import { ALL_SCOPES } from "../../constants/scopes";
 import "./StudentsPage.css";
 
 const { Text } = Typography;
@@ -189,6 +191,13 @@ const StudentsPage: React.FC = () => {
           rightmost. On screen, right to left: grade, name search | Add,
           scope (admin). */}
       <FiltersBar
+        // The grade and the scope are in a phone's sheet; the search stays on
+        // the bar and is not counted.
+        activeCount={
+          (filters.grade === undefined ? 0 : 1) +
+          (filters.scopes.length < ALL_SCOPES.length ? 1 : 0)
+        }
+        onClearAll={filters.clear}
         actions={
           <>
             <Button
@@ -198,37 +207,44 @@ const StudentsPage: React.FC = () => {
               {t("students.page.addButton")}
             </Button>
             {access.isAdmin && (
-              <ScopeFilter
-                value={filters.scopes}
-                onChange={filters.setScopes}
-              />
+              <FilterPlace on="sheet" label={t("students.table.scope")}>
+                <ScopeFilter
+                  value={filters.scopes}
+                  onChange={filters.setScopes}
+                />
+              </FilterPlace>
             )}
           </>
         }>
         {/* Listed right to left (the first child is rightmost): grade, then
-            search. Actions, right to left: add, scope. */}
-        <Select
-          value={filters.grade}
-          onChange={filters.setGrade}
-          placeholder={t("students.filter.allGrades")}
-          allowClear
-          className="filter-control--120">
-          {GRADES.map(grade => (
-            <Select.Option key={grade} value={grade}>
-              {GetGradeName(grade)}
-            </Select.Option>
-          ))}
-        </Select>
-        <StudentSearchSelector
-          children={list.items}
-          onChildAdded={actions.childAdded}
-          onSearchChange={filters.setSearch}
-          placeholder={t("students.search.placeholder")}
-          className="filter-control--250"
-          mode="filter"
-          value={filters.search}
-          defaultGrade={filters.grade || 1}
-        />
+            search. Actions, right to left: add, scope. On a phone only the
+            search stays on the bar (FilterPlace); the rest is in the sheet. */}
+        <FilterPlace on="sheet" label={t("students.table.grade")}>
+          <Select
+            value={filters.grade}
+            onChange={filters.setGrade}
+            placeholder={t("students.filter.allGrades")}
+            allowClear
+            className="filter-control--120">
+            {GRADES.map(grade => (
+              <Select.Option key={grade} value={grade}>
+                {GetGradeName(grade)}
+              </Select.Option>
+            ))}
+          </Select>
+        </FilterPlace>
+        <FilterPlace on="page">
+          <StudentSearchSelector
+            children={list.items}
+            onChildAdded={actions.childAdded}
+            onSearchChange={filters.setSearch}
+            placeholder={t("students.search.placeholder")}
+            className="filter-control--250"
+            mode="filter"
+            value={filters.search}
+            defaultGrade={filters.grade || 1}
+          />
+        </FilterPlace>
       </FiltersBar>
 
       {list.error && (

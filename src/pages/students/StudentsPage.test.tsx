@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { PrimitivesModeProvider } from "@/primitives";
 import "../../utils/i18n";
 import i18n from "../../utils/i18n";
 import type { Child } from "@/types";
@@ -194,5 +195,50 @@ describe("StudentsPage filters bar", () => {
     expect(section.hasAttribute("style")).toBe(false);
     expect(section.parentElement?.hasAttribute("style")).toBe(false);
     expect(document.querySelector(".page-content > [style]")).toBeNull();
+  });
+});
+
+// Mobile mode (#381): the grade is in a sheet behind "סינון"; the name search
+// stays on the bar.
+describe("StudentsPage filters on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  const renderMobile = () =>
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <StudentsPage />
+      </PrimitivesModeProvider>
+    );
+  const filtersButton = () =>
+    screen.getByRole("button", {
+      name: new RegExp(i18n.t("filtersBar.title")),
+    });
+
+  it("filters by a grade chosen in the sheet, counts it, and clears everything", () => {
+    renderMobile();
+    // Only the name search is on the bar; the grade is not.
+    const bar = document.querySelector(".filters-section") as HTMLElement;
+    const search = within(bar).getByRole("combobox") as HTMLInputElement;
+    fireEvent.change(search, { target: { value: "נוע" } });
+    expect(tableNames()).toEqual(["נועה כהן", "נועם לוי"]);
+    expect(filtersButton().textContent).not.toMatch(/\(/);
+
+    fireEvent.click(filtersButton());
+    const sheet = screen.getByRole("dialog");
+    fireEvent.mouseDown(within(sheet).getByRole("combobox"));
+    fireEvent.click(
+      visibleOptionElements().find(o => o.textContent === GetGradeName(4))!
+    );
+
+    expect(tableNames()).toEqual(["נועם לוי"]);
+    expect(filtersButton().textContent).toContain("(1)");
+
+    fireEvent.click(
+      within(sheet).getByRole("button", { name: i18n.t("common.clear") })
+    );
+
+    expect(tableNames()).toEqual(["נועה כהן", "נועם לוי", "Dana Levi"]);
+    expect(filtersButton().textContent).not.toMatch(/\(/);
+    expect(search.value).toBe("");
   });
 });

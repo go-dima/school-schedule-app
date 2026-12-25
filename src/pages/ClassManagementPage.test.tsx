@@ -16,6 +16,7 @@ import {
   vi,
 } from "vitest";
 import { Modal } from "antd";
+import { PrimitivesModeProvider } from "@/primitives";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
 import type { ClassWithTimeSlot, TimeSlot } from "@/types";
@@ -672,5 +673,85 @@ describe("ClassManagementPage row opens the enrollment drawer", () => {
     fireEvent.keyDown(more, { key: "Enter" });
 
     expect(screen.queryByTestId("enrollment-drawer")).toBeNull();
+  });
+});
+
+// Mobile mode (#381): only the class search stays on the bar; the teacher
+// search, grade, day and track are in a sheet behind "סינון".
+describe("ClassManagementPage filters on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  const renderMobile = async () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <ClassManagementPage />
+      </PrimitivesModeProvider>
+    );
+    await waitFor(() => expect(rowTitles()).toHaveLength(4));
+  };
+  const filtersButton = () =>
+    screen.getByRole("button", {
+      name: new RegExp(i18n.t("filtersBar.title")),
+    });
+  // A select shows its placeholder while empty: find it by that.
+  const byPlaceholder = (sheet: HTMLElement, key: string) =>
+    within(sheet)
+      .getAllByRole("combobox")
+      .find(el =>
+        el.closest(".ant-select")?.textContent?.includes(t(key))
+      ) as HTMLInputElement;
+  const gradeControl = (sheet: HTMLElement) =>
+    byPlaceholder(sheet, "gradeFilterPlaceholder");
+  const teacherControl = (sheet: HTMLElement) =>
+    byPlaceholder(sheet, "searchTeacherPlaceholder");
+
+  it("filters from the sheet, counts the filters in it, and clears everything", async () => {
+    await renderMobile();
+    const bar = document.querySelector(".filters-section") as HTMLElement;
+    // On the bar: the class search and the button; no clear button, no grade.
+    expect(within(bar).getAllByRole("combobox")).toHaveLength(1);
+    expect(
+      within(bar).queryByRole("button", { name: t("clearFiltersButton") })
+    ).toBeNull();
+    fireEvent.change(within(bar).getByRole("combobox"), {
+      target: { value: "ביו" },
+    });
+    expect(rowTitles()).toEqual(["ב ביולוגיה"]);
+    expect(filtersButton().textContent).not.toMatch(/\(/);
+
+    fireEvent.click(filtersButton());
+    const sheet = screen.getByRole("dialog");
+    fireEvent.mouseDown(gradeControl(sheet));
+    fireEvent.click(
+      visibleOptionElements().find(o => o.textContent === GetGradeName(3))!
+    );
+    fireEvent.change(teacherControl(sheet), {
+      target: { value: "אורית" },
+    });
+
+    expect(rowTitles()).toEqual([]);
+    expect(filtersButton().textContent).toContain("(2)");
+
+    fireEvent.click(
+      within(sheet).getByRole("button", { name: i18n.t("common.clear") })
+    );
+
+    expect(rowTitles()).toEqual(allTitles);
+    expect(filtersButton().textContent).not.toMatch(/\(/);
+    expect((within(bar).getByRole("combobox") as HTMLInputElement).value).toBe(
+      ""
+    );
+  });
+
+  it("suggests teachers while typing in the sheet", async () => {
+    await renderMobile();
+    fireEvent.click(filtersButton());
+    const sheet = screen.getByRole("dialog");
+
+    fireEvent.change(teacherControl(sheet), {
+      target: { value: "ו" },
+    });
+
+    expect(visibleOptions()).toEqual(["אורית שמש", "מירב אלון"]);
   });
 });
