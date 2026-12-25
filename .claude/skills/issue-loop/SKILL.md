@@ -154,8 +154,8 @@ A visible change gets before/after screenshots (see `pr-body`).
 ### 5. Open PRs
 
 Write each body with the `pr-body` skill. Work log: issue → `in-review`,
-comment `In review: #<PR>` (and the stack). `Refs #N`; never closing keywords
-(`Closes/Fixes/Resolves`). Screenshots go to the `pr-assets` branch.
+comment `In review: #<PR>` (and the stack). `Closes #N` in the body (it closes
+the issue on merge). Screenshots go to the `pr-assets` branch.
 
 ### 6. Review the PR
 
@@ -234,7 +234,7 @@ Merge only on the user's explicit "go". Then:
 | --------------------------------------------------------- | ------------------------------------------------------------------ |
 | Several decisions in one message                          | One decision per message, with a pick                              |
 | Plan counts from memory                                   | grep and count; the Haiku review checks them                       |
-| `Closes #N` in a PR body                                  | `Refs #N`; close after merge                                       |
+| Closing the issue when the PR opens                       | `Closes #N` in the body; the issue closes on merge                 |
 | Issue still in Backlog while work runs                    | `work-log` at each step                                            |
 | Changing code on a "discuss" tick                         | Discuss in chat first                                              |
 | Skipping the intent review because the code review passed | Run both: one checks the code, the other checks the issue's intent |

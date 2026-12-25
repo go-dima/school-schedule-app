@@ -47,6 +47,7 @@ make sure of. Then what passed and what was not run. -->
 - Passed: `npm test` (n passed), `npm run lint`, `tsc --noEmit`.
 - Visual diff (`npm run test:visual -- --base <ref>`): n stories, changed n, new n, removed n.
 - Not run / not tested:
+- Preview: <!-- Vercel branch URL, from the Vercel bot's comment -->
 - Door: <!-- two-way (cheap to revert) or one-way (migration, data delete, public contract) -->
 - Blast radius: <!-- one word, then what could break -->
 
@@ -54,7 +55,7 @@ make sure of. Then what passed and what was not run. -->
 
 ## TRACK
 
-- Closes: none (refs #; close after merge)
+- Closes: #
 - Tracking issue: # <!-- and milestone, if any; delete if none -->
 - Stack: <!-- "layer N of M", or "not stacked" -->
 - Branch: `head` → `base`
