@@ -66,7 +66,7 @@ type Story = StoryObj<typeof Demo>;
 
 export const Default: Story = { args: { withExtra: true } };
 
-/** A picked student shows in the field, with its clear button. */
+/** A picked student shows on the name button, with "נקה" beside it. */
 export const Picked: Story = {
   args: { initial: mockStudents[2].id, withExtra: true },
 };

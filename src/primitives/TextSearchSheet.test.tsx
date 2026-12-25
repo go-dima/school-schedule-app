@@ -46,7 +46,14 @@ const Demo = ({
   );
 };
 
-const field = () => screen.getAllByPlaceholderText("pick")[0];
+// The name button that opens the sheet: the placeholder until something
+// is picked, then the picked name.
+const nameButton = (name: string | RegExp = "pick") =>
+  screen.getByRole("button", { name });
+const clearButton = () =>
+  screen.queryByRole("button", { name: i18n.t("common.clear") });
+// The sheet's own search box (the only input while the sheet is open).
+const search = () => screen.getByPlaceholderText("pick");
 const options = () => screen.queryAllByRole("option").map(o => o.textContent);
 
 describe("TextSearchSheet", () => {
@@ -55,54 +62,101 @@ describe("TextSearchSheet", () => {
   it("opens on tap and lists every item", () => {
     render(<Demo />);
     expect(options()).toEqual([]);
-    fireEvent.click(field());
+    fireEvent.click(nameButton());
     expect(options()).toEqual(["Noa Cohen", "Yoav Levi", "Dana Levi"]);
+  });
+
+  it("shows the placeholder on the name button while nothing is picked", () => {
+    render(<Demo />);
+    expect(nameButton().textContent).toContain("pick");
+    expect(clearButton()).toBeNull();
   });
 
   it("narrows by the typed text, trimmed and case-insensitive", () => {
     render(<Demo />);
-    fireEvent.click(field());
-    const search = screen.getAllByPlaceholderText("pick")[1];
-    fireEvent.change(search, { target: { value: " LEVI" } });
+    fireEvent.click(nameButton());
+    fireEvent.change(search(), { target: { value: " LEVI" } });
     expect(options()).toEqual(["Yoav Levi", "Dana Levi"]);
   });
 
-  it("picking a row reports the item and shows it in the field", () => {
+  it("picking a row reports the item and shows it on the name button", () => {
     const onSelect = vi.fn();
     render(<Demo onSelect={onSelect} />);
-    fireEvent.click(field());
+    fireEvent.click(nameButton());
     fireEvent.click(screen.getByRole("option", { name: "Yoav Levi" }));
 
     expect(onSelect).toHaveBeenCalledWith(PEOPLE[1]);
-    expect((field() as HTMLInputElement).value).toBe("Yoav Levi");
+    expect(nameButton(/Yoav Levi/).textContent).toContain("Yoav Levi");
+  });
+
+  it("switches from one pick to another and keeps the clear button", () => {
+    render(<Demo />);
+    fireEvent.click(nameButton());
+    fireEvent.click(screen.getByRole("option", { name: "Yoav Levi" }));
+    fireEvent.click(nameButton(/Yoav Levi/));
+    fireEvent.click(screen.getByRole("option", { name: "Dana Levi" }));
+
+    expect(nameButton(/Dana Levi/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Yoav Levi/ })).toBeNull();
+    expect(clearButton()).not.toBeNull();
   });
 
   it("shows no clear control while nothing is picked", () => {
     render(<Demo />);
-    expect(
-      screen.queryByRole("button", { name: i18n.t("common.clear") })
-    ).toBeNull();
+    expect(clearButton()).toBeNull();
   });
 
-  it("clears through a visible clear control, reporting undefined", () => {
+  it("clears through a visible clear button, reporting undefined", () => {
     const onSelect = vi.fn();
     render(<Demo onSelect={onSelect} />);
-    fireEvent.click(field());
+    fireEvent.click(nameButton());
     fireEvent.click(screen.getByRole("option", { name: "Noa Cohen" }));
     onSelect.mockClear();
 
-    // getByRole skips `visibility: hidden` elements, which is how rc-input
-    // hides `allowClear` on a read-only field.
-    const clear = screen.getByRole("button", { name: i18n.t("common.clear") });
-    expect(getComputedStyle(clear).visibility).not.toBe("hidden");
-    fireEvent.click(clear);
+    fireEvent.click(clearButton()!);
 
     expect(onSelect).toHaveBeenCalledWith(undefined);
-    expect((field() as HTMLInputElement).value).toBe("");
+    expect(nameButton().textContent).toContain("pick");
     expect(screen.queryAllByRole("option")).toEqual([]);
-    expect(
-      screen.queryByRole("button", { name: i18n.t("common.clear") })
-    ).toBeNull();
+    expect(clearButton()).toBeNull();
+  });
+
+  it("puts the name button before the clear button in the DOM", () => {
+    render(<Demo />);
+    fireEvent.click(nameButton());
+    fireEvent.click(screen.getByRole("option", { name: "Noa Cohen" }));
+
+    // In RTL the first DOM child is rightmost: the name, then "נקה".
+    const order = nameButton(/Noa Cohen/).compareDocumentPosition(
+      clearButton()!
+    );
+    expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("disables the name button and hides the clear button when disabled", () => {
+    render(
+      <TextSearchSheet<Person>
+        mode="pick"
+        items={PEOPLE}
+        getText={p => p.name}
+        getKey={p => p.id}
+        value="p1"
+        placeholder="pick"
+        disabled
+        onSelect={() => {}}
+      />
+    );
+    expect((nameButton(/Noa Cohen/) as HTMLButtonElement).disabled).toBe(true);
+    expect(clearButton()).toBeNull();
+  });
+
+  it("does not open the sheet when the clear button is tapped", () => {
+    render(<Demo />);
+    fireEvent.click(nameButton());
+    fireEvent.click(screen.getByRole("option", { name: "Noa Cohen" }));
+    fireEvent.click(clearButton()!);
+
+    expect(screen.queryAllByRole("option")).toEqual([]);
   });
 
   it("lists an item whose key repeats only once", () => {
@@ -117,16 +171,15 @@ describe("TextSearchSheet", () => {
         onSelect={() => {}}
       />
     );
-    fireEvent.click(field());
+    fireEvent.click(nameButton());
     expect(options()).toEqual(["Noa Cohen", "Yoav Levi", "Dana Levi"]);
   });
 
   it("offers the extra row only when nothing matches", () => {
     const onExtra = vi.fn();
     render(<Demo onExtra={onExtra} />);
-    fireEvent.click(field());
-    const search = screen.getAllByPlaceholderText("pick")[1];
-    fireEvent.change(search, { target: { value: "zzz" } });
+    fireEvent.click(nameButton());
+    fireEvent.change(search(), { target: { value: "zzz" } });
 
     expect(options()).toEqual([]);
     // An action outside the listbox, not an option inside it.

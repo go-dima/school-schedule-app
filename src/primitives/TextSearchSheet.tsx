@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Input } from "antd";
-import { CloseCircleFilled } from "@ant-design/icons";
+import { DownOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { BottomSheet } from "./BottomSheet";
 import type { TextOption } from "./textSearchOptions";
@@ -10,8 +10,9 @@ import { usePickSearch } from "./usePickSearch";
 import "./TextSearchSheet.css";
 
 /**
- * The bottom-sheet view of a pick-mode search (mobile): a read-only field
- * that opens a sheet with a search box and the matching rows. The matching,
+ * The bottom-sheet view of a pick-mode search (mobile): a name button (the
+ * pick, or the placeholder) that opens a sheet with a search box and the
+ * matching rows, plus a "נקה" button while something is picked. The matching,
  * rows and picking come from `usePickSearch`, the same as the dropdown view.
  * Picking a row closes the sheet.
  */
@@ -35,37 +36,28 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
     choose(option.value);
   };
 
-  // rc-input never shows `allowClear` on a read-only field, so the field
-  // gets its own clear button instead (its only clear control).
-  const clearButton =
-    hasSelection && !disabled ? (
-      <Button
-        type="text"
-        size="small"
-        className="text-search-sheet-clear"
-        icon={<CloseCircleFilled />}
-        aria-label={t("common.clear")}
-        onClick={() => choose(undefined)}
-      />
-    ) : (
-      // Keeps the affix wrapper mounted, so the field's DOM doesn't change.
-      <span />
-    );
-
   return (
     <>
-      <Input
-        className={`text-search-sheet-trigger ${textSearchClass(className)}`}
-        readOnly
-        value={selectedText}
-        placeholder={placeholder}
-        disabled={disabled}
-        suffix={clearButton}
-        onClick={() => setOpen(true)}
-        onKeyDown={e => {
-          if (e.key === "Enter") setOpen(true);
-        }}
-      />
+      <div
+        className={`text-search-sheet-trigger ${textSearchClass(className)}`}>
+        <Button
+          type="link"
+          className="text-search-sheet-name"
+          aria-haspopup="dialog"
+          disabled={disabled}
+          onClick={() => setOpen(true)}>
+          <span>{selectedText || placeholder}</span>
+          <DownOutlined aria-hidden />
+        </Button>
+        {hasSelection && !disabled && (
+          <Button
+            type="text"
+            className="text-search-sheet-clear"
+            onClick={() => choose(undefined)}>
+            {t("common.clear")}
+          </Button>
+        )}
+      </div>
       <BottomSheet
         className="text-search-sheet"
         open={open}

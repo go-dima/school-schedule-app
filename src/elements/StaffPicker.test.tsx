@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { StaffMember } from "@/types";
+import i18n from "../utils/i18n";
 import {
   pressEnter,
   shownText,
@@ -26,9 +27,11 @@ const members: StaffMember[] = [
 const Controlled = ({
   initial,
   onChange,
+  picker,
 }: {
   initial?: string;
   onChange?: (v: string | undefined) => void;
+  picker?: "dropdown" | "sheet";
 }) => {
   const [value, setValue] = useState<string | undefined>(initial);
   return (
@@ -40,6 +43,7 @@ const Controlled = ({
         onChange?.(v);
       }}
       placeholder="בחר איש צוות"
+      picker={picker}
     />
   );
 };
@@ -142,5 +146,63 @@ describe("StaffPicker", () => {
     render(<Controlled initial="מורה שלא ברשימה" />);
 
     expect(shownText()).toBe("מורה שלא ברשימה");
+  });
+
+  describe('picker="sheet"', () => {
+    const nameButton = (name: string | RegExp = /בחר איש צוות/) =>
+      screen.getByRole("button", { name });
+    const clearButton = () =>
+      screen.getByRole("button", { name: i18n.t("common.clear") });
+    const sheetOptions = () =>
+      screen.getAllByRole("option").map(o => o.textContent);
+
+    it("opens a bottom sheet listing the members in service order", () => {
+      render(<Controlled picker="sheet" />);
+      fireEvent.click(nameButton());
+
+      expect(document.querySelector(".ant-select")).toBeNull();
+      expect(sheetOptions()).toEqual(["אורית שמש", "Dana Levi", "מירב אלון"]);
+      expect(screen.getAllByRole("option").map(o => isGrayed(o))).toEqual([
+        false,
+        false,
+        true,
+      ]);
+    });
+
+    it("narrows by the typed text, case-insensitive", () => {
+      render(<Controlled picker="sheet" />);
+      fireEvent.click(nameButton());
+      const search = screen.getByPlaceholderText("בחר איש צוות");
+
+      fireEvent.change(search, { target: { value: "מי" } });
+      expect(sheetOptions()).toEqual(["מירב אלון"]);
+      fireEvent.change(search, { target: { value: "dana" } });
+      expect(sheetOptions()).toEqual(["Dana Levi"]);
+    });
+
+    it("reports the picked member's param and shows the name", () => {
+      const onChange = vi.fn();
+      render(<Controlled picker="sheet" onChange={onChange} />);
+      fireEvent.click(nameButton());
+      fireEvent.click(screen.getByRole("option", { name: "אורית שמש" }));
+      expect(onChange).toHaveBeenLastCalledWith("user-1");
+
+      fireEvent.click(nameButton(/אורית שמש/));
+      fireEvent.click(screen.getByRole("option", { name: "Dana Levi" }));
+      expect(onChange).toHaveBeenLastCalledWith("Dana Levi");
+      expect(nameButton(/Dana Levi/)).toBeTruthy();
+      expect(clearButton()).toBeTruthy();
+    });
+
+    it("clears to undefined with נקה", () => {
+      const onChange = vi.fn();
+      render(
+        <Controlled picker="sheet" initial="user-1" onChange={onChange} />
+      );
+      fireEvent.click(clearButton());
+
+      expect(onChange).toHaveBeenLastCalledWith(undefined);
+      expect(nameButton()).toBeTruthy();
+    });
   });
 });
