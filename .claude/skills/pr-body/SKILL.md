@@ -66,10 +66,11 @@ approve item by item.
   Migrations: put the "apply `migrations/NNN_*.sql` first" warning at the top
   as a `>` quote; the user runs migrations, never the agent.
 - **TRACK**, as in the template:
-  - `Closes: #N`. GitHub links the PR in the issue's Development panel and
-    closes the issue when the PR merges into `main`. A stacked layer based on
-    a branch gets neither; the `work-log` skill closes its issue by hand after
-    merge. No issue: `Closes: none`.
+  - `Closes: #N`. GitHub links the PR in the issue's Development panel, for
+    stacked layers too. It closes the issue on merge only when the PR merges
+    into `main`; for a layer merged into its parent branch, the `work-log`
+    skill closes the issue by hand if it is still open. No issue:
+    `Closes: none`.
   - Stacked PRs: `Stack: layer i of k`, `Branch: head → base`,
     `Depends on: #N`, `Next layer: #M or none`. Also start the body with
     `Stacked on #N; part i/k.` when the base is not `main`.

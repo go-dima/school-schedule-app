@@ -53,12 +53,12 @@ the logged shas stay valid.
 
 ## Linking PRs to issues
 
-- The PR body says `Closes #N` (the `pr-body` skill's TRACK section). It
-  links the PR in the issue's Development panel and closes the issue when the
-  PR merges into `main`.
-- A stacked layer whose base is a branch, not `main`: GitHub neither links it
-  in Development nor closes the issue on merge. Close it by hand after merge
-  with the comment in the table.
+- The PR body says `Closes #N` (the `pr-body` skill's TRACK section). GitHub
+  links the PR in the issue's Development panel, whatever the PR's base
+  (checked: #391 on `269-hebrew-strings` links #341).
+- GitHub closes the issue on merge only when the PR merges into `main`. A
+  stacked layer merged into its parent branch can leave the issue open: after
+  merge, check, and close it by hand with the comment in the table.
 - The issue gets the `In review: #<PR>` comment, so the link reads from both
   sides in the timeline.
 
