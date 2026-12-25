@@ -20,10 +20,11 @@ approve item by item.
 
 ## Sources of the format
 
-- `.github/pull_request_template.md`: TLDR, WHAT, CHANGED, CHECK, TRACK.
-- Merged PRs #314 to #338 add `## Flow` (mermaid) after WHAT, and the
-  attribution footer. PR #334 is the reference for the screenshot checklist.
-- Full skeleton and the visual-review item format: [template.md](template.md).
+- `.github/pull_request_template.md` is the one skeleton: TLDR, WHAT, Flow,
+  CHANGED, CHECK, TRACK. Start every body from it; add the attribution
+  footer below TRACK.
+- PR #334 is the reference for the visual review; #364 and #368 for a
+  stacked series.
 
 ## Writing rules
 
@@ -91,7 +92,7 @@ graph TD
 ## UI changes: visual review (optional)
 
 Use your judgement; always do it when the user asks. Add it when a PR changes
-how a UI element looks or where it sits. Format: [template.md](template.md#visual-review).
+how a UI element looks or where it sits. Format: see [Visual review format](#visual-review-format).
 
 1. **List the items.** One item per changed element, numbered `01`, `02`, ...
    Each says the screen, how to open it (route, role, clicks), and `file:line`.
@@ -118,6 +119,7 @@ how a UI element looks or where it sits. Format: [template.md](template.md#visua
    Normal commit and push only, never force. URL:
    `https://raw.githubusercontent.com/go-dima/school-schedule-app/pr-assets/pr-<N>/<file>?v=<k>`.
    Bump `v` each time you replace a file (raw URLs are cached).
+
 5. **Layout.** Wide shots (> 500px): Before stacked above After. Narrow
    (mobile) shots: side by side in a two-column table.
 6. **Review boxes** under each item: `- [ ] ✅ Approve NN` and
@@ -128,6 +130,61 @@ how a UI element looks or where it sits. Format: [template.md](template.md#visua
    roles goes under the first role that reaches it, with "also: Staff".
 8. When you update the body later, keep the user's ticks: start from
    `gh pr view <N> --json body -q .body`, never from your local draft.
+
+## Visual review format
+
+Put it after CHECK. Intro, then one `<details>` block per role.
+
+```markdown
+## Visual review
+
+Tick one box per item. Before = `<base ref>`, after = this branch. Shots come
+from Storybook, desktop 1280px, mobile 375px. Orders are in reading order
+(first = rightmost). Images: `pr-assets` branch, `pr-<N>/`.
+
+<details><summary>Admin</summary>
+
+- **01** <Screen>: <component> (<how to open: route, role, clicks>) — `src/<file>.tsx:<line>` — before: <a, b> → after: <b, a>
+  - [ ] ✅ Approve 01
+  - [ ] ↩️ Revert / discuss 01
+
+  **Before**
+
+  ![01-<screen>-<component>-before.png](https://raw.githubusercontent.com/go-dima/school-schedule-app/pr-assets/pr-<N>/01-<screen>-<component>-before.png?v=1)
+
+  **After**
+
+  ![01-<screen>-<component>-after.png](https://raw.githubusercontent.com/go-dima/school-schedule-app/pr-assets/pr-<N>/01-<screen>-<component>-after.png?v=1)
+
+</details>
+
+<details><summary>Staff</summary>
+
+</details>
+
+<details><summary>Parent</summary>
+
+- **02** <Mobile screen>: <component> (phone: <how to open>) — `src/<file>.tsx:<line>`
+  - [ ] ✅ Approve 02
+  - [ ] ↩️ Revert / discuss 02
+
+  | Before                                                                                                                                      | After                                                                                                                                     |
+  | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+  | ![02-...-before.png](https://raw.githubusercontent.com/go-dima/school-schedule-app/pr-assets/pr-<N>/02-<screen>-<component>-before.png?v=1) | ![02-...-after.png](https://raw.githubusercontent.com/go-dima/school-schedule-app/pr-assets/pr-<N>/02-<screen>-<component>-after.png?v=1) |
+
+</details>
+```
+
+Notes:
+
+- Leave a blank line after `<summary>…</summary>` and before `</details>`, or
+  GitHub does not render the markdown inside.
+- Wide shot (> 500px): Before above After. Narrow shot: the table.
+- After a review fix: add `**Fixed:** <what changed, file:line>`, keep the old
+  shot as `**After (superseded)**`, add `**Fixed**` with the `-fixed.png`, and
+  reset both boxes for that item (e.g. `✅ Approve fix 01`).
+- Items with no shot (no story opens that modal): say so in the item and give
+  the file:line, so the reviewer can check it in the app.
 
 ## Before `gh pr create` / `gh pr edit`
 
