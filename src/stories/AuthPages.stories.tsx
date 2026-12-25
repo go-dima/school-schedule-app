@@ -9,6 +9,9 @@ import {
   AuthContext,
   type AuthContextType,
 } from "../contexts/AuthContextObject";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const mockAuthValue: AuthContextType = {
   user: null,
@@ -102,7 +105,9 @@ export const LoginError: LoginStory = {
       canvasElement.querySelector<HTMLInputElement>("#login_password")!,
       "wrong-password"
     );
-    await userEvent.click(canvas.getByRole("button", { name: "התחבר" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: t("auth.login.loginButton") })
+    );
     await canvas.findByRole("alert");
   },
 };
@@ -136,7 +141,9 @@ export const SignupRoleChosen: SignupStory = {
   render: () => <SignupPage />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("radio", { name: "הורה" }));
+    await userEvent.click(
+      canvas.getByRole("radio", { name: t("roles.parent") })
+    );
   },
 };
 

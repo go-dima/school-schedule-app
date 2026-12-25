@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Card } from "antd";
-import { PageLoading } from "@/primitives";
+import { PageCard, PageLoading } from "@/primitives";
 import MobileAppLayout from "../layouts/MobileAppLayout";
 import { MobileShell } from "./fixtures/mobileShell";
+import { demoCopy } from "./fixtures/demoCopy";
+import i18n from "../utils/i18n";
 
-const page = <Card>תוכן העמוד מוצג כאן ברוחב מלא</Card>;
+const t = i18n.t.bind(i18n);
+
+const page = <PageCard>{demoCopy.mobilePageContent}</PageCard>;
 
 const meta: Meta<typeof MobileAppLayout> = {
   title: "Layouts/MobileAppLayout",
@@ -25,7 +28,7 @@ export const Parent: Story = {
 
 export const Loading: Story = {
   render: () => (
-    <MobileShell page={<PageLoading label="טוען את מערכת השעות..." />} />
+    <MobileShell page={<PageLoading label={t("schedule.page.loading")} />} />
   ),
 };
 

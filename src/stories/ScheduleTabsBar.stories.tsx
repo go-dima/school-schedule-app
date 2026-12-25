@@ -3,14 +3,17 @@ import { action } from "@storybook/addon-actions";
 import { Button, Space } from "antd";
 import { PrinterOutlined, ReloadOutlined } from "@ant-design/icons";
 import { ScheduleTabsBar } from "../components/ScheduleTabsBar";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 // The schedule page's top tab bar for class managers, in the page's order.
 // RTL: תלמידים renders rightmost, צוות leftmost. המערכת שלי only appears
 // once the signed-in staff member has a display name.
 const VIEW_TABS = [
-  { key: "student", label: "תלמידים" },
-  { key: "mine", label: "המערכת שלי" },
-  { key: "staff", label: "צוות" },
+  { key: "student", label: t("schedule.page.labels.studentView") },
+  { key: "mine", label: t("schedule.page.labels.myView") },
+  { key: "staff", label: t("schedule.page.labels.staffView") },
 ];
 
 const meta: Meta<typeof ScheduleTabsBar> = {
@@ -24,8 +27,10 @@ const meta: Meta<typeof ScheduleTabsBar> = {
     onChange: action("onChange"),
     extra: (
       <Space>
-        <Button icon={<ReloadOutlined />}>רענן</Button>
-        <Button icon={<PrinterOutlined />}>הדפס את המערכת שלי</Button>
+        <Button icon={<ReloadOutlined />}>{t("common.actions.refresh")}</Button>
+        <Button icon={<PrinterOutlined />}>
+          {t("schedule.page.exportMyButton")}
+        </Button>
       </Space>
     ),
   },

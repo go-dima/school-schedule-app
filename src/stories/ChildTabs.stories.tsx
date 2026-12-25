@@ -5,6 +5,9 @@ import { PrinterOutlined, ReloadOutlined } from "@ant-design/icons";
 import { ChildTabs } from "../components/ChildTabs";
 import type { Child } from "@/types";
 import { makeChild } from "./fixtures/childFixtures";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const CHILDREN: Child[] = [
   makeChild("child-1", "נועה", "לוי", 1, { groupNumber: 2 }),
@@ -72,8 +75,10 @@ export const WithPageActions: Story = {
     selectedChildId: CHILDREN[0].id,
     extra: (
       <Space>
-        <Button icon={<ReloadOutlined />}>רענן</Button>
-        <Button icon={<PrinterOutlined />}>הדפס מערכת של נועה לוי</Button>
+        <Button icon={<ReloadOutlined />}>{t("common.actions.refresh")}</Button>
+        <Button icon={<PrinterOutlined />}>
+          {t("schedule.page.exportButtonFor", { name: "נועה לוי" })}
+        </Button>
       </Space>
     ),
   },

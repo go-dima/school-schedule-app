@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Button, Input, List } from "antd";
+import { Input, List } from "antd";
 import { BottomSheet } from "@/primitives";
 import { mockClasses } from "./fixtures/scheduleFixtures";
+import { GetDayName } from "../utils/days";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 // Sunday's classes from the shared schedule fixtures, as a long list the
 // sheet body scrolls through.
@@ -13,22 +17,25 @@ const sundayClasses = mockClasses.filter(c =>
 const Demo = ({ withSearch }: { withSearch: boolean }) => {
   const [open, setOpen] = useState(true);
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>פתח</Button>
-      <BottomSheet
-        open={open}
-        onClose={() => setOpen(false)}
-        title={withSearch ? <Input placeholder="חיפוש" /> : "יום ראשון"}>
-        <List
-          dataSource={sundayClasses}
-          renderItem={c => (
-            <List.Item>
-              <List.Item.Meta title={c.title} description={c.room} />
-            </List.Item>
-          )}
-        />
-      </BottomSheet>
-    </>
+    <BottomSheet
+      open={open}
+      onClose={() => setOpen(false)}
+      title={
+        withSearch ? (
+          <Input placeholder={t("schedule.page.placeholders.searchClass")} />
+        ) : (
+          GetDayName(0)
+        )
+      }>
+      <List
+        dataSource={sundayClasses}
+        renderItem={c => (
+          <List.Item>
+            <List.Item.Meta title={c.title} description={c.room} />
+          </List.Item>
+        )}
+      />
+    </BottomSheet>
   );
 };
 

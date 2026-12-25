@@ -5,8 +5,9 @@ import ts from "typescript";
 
 // UI copy lives in he.json and is read with t(). A Hebrew string literal or
 // JSX text in source is copy that bypassed i18n. Comments are not AST nodes,
-// so Hebrew comments are fine. Stories, tests and their fixtures are out of
-// scope here.
+// so Hebrew comments are fine. Tests are out of scope. Stories get a looser
+// check (see findHebrewStoryCopy): their fixture data (names, class titles)
+// is Hebrew on purpose.
 const HEBREW = /[֐-׿]/;
 
 // Domain data: Hebrew values compared against DB values, not UI copy.
@@ -62,6 +63,51 @@ const findHebrewLiterals = (fileName: string, source: string): string[] => {
   return hits;
 };
 
+const storyFiles = (): string[] =>
+  (fs.readdirSync(SRC, { recursive: true }) as string[])
+    .map(f => f.split(path.sep).join("/"))
+    .filter(f => f.endsWith(".stories.tsx"))
+    .filter(f => !f.startsWith("stories/fixtures/"));
+
+const isLiteral = (node: ts.Node) =>
+  ts.isStringLiteral(node) ||
+  ts.isNoSubstitutionTemplateLiteral(node) ||
+  ts.isTemplateExpression(node);
+
+// A literal written straight into JSX: an attribute value (`title="..."`,
+// `title={"..."}`) or a child (`{"..."}`).
+const isJsxSlot = (node: ts.Node) =>
+  ts.isJsxAttribute(node.parent) || ts.isJsxExpression(node.parent);
+
+/** `line: text` for each piece of Hebrew copy written into a story's JSX:
+ * JSX text and literals that are JSX attribute values or children. Fixture
+ * data in objects, arrays and args passes (copy passed that way is the known
+ * gap: check it by eye). */
+const findHebrewStoryCopy = (fileName: string, source: string): string[] => {
+  const file = ts.createSourceFile(
+    fileName,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX
+  );
+  const hits: string[] = [];
+  const visit = (node: ts.Node) => {
+    const text = ts.isJsxText(node)
+      ? node.text
+      : isLiteral(node) && isJsxSlot(node)
+        ? node.getText(file)
+        : null;
+    if (text !== null && HEBREW.test(text)) {
+      const { line } = file.getLineAndCharacterOfPosition(node.getStart());
+      hits.push(`${line + 1}: ${text.trim()}`);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return hits;
+};
+
 describe("Hebrew literals", () => {
   it("finds Hebrew in strings, templates and JSX text, not comments", () => {
     const source = [
@@ -86,6 +132,26 @@ describe("Hebrew literals", () => {
     ]);
   });
 
+  it("finds Hebrew copy in story JSX, not in fixture data", () => {
+    const source = [
+      "// שלום",
+      "const a = <Button>פתח</Button>;",
+      'const b = <Input placeholder="חיפוש" />;',
+      'const c = <Card title={"כותרת"} />;',
+      "const d = <p>{`נבחר: ${x}`}</p>;",
+      'const e = { firstName: "נועה" };',
+      'const f = [makeChild("c1", "נועה", "לוי", 3)];',
+      'const g = <Story args={{ title: "מתמטיקה" }} />;',
+      'const h = <p>{t("roles.child")}</p>;',
+    ].join("\n");
+    expect(findHebrewStoryCopy("x.stories.tsx", source)).toEqual([
+      "2: פתח",
+      '3: "חיפוש"',
+      '4: "כותרת"',
+      "5: `נבחר: ${x}`",
+    ]);
+  });
+
   it("every allowlisted file exists", () => {
     for (const f of ALLOWED) {
       expect(fs.existsSync(path.join(SRC, f)), f).toBe(true);
@@ -95,6 +161,15 @@ describe("Hebrew literals", () => {
   it("source outside locales has no Hebrew UI copy", () => {
     const hits = sourceFiles().flatMap(f =>
       findHebrewLiterals(f, fs.readFileSync(path.join(SRC, f), "utf8")).map(
+        hit => `src/${f}:${hit}`
+      )
+    );
+    expect(hits).toEqual([]);
+  }, 20_000);
+
+  it("stories have no Hebrew copy in their JSX", () => {
+    const hits = storyFiles().flatMap(f =>
+      findHebrewStoryCopy(f, fs.readFileSync(path.join(SRC, f), "utf8")).map(
         hit => `src/${f}:${hit}`
       )
     );

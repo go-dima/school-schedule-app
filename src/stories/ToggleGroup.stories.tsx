@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
+import { action } from "@storybook/addon-actions";
 import { Space, Typography } from "antd";
 import { ToggleGroup } from "@/primitives";
 import { REQUESTABLE_ROLES, type RequestableRole } from "../constants/roles";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const { Text } = Typography;
 
@@ -13,22 +16,22 @@ const { Text } = Typography;
 
 const roleOptions = REQUESTABLE_ROLES.map(role => ({
   value: role,
-  label: i18n.t(`roles.${role}`),
+  label: t(`roles.${role}`),
   color: ROLE_TAG_COLORS[role],
 }));
 
 function RoleRadio({ initial }: { initial?: RequestableRole }) {
   const [value, setValue] = useState<RequestableRole | undefined>(initial);
   return (
-    <Space direction="vertical">
-      <ToggleGroup<RequestableRole>
-        options={roleOptions}
-        value={value}
-        onChange={setValue}
-        aria-label="תפקיד"
-      />
-      <Text type="secondary">נבחר: {value ?? "—"}</Text>
-    </Space>
+    <ToggleGroup<RequestableRole>
+      options={roleOptions}
+      value={value}
+      onChange={v => {
+        setValue(v);
+        action("onChange")(v);
+      }}
+      aria-label={t("auth.signup.roleRequired")}
+    />
   );
 }
 
@@ -67,7 +70,7 @@ function ComparisonDemo() {
   return (
     <Space direction="vertical" size="large">
       <Space direction="vertical">
-        <Text strong>ToggleGroup (בחירה אחת)</Text>
+        <Text strong>ToggleGroup (single)</Text>
         <ToggleGroup<RequestableRole>
           options={roleOptions}
           value={radio}
@@ -75,7 +78,7 @@ function ComparisonDemo() {
         />
       </Space>
       <Space direction="vertical">
-        <Text strong>ToggleGroup multiple (כל האפשרויות פעילות)</Text>
+        <Text strong>ToggleGroup multiple (all options active)</Text>
         <ToggleGroup<RequestableRole>
           multiple
           options={roleOptions}
@@ -95,17 +98,17 @@ export const SingleVsMulti: Story = {
 function MultiDemo({ isolate }: { isolate: boolean }) {
   const [value, setValue] = useState<RequestableRole[]>([...REQUESTABLE_ROLES]);
   return (
-    <Space direction="vertical">
-      <ToggleGroup<RequestableRole>
-        multiple
-        options={roleOptions}
-        value={value}
-        onChange={setValue}
-        doubleClickToIsolate={isolate}
-        aria-label="תפקידים"
-      />
-      <Text type="secondary">פעילים: {value.join(", ") || "—"}</Text>
-    </Space>
+    <ToggleGroup<RequestableRole>
+      multiple
+      options={roleOptions}
+      value={value}
+      onChange={v => {
+        setValue(v);
+        action("onChange")(v);
+      }}
+      doubleClickToIsolate={isolate}
+      aria-label={t("userManagement.table.rolesColumn")}
+    />
   );
 }
 
