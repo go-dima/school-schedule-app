@@ -25,6 +25,17 @@ approve item by item.
   footer below TRACK.
 - PR #334 is the reference for the visual review; #364 and #368 for a
   stacked series.
+- `mattpocock-skills:pr` (when installed) is the reference for how to fill
+  the sections: the smallest visual that makes the point, before/after
+  evidence, and merge danger. Its sections map onto ours:
+
+  | `pr` skill              | This template                      |
+  | ----------------------- | ---------------------------------- |
+  | Summary (visual)        | Flow                               |
+  | Evidence (before/after) | CHECK results, Visual review       |
+  | Merge Danger            | CHECK: `Door:` and `Blast radius:` |
+
+  Keep our section names and order; borrow its guidance, not its headings.
 
 ## Writing rules
 
@@ -37,9 +48,16 @@ approve item by item.
 - **Flow**: see below. Skip only for docs-only or one-line changes.
 - **CHANGED**: what a user now sees or does. `No user-visible change.` if none.
 - **CHECK**: what the reviewer must make sure of, each bullet starting with
-  "Make sure ...". Then what passed (`npm test` count, `npm run lint`,
-  `tsc --noEmit`, `npm run test:visual -- --base <ref>` result) and what was
-  not run or not tested.
+  "Make sure ...". Then the evidence: what passed (`npm test` count,
+  `npm run lint`, `tsc --noEmit`, `npm run test:visual -- --base <ref>`
+  result) and what was not run or not tested. Screenshots are the best
+  evidence for a visual change; a test that failed before and passes after is
+  the next best (name it). Then merge danger:
+  - `Door:` two-way (cheap to revert) or one-way (a migration, a data
+    delete, a public contract), with one line why.
+  - `Blast radius:` one word (e.g. `none`, `layout`, `mobile`, `auth`), then
+    what could break: layout shift, other pages using the shared piece,
+    mobile widths, RTL order.
 - Bug fixes may add `## Root cause` and `## Fix` after TLDR (see #338).
   Migrations: put the "apply `migrations/NNN_*.sql` first" warning at the top
   as a `>` quote; the user runs migrations, never the agent.
@@ -60,7 +78,12 @@ approve item by item.
 
 ## Flow diagram
 
-A mermaid `graph TD` of what this change touches and how it flows (Qodo style).
+Pick the smallest view that makes the point (`mattpocock-skills:pr`): the
+default is a mermaid `graph TD`; use a `diff` sketch of a component or file
+tree, or a short call tree, when that shows the change more clearly. Put a
+one-line caption above it.
+
+The default: a mermaid `graph TD` of what this change touches and how it flows (Qodo style).
 Derive it from the diff, not from memory:
 
 ```bash
@@ -191,6 +214,7 @@ Notes:
 Write the body to a file and pass `--body-file`. Then check:
 
 - [ ] TLDR, WHAT, Flow, CHANGED, CHECK, TRACK filled; no template comments left.
+- [ ] CHECK has evidence and `Door:` / `Blast radius:`.
 - [ ] Flow diagram: 4 to 12 nodes, quoted labels, renders (open the PR page,
       or `npx -y @mermaid-js/mermaid-cli -i flow.mmd -o flow.svg`).
 - [ ] Every image URL returns 200:
