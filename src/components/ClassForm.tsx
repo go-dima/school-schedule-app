@@ -7,7 +7,8 @@ import { ScheduleService } from "@/services/scheduleService";
 import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
 import type { Class, ClassSlot, ClassWithTimeSlot, TimeSlot } from "@/types";
-import { GRADES, DAYS_OF_WEEK } from "@/types";
+import { GRADES, SCHOOL_DAYS } from "@/types";
+import { GetDayName } from "@/utils/days";
 import { GetGradeName } from "@/utils/grades";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
@@ -386,9 +387,9 @@ const ClassForm: React.FC<ClassFormProps> = ({
                         },
                       ]}>
                       <Select placeholder={t("form.class.dayPlaceholder")}>
-                        {DAYS_OF_WEEK.map(day => (
-                          <Option key={day.key} value={day.key}>
-                            {day.name}
+                        {SCHOOL_DAYS.map(day => (
+                          <Option key={day} value={day}>
+                            {GetDayName(day)}
                           </Option>
                         ))}
                       </Select>

@@ -3,7 +3,8 @@ import { Table, Card, Button, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { PlusOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { DAYS_OF_WEEK } from "@/types";
+import { SCHOOL_DAYS } from "@/types";
+import { GetDayName } from "@/utils/days";
 import { ScheduleService } from "@/services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
@@ -495,9 +496,9 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
             : undefined,
         };
 
-        DAYS_OF_WEEK.forEach(day => {
+        SCHOOL_DAYS.forEach(day => {
           // Use the representative slot for all days (since slots are now day-independent)
-          row[`day_${day.key}`] = renderClassCell(representativeSlot, day.key);
+          row[`day_${day}`] = renderClassCell(representativeSlot, day);
         });
 
         return row;
@@ -525,10 +526,10 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({
         );
       },
     },
-    ...DAYS_OF_WEEK.map(day => ({
-      title: day.name,
-      dataIndex: `day_${day.key}`,
-      key: `day_${day.key}`,
+    ...SCHOOL_DAYS.map(day => ({
+      title: GetDayName(day),
+      dataIndex: `day_${day}`,
+      key: `day_${day}`,
       width: 160, // Fixed width for consistent day columns
       className: "day-column",
       render: (content: React.ReactNode) => content,

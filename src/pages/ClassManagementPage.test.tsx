@@ -19,7 +19,7 @@ import { Modal } from "antd";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
 import type { ClassWithTimeSlot, TimeSlot } from "@/types";
-import { DAYS_OF_WEEK } from "@/types";
+import { GetDayName } from "@/utils/days";
 import { GetGradeName } from "@/utils/grades";
 import {
   stubMatchMedia,
@@ -245,9 +245,6 @@ const clearFilters = () =>
     screen.getByRole("button", { name: t("clearFiltersButton") })
   );
 
-const dayName = (key: number) =>
-  DAYS_OF_WEEK.find(day => day.key === key)?.name as string;
-
 const allTitles = ["א אמנות", "ב ביולוגיה", "ד דרמה", "ג גיאוגרפיה"];
 
 // Characterization: pins today's filter behaviour so the #174 layout move
@@ -274,7 +271,7 @@ describe("ClassManagementPage filters (current behavior)", () => {
   it("narrows by day", async () => {
     await renderPage();
 
-    pick("dayFilterLabel", dayName(1));
+    pick("dayFilterLabel", GetDayName(1));
 
     expect(rowTitles()).toEqual(["ג גיאוגרפיה"]);
   });
@@ -292,7 +289,7 @@ describe("ClassManagementPage filters (current behavior)", () => {
   it("clear resets title, grade, day and track", async () => {
     await renderPage();
     pick("gradeFilterLabel", GetGradeName(3));
-    pick("dayFilterLabel", dayName(0));
+    pick("dayFilterLabel", GetDayName(0));
     pick("trackFilterLabel", t("trackFilterOptionNone"));
     typeTitle("א");
     expect(rowTitles()).toEqual(["א אמנות"]);

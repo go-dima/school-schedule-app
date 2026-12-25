@@ -22,7 +22,7 @@ import { classesApi, timeSlotsApi } from "@/services/api";
 import { ScheduleService } from "@/services/scheduleService";
 import { formatTimeRange } from "../utils/timeSlots";
 import type { ClassWithTimeSlot, TimeSlot, Class, Scope } from "@/types";
-import { DAYS_OF_WEEK, GRADES } from "@/types";
+import { SCHOOL_DAYS, GRADES } from "@/types";
 import ClassForm from "../components/ClassForm";
 import { GroupTrackTags } from "@/elements/GroupTrackTags";
 import { trackEvent, trackWithActor, AnalyticsEvent } from "../utils/analytics";
@@ -601,9 +601,9 @@ const ClassManagementPage: React.FC = () => {
           placeholder={t("classManagement.page.dayFilterPlaceholder")}
           value={selectedDay}
           onChange={setSelectedDay}
-          options={DAYS_OF_WEEK.map(day => ({
-            value: day.key,
-            label: day.name,
+          options={SCHOOL_DAYS.map(day => ({
+            value: day,
+            label: GetDayName(day),
           }))}
           disabled={loading}
         />

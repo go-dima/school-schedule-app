@@ -2,7 +2,8 @@ import React from "react";
 import { Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { useTranslation } from "react-i18next";
-import { DAYS_OF_WEEK } from "@/types";
+import { SCHOOL_DAYS } from "@/types";
+import { GetDayName } from "@/utils/days";
 import { ScheduleService } from "@/services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
@@ -182,8 +183,8 @@ const PrintableSchedule: React.FC<PrintableScheduleProps> = ({
             : undefined,
         };
 
-        DAYS_OF_WEEK.forEach(day => {
-          row[`day_${day.key}`] = renderClassCell(representativeSlot, day.key);
+        SCHOOL_DAYS.forEach(day => {
+          row[`day_${day}`] = renderClassCell(representativeSlot, day);
         });
 
         return row;
@@ -213,10 +214,10 @@ const PrintableSchedule: React.FC<PrintableScheduleProps> = ({
         );
       },
     },
-    ...DAYS_OF_WEEK.map(day => ({
-      title: day.name,
-      dataIndex: `day_${day.key}`,
-      key: `day_${day.key}`,
+    ...SCHOOL_DAYS.map(day => ({
+      title: GetDayName(day),
+      dataIndex: `day_${day}`,
+      key: `day_${day}`,
       width: 140,
       className: "print-day-column",
       render: (content: React.ReactNode) => content,

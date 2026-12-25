@@ -4,7 +4,8 @@ import {
   isLessonTimeSlot,
   isMeetingTimeSlot,
 } from "../../utils/timeSlots";
-import { DAYS_OF_WEEK } from "@/types";
+import { SCHOOL_DAYS } from "@/types";
+import { GetDayName } from "@/utils/days";
 import type {
   TimeSlot,
   ClassWithTimeSlot,
@@ -39,27 +40,27 @@ const subjects = [
 
 // One class per lesson slot per day, so every day of the week has a full
 // column of classes to select from.
-export const mockClasses: ClassWithTimeSlot[] = DAYS_OF_WEEK.flatMap(day =>
+export const mockClasses: ClassWithTimeSlot[] = SCHOOL_DAYS.flatMap(day =>
   lessonSlots.map((timeSlot, index) => {
     const subject = subjects[index];
-    const gradeStart = ((index + day.key) % 6) + 1;
+    const gradeStart = ((index + day) % 6) + 1;
     const grades =
-      (index + day.key) % 3 === 0
+      (index + day) % 3 === 0
         ? [gradeStart]
         : [gradeStart, Math.min(gradeStart + 1, 6)];
 
     return {
-      id: `class-${day.key}-${index}`,
+      id: `class-${day}-${index}`,
       title: subject.title,
-      description: `שיעור ${subject.title} - יום ${day.name}`,
+      description: `שיעור ${subject.title} - יום ${GetDayName(day)}`,
       teacher: subject.teacher,
-      slots: [{ dayOfWeek: day.key, timeSlotId: timeSlot.id, timeSlot }],
+      slots: [{ dayOfWeek: day, timeSlotId: timeSlot.id, timeSlot }],
       grades,
       isMandatory: index === 0,
       isDouble: false,
       groupNumber: null,
       trackNumber: null,
-      room: `כיתה ${100 + day.key * 10 + index}`,
+      room: `כיתה ${100 + day * 10 + index}`,
       scope: "test" as const,
       createdAt: "2024-01-01T00:00:00Z",
       updatedAt: "2024-01-01T00:00:00Z",
@@ -216,9 +217,9 @@ export const mockWeeklySchedule =
 
 // One selected class per day (skipping the "multiple classes" cell and the
 // double lesson pair), so selection is partial and spread across every day.
-export const selectedClassIds = DAYS_OF_WEEK.filter(
-  day => day.key !== doubleDayKey
-).map(day => `class-${day.key}-1`);
+export const selectedClassIds = SCHOOL_DAYS.filter(
+  day => day !== doubleDayKey
+).map(day => `class-${day}-1`);
 selectedClassIds.push(`class-${doubleDayKey}-double`);
 
 // Builds the ScheduleSelectionWithClass[] the ScheduleTable needs (via

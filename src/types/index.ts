@@ -127,13 +127,8 @@ export interface WeeklySchedule {
   };
 }
 
-export const DAYS_OF_WEEK = [
-  { key: 0, name: "ראשון", nameEn: "Sunday" },
-  { key: 1, name: "שני", nameEn: "Monday" },
-  { key: 2, name: "שלישי", nameEn: "Tuesday" },
-  { key: 3, name: "רביעי", nameEn: "Wednesday" },
-  { key: 4, name: "חמישי", nameEn: "Thursday" },
-] as const;
+// School days, Sunday (0) to Thursday (4). Display names: GetDayName().
+export const SCHOOL_DAYS = [0, 1, 2, 3, 4] as const;
 
 export const GRADES = [1, 2, 3, 4, 5, 6] as const;
 

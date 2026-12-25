@@ -8,7 +8,8 @@ import type {
   ScheduleOverrideWithTimeSlot,
   TimeSlot,
 } from "@/types";
-import { DAYS_OF_WEEK } from "@/types";
+import { SCHOOL_DAYS } from "@/types";
+import { GetDayName } from "@/utils/days";
 import { ScopeSelector } from "@/elements/ScopeSelector";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
@@ -158,9 +159,9 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
           { required: true, message: t("schedule.override.dayRequired") },
         ]}>
         <Select placeholder={t("schedule.override.dayPlaceholder")}>
-          {DAYS_OF_WEEK.map(day => (
-            <Option key={day.key} value={day.key}>
-              {day.name}
+          {SCHOOL_DAYS.map(day => (
+            <Option key={day} value={day}>
+              {GetDayName(day)}
             </Option>
           ))}
         </Select>
