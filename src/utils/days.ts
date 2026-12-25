@@ -5,7 +5,3 @@ export const GetDayName = (dayOfWeek: number): string => {
     ? i18n.t(`days.short.${dayOfWeek}`)
     : "";
 };
-
-export const IsWorkingDay = (dayOfWeek: number): boolean => {
-  return dayOfWeek >= 0 && dayOfWeek <= 4; // Sunday to Thursday
-};
