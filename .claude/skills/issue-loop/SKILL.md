@@ -7,7 +7,8 @@ description: Use when taking a GitHub issue in this repo from "start on #N" to m
 
 Goal: every issue in `go-dima/school-schedule-app` goes through the same
 eight steps, with the user deciding the big questions and the coordinator
-keeping its own context lean. Practised on #302 to #307 and #334.
+keeping its own context lean. Practised on #302 to #307, #334 and the
+#344 to #377 stacks.
 
 ## When to Use
 
@@ -32,7 +33,9 @@ keeping its own context lean. Practised on #302 to #307 and #334.
 
 ### 1. Plan
 
-The planner writes `plans/<N>.md` with these sections, in order:
+Start from a freshly fetched `origin/main`. The plan is precise to the
+change: exact files, lines and counts, no generic steps. The planner writes
+`plans/<N>.md` with these sections, in order:
 
 1. **TLDR**.
 2. **Files / changes**: verified paths and counts (grep, not memory).
@@ -67,22 +70,37 @@ git fetch origin
 git worktree add <path> origin/main -b <branch>
 ```
 
-Stack the next layers with `gh stack` (`gh stack init`; link PRs with
-`gh stack link <PR#> <PR#> ...` when needed). Write code against main's
-tooling: import with the `@/` alias (`@/primitives/...`, `@/components/...`).
+A batch of issues becomes one stack, one PR per issue, in the order the
+user gives. Stack the next layers with `gh stack` (`gh stack init`;
+`gh stack link <PR#> <PR#> ...` must list every PR of the stack). Write code
+against main's tooling: import with the `@/` alias (`@/primitives/...`, `@/components/...`).
 Per layer, all must pass:
 
 ```bash
 npx tsc --noEmit
+rm -rf storybook-static  # else lint scans the built Storybook
 npm run lint            # eslint + stylelint (lint:css)
 npm run check:vh        # no bare vh units
-npx vitest run
+VITE_SUPABASE_URL=http://localhost VITE_SUPABASE_ANON_KEY=x npx vitest run
 npm run build
 npm run build-storybook
-npm run test:visual -- --base <layer below>   # origin/main for layer 1
+VISUAL_WIDTHS=375,768,1280 npm run test:visual -- --base <layer below>   # origin/main for layer 1
 ```
 
 Explain every visual diff (expected, and why). An unexplained diff blocks.
+A visible change gets before/after screenshots (see `pr-body`).
+
+#### Design guidelines
+
+- **Lego style**: primitives (`src/primitives`) and elements are reusable
+  blocks that pages compose. Prefer unifying two near-identical looks into
+  one shared style or component, even if the view changes; show the change
+  with before/after shots.
+- **Simplicity**: simple logic, simple components, simple CSS. Do not chase
+  a zero visual diff by re-encoding accidental (leaked) styles.
+- **antd overrides win by specificity**: antd's cssinjs selectors carry one
+  class (`:where()` hashing), so an app rule with two or three classes wins
+  without `!important` and without relying on CSS load order.
 
 ### 5. Open PRs
 
@@ -98,20 +116,25 @@ pushes with `--force-with-lease`.
 
 ### 7. User review
 
-The user ticks `Approve NN` / `Revert / discuss NN` in the PR body. Read them:
+When the user has set up a review page (an artifact with one tab per PR and
+an approve / discuss verdict per item), they review there: read the verdicts
+from its database and keep it current after every fix or reshoot.
+Otherwise the user ticks `Approve NN` / `Revert / discuss NN` in the PR
+body. Read them:
 
 ```bash
 gh pr view <N> --json body -q .body | grep -E '^\s*- \[x\]'
 ```
 
-Discuss each "discuss" item in chat **before** changing code. Keep the
+Discuss each "discuss" item in chat **before** changing code. After the
+fix: merge it up the stack, reshoot, update the PR body. Keep the
 user's ticks when you rewrite the body (start from the live body).
 
 ### 8. After merge
 
 Merge only on the user's explicit "go". Then:
 
-1. Close the issue with a summary comment (what shipped, PR links). Only
+1. Close the issue with a comment linking its PR and merge commit. Only
    after merge, never when the PR opens.
 2. Remove merged worktrees and local branches. Squash merges make
    `git log origin/main..<b>` non-empty even when everything shipped, so
@@ -143,11 +166,13 @@ Merge only on the user's explicit "go". Then:
 
 ## Common mistakes
 
-| Mistake | Instead |
-| --- | --- |
-| Several decisions in one message | One decision per message, with a pick |
-| Plan counts from memory | grep and count; the Haiku review checks them |
-| `Closes #N` in a PR body | `Refs #N`; close after merge |
-| Changing code on a "discuss" tick | Discuss in chat first |
-| Rebasing a lower-layer fix up | Merge it up; restack only with approval |
+| Mistake                                        | Instead                                                   |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| Several decisions in one message               | One decision per message, with a pick                     |
+| Plan counts from memory                        | grep and count; the Haiku review checks them              |
+| `Closes #N` in a PR body                       | `Refs #N`; close after merge                              |
+| Changing code on a "discuss" tick              | Discuss in chat first                                     |
+| Rebasing a lower-layer fix up                  | Merge it up; restack only with approval                   |
+| `!important` or load order to beat antd        | Two or three classes (specificity)                        |
+| Preserving leaked styles to keep pixels        | One shared simple style; show before/after                |
 | Deleting a branch after merge without checking | Diff its files against the PR head (`refs/pull/<N>/head`) |
