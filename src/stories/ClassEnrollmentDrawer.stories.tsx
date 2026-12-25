@@ -1,14 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import ClassEnrollmentDrawer from "../components/ClassEnrollmentDrawer";
-import type { ClassWithTimeSlot, TimeSlot } from "@/types";
+import { scheduleApi } from "@/services/api";
+import { StaffScheduleService } from "@/services/staffScheduleService";
+import type { ClassWithTimeSlot, EnrolledChild, TimeSlot } from "@/types";
+import { mockStudents } from "./fixtures/studentFixtures";
+import { StubbedApis } from "./fixtures/stubApis";
 
 // Note: ClassEnrollmentDrawer fetches its roster internally via
-// scheduleApi.getClassEnrolledChildren (a real Supabase call). There is no
-// mocking setup for Supabase calls in this Storybook instance, so these
-// stories demonstrate the drawer's header/loading shell rather than a
-// populated roster - the fetch will simply fail (or hang) in this
-// environment and the drawer will show its loading/error state.
+// scheduleApi.getClassEnrolledChildren (a real Supabase call). The first two
+// stories do not stub it, so they show the drawer's header/loading shell: the
+// fetch fails (or hangs) and the drawer shows its loading/error state.
+// RosterSheet swaps the fetch for fixtures (StubbedApis) and shows a
+// populated roster.
 const meta: Meta<typeof ClassEnrollmentDrawer> = {
   title: "Components/ClassEnrollmentDrawer",
   component: ClassEnrollmentDrawer,
@@ -76,6 +80,45 @@ export const NoClassSelected: Story = {
   render: args => <DrawerWrapper {...args} />,
   args: {
     classInfo: null,
+    onEdit: () => {},
+    onDelete: () => {},
+    onUpdated: () => {},
+  },
+};
+
+const roster: EnrolledChild[] = [
+  ...mockStudents,
+  {
+    ...mockStudents[0],
+    id: "student-long",
+    firstName: "נועה-שרה-רחל-אביגיל",
+    lastName: "לוי-כהן-אברהם-בן-דוד",
+  },
+].map(child => ({
+  ...child,
+  addedByUserId: "user-1",
+  addedByFirstName: "אורית",
+  addedByLastName: "שמש",
+  addedByDisplayName: "אורית שמש",
+  addedByAt: "2026-09-01T08:00:00Z",
+}));
+
+// The roster on a phone (ADR 0007): a bottom sheet with the class details,
+// the search box and the students. The fetches are stubbed.
+export const RosterSheet: Story = {
+  tags: ["visual-mobile"],
+  parameters: { layout: "fullscreen", mode: "mobile" },
+  render: args => (
+    <StubbedApis
+      patches={[
+        [scheduleApi, "getClassEnrolledChildren", async () => roster],
+        [StaffScheduleService, "getStaffMembers", async () => []],
+      ]}>
+      <DrawerWrapper {...args} />
+    </StubbedApis>
+  ),
+  args: {
+    classInfo: mockClassInfo,
     onEdit: () => {},
     onDelete: () => {},
     onUpdated: () => {},

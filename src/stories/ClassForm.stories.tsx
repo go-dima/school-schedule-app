@@ -150,3 +150,21 @@ export const NewClassInModal: Story = {
     isNewLesson: true,
   },
 };
+
+// The same form on a phone: a bottom sheet with the buttons pinned to the
+// bottom (ADR 0007). A long title shows the wrapping.
+export const NewClassInSheet: Story = {
+  parameters: { layout: "fullscreen", mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: args => (
+    <AppModal open title="שיעור חדש" width={600}>
+      <ClassForm {...args} />
+    </AppModal>
+  ),
+  args: {
+    timeSlots: mockTimeSlots,
+    onSubmit: async values => console.log("Submit new class:", values),
+    onCancel: () => console.log("Cancelled"),
+    isNewLesson: true,
+  },
+};

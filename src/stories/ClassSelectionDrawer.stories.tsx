@@ -130,6 +130,19 @@ export const Default: Story = {
   },
 };
 
+// On a phone (ADR 0007) the drawer is a bottom sheet.
+export const DefaultSheet: Story = {
+  tags: ["visual-mobile"],
+  parameters: { layout: "fullscreen", mode: "mobile" },
+  render: args => <DrawerWrapper {...args} />,
+  args: {
+    timeSlot: mockTimeSlot,
+    dayOfWeek: 0,
+    classes: mockClasses,
+    timeSlots: mockTimeSlots,
+  },
+};
+
 export const WithSelectedClasses: Story = {
   render: args => <DrawerWrapper {...args} />,
   args: {

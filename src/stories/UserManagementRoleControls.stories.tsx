@@ -175,3 +175,19 @@ export const ChildExclusivityError: Story = {
 export const GrantChildWithLink: Story = {
   render: () => <RoleEditModalDemo initialRoles={["child"]} />,
 };
+
+// The same dialog on a phone (ADR 0007): a bottom sheet whose OK and cancel
+// sit in the sheet's footer, the validation note above them.
+const mobileSheetParameters = { layout: "fullscreen", mode: "mobile" };
+
+export const RoleEditSheet: Story = {
+  tags: ["visual-mobile"],
+  parameters: mobileSheetParameters,
+  render: () => <RoleEditModalDemo />,
+};
+
+export const ChildExclusivityErrorSheet: Story = {
+  tags: ["visual-mobile"],
+  parameters: mobileSheetParameters,
+  render: () => <RoleEditModalDemo initialRoles={["parent", "child"]} />,
+};
