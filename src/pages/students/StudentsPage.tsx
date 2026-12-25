@@ -185,8 +185,9 @@ const StudentsPage: React.FC = () => {
 
   return (
     <div className="page-content">
-      {/* The bar's groups are ltr: the first child is leftmost. On screen,
-          right to left: grade, name search | Add, scope (admin). */}
+      {/* FiltersBar lists items right to left: the first child is
+          rightmost. On screen, right to left: grade, name search | Add,
+          scope (admin). */}
       <FiltersBar
         actions={
           <>

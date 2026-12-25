@@ -532,9 +532,9 @@ const ClassManagementPage: React.FC = () => {
         showIcon
       />
 
-      {/* The bar's groups are ltr: the first child is leftmost. On screen,
-          right to left: class search, teacher search, grade, day, track,
-          clear | refresh, Add, scope (admin). */}
+      {/* FiltersBar lists items right to left: the first child is
+          rightmost. On screen, right to left: class search, teacher search,
+          grade, day, track, clear | refresh, Add, scope (admin). */}
       <FiltersBar
         canRefresh
         onRefresh={loadData}
