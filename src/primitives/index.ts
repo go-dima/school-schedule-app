@@ -115,6 +115,7 @@ export type { EmailTextProps } from "./EmailText";
 
 // Filter bar and search.
 export { FilterField } from "./FilterField";
+export { FilterPlace } from "./FilterPlace";
 export { FilterSelect } from "./FilterSelect";
 export { FiltersBar } from "./FiltersBar";
 export { TextSearch } from "./TextSearch";

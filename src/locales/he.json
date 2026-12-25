@@ -612,6 +612,10 @@
       "loadError": "שגיאה בטעינת רשימת התלמידים"
     }
   },
+  "filtersBar": {
+    "title": "סינון",
+    "titleCount": "סינון ({{count}})"
+  },
   "common": {
     "loading": "טוען...",
     "error": "שגיאה",
