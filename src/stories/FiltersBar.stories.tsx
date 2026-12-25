@@ -4,7 +4,7 @@ import { PlusOutlined, PrinterOutlined } from "@ant-design/icons";
 import { FiltersBar, FilterField, FilterSelect } from "@/primitives";
 
 const meta: Meta<typeof FiltersBar> = {
-  title: "Components/FiltersBar",
+  title: "Primitives/FiltersBar",
   component: FiltersBar,
   parameters: {
     layout: "padded",

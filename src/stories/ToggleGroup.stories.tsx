@@ -33,7 +33,7 @@ function RoleRadio({ initial }: { initial?: RequestableRole }) {
 }
 
 const meta: Meta = {
-  title: "Components/ToggleGroup",
+  title: "Primitives/ToggleGroup",
   parameters: { layout: "padded" },
 };
 

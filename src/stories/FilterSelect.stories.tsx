@@ -34,7 +34,7 @@ const Controlled = ({
 };
 
 const meta: Meta<typeof Controlled> = {
-  title: "Components/FilterSelect",
+  title: "Primitives/FilterSelect",
   component: Controlled,
   parameters: {
     layout: "padded",

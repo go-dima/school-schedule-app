@@ -14,7 +14,7 @@ const VIEW_TABS = [
 ];
 
 const meta: Meta<typeof ScheduleTabsBar> = {
-  title: "Components/ScheduleViewTabs",
+  title: "Components/ScheduleTabsBar",
   component: ScheduleTabsBar,
   parameters: {
     layout: "padded",

@@ -12,7 +12,7 @@ function ModalHarness(args: StoryApprovalArgs) {
 }
 
 const meta: Meta<typeof ModalHarness> = {
-  title: "Components/PendingApprovalModal",
+  title: "Pages/PendingApprovalsPage/Modal",
   tags: ["visual-desktop"],
   component: ModalHarness,
   parameters: { layout: "fullscreen" },

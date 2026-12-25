@@ -12,7 +12,7 @@ function SheetHarness(args: StoryApprovalArgs) {
 }
 
 const meta: Meta<typeof SheetHarness> = {
-  title: "Components/PendingApprovalSheet",
+  title: "Pages/PendingApprovalsPage/Sheet",
   tags: ["visual-mobile"],
   component: SheetHarness,
   parameters: {

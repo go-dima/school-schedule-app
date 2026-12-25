@@ -106,7 +106,7 @@ const ExtraOptionDemo = () => {
 };
 
 const meta: Meta = {
-  title: "Components/TextSearch",
+  title: "Primitives/TextSearch",
   parameters: { layout: "padded" },
 };
 

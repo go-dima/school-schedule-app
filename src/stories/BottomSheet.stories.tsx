@@ -33,7 +33,7 @@ const Demo = ({ withSearch }: { withSearch: boolean }) => {
 };
 
 const meta: Meta<typeof Demo> = {
-  title: "Components/BottomSheet",
+  title: "Primitives/BottomSheet",
   tags: ["visual-mobile"],
   component: Demo,
   parameters: {

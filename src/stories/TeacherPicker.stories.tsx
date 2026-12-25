@@ -44,7 +44,7 @@ const InForm = (args: { members: StaffMember[] }) => {
 };
 
 const meta: Meta<typeof InForm> = {
-  title: "Components/TeacherPicker",
+  title: "Elements/TeacherPicker",
   component: InForm,
   parameters: { layout: "padded" },
   args: { members: MEMBERS },

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { RoleEditModal as Modal } from "../components/RoleEditModal";
+import { RoleEditModal } from "../components/RoleEditModal";
 import { ROLE_SET_ERROR_KEYS } from "../components/roleSetErrors";
 import {
   EMPTY_CHILD_LINK_DRAFT,
@@ -46,7 +46,7 @@ function RoleEditModalDemo({
     selectedRoles.length === 1 && selectedRoles[0] === "child";
 
   return (
-    <Modal
+    <RoleEditModal
       open={open}
       email="someparent@email.com"
       selectedRoles={selectedRoles}
@@ -75,7 +75,7 @@ function RoleEditModalDemo({
 }
 
 const meta: Meta = {
-  title: "Pages/UserManagementPage/RoleControls",
+  title: "Components/RoleEditModal",
   tags: ["visual-desktop"],
   parameters: { layout: "fullscreen" },
 };
@@ -83,7 +83,7 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-export const RoleEditModal: Story = {
+export const Default: Story = {
   render: () => <RoleEditModalDemo initialRoles={["parent"]} />,
 };
 

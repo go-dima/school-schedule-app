@@ -25,7 +25,7 @@ const approval = (
 });
 
 const meta: Meta<typeof PendingApprovalCard> = {
-  title: "Components/PendingApprovalCard",
+  title: "Pages/PendingApprovalsPage/Card",
   tags: ["visual-mobile"],
   component: PendingApprovalCard,
   args: { busy: false, onApprove: () => {}, onReject: () => {} },
