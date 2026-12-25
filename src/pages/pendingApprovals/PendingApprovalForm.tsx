@@ -115,7 +115,6 @@ export const PendingApprovalForm: React.FC<{
       <AppForm
         form={form}
         onFinish={confirm}
-        footerClassName="pending-approval-form-actions"
         actions={{
           approve: {
             htmlType: "submit",

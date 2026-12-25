@@ -1,8 +1,32 @@
 /* kept: per-instance value, a theme token would be global */
-/* `className` lands on .ant-drawer-content itself, so these rules target
-   its descendants. */
+/* `className` lands on .ant-drawer-content itself, so the .bottom-sheet rules
+   target it and its descendants; `rootClassName` (.bottom-sheet-root) is on
+   the portal root, above the mask and the wrapper. antd's own rules sit at one
+   class, so two classes here win without !important. */
+
+/* At most 640px wide and centred. Both insets stay 0 (antd's), the auto
+   margins split the rest, so it is symmetric in RTL and does not touch the
+   transform antd animates. A sheet is a portal: "wide" is the viewport. */
+.bottom-sheet-root .ant-drawer-content-wrapper {
+  width: min(100%, 640px);
+  margin-inline: auto;
+}
+
+/* The backdrop is not a scroll container, so overscroll-behavior needs
+   overflow hidden to hold the page still behind it. */
+.bottom-sheet-root .ant-drawer-mask {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.bottom-sheet {
+  overscroll-behavior: contain;
+}
+
 .bottom-sheet .ant-drawer-body {
   overscroll-behavior: contain;
+  /* A focused field scrolls clear of the pinned footer (about 72px). */
+  scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
 /* iOS zooms into inputs under 16px; keep the sheet's fields at 16px. */
@@ -10,4 +34,61 @@
 .bottom-sheet .ant-select-selection-search-input,
 .bottom-sheet .ant-select-selection-item {
   font-size: 16px;
+}
+
+/* A form in a sheet: its footer is pinned to the bottom while the fields
+   scroll, above the on-screen keyboard and home bar. Full bleed across the
+   body's 16px padding (the body has none below, the footer brings its own);
+   AppForm's footer item owns the vertical margins (24px above, 0 below). */
+.bottom-sheet .ant-drawer-body:has(.app-form__footer) {
+  padding: 16px 16px 0;
+}
+
+.bottom-sheet .app-form__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-inline: -16px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* A Drawer `footer` (AppModal's OK/cancel footer in a sheet) looks the same. */
+.bottom-sheet .ant-drawer-footer {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+}
+
+/* The buttons of either footer: equal columns in a row (two buttons, or the
+   three of the duplicate warning), the first renders rightmost in RTL and the
+   note stays above them (FormFooter puts it before the group). */
+.bottom-sheet .app-form__footer .form-footer,
+.bottom-sheet .ant-drawer-footer .form-footer {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.bottom-sheet .app-form__footer .ant-btn,
+.bottom-sheet .ant-drawer-footer .ant-btn {
+  width: 100%;
+  height: var(--touch-target);
+  margin: 0;
+}
+
+/* Content of an AppModal / AppDrawer sheet: 16px padding like the desktop
+   drawer, plus the home-bar inset when nothing pinned sits at the bottom
+   (neither a form footer nor a Drawer footer). */
+.bottom-sheet.app-sheet .ant-drawer-body {
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+.bottom-sheet.app-sheet .ant-drawer-body:has(.app-form__footer) {
+  padding: 16px 16px 0;
+}
+
+.bottom-sheet.app-sheet:has(.ant-drawer-footer) .ant-drawer-body {
+  padding-bottom: 16px;
 }
