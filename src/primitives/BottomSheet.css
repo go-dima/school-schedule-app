@@ -10,6 +10,9 @@
 .bottom-sheet-root .ant-drawer-content-wrapper {
   width: min(100%, 640px);
   margin-inline: auto;
+  /* Lifted above the on-screen keyboard (BottomSheet sets the inset). */
+  bottom: var(--sheet-keyboard-inset, 0px);
+  max-height: calc(100dvh - var(--sheet-keyboard-inset, 0px) - 16px);
 }
 
 /* The backdrop is not a scroll container, so overscroll-behavior needs
