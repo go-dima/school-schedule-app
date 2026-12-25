@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Input } from "antd";
 import { DownOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
@@ -20,6 +20,7 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
   const { value, placeholder, className, disabled, loading } = props;
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const nameRef = useRef<HTMLButtonElement>(null);
   const { query, setQuery, options, selectedText, hasSelection, choose } =
     usePickSearch(props);
 
@@ -43,7 +44,9 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
         <Button
           type="link"
           className="text-search-sheet-name"
+          ref={nameRef}
           aria-haspopup="dialog"
+          aria-expanded={open}
           disabled={disabled}
           onClick={() => setOpen(true)}>
           <span>{selectedText || placeholder}</span>
@@ -53,7 +56,14 @@ export function TextSearchSheet<T>(props: TextSearchPickProps<T>) {
           <Button
             type="text"
             className="text-search-sheet-clear"
-            onClick={() => choose(undefined)}>
+            // Starts with the visible text (label in name), then says which
+            // picker it clears.
+            aria-label={`${t("common.clear")} ${placeholder ?? ""}`.trim()}
+            onClick={() => {
+              choose(undefined);
+              // The clear button unmounts; keep focus in the picker.
+              nameRef.current?.focus();
+            }}>
             {t("common.clear")}
           </Button>
         )}

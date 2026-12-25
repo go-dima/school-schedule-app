@@ -297,7 +297,9 @@ describe("StudentSearchSelector", () => {
       expect(screen.getByRole("button", { name: /Dana Levi/ })).toBeTruthy();
 
       fireEvent.click(
-        screen.getByRole("button", { name: i18n.t("common.clear") })
+        screen.getByRole("button", {
+          name: new RegExp(`^${i18n.t("common.clear")}`),
+        })
       );
       expect(onSelect).toHaveBeenCalledWith(undefined);
       expect(screen.getByRole("button", { name: /בחר/ })).toBeTruthy();

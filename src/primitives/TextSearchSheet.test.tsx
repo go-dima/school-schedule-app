@@ -50,8 +50,11 @@ const Demo = ({
 // is picked, then the picked name.
 const nameButton = (name: string | RegExp = "pick") =>
   screen.getByRole("button", { name });
+// Named "נקה" plus the picker's label, so two pickers can be told apart.
 const clearButton = () =>
-  screen.queryByRole("button", { name: i18n.t("common.clear") });
+  screen.queryByRole("button", {
+    name: new RegExp(`^${i18n.t("common.clear")}`),
+  });
 // The sheet's own search box (the only input while the sheet is open).
 const search = () => screen.getByPlaceholderText("pick");
 const options = () => screen.queryAllByRole("option").map(o => o.textContent);
@@ -187,5 +190,37 @@ describe("TextSearchSheet", () => {
     expect(extra.closest('[role="listbox"]')).toBeNull();
     fireEvent.click(extra);
     expect(onExtra).toHaveBeenCalledWith("zzz");
+  });
+
+  it("moves focus to the name button after the clear button is pressed", () => {
+    render(<Demo />);
+    fireEvent.click(nameButton());
+    fireEvent.click(screen.getByRole("option", { name: "Noa Cohen" }));
+    clearButton()!.focus();
+    fireEvent.click(clearButton()!);
+
+    expect(document.activeElement).toBe(nameButton());
+  });
+
+  it("names the clear button after the picker, starting with its visible text", () => {
+    render(<Demo />);
+    fireEvent.click(nameButton());
+    fireEvent.click(screen.getByRole("option", { name: "Noa Cohen" }));
+
+    expect(clearButton()!.getAttribute("aria-label")).toBe(
+      `${i18n.t("common.clear")} pick`
+    );
+    expect(clearButton()!.textContent).toBe(i18n.t("common.clear"));
+  });
+
+  it("tells assistive tech whether the sheet is open", () => {
+    render(<Demo />);
+    expect(nameButton().getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(nameButton());
+    expect(
+      document
+        .querySelector(".text-search-sheet-name")!
+        .getAttribute("aria-expanded")
+    ).toBe("true");
   });
 });

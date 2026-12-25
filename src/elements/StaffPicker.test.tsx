@@ -152,7 +152,9 @@ describe("StaffPicker", () => {
     const nameButton = (name: string | RegExp = /בחר איש צוות/) =>
       screen.getByRole("button", { name });
     const clearButton = () =>
-      screen.getByRole("button", { name: i18n.t("common.clear") });
+      screen.getByRole("button", {
+        name: new RegExp(`^${i18n.t("common.clear")}`),
+      });
     const sheetOptions = () =>
       screen.getAllByRole("option").map(o => o.textContent);
 
