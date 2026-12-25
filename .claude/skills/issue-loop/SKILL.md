@@ -6,7 +6,7 @@ description: Use when taking a GitHub issue in this repo from "start on #N" to m
 # Issue loop
 
 Goal: every issue in `go-dima/school-schedule-app` goes through the same
-eight steps, with the user deciding the big questions and the coordinator
+eight steps (chart below), with the user deciding the big questions and the coordinator
 keeping its own context lean. Practised on #302 to #307, #334 and the
 #344 to #377 stacks.
 
@@ -31,6 +31,20 @@ keeping its own context lean. Practised on #302 to #307, #334 and the
 
 ## The loop
 
+```mermaid
+graph TD
+  A["User: work on #N (or a batch)"] --> B["1. Plan: plans/N.md from fresh origin/main"]
+  B --> B2{"Big decision?"}
+  B2 -- "Yes" --> B3["Ask the user, one at a time, with a pick"] --> B
+  B2 -- "No" --> C["2. Haiku review, clean context"]
+  C --> D["3. Adjustments (authoritative)"] --> D2["Spec via /mattpocock-skills:to-spec, posted on #N"]
+  D2 --> E["4. Implement: worktree + gh stack, per-layer checks"]
+  E --> F["5. Open PRs with the pr-body skill"] --> G["6. reviewer subagent, fixes merged up"]
+  G --> H["7. User review: approve / discuss per item"]
+  H -- "Discuss" --> I["Discuss in chat, then fix, merge up, reshoot"] --> H
+  H -- "All approved + user says go" --> J["8. Merge in stack order, close issues, clean worktrees"]
+```
+
 ### 1. Plan
 
 Start from a freshly fetched `origin/main`. The plan is precise to the
@@ -46,6 +60,11 @@ change: exact files, lines and counts, no generic steps. The planner writes
 7. **PR shape**: stacked layers; each layer is safe to deploy alone.
 8. **Open questions**: each with a recommended default.
 
+When the change touches HTML, CSS or client-side JS and the
+`modern-web-guidance` skill is present, the planner runs it first (one search
+per UI pattern or platform feature) and cites what it used in the plan. The
+implementer runs it again for anything the plan did not cover.
+
 Big decisions go to the user **one at a time**. For each: what it is (one
 sentence), why it matters, its effect, the options, the best-practice pick.
 
@@ -59,6 +78,13 @@ match, nothing missed) and appends `## Review (clean context)` to the plan.
 The coordinator appends `## Adjustments after review`. This section is
 authoritative: it wins over earlier sections. Mark user decisions
 `USER DECIDED`.
+
+Then finalize the spec with `mattpocock-skills:to-spec` when it is present.
+It is user-invoked only (`disable-model-invocation`), so ask the user to run
+`/mattpocock-skills:to-spec`. Publish the spec on issue #N (a comment, or
+the issue body when the user asks), not as a new issue. The spec has no file
+paths (its rule); the exact paths stay in `plans/<N>.md`, which the
+implementer follows.
 
 ### 4. Implement
 
@@ -163,6 +189,9 @@ Merge only on the user's explicit "go". Then:
 - **Reuse** existing components and i18n keys before adding new ones.
 - **Merge only on the user's explicit "go".**
 - **Lean coordinator**: delegate, then relay results in a few lines.
+- **Skills when present**: `modern-web-guidance` before HTML/CSS/client JS
+  work; `mattpocock-skills:to-spec` to finalize the spec; `pr-body` for PR
+  bodies.
 
 ## Common mistakes
 
