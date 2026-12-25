@@ -36,8 +36,11 @@ graph TD
   A["User: work on #N (or a batch)"] --> B["1. Plan: plans/N.md from fresh origin/main"]
   B --> B2{"Big decision?"}
   B2 -- "Yes" --> B3["Ask the user, one at a time, with a pick"] --> B
-  B2 -- "No" --> C["2. Haiku review, clean context"]
-  C --> D["3. Adjustments (authoritative)"] --> D2["Spec via /mattpocock-skills:to-spec, posted on #N"]
+  B2 -- "No" --> C{"2. Big plan?"}
+  C -- "No" --> C1["Haiku review, clean context"]
+  C -- "Yes" --> C2["User runs /egm:egm-review plans/N.md"]
+  C1 --> D["3. Adjustments (authoritative)"]
+  C2 --> D --> D2["Spec via /mattpocock-skills:to-spec, posted on #N"]
   D2 --> E["4. Implement: worktree + gh stack, per-layer checks"]
   E --> F["5. Open PRs with the pr-body skill"] --> G["6. reviewer subagent, fixes merged up"]
   G --> H["7. User review: approve / discuss per item"]
@@ -70,8 +73,15 @@ sentence), why it matters, its effect, the options, the best-practice pick.
 
 ### 2. Review with clean context
 
-A Haiku agent reads the plan against `origin/main` (paths exist, counts
-match, nothing missed) and appends `## Review (clean context)` to the plan.
+- **Small or mechanical plans** (refactor, cleanup, a bug fix with a known
+  cause): a Haiku agent reads the plan against `origin/main` (paths exist,
+  counts match, nothing missed) and appends `## Review (clean context)`.
+- **Big plans** (a new feature, several components, a data or migration
+  change, or an open design trade-off): `/egm:egm-review plans/<N>.md` when
+  the egm plugin is present. It is user-invoked only
+  (`disable-model-invocation`), so the coordinator says why it recommends it
+  and asks the user to run it. Its findings feed step 3 like the Haiku
+  review.
 
 ### 3. Adjust
 
@@ -190,8 +200,9 @@ Merge only on the user's explicit "go". Then:
 - **Merge only on the user's explicit "go".**
 - **Lean coordinator**: delegate, then relay results in a few lines.
 - **Skills when present**: `modern-web-guidance` before HTML/CSS/client JS
-  work; `mattpocock-skills:to-spec` to finalize the spec; `pr-body` for PR
-  bodies.
+  work; `/egm:egm-review` (user-run) for big plans;
+  `/mattpocock-skills:to-spec` (user-run) to finalize the spec; `pr-body` for
+  PR bodies.
 
 ## Common mistakes
 
