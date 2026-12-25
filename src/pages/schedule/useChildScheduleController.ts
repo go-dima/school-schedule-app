@@ -3,7 +3,6 @@ import { message } from "antd";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../contexts/AuthContext";
 import { useChildContext } from "../../contexts/ChildContext";
-import { useAllChildrenContext } from "../../contexts/AllChildrenContext";
 import { useScheduleCatalog } from "../../hooks/useScheduleCatalog";
 import { useSelectedSchedule } from "../../hooks/useSelectedSchedule";
 import { useDraftSelectionAwareness } from "../../hooks/useDraftSelectionAwareness";
@@ -15,9 +14,11 @@ import { ScheduleService } from "@/services/scheduleService";
 import type { Child, ScheduleTarget, SelectionStatus } from "@/types";
 import { trackWithActor, AnalyticsEvent } from "../../utils/analytics";
 import { classMatchesGrade } from "@/utils/grades";
+import { useStaffStudentPicker } from "./useStaffStudentPicker";
 
 // The Schedule page's student view -- whose schedule is shown (a parent's
-// or child's own child, or the student staff picked), the draft/committed
+// or child's own child, or the student staff picked -- see
+// useStaffStudentPicker), the draft/committed
 // toggle, the catalog and selections, locks, the Group/Mandatory auto-sync
 // and select/unselect -- shared by the desktop page and the mobile page so
 // selection rules live in one place. Staff View (one staff member's week)
@@ -36,26 +37,19 @@ export function useChildScheduleController() {
     updateChild: updateChildForParent,
   } = useChildContext();
 
-  // For staff users - get all children and the shared staff-selected-child state
-  const {
-    children: allChildren,
-    loading: allChildrenLoading,
-    selectedChild: staffSelectedChild,
-    setSelectedChild: setStaffSelectedChild,
-    updateChild: updateChildForStaff,
-  } = useAllChildrenContext();
-  const { isStaff, isAdmin } = roleFlags;
+  const { isAdmin } = roleFlags;
   // Parent and child both pick for `selectedChild` (ChildContext); only a
   // parent has several children to switch between or add.
   const { canPickSchedule, canManageChildren } = permissions;
-  // The student view's staff paths. False for a staff+parent user, who acts
-  // as a parent here (#192); `isStaff` alone means "holds the role".
-  const actsAsStaff = ScheduleService.actsAsStaffInStudentView({
-    isStaff,
-    canPickSchedule,
-  });
 
   const [selectedGrade, setSelectedGrade] = useState<number | undefined>(1);
+
+  // For staff users - the student they picked and the roster to pick from.
+  const staffStudentPicker = useStaffStudentPicker({
+    setGrade: setSelectedGrade,
+  });
+  const { active: actsAsStaff, selected: staffSelectedChild } =
+    staffStudentPicker;
 
   const [viewCommitted, setViewCommitted] = useState(true);
 
@@ -83,21 +77,6 @@ export function useChildScheduleController() {
   useEffect(() => {
     if (!selectedChild) setViewCommitted(true);
   }, [selectedChild]);
-
-  const handleStaffChildSelect = (childId: string | undefined) => {
-    if (!childId) {
-      setStaffSelectedChild(undefined);
-      return;
-    }
-    const child = allChildren.find(c => c.id === childId);
-    if (child) {
-      // Use React's batching by updating states together
-      setStaffSelectedChild(child);
-      setSelectedGrade(child.grade);
-    } else {
-      setStaffSelectedChild(undefined);
-    }
-  };
 
   // Catalog (classes/time slots/weekly grid): staff-only placeholder classes
   // are already excluded here for non-staff/admin viewers.
@@ -220,16 +199,9 @@ export function useChildScheduleController() {
 
   const handleStaffFieldChange = makeFieldChangeHandler(
     staffSelectedChild,
-    updateChildForStaff,
-    setStaffSelectedChild
+    staffStudentPicker.updateChild,
+    staffStudentPicker.setSelected
   );
-
-  // Handler for when a new child is added via StudentSearchSelector
-  const handleChildAdded = (newChild: Child) => {
-    // Auto-select the newly created student for staff
-    setStaffSelectedChild(newChild);
-    setSelectedGrade(newChild.grade);
-  };
 
   // Handler for when a parent adds a new child via AddChildButton
   const handleParentChildAdded = (newChild: Child) => {
@@ -264,7 +236,7 @@ export function useChildScheduleController() {
     (canPickSchedule
       ? childrenLoading
       : actsAsStaff
-        ? allChildrenLoading
+        ? staffStudentPicker.loading
         : false);
   // Scoped to the schedule grid + selected-classes summary, so switching
   // child/toggle only shows a local loading state over that section.
@@ -503,10 +475,10 @@ export function useChildScheduleController() {
     staffStudent: {
       active: actsAsStaff,
       selected: staffSelectedChild,
-      list: allChildren,
-      loading: allChildrenLoading,
-      select: handleStaffChildSelect,
-      add: handleChildAdded,
+      list: staffStudentPicker.list,
+      loading: staffStudentPicker.loading,
+      select: staffStudentPicker.select,
+      add: staffStudentPicker.add,
       updateField: handleStaffFieldChange,
     },
     // Draft/committed and the grade filter.
