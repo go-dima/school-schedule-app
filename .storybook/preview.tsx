@@ -4,11 +4,13 @@ import { MemoryRouter } from "react-router-dom";
 import {
   ConfigProvider,
   heIL,
+  PrimitivesModeProvider,
   theme,
   THEME_ROOT_CLASS,
 } from "../src/primitives";
 import "../src/utils/i18n";
 import "../src/index.css";
+import "./preview.css";
 
 // Same as src/main.tsx: expose antd CSS variables to every element.
 document.documentElement.classList.add(THEME_ROOT_CLASS);
@@ -23,7 +25,35 @@ const contentContainer: React.CSSProperties = {
   container: "content / inline-size",
 };
 
+const CONTAINERS = ["compact", "medium", "expanded"] as const;
+type StoryContainer = (typeof CONTAINERS)[number];
+type StoryMode = "desktop" | "mobile";
+
+// ADR 0007. `parameters.mode` / `parameters.container` set it per story (the
+// visual runner opens plain iframe URLs, so only a parameter reaches it); the
+// toolbar globals are for browsing. A parameter wins over the toolbar.
 const preview: Preview = {
+  globalTypes: {
+    mode: {
+      description: "Primitives mode (ADR 0007)",
+      toolbar: {
+        title: "Mode",
+        icon: "mobile",
+        items: ["desktop", "mobile"],
+        dynamicTitle: true,
+      },
+    },
+    container: {
+      description: "Canvas width (ADR 0005 container)",
+      toolbar: {
+        title: "Container",
+        icon: "browser",
+        items: ["none", ...CONTAINERS],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { mode: "desktop", container: "none" },
   parameters: {
     controls: {
       matchers: {
@@ -33,15 +63,35 @@ const preview: Preview = {
     },
   },
   decorators: [
-    Story => (
-      <ConfigProvider locale={heIL} direction="rtl" theme={theme}>
-        <div dir="rtl" style={contentContainer}>
-          <MemoryRouter>
-            <Story />
-          </MemoryRouter>
-        </div>
-      </ConfigProvider>
-    ),
+    (Story, context) => {
+      const mode: StoryMode =
+        context.parameters.mode ?? context.globals.mode ?? "desktop";
+      const container: StoryContainer | undefined = [
+        context.parameters.container,
+        context.globals.container,
+      ].find(c => CONTAINERS.includes(c));
+      const story = (
+        <MemoryRouter>
+          <Story />
+        </MemoryRouter>
+      );
+      return (
+        <ConfigProvider locale={heIL} direction="rtl" theme={theme}>
+          <PrimitivesModeProvider mode={mode}>
+            <div dir="rtl" style={contentContainer}>
+              {container ? (
+                <div
+                  className={`story-container story-container--${container}`}>
+                  {story}
+                </div>
+              ) : (
+                story
+              )}
+            </div>
+          </PrimitivesModeProvider>
+        </ConfigProvider>
+      );
+    },
   ],
 };
 
