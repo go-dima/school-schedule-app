@@ -125,3 +125,9 @@ export type {
   TextSearchPresentation,
   TextSearchProps,
 } from "./TextSearch";
+
+// Mode setting (ADR 0007).
+export { usePrimitivesMode } from "./PrimitivesModeContext";
+export type { PrimitivesMode } from "./PrimitivesModeContext";
+export { PrimitivesModeProvider } from "./PrimitivesModeProvider";
+export type { PrimitivesModeProviderProps } from "./PrimitivesModeProvider";
