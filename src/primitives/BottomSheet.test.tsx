@@ -1,8 +1,23 @@
 // @vitest-environment jsdom
 import type React from "react";
-import { act, cleanup, fireEvent, render } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { ConfigProvider } from "antd";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+import { ConfigProvider, Modal, Select } from "antd";
 import { stubMatchMedia } from "../testUtils/antdDom";
 import { BottomSheet } from "./BottomSheet";
 
@@ -15,7 +30,11 @@ class FakeViewport extends EventTarget {
 describe("BottomSheet", () => {
   beforeAll(stubMatchMedia);
   afterEach(() => {
+    Modal.destroyAll();
     cleanup();
+    // A static confirm's portal outlives cleanup() in jsdom (its close
+    // animation never ends).
+    document.body.innerHTML = "";
     vi.unstubAllGlobals();
   });
 
@@ -67,31 +86,14 @@ describe("BottomSheet", () => {
         this.destroyed = true;
       }
     }
-
-    it("closes on the platform's close gesture and leaves Esc to it", () => {
-      FakeCloseWatcher.all = [];
-      vi.stubGlobal("CloseWatcher", FakeCloseWatcher);
-      const onClose = vi.fn();
-      render(
-        ui(
-          <BottomSheet open onClose={onClose}>
-            x
-          </BottomSheet>
-        )
+    const fire = () =>
+      act(() =>
+        [...FakeCloseWatcher.all]
+          .reverse()
+          .find(w => !w.destroyed)
+          ?.onclose?.()
       );
-      act(() => FakeCloseWatcher.all[0].onclose?.());
-      expect(onClose).toHaveBeenCalledTimes(1);
-    });
-
-    it("keeps antd's own Esc when there is no CloseWatcher", () => {
-      const onClose = vi.fn();
-      render(
-        ui(
-          <BottomSheet open onClose={onClose}>
-            x
-          </BottomSheet>
-        )
-      );
+    const esc = () =>
       fireEvent.keyDown(
         document.querySelector(".ant-drawer-content-wrapper")!,
         {
@@ -99,12 +101,12 @@ describe("BottomSheet", () => {
           keyCode: 27,
         }
       );
-      expect(onClose).toHaveBeenCalledTimes(1);
-    });
-
-    it("lets the watcher own Esc, so onClose is not called twice", () => {
+    beforeEach(() => {
       FakeCloseWatcher.all = [];
       vi.stubGlobal("CloseWatcher", FakeCloseWatcher);
+    });
+
+    it("closes on the platform's close gesture", () => {
       const onClose = vi.fn();
       render(
         ui(
@@ -113,13 +115,133 @@ describe("BottomSheet", () => {
           </BottomSheet>
         )
       );
-      fireEvent.keyDown(
-        document.querySelector(".ant-drawer-content-wrapper")!,
-        {
-          key: "Escape",
-          keyCode: 27,
-        }
+      fire();
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps antd's own Esc on, watcher or not", () => {
+      const onClose = vi.fn();
+      render(
+        ui(
+          <BottomSheet open onClose={onClose}>
+            x
+          </BottomSheet>
+        )
       );
+      esc();
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("makes no watcher, and ignores Esc, with keyboard={false}", () => {
+      const onClose = vi.fn();
+      render(
+        ui(
+          <BottomSheet open keyboard={false} onClose={onClose}>
+            x
+          </BottomSheet>
+        )
+      );
+      expect(FakeCloseWatcher.all).toHaveLength(0);
+      esc();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it("makes no watcher without onClose", () => {
+      render(ui(<BottomSheet open>x</BottomSheet>));
+      expect(FakeCloseWatcher.all).toHaveLength(0);
+    });
+
+    // The dialog opens after the sheet, as in the app: its portal comes later.
+    const sheetThenDialog = (onClose: () => void, dialog: boolean) =>
+      ui(
+        <>
+          <BottomSheet open onClose={onClose}>
+            x
+          </BottomSheet>
+          <Modal open={dialog} destroyOnHidden title="דיאלוג">
+            y
+          </Modal>
+        </>
+      );
+
+    it("stays open under a dialog opened over it", () => {
+      const onClose = vi.fn();
+      const { rerender } = render(sheetThenDialog(onClose, false));
+      rerender(sheetThenDialog(onClose, true));
+      fire();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it("stays open under a static confirm opened over it", async () => {
+      const onClose = vi.fn();
+      render(
+        ui(
+          <BottomSheet open onClose={onClose}>
+            x
+          </BottomSheet>
+        )
+      );
+      act(() => {
+        Modal.confirm({ title: "בטוח?" });
+      });
+      await screen.findByText("בטוח?");
+      fire();
+      expect(onClose).not.toHaveBeenCalled();
+      Modal.destroyAll();
+    });
+
+    it("closes again once the dialog over it is gone", async () => {
+      const onClose = vi.fn();
+      const { rerender } = render(sheetThenDialog(onClose, false));
+      rerender(sheetThenDialog(onClose, true));
+      fire();
+      expect(onClose).not.toHaveBeenCalled();
+      rerender(sheetThenDialog(onClose, false));
+      await waitFor(() =>
+        expect(document.querySelector(".ant-modal-wrap")).toBeNull()
+      );
+      fire();
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("closes the top sheet only when one sheet is over another", () => {
+      // (The lower sheet's own watcher, if it fired, would find a sheet
+      // above it and do nothing.)
+      const lower = vi.fn();
+      const upper = vi.fn();
+      render(
+        ui(
+          <>
+            <BottomSheet open onClose={lower}>
+              a
+            </BottomSheet>
+            <BottomSheet open onClose={upper}>
+              b
+            </BottomSheet>
+          </>
+        )
+      );
+      // The browser fires the last-created watcher: the upper sheet's.
+      fire();
+      expect(upper).toHaveBeenCalledTimes(1);
+      expect(lower).not.toHaveBeenCalled();
+    });
+
+    it("stays open while a select dropdown inside it is open", () => {
+      const onClose = vi.fn();
+      render(
+        ui(
+          <BottomSheet open onClose={onClose}>
+            <Select
+              data-testid="sel"
+              options={[{ value: "a", label: "A" }]}
+              open
+            />
+          </BottomSheet>
+        )
+      );
+      expect(document.querySelector(".ant-select-dropdown")).not.toBeNull();
+      fire();
       expect(onClose).not.toHaveBeenCalled();
     });
   });

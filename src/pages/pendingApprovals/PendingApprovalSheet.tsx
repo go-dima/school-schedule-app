@@ -16,7 +16,12 @@ export const PendingApprovalSheet: React.FC<{
   return (
     <BottomSheet
       open={controller.open}
-      onClose={controller.close}
+      onClose={() => {
+        if (!controller.submitting) controller.close();
+      }}
+      // Esc and the back gesture are blocked like the close button and the
+      // backdrop, while the approval is being saved.
+      keyboard={!controller.submitting}
       maskClosable={!controller.submitting}
       closable={!controller.submitting}
       title={

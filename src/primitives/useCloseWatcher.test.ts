@@ -30,19 +30,23 @@ describe("useCloseWatcher", () => {
     vi.unstubAllGlobals();
   });
 
-  it("does nothing, and says so, without the API", () => {
+  it("does nothing without the API", () => {
     vi.unstubAllGlobals();
-    const onClose = vi.fn();
-    const { result } = renderHook(() => useCloseWatcher(true, onClose));
-    expect(result.current).toBe(false);
+    expect(() =>
+      renderHook(() => useCloseWatcher(true, vi.fn()))
+    ).not.toThrow();
+  });
+
+  it("makes no watcher without an onClose", () => {
+    renderHook(() => useCloseWatcher(true, undefined));
+    expect(live()).toHaveLength(0);
   });
 
   it("creates a watcher only while open", () => {
-    const { rerender, result } = renderHook(
+    const { rerender } = renderHook(
       ({ open }) => useCloseWatcher(open, vi.fn()),
       { initialProps: { open: false } }
     );
-    expect(result.current).toBe(true);
     expect(live()).toHaveLength(0);
     rerender({ open: true });
     expect(live()).toHaveLength(1);

@@ -10,7 +10,10 @@
 .bottom-sheet-root .ant-drawer-content-wrapper {
   width: min(100%, 640px);
   margin-inline: auto;
-  /* Lifted above the on-screen keyboard (BottomSheet sets the inset). */
+  /* Lifted above the on-screen keyboard (BottomSheet sets the inset). The
+     sheet is 85dvh (an inline height from the Drawer); this max-height only
+     bites when the keyboard shrinks the room below that, and keeps 16px of
+     backdrop above the sheet. */
   bottom: var(--sheet-keyboard-inset, 0px);
   max-height: calc(100dvh - var(--sheet-keyboard-inset, 0px) - 16px);
 }
