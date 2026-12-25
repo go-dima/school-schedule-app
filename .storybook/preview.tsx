@@ -25,9 +25,10 @@ const contentContainer: React.CSSProperties = {
   container: "content / inline-size",
 };
 
+const MODES = ["desktop", "mobile"] as const;
 const CONTAINERS = ["compact", "medium", "expanded"] as const;
+type StoryMode = (typeof MODES)[number];
 type StoryContainer = (typeof CONTAINERS)[number];
-type StoryMode = "desktop" | "mobile";
 
 // ADR 0007. `parameters.mode` / `parameters.container` set it per story (the
 // visual runner opens plain iframe URLs, so only a parameter reaches it); the
@@ -39,9 +40,10 @@ const preview: Preview = {
       toolbar: {
         title: "Mode",
         icon: "mobile",
-        items: ["desktop", "mobile"],
+        items: [...MODES],
         dynamicTitle: true,
       },
+      defaultValue: "desktop",
     },
     container: {
       description: "Canvas width (ADR 0005 container)",
@@ -51,9 +53,9 @@ const preview: Preview = {
         items: ["none", ...CONTAINERS],
         dynamicTitle: true,
       },
+      defaultValue: "none",
     },
   },
-  initialGlobals: { mode: "desktop", container: "none" },
   parameters: {
     controls: {
       matchers: {
@@ -65,7 +67,9 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const mode: StoryMode =
-        context.parameters.mode ?? context.globals.mode ?? "desktop";
+        [context.parameters.mode, context.globals.mode].find(m =>
+          MODES.includes(m)
+        ) ?? "desktop";
       const container: StoryContainer | undefined = [
         context.parameters.container,
         context.globals.container,

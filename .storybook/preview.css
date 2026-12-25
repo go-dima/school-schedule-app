@@ -3,6 +3,7 @@
    is a class, not an inline style, in line with ADR 0006. */
 .story-container {
   container: content / inline-size;
+  max-width: 100%;
   margin-inline: auto;
 }
 

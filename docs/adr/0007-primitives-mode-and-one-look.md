@@ -12,7 +12,7 @@ The mobile layers that follow (`AppModal`, `AppDrawer`, `TextSearch`, `FiltersBa
 
 - **Primitives own the mode (S2).** `src/primitives` defines `PrimitivesMode` (`"desktop" | "mobile"`, the same two values as the app's `UiMode`), `usePrimitivesMode()` and `PrimitivesModeProvider`. The default is `desktop`, so a primitive outside a provider behaves as today, and the hook never throws. The app fills the mode from `UiModeProvider` in one place (the provider mount in `App.tsx`) in the last layer of the stack; until then nothing provides it, so every primitive stays desktop. A primitive reads `usePrimitivesMode`, never `useUiMode`. The context value reaches portals, so a sheet or modal sees the mode too.
 - **Mode decides structure and behavior; the container decides layout (S6).**
-  - The mode decides what a primitive _is_ on a touch device: dialog and drawer become a sheet, filters move into a sheet, a table becomes cards, a choice saves on tap instead of on confirm. It follows touch, tablets included (ADR 0001, ADR 0002). Desktop mode never changes with the window width.
+  - The mode decides what a primitive _is_ on a touch device: dialog and drawer become a sheet, filters move into a sheet, a table becomes cards, a choice saves on tap instead of on confirm. It follows the app's UI mode: the detected device, or the profile-menu override (ADR 0001, ADR 0002). Desktop mode never changes with the window width.
   - The container (ADR 0005) decides the layout _inside_ that structure: the number of card columns (1, 2, 3 at under 600px, 600px and 900px; to be measured when the cards land), stacking, a sheet's width cap. A sheet is a portal, so what is inside it brings its own container.
 - **One look (S7).** Mobile changes the shell, the density (`--touch-target`, 44px) and the structure. It never changes colours, fonts, radius or the spacing scale: same theme (ADR 0003), same components.
 - **Extend, do not twin (S8).** A mobile form of an existing thing goes inside that primitive; callers do not change. A new component exists only where the flow differs. A mobile variant reuses components and i18n keys; a new string goes in `src/locales/he.json`.
@@ -20,15 +20,17 @@ The mobile layers that follow (`AppModal`, `AppDrawer`, `TextSearch`, `FiltersBa
 
 ## Considered: an antd `controlHeight` token for 44px controls
 
-A nested antd `ConfigProvider theme={{ token: { controlHeight: 44 } }}` does give 44px form controls from one place (the nested scope emits its own `--ant-control-height:44px`, and the controls inside read it). Not built, for these reasons:
+Not built. What is known, by how it was learned:
 
-- **Controls only.** It covers antd form controls (Button, Input, Select, DatePicker). Most of #325 is not a `controlHeight` consumer: child tabs (`ScheduleTabsBar.css`, `height: 32px`), the Drawer and Alert close icons, profile menu items (CSS padding) and table cells (`min-height: 30px`). Those stay per-component CSS on `var(--touch-target)`.
-- **Odd derived sizes.** Small derives to 33px and large to 55px, so `controlHeightSM` and `controlHeightLG` would be set too (for example 36 and 48).
-- **Two sources of 44.** The CSS var stays a literal in `index.css` (CSS cannot read a TS constant); a token would be a second place, so "one place" is not fully reached.
-- **A visible change.** It changes every control height in mobile mode, which needs its own screenshots with the pages it affects.
-- **Not verified:** portal content (dropdowns, sheets) rendered through the nested provider. Check that before building it.
+- **Tried.** A throwaway server-side render spike (not kept: no story, no test) showed that a nested antd `ConfigProvider theme={{ token: { controlHeight: 44 } }}` emits its own `--ant-control-height:44px` for the form controls inside it (Button, Input, Select).
+- **Derived from antd's formulas, not observed.** Small is 0.75x, so 33px; large is 1.25x, so 55px. `controlHeightSM` and `controlHeightLG` would be set too (for example 36 and 48).
+- **Not checked.**
+  - Portal content (dropdowns, sheets) rendered through the nested provider.
+  - Whether the token reaches #325's other targets. Judged from the repo CSS only: child tabs (`ScheduleTabsBar.css`, `height: 32px`), profile menu items (CSS padding) and table cells (`min-height: 30px`) are set in CSS, not by `controlHeight`, so they would stay on `var(--touch-target)`.
+- **Two sources of 44.** The CSS var stays a literal in `index.css` (CSS cannot read a TS constant), and a token would be a second one.
+- **A visible change.** It changes every control height in mobile mode, so it needs its own screenshots with the pages it affects.
 
-Result: record it here, build it later as its own change. #325 stays open.
+Result: recorded here, to build later as its own change. #325 stays open.
 
 ## Alternatives rejected
 
