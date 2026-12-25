@@ -44,3 +44,8 @@ Result: recorded here, to build later as its own change. #325 stays open.
 - Until the last layer of the stack, the app does not provide the mode, so no primitive changes and nothing is user-visible.
 - A primitive that reads the mode must have a story in both modes (`parameters.mode`).
 - `src/primitives` has no `useUiMode`; lint keeps it out. The two types are the same by hand; the app maps one to the other in one place.
+- **Layer 3: the sheet (#380).**
+  - `AppModal` and `AppDrawer` render a `BottomSheet` in mobile mode; desktop output is unchanged. `BottomSheet` is at most 640px wide and centred, so the cap follows the viewport, not a Storybook `container`.
+  - A sheet body has no container wrapper: nothing that opens in a sheet today queries a container, and a layer that adds such content gives its own root a container (ADR 0005).
+  - Confirms stay dialogs because they are static `Modal.confirm` calls, outside the React tree, which never see the mode. The one `AppModal` that is a short warning (the duplicate-child dialog in `ChildForm`) passes `sheet={false}`.
+  - Closing with the back gesture (`CloseWatcher`) and lifting above the on-screen keyboard (`visualViewport`) are progressive enhancement: a browser without them keeps the close button and the backdrop. Neither can be tested in Chromium, so they are on the device checklist.

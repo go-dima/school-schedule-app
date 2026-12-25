@@ -217,6 +217,8 @@ export function ChildForm({
       {duplicateDialog && (
         <AppModal
           open
+          // A short warning with three buttons: a dialog even on mobile.
+          sheet={false}
           title={t("child.duplicateWarning.title")}
           onCancel={() => setDuplicateDialog(null)}
           footer={
