@@ -20,8 +20,9 @@ measured how) and "## Fix" (per file) here. Example: #338. -->
 
 ## Flow
 
-<!-- Mermaid graph of the changed flow, 4 to 12 nodes, quoted labels, mark
-nodes "(changed)" / "(new)". Delete for docs-only or one-line changes. -->
+<!-- The smallest view that makes the point: a mermaid graph of the changed
+flow (4 to 12 nodes, quoted labels, nodes marked "(changed)" / "(new)"), or a
+diff sketch of a component/file tree. Delete for docs-only or one-line changes. -->
 
 ```mermaid
 graph TD
@@ -46,6 +47,8 @@ make sure of. Then what passed and what was not run. -->
 - Passed: `npm test` (n passed), `npm run lint`, `tsc --noEmit`.
 - Visual diff (`npm run test:visual -- --base <ref>`): n stories, changed n, new n, removed n.
 - Not run / not tested:
+- Door: <!-- two-way (cheap to revert) or one-way (migration, data delete, public contract) -->
+- Blast radius: <!-- one word, then what could break -->
 
 <!-- UI change: add "## Visual review" here (format: .claude/skills/pr-body/SKILL.md). -->
 
