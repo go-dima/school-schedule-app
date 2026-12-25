@@ -1,5 +1,11 @@
 import { useEffect, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { GetGradeName } from "../utils/grades";
+import {
+  chooseOption,
+  closeFiltersSheet,
+  openFiltersSheet,
+} from "./fixtures/filtersSheet";
 import ClassManagementPage from "../pages/ClassManagementPage";
 import {
   AuthContext,
@@ -164,3 +170,37 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+// The phone bar (ADR 0007): the class search and "סינון" on the bar, the
+// other filters in the sheet. The table is still the desktop one here.
+export const MobileFilters: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+};
+
+// The sheet, with the grade set: the button counts it, the table narrows.
+export const MobileFiltersOpen: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  play: async ({ canvasElement }) => {
+    const sheet = await openFiltersSheet(canvasElement);
+    await chooseOption(
+      sheet.getByRole("combobox", { name: "כיתה" }),
+      GetGradeName(4)
+    );
+  },
+};
+
+// The same, closed again: the bar shows "סינון (1)" and the narrowed table.
+export const MobileFiltersApplied: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  play: async ({ canvasElement }) => {
+    const sheet = await openFiltersSheet(canvasElement);
+    await chooseOption(
+      sheet.getByRole("combobox", { name: "כיתה" }),
+      GetGradeName(4)
+    );
+    await closeFiltersSheet(sheet);
+  },
+};
