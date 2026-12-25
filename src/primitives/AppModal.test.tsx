@@ -259,6 +259,28 @@ describe("AppModal in mobile mode", () => {
     );
   });
 
+  it("keeps the same footer buttons across renders (no remount)", () => {
+    const ui = (confirmLoading: boolean, text: string) =>
+      mobile(
+        <AppModal
+          open
+          title="כותרת"
+          okText={text}
+          confirmLoading={confirmLoading}
+          footer={modalFooter()}>
+          <input />
+        </AppModal>
+      );
+    const { rerender } = render(ui(false, "שמור"));
+    const ok = screen.getByText("שמור").closest("button");
+    const cancel = footer()!.querySelectorAll("button")[1];
+    rerender(ui(true, "שמור"));
+    rerender(ui(true, "שמור שוב"));
+    expect(screen.getByText("שמור שוב").closest("button")).toBe(ok);
+    expect(footer()!.querySelectorAll("button")[1]).toBe(cancel);
+    expect(ok!.className).toContain("ant-btn-loading");
+  });
+
   it("hides the close icon with closable={false}", () => {
     render(mobile(<AppModal open title="כותרת" closable={false} />));
     expect(document.querySelector(".ant-drawer-close")).toBeNull();

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { Modal } from "antd";
 import type { DrawerProps, ModalProps } from "antd";
 import { useTranslation } from "react-i18next";
@@ -23,7 +23,14 @@ export type AppModalProps = ModalProps & {
  *
  * In mobile mode it is a BottomSheet instead (ADR 0007), unless `sheet` is
  * false. Static `Modal.confirm` calls never come through here and stay
- * dialogs.
+ * dialogs. A sheet takes `open`, `title`, `children`, `onCancel` (the close),
+ * `onOk`, the OK/cancel text and button props, `confirmLoading`, `footer`,
+ * `afterClose`, `destroyOnHidden`, `rootClassName` and the props named in
+ * PASS_THROUGH below. Every other Modal prop is dropped on the sheet, without
+ * a warning (callers pass `width` on purpose for the dialog): `width`,
+ * `centered`, `style`, `styles`, `bodyStyle`, `maskStyle`, `modalRender`,
+ * `focusTriggerAfterClose`, `wrapClassName`, `mousePosition`, `transitionName`,
+ * `maskTransitionName`, `id`, `data-*`, `visible` and `destroyOnClose`.
  */
 export const AppModal: React.FC<AppModalProps> = ({
   sheet = true,
@@ -65,32 +72,22 @@ const PASS_THROUGH = [
   "loading",
 ] as const;
 
-// The sheet form of AppModal. It builds the OK and cancel buttons the way
-// antd's Modal does, for a `footer` function such as modalFooter() (which puts
-// them in a FormFooter, OK first); `footer` undefined is antd's own default
-// pair, cancel then OK.
-const ModalSheet: React.FC<ModalProps> = props => {
-  const { t } = useTranslation();
-  const {
-    open,
-    title,
-    children,
-    onOk,
-    onCancel,
-    okText,
-    cancelText,
-    okType,
-    okButtonProps,
-    cancelButtonProps,
-    confirmLoading,
-    footer,
-    rootClassName,
-    afterClose,
-    afterOpenChange,
-    destroyOnHidden = true,
-  } = props;
+// The sheet form of AppModal. For a `footer` function such as modalFooter()
+// (which puts the buttons in a FormFooter, OK first) it hands over OK and
+// cancel buttons like antd's Modal does; `footer` undefined is antd's own
+// default pair, cancel then OK.
+//
+// The buttons are components that read the modal's props from a context, not
+// closures made in ModalSheet's render: a component declared in a render is a
+// new type every render, so React would remount the buttons (losing the focus
+// ring, restarting the loading spinner, swallowing a tap).
+const SheetButtonsContext = createContext<ModalProps>({});
 
-  const OkBtn = () => (
+const SheetOkBtn: React.FC = () => {
+  const { t } = useTranslation();
+  const { okText, okType, okButtonProps, confirmLoading, onOk } =
+    useContext(SheetButtonsContext);
+  return (
     <AppButton
       type={okType === "danger" ? "primary" : (okType ?? "primary")}
       danger={okType === "danger"}
@@ -100,28 +97,47 @@ const ModalSheet: React.FC<ModalProps> = props => {
       {okText ?? t("common.ok")}
     </AppButton>
   );
-  const CancelBtn = () => (
+};
+
+const SheetCancelBtn: React.FC = () => {
+  const { t } = useTranslation();
+  const { cancelText, cancelButtonProps, onCancel } =
+    useContext(SheetButtonsContext);
+  return (
     <AppButton {...cancelButtonProps} onClick={onCancel}>
       {cancelText ?? t("common.actions.cancel")}
     </AppButton>
   );
+};
+
+const defaultButtons = (
+  <>
+    <SheetCancelBtn />
+    <SheetOkBtn />
+  </>
+);
+
+const ModalSheet: React.FC<ModalProps> = props => {
+  const {
+    open,
+    title,
+    children,
+    onCancel,
+    footer,
+    rootClassName,
+    afterClose,
+    afterOpenChange,
+    destroyOnHidden = true,
+  } = props;
 
   let footerNode: React.ReactNode;
   if (footer === undefined) {
-    footerNode = (
-      <>
-        <CancelBtn />
-        <OkBtn />
-      </>
-    );
+    footerNode = defaultButtons;
   } else if (typeof footer === "function") {
-    footerNode = footer(
-      <>
-        <CancelBtn />
-        <OkBtn />
-      </>,
-      { OkBtn, CancelBtn }
-    );
+    footerNode = footer(defaultButtons, {
+      OkBtn: SheetOkBtn,
+      CancelBtn: SheetCancelBtn,
+    });
   } else {
     footerNode = footer;
   }
@@ -134,22 +150,26 @@ const ModalSheet: React.FC<ModalProps> = props => {
   }
 
   return (
-    <BottomSheet
-      {...passed}
-      open={open}
-      title={title}
-      onClose={onCancel as DrawerProps["onClose"]}
-      footer={footerNode}
-      destroyOnHidden={destroyOnHidden}
-      afterOpenChange={isOpen => {
-        afterOpenChange?.(isOpen);
-        if (!isOpen) afterClose?.();
-      }}
-      rootClassName={rootClassName ? `app-modal ${rootClassName}` : "app-modal"}
-      className={
-        passed.className ? `app-sheet ${passed.className}` : "app-sheet"
-      }>
-      {children}
-    </BottomSheet>
+    <SheetButtonsContext.Provider value={props}>
+      <BottomSheet
+        {...passed}
+        open={open}
+        title={title}
+        onClose={onCancel as DrawerProps["onClose"]}
+        footer={footerNode}
+        destroyOnHidden={destroyOnHidden}
+        afterOpenChange={isOpen => {
+          afterOpenChange?.(isOpen);
+          if (!isOpen) afterClose?.();
+        }}
+        rootClassName={
+          rootClassName ? `app-modal ${rootClassName}` : "app-modal"
+        }
+        className={
+          passed.className ? `app-sheet ${passed.className}` : "app-sheet"
+        }>
+        {children}
+      </BottomSheet>
+    </SheetButtonsContext.Provider>
   );
 };
