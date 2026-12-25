@@ -1,174 +1,97 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Button, Typography } from "antd";
-
-const { Text } = Typography;
-import { AppModal, ToggleGroup, FiltersBar, modalFooter } from "@/primitives";
-import { ScopeFilter } from "@/elements/ScopeSelector";
-import { ALL_SCOPES } from "../constants/scopes";
-import { RoleTagPicker } from "@/elements/RoleTagPicker";
-import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
+import { RoleEditModal as Modal } from "../components/RoleEditModal";
+import { ROLE_SET_ERROR_KEYS } from "../components/roleSetErrors";
 import {
   EMPTY_CHILD_LINK_DRAFT,
   childLinkValue,
   type ChildLinkDraft,
 } from "../components/childAccountLink";
-import { ROLE_TAG_COLORS } from "../constants/roleColors";
-import { ALL_ROLES } from "../constants/roles";
-import { validateRoleSet, type RoleSetError } from "@/services/roleRules";
-import type { Child, Scope, UserRole } from "@/types";
+import { validateRoleSet } from "@/services/roleRules";
+import type { Child, UserRole } from "@/types";
+import i18n from "../utils/i18n";
+import { makeChild } from "./fixtures/childFixtures";
 
-// UserManagementPage's role filter bar and role-edit modal both need real
-// Supabase data to render via the full page, so these stories exercise the
-// two pieces directly with local state -- letting the shared role-color
-// scheme (ROLE_TAG_COLORS) be iterated on without a backend.
+const t = i18n.t.bind(i18n);
 
-const ROLE_SET_ERRORS: Record<RoleSetError, string> = {
-  noRoles: "יש לבחור לפחות תפקיד אחד",
-  exclusiveCombined: "תפקיד תלמיד לא ניתן לשילוב עם תפקידים אחרים",
-  elevatedWithoutBase:
-    "תפקיד מנהל או אחראי/ת מערכת דורש תפקיד בסיס נוסף (הורה או צוות)",
-};
+// UserManagementPage's role-edit modal with local state in place of the
+// page's (no Supabase). The page's filter bar is in
+// Pages/UserManagementPage/Default.
 
-const ROLE_LABELS: Record<UserRole, string> = {
-  admin: "מנהל",
-  moderator: "אחראי/ת מערכת",
-  staff: "צוות",
-  parent: "הורה",
-  child: "תלמיד/ה",
-};
+// Students with no linked account (childrenApi.getUnlinkedChildren).
+const unlinkedStudents: Child[] = [makeChild("s1", "נועה", "לוי", 2)];
+
+function RoleEditModalDemo({
+  initialRoles,
+  saveAttempted = false,
+}: {
+  initialRoles: UserRole[];
+  /** Show the modal as after a click on Save (with its validation error). */
+  saveAttempted?: boolean;
+}) {
+  const [open, setOpen] = useState(true);
+  const [selectedRoles, setSelectedRoles] = useState<UserRole[]>(initialRoles);
+  const [childLink, setChildLink] = useState<ChildLinkDraft>(
+    EMPTY_CHILD_LINK_DRAFT
+  );
+  const roleSetErrorMessage = (roles: UserRole[]) => {
+    const error = validateRoleSet(roles);
+    return error ? t(ROLE_SET_ERROR_KEYS[error]) : null;
+  };
+  const [validationError, setValidationError] = useState<string | null>(
+    saveAttempted ? roleSetErrorMessage(initialRoles) : null
+  );
+  // As on the page: a user getting child as their only role needs a student.
+  const needsChildLink =
+    selectedRoles.length === 1 && selectedRoles[0] === "child";
+
+  return (
+    <Modal
+      open={open}
+      email="someparent@email.com"
+      selectedRoles={selectedRoles}
+      onToggleRole={(role, checked) => {
+        setValidationError(null);
+        setSelectedRoles(prev =>
+          checked ? [...prev, role] : prev.filter(r => r !== role)
+        );
+      }}
+      needsChildLink={needsChildLink}
+      childLinkComplete={childLinkValue(childLink) !== undefined}
+      childLink={childLink}
+      onChildLinkChange={setChildLink}
+      students={unlinkedStudents}
+      studentsLoading={false}
+      saving={false}
+      validationError={validationError}
+      onSave={() => {
+        const error = roleSetErrorMessage(selectedRoles);
+        setValidationError(error);
+        if (!error) setOpen(false);
+      }}
+      onCancel={() => setOpen(false)}
+    />
+  );
+}
 
 const meta: Meta = {
   title: "Pages/UserManagementPage/RoleControls",
-  parameters: {
-    layout: "padded",
-  },
-  decorators: [
-    Story => (
-      <div>
-        <Story />
-      </div>
-    ),
-  ],
+  tags: ["visual-desktop"],
+  parameters: { layout: "fullscreen" },
 };
 
 export default meta;
 type Story = StoryObj;
 
-// Mirrors the page's FiltersBar: roles on the filters side, scope beside
-// the refresh button on the actions side.
-function FilterBarDemo() {
-  const [roleFilter, setRoleFilter] = useState<UserRole[]>(ALL_ROLES);
-  const [scopeFilter, setScopeFilter] = useState<Scope[]>([...ALL_SCOPES]);
-
-  return (
-    <FiltersBar
-      canRefresh
-      onRefresh={() => {}}
-      actions={<ScopeFilter value={scopeFilter} onChange={setScopeFilter} />}>
-      <ToggleGroup<UserRole>
-        multiple
-        value={roleFilter}
-        onChange={setRoleFilter}
-        options={ALL_ROLES.map(role => ({
-          value: role,
-          label: ROLE_LABELS[role],
-          color: ROLE_TAG_COLORS[role],
-        }))}
-      />
-    </FiltersBar>
-  );
-}
-
-export const RoleFilterBar: Story = {
-  render: () => <FilterBarDemo />,
-};
-
-const linkStudents: Child[] = [
-  {
-    id: "s1",
-    firstName: "נועה",
-    lastName: "לוי",
-    grade: 2,
-    groupNumber: null,
-    trackNumber: null,
-    scope: "test",
-    createdBy: null,
-    createdByName: null,
-    createdAt: "2026-01-01T00:00:00Z",
-    updatedAt: "2026-01-01T00:00:00Z",
-  },
-];
-
-function RoleEditModalDemo({
-  initialRoles = ["parent"],
-}: {
-  initialRoles?: UserRole[];
-}) {
-  const [open, setOpen] = useState(true);
-  const [selectedRoles, setSelectedRoles] = useState<UserRole[]>(initialRoles);
-  const [linkDraft, setLinkDraft] = useState<ChildLinkDraft>(
-    EMPTY_CHILD_LINK_DRAFT
-  );
-  const roleSetError = validateRoleSet(selectedRoles);
-  // Granting child alone needs a linked student, like approval does.
-  const needsLink = !roleSetError && selectedRoles.includes("child");
-  const canSave = !roleSetError && (!needsLink || !!childLinkValue(linkDraft));
-
-  const toggleRole = (role: UserRole, checked: boolean) => {
-    setSelectedRoles(prev =>
-      checked ? [...prev, role] : prev.filter(r => r !== role)
-    );
-  };
-
-  return (
-    <>
-      <Button onClick={() => setOpen(true)}>פתח חלון עריכת תפקידים</Button>
-      <AppModal
-        title="עריכת תפקידים"
-        open={open}
-        onOk={() => setOpen(false)}
-        onCancel={() => setOpen(false)}
-        okText="שמור"
-        okButtonProps={{ disabled: !canSave }}
-        // RTL: save (rightmost), cancel, then any validation message.
-        footer={modalFooter(
-          roleSetError && (
-            <Text type="danger" style={{ fontSize: 13 }}>
-              {ROLE_SET_ERRORS[roleSetError]}
-            </Text>
-          )
-        )}>
-        <Typography.Paragraph>
-          בחר את התפקידים המאושרים עבור המשתמש:{" "}
-          <strong>someparent@email.com</strong>:
-        </Typography.Paragraph>
-        <div style={{ marginBottom: 16 }}>
-          <RoleTagPicker
-            roles={ALL_ROLES}
-            selected={selectedRoles}
-            onToggle={toggleRole}
-          />
-        </div>
-        {needsLink && (
-          <ChildAccountLinkPicker
-            students={linkStudents}
-            value={linkDraft}
-            onChange={setLinkDraft}
-          />
-        )}
-      </AppModal>
-    </>
-  );
-}
-
 export const RoleEditModal: Story = {
-  render: () => <RoleEditModalDemo />,
+  render: () => <RoleEditModalDemo initialRoles={["parent"]} />,
 };
 
-// Child plus any other role is rejected; Save stays disabled.
+// Child plus any other role is rejected on Save.
 export const ChildExclusivityError: Story = {
-  render: () => <RoleEditModalDemo initialRoles={["parent", "child"]} />,
+  render: () => (
+    <RoleEditModalDemo initialRoles={["parent", "child"]} saveAttempted />
+  ),
 };
 
 // Granting child on its own shows the student link picker.

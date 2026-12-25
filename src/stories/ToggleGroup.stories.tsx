@@ -48,14 +48,6 @@ export const StaffSelected: Story = {
   render: () => <RoleRadio initial="staff" />,
 };
 
-export const ParentSelected: Story = {
-  render: () => <RoleRadio initial="parent" />,
-};
-
-export const ChildSelected: Story = {
-  render: () => <RoleRadio initial="child" />,
-};
-
 export const Disabled: Story = {
   render: () => (
     <ToggleGroup<RequestableRole>

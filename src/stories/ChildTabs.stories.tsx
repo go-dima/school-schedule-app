@@ -4,31 +4,12 @@ import { Button, Space } from "antd";
 import { PrinterOutlined, ReloadOutlined } from "@ant-design/icons";
 import { ChildTabs } from "../components/ChildTabs";
 import type { Child } from "@/types";
-
-const makeChild = (
-  id: string,
-  firstName: string,
-  lastName: string,
-  grade: number,
-  groupNumber: number | null
-): Child => ({
-  id,
-  firstName,
-  lastName,
-  grade,
-  groupNumber,
-  trackNumber: null,
-  scope: "test",
-  createdBy: null,
-  createdByName: null,
-  createdAt: "2026-01-01T00:00:00Z",
-  updatedAt: "2026-01-01T00:00:00Z",
-});
+import { makeChild } from "./fixtures/childFixtures";
 
 const CHILDREN: Child[] = [
-  makeChild("child-1", "נועה", "לוי", 1, 2),
-  makeChild("child-2", "איתי", "לוי", 3, null),
-  makeChild("child-3", "מאיה", "לוי", 5, null),
+  makeChild("child-1", "נועה", "לוי", 1, { groupNumber: 2 }),
+  makeChild("child-2", "איתי", "לוי", 3),
+  makeChild("child-3", "מאיה", "לוי", 5),
 ];
 
 // Presentational strip only: in the app, SchedulePage owns the selected

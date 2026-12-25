@@ -1,11 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { screen, userEvent, within } from "@storybook/testing-library";
 import { AddedByTooltip } from "@/elements/AddedByTooltip";
 
 const meta: Meta<typeof AddedByTooltip> = {
   title: "Elements/AddedByTooltip",
   component: AddedByTooltip,
   tags: ["autodocs"],
+  // Hover the icon so the shot shows the tooltip, not just the icon.
+  play: async ({ canvasElement }) => {
+    await userEvent.hover(within(canvasElement).getByRole("img"));
+    await screen.findByRole("tooltip");
+  },
   parameters: {
+    layout: "centered",
     docs: {
       description: {
         component:
