@@ -1,0 +1,5 @@
+/* Two classes: antd's own rule is one class (it resets margin to 0); ours is
+   two, so it wins whatever the load order (ADR 0006). */
+.app-alert.ant-alert {
+  margin-block-end: var(--ant-margin);
+}

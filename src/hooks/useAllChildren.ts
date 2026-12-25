@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
-import { childrenApi } from "../services/api";
-import type { Child } from "../types";
+import { childrenApi } from "@/services/api";
+import type { Child } from "@/types";
 import { withTimeout } from "../utils/asyncUtils";
 import i18n from "../utils/i18n";
 

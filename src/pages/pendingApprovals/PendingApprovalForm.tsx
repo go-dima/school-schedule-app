@@ -1,17 +1,17 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Divider, Form, Select, Space, Typography } from "antd";
+import { Divider, Form, Select, Space, Typography } from "antd";
 import {
-  CheckOutlined,
   CrownOutlined,
   HomeOutlined,
   SafetyCertificateOutlined,
   TeamOutlined,
   UserOutlined,
 } from "@ant-design/icons";
-import type { UserRole } from "../../types";
+import type { UserRole } from "@/types";
 import { ChildAccountLinkPicker } from "../../components/ChildAccountLinkPicker";
-import { ScopeSelector } from "../../components/ScopeSelector";
+import { ScopeSelector } from "@/elements/ScopeSelector";
+import { AppAlert, AppForm } from "@/primitives";
 import type { ApprovalFormController } from "./usePendingApprovalsController";
 
 const { Text } = Typography;
@@ -89,7 +89,7 @@ export const PendingApprovalForm: React.FC<{
 
   return (
     <>
-      <Alert
+      <AppAlert
         message={t("pendingApprovals.modal.userAlertMessage", {
           email: selectedApproval.user.email,
         })}
@@ -110,10 +110,29 @@ export const PendingApprovalForm: React.FC<{
         }
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
       />
 
-      <Form form={form} onFinish={confirm} layout="vertical">
+      <AppForm
+        form={form}
+        onFinish={confirm}
+        footerClassName="pending-approval-form-actions"
+        actions={{
+          approve: {
+            htmlType: "submit",
+            disabled: needsChildLink && !childLinkComplete,
+            loading: submitting,
+            children: t("pendingApprovals.modal.submitButton"),
+          },
+          cancel: { onClick: close, disabled: submitting },
+        }}
+        note={
+          needsChildLink &&
+          !childLinkComplete && (
+            <Text type="danger">
+              {t("pendingApprovals.childLink.incomplete")}
+            </Text>
+          )
+        }>
         <Form.Item
           name="role"
           label={t("pendingApprovals.modal.roleFieldLabel")}
@@ -135,13 +154,11 @@ export const PendingApprovalForm: React.FC<{
         )}
 
         {needsChildLink && (
-          <div style={{ marginBottom: 24 }}>
+          <div className="child-link-section">
             <Divider orientation="right" plain>
               <Text strong>{t("pendingApprovals.childLink.title")}</Text>
             </Divider>
-            <Text
-              type="secondary"
-              style={{ display: "block", marginBottom: 12 }}>
+            <Text type="secondary" className="child-link-description">
               {t("pendingApprovals.childLink.description")}
             </Text>
             <ChildAccountLinkPicker
@@ -153,30 +170,7 @@ export const PendingApprovalForm: React.FC<{
             />
           </div>
         )}
-
-        <Form.Item
-          className="pending-approval-form-actions"
-          style={{ marginBottom: 0, textAlign: "left" }}>
-          <Space wrap>
-            {needsChildLink && !childLinkComplete && (
-              <Text type="danger" style={{ fontSize: 13 }}>
-                {t("pendingApprovals.childLink.incomplete")}
-              </Text>
-            )}
-            <Button onClick={close} disabled={submitting}>
-              {t("common.buttons.cancel")}
-            </Button>
-            <Button
-              type="primary"
-              htmlType="submit"
-              disabled={needsChildLink && !childLinkComplete}
-              loading={submitting}
-              icon={<CheckOutlined />}>
-              {t("pendingApprovals.modal.submitButton")}
-            </Button>
-          </Space>
-        </Form.Item>
-      </Form>
+      </AppForm>
     </>
   );
 };

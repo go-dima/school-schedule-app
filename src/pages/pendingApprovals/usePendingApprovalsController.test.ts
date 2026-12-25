@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
+import { createElement, type ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { PendingApproval } from "../../types";
+import type { PendingApproval } from "@/types";
 import { stubMatchMedia } from "../../testUtils/antdDom";
 
 const api = {
@@ -14,7 +15,7 @@ const api = {
 };
 const trackEvent = vi.fn();
 
-vi.mock("../../services/api", () => ({
+vi.mock("@/services/api", () => ({
   usersApi: {
     getPendingApprovalsWithUsers: () => api.getPendingApprovalsWithUsers(),
     approveUserWithRole: (...a: unknown[]) => api.approveUserWithRole(...a),
@@ -38,6 +39,9 @@ vi.mock("../../utils/analytics", () => ({
 
 const { usePendingApprovalsController } = await import(
   "./usePendingApprovalsController"
+);
+const { PendingApprovalsCountContext } = await import(
+  "../../contexts/PendingApprovalsCountContextObject"
 );
 
 const approval = (role: PendingApproval["role"]): PendingApproval => ({
@@ -178,5 +182,32 @@ describe("usePendingApprovalsController", () => {
       role: "parent",
     });
     expect(result.current.pendingApprovals).toEqual([]);
+  });
+
+  it("pushes the count of every list it loads to the shared count", async () => {
+    const setCount = vi.fn();
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(
+        PendingApprovalsCountContext.Provider,
+        { value: { count: 0, setCount } },
+        children
+      );
+    const parent = approval("parent");
+    api.getPendingApprovalsWithUsers.mockResolvedValue([
+      parent,
+      approval("staff"),
+    ]);
+    const { result } = renderHook(() => usePendingApprovalsController(), {
+      wrapper,
+    });
+    await waitFor(() => expect(setCount).toHaveBeenCalledWith(2));
+
+    api.getPendingApprovalsWithUsers.mockResolvedValue([approval("staff")]);
+    await act(() => result.current.reject(parent));
+    expect(setCount).toHaveBeenLastCalledWith(1);
+
+    api.getPendingApprovalsWithUsers.mockResolvedValue([]);
+    await act(() => result.current.loadData());
+    expect(setCount).toHaveBeenLastCalledWith(0);
   });
 });

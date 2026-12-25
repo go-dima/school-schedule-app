@@ -4,51 +4,46 @@ import {
   Typography,
   Button,
   Space,
-  Alert,
   Spin,
   message,
   Tooltip,
   Radio,
 } from "antd";
+import {
+  ActionBar,
+  type ActionBarActions,
+  ActionButton,
+  AppAlert,
+  FilterField,
+  FiltersBar,
+  FilterSelect,
+  PageLoading,
+  TextSearch,
+} from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import {
-  PrinterOutlined,
-  ReloadOutlined,
-  LockOutlined,
-} from "@ant-design/icons";
+import { LockOutlined } from "@ant-design/icons";
 import { useAuth } from "../../contexts/AuthContext";
 import { ScheduleCatalogProvider } from "../../contexts/ScheduleCatalogContext";
 import { useStaffSchedule } from "../../hooks/useStaffSchedule";
-import {
-  parseStaffKey,
-  staffKeyToParam,
-} from "../../services/staffScheduleService";
-import type { StaffKey } from "../../services/staffScheduleService";
+import type { StaffKey } from "@/types";
+import { parseStaffKey, staffKeyToParam } from "../../utils/staffKey";
 import ScheduleTable from "../../components/ScheduleTable";
 import { CreateClassModal } from "../../components/CreateClassModal";
 import { ScheduleOverrideModal } from "../../components/ScheduleOverrideModal";
 import type { ScheduleOverrideFormValues } from "../../components/ScheduleOverrideForm";
-import { FiltersBar } from "../../components/FiltersBar";
-import { FilterField } from "../../components/FilterField";
-import { FilterSelect } from "../../components/FilterSelect";
 import { ChildTabs } from "../../components/ChildTabs";
 import { ScheduleTabsBar } from "../../components/ScheduleTabsBar";
 import { AddChildButton } from "../../components/AddChildButton";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
-import { StaffPicker } from "../../components/StaffPicker";
-import { TextSearch } from "../../components/TextSearch";
+import { StaffPicker } from "@/elements/StaffPicker";
 import { ChildGroupTrackSelector } from "../../components/ChildGroupTrackSelector";
-import { classesApi, timeSlotsApi } from "../../services/api";
-import { ScheduleService } from "../../services/scheduleService";
-import { DraftBanner } from "../../elements/DraftBanner";
-import { CommittedReadOnlyBanner } from "../../elements/CommittedReadOnlyBanner";
-import { GRADES } from "../../types";
-import type {
-  Class,
-  TimeSlot,
-  ScheduleOverrideWithTimeSlot,
-} from "../../types";
+import { classesApi, timeSlotsApi } from "@/services/api";
+import { ScheduleService } from "@/services/scheduleService";
+import { DraftBanner } from "@/elements/DraftBanner";
+import { CommittedReadOnlyBanner } from "@/elements/CommittedReadOnlyBanner";
+import { GRADES } from "@/types";
+import type { Class, TimeSlot, ScheduleOverrideWithTimeSlot } from "@/types";
 import "./SchedulePage.css";
 import { useChildScheduleController } from "./useChildScheduleController";
 import { scheduleCapabilities } from "./scheduleCapabilities";
@@ -61,8 +56,6 @@ import {
   trackWithActor,
   AnalyticsEvent,
 } from "../../utils/analytics";
-
-const { Title } = Typography;
 
 const SchedulePageContent: React.FC = () => {
   const { t } = useTranslation();
@@ -426,30 +419,27 @@ const SchedulePageContent: React.FC = () => {
   const refreshing = isStaffView ? staffViewLoading : status.loading;
 
   // Names whose schedule it prints: the chosen staff member, or the child.
-  const printButton = !caps.canPrint
-    ? null
+  const printAction: ActionBarActions["print"] = !caps.canPrint
+    ? false
     : isStaffView
-      ? staffName && (
-          <Button
-            icon={<PrinterOutlined />}
-            onClick={handleExportStaffSchedule}
-            disabled={staffViewLoading}>
-            {isMyView
-              ? t("schedule.page.exportMyButton")
-              : t("schedule.page.exportButtonFor", { name: staffName })}
-          </Button>
-        )
-      : ((child.canPick && child.selected) ||
-          (staffStudent.active && staffStudent.selected)) && (
-          <Button
-            icon={<PrinterOutlined />}
-            onClick={handleExportSchedule}
-            disabled={status.loading}>
-            {t("schedule.page.exportButtonFor", {
-              name: selection.shownChildName,
-            })}
-          </Button>
-        );
+      ? !!staffName && {
+          onClick: handleExportStaffSchedule,
+          disabled: staffViewLoading,
+          children: isMyView
+            ? t("schedule.page.exportMyButton")
+            : t("schedule.page.exportButtonFor", { name: staffName }),
+        }
+      : ((child.canPick && !!child.selected) ||
+          (staffStudent.active && !!staffStudent.selected)) && {
+          onClick: handleExportSchedule,
+          disabled: status.loading,
+          children: t("schedule.page.exportButtonFor", {
+            name: selection.shownChildName,
+          }),
+        };
+  const printButton = printAction && (
+    <ActionButton action="print" {...printAction} />
+  );
 
   // Which tab bars show, top to bottom. Each is hidden when it would offer
   // only one choice (e.g. no staff/student tabs for non-managers).
@@ -457,31 +447,20 @@ const SchedulePageContent: React.FC = () => {
   const showChildTabs = !isStaffView && child.canManage;
   const hasTabBar = showViewTabs || showChildTabs;
   const tabBarActions = (
-    <Space>
-      {caps.canRefresh && (
-        <Button
-          icon={<ReloadOutlined />}
-          onClick={handleRefresh}
-          loading={refreshing}
-          disabled={refreshing}>
-          {t("common.buttons.refresh")}
-        </Button>
-      )}
-      {printButton}
-    </Space>
+    <ActionBar
+      actions={{
+        print: printAction,
+        refresh: caps.canRefresh && {
+          onClick: handleRefresh,
+          loading: refreshing,
+          disabled: refreshing,
+        },
+      }}
+    />
   );
 
   if (status.pageLoading) {
-    return (
-      <div className="page-loading">
-        <Spin size="large" />
-        <Title
-          level={4}
-          style={{ marginTop: 16, color: "var(--ant-color-primary)" }}>
-          {t("schedule.page.loading")}
-        </Title>
-      </div>
-    );
+    return <PageLoading label={t("schedule.page.loading")} />;
   }
 
   return (
@@ -531,7 +510,6 @@ const SchedulePageContent: React.FC = () => {
         disabled={refreshing}
         actions={
           <>
-            {!hasTabBar && printButton}
             {!isStaffView &&
               caps.canChooseDraft &&
               child.canPick &&
@@ -552,78 +530,14 @@ const SchedulePageContent: React.FC = () => {
                   </Radio.Button>
                 </Radio.Group>
               )}
+            {!hasTabBar && printButton}
           </>
         }>
-        {isStaffTab && (
-          <FilterField label={t("schedule.page.labels.selectStaff")}>
-            <StaffPicker
-              members={staffMembers}
-              loading={staffMembersLoading}
-              value={selectedStaffParam}
-              onChange={handleStaffSelect}
-              disabled={refreshing}
-              placeholder={t("schedule.page.placeholders.selectStaff")}
-              style={{ minWidth: 200 }}
-            />
-          </FilterField>
-        )}
-        {/* The bar's groups are ltr: the first child is leftmost. On screen,
-            right to left: grade, student picker, group/track, class search
-            | refresh, draft/committed, print. Class search sits next to the
-            group/track dropdown; the draft/committed toggle is on the
-            actions side. */}
-        {!isStaffView && (
-          <FilterField label={t("schedule.page.labels.searchClass")}>
-            <TextSearch<string>
-              mode="filter"
-              items={classTitles}
-              getText={title => title}
-              value={searchTerm}
-              onChange={setSearchTerm}
-              placeholder={t("schedule.page.placeholders.searchClass")}
-              style={{ minWidth: 200 }}
-              disabled={refreshing}
-            />
-          </FilterField>
-        )}
-        {!isStaffView && child.canPick && child.list.length > 0 && (
-          <>
-            <ChildGroupTrackSelector
-              child={child.selected}
-              onChange={child.updateField}
-              disabled={refreshing || child.loading || !view.canEdit}
-              canEditGroup={child.canManage}
-            />
-          </>
-        )}
-        {!isStaffView && staffStudent.active && (
-          <>
-            <ChildGroupTrackSelector
-              child={staffStudent.selected}
-              onChange={staffStudent.updateField}
-              disabled={refreshing || staffStudent.loading}
-            />
-            <FilterField label={t("schedule.page.labels.selectChildForStaff")}>
-              <StudentSearchSelector
-                children={staffStudent.list}
-                selectedChildId={staffStudent.selected?.id || null}
-                onChildSelect={staffStudent.select}
-                onChildAdded={staffStudent.add}
-                placeholder={t(
-                  "schedule.page.placeholders.selectChildForStaff"
-                )}
-                style={{ minWidth: 200 }}
-                disabled={refreshing || staffStudent.loading}
-                defaultGrade={view.grade || 1}
-                mode="pick"
-                picker={caps.studentPicker}
-              />
-            </FilterField>
-          </>
-        )}
-        {/* Last child, so the rightmost filter (the bar's groups are ltr).
-            Inside the pair the label is rightmost.
-            Clearing means "all grades" (undefined). */}
+        {/* Listed right to left (the first child is rightmost): grade,
+            student picker, group/track, class search; staff picker on the
+            staff tab. Actions, right to left: refresh (FiltersBar adds it
+            first), draft/committed, print. Clearing the grade means "all
+            grades" (undefined). */}
         {!isStaffView && (staffStudent.active || isAdmin) && (
           <FilterSelect<number>
             label={t("schedule.page.labels.filterByGrade")}
@@ -639,20 +553,78 @@ const SchedulePageContent: React.FC = () => {
             }
           />
         )}
+        {!isStaffView && staffStudent.active && (
+          <>
+            <FilterField label={t("schedule.page.labels.selectChildForStaff")}>
+              <StudentSearchSelector
+                children={staffStudent.list}
+                selectedChildId={staffStudent.selected?.id || null}
+                onChildSelect={staffStudent.select}
+                onChildAdded={staffStudent.add}
+                placeholder={t(
+                  "schedule.page.placeholders.selectChildForStaff"
+                )}
+                disabled={refreshing || staffStudent.loading}
+                defaultGrade={view.grade || 1}
+                mode="pick"
+                picker={caps.studentPicker}
+              />
+            </FilterField>
+            <ChildGroupTrackSelector
+              child={staffStudent.selected}
+              onChange={staffStudent.updateField}
+              disabled={refreshing || staffStudent.loading}
+            />
+          </>
+        )}
+        {!isStaffView && child.canPick && child.list.length > 0 && (
+          <>
+            <ChildGroupTrackSelector
+              child={child.selected}
+              onChange={child.updateField}
+              disabled={refreshing || child.loading || !view.canEdit}
+              canEditGroup={child.canManage}
+            />
+          </>
+        )}
+        {!isStaffView && (
+          <FilterField label={t("schedule.page.labels.searchClass")}>
+            <TextSearch<string>
+              mode="filter"
+              items={classTitles}
+              getText={title => title}
+              value={searchTerm}
+              onChange={setSearchTerm}
+              placeholder={t("schedule.page.placeholders.searchClass")}
+              disabled={refreshing}
+            />
+          </FilterField>
+        )}
+        {isStaffTab && (
+          <FilterField label={t("schedule.page.labels.selectStaff")}>
+            <StaffPicker
+              members={staffMembers}
+              loading={staffMembersLoading}
+              value={selectedStaffParam}
+              onChange={handleStaffSelect}
+              disabled={refreshing}
+              placeholder={t("schedule.page.placeholders.selectStaff")}
+            />
+          </FilterField>
+        )}
       </FiltersBar>
 
       {isStaffTab && !selectedStaffParam && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.alerts.noStaffSelected.title")}
           description={t("schedule.page.alerts.noStaffSelected.description")}
           type="info"
           showIcon
-          style={{ marginBottom: 16 }}
         />
       )}
 
       {!isStaffView && child.canManage && child.list.length === 0 && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.alerts.noChildrenFound.title")}
           description={
             <>
@@ -670,7 +642,6 @@ const SchedulePageContent: React.FC = () => {
           }
           type="info"
           showIcon
-          style={{ marginBottom: 16 }}
         />
       )}
 
@@ -678,17 +649,16 @@ const SchedulePageContent: React.FC = () => {
         child.canManage &&
         child.list.length > 0 &&
         !child.selected && (
-          <Alert
+          <AppAlert
             message={t("schedule.page.alerts.noChildSelected.title")}
             description={t("schedule.page.alerts.noChildSelected.description")}
             type="warning"
             showIcon
-            style={{ marginBottom: 16 }}
           />
         )}
 
       {!isStaffView && !selection.canSelect && !child.canPick && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.alerts.noPermission.title")}
           description={
             userRoles.length === 0
@@ -699,7 +669,6 @@ const SchedulePageContent: React.FC = () => {
           }
           type="warning"
           showIcon
-          style={{ marginBottom: 16 }}
         />
       )}
 
@@ -708,23 +677,21 @@ const SchedulePageContent: React.FC = () => {
         !child.canManage &&
         !child.loading &&
         child.list.length === 0 && (
-          <Alert
+          <AppAlert
             message={t("schedule.page.alerts.childNotLinked.title")}
             description={t("schedule.page.alerts.childNotLinked.description")}
             type="info"
             showIcon
-            style={{ marginBottom: 16 }}
           />
         )}
 
       {error && (
-        <Alert
+        <AppAlert
           message={t("schedule.page.error.loadData")}
           description={error}
           type="error"
           showIcon
           closable
-          style={{ marginBottom: 24 }}
         />
       )}
 
@@ -797,29 +764,39 @@ const SchedulePageContent: React.FC = () => {
               }
               className="selected-classes-summary">
               <Space wrap>
-                {selection.schedule.map(pick => {
-                  const isLocked = selection.lockedIds.has(pick.classId);
-                  const button = (
-                    <Button
-                      key={pick.id}
-                      type="primary"
-                      size="small"
-                      disabled={isLocked}
-                      icon={isLocked ? <LockOutlined /> : undefined}
-                      onClick={() => selection.toggle(pick.classId)}>
-                      {pick.class.title} - {pick.class.teacher}
-                    </Button>
-                  );
-                  return isLocked ? (
-                    <Tooltip
-                      key={pick.id}
-                      title={t("schedule.drawer.lockedClassTooltip")}>
-                      <span style={{ display: "inline-block" }}>{button}</span>
-                    </Tooltip>
-                  ) : (
-                    button
-                  );
-                })}
+                {/* Alphabetical; RTL renders the first rightmost. */}
+                {[...selection.schedule]
+                  .sort((a, b) =>
+                    `${a.class.title} - ${a.class.teacher}`.localeCompare(
+                      `${b.class.title} - ${b.class.teacher}`,
+                      "he"
+                    )
+                  )
+                  .map(pick => {
+                    const isLocked = selection.lockedIds.has(pick.classId);
+                    const button = (
+                      <Button
+                        key={pick.id}
+                        type="primary"
+                        size="small"
+                        disabled={isLocked}
+                        icon={isLocked ? <LockOutlined /> : undefined}
+                        onClick={() => selection.toggle(pick.classId)}>
+                        {pick.class.title} - {pick.class.teacher}
+                      </Button>
+                    );
+                    return isLocked ? (
+                      <Tooltip
+                        key={pick.id}
+                        title={t("schedule.drawer.lockedClassTooltip")}>
+                        <span className="locked-class-tooltip-target">
+                          {button}
+                        </span>
+                      </Tooltip>
+                    ) : (
+                      button
+                    );
+                  })}
               </Space>
             </Card>
           )}

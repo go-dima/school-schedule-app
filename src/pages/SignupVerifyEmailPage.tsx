@@ -1,5 +1,6 @@
 import React from "react";
-import { Card, Typography, Alert, Button } from "antd";
+import { Card, Typography, Button } from "antd";
+import { AppAlert } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../routes/paths";
@@ -19,7 +20,7 @@ const SignupVerifyEmailPage: React.FC = () => {
             <Title level={2}>{t("auth.signup.verifyEmail.title")}</Title>
           </div>
 
-          <Alert
+          <AppAlert
             message={t("auth.signup.verifyEmail.alertTitle")}
             description={
               <div>

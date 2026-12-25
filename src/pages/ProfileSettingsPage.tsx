@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Card, Form, Input, Button, Alert, Space, Tabs } from "antd";
-import { UserOutlined, SaveOutlined, UserAddOutlined } from "@ant-design/icons";
+import { Card, Form, Input, Space, Tabs } from "antd";
+import { UserOutlined, UserAddOutlined } from "@ant-design/icons";
+import { AppAlert, AppForm } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
-import { ApiError, usersApi } from "../services/api";
+import { ApiError, usersApi } from "@/services/api";
 import { ChildManagement } from "../components/ChildManagement";
 
 interface ProfileFormValues {
@@ -99,34 +100,32 @@ const ProfileSettingsPage: React.FC = () => {
       children: (
         <Card className="page-content">
           {success && (
-            <Alert
+            <AppAlert
               message={t("profile.page.updateSuccess")}
               type="success"
               showIcon
               closable
               onClose={() => setSuccess(false)}
-              style={{ marginBottom: 16 }}
             />
           )}
 
           {error && (
-            <Alert
+            <AppAlert
               message={t("profile.page.updateError")}
               description={error}
               type="error"
               showIcon
               closable
               onClose={() => setError(null)}
-              style={{ marginBottom: 16 }}
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="profile-settings"
             onFinish={handleSubmit}
-            layout="vertical"
-            requiredMark={false}>
+            requiredMark={false}
+            actions={{ save: { htmlType: "submit", loading } }}>
             <Form.Item
               name="firstName"
               label={t("profile.page.firstNameLabel")}
@@ -173,17 +172,7 @@ const ProfileSettingsPage: React.FC = () => {
                 />
               </Form.Item>
             )}
-
-            <Form.Item style={{ marginBottom: 0 }}>
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={loading}
-                icon={<SaveOutlined />}>
-                {t("common.buttons.save")}
-              </Button>
-            </Form.Item>
-          </Form>
+          </AppForm>
         </Card>
       ),
     },

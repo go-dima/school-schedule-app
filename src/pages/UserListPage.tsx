@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert } from "antd";
+import { AppAlert } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import UserManagementPage from "./UserManagementPage";
@@ -11,7 +11,7 @@ const UserListPage: React.FC = () => {
   if (!permissions.canApproveSignups) {
     return (
       <div className="page-content">
-        <Alert
+        <AppAlert
           message={t("userList.page.noPermissionTitle")}
           description={t("userList.page.adminOnlyAccess")}
           type="error"

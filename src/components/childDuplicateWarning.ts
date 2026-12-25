@@ -1,4 +1,4 @@
-import type { DuplicateChildMatch } from "../types";
+import type { DuplicateChildMatch } from "@/types";
 
 export type DuplicateWarningDecision =
   | { kind: "none" }

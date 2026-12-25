@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import ClassForm from "../components/ClassForm";
-import type { ClassWithTimeSlot, TimeSlot } from "../types";
+import { AppModal } from "@/primitives";
+import type { ClassWithTimeSlot, TimeSlot } from "@/types";
 import { mockTimeSlots as fullDayTimeSlots } from "./fixtures/scheduleFixtures";
 
 const meta: Meta<typeof ClassForm> = {
@@ -129,5 +130,23 @@ export const Loading: Story = {
     onCancel: () => console.log("Cancelled"),
     isNewLesson: true,
     loading: true,
+  },
+};
+
+// The reference form layout (#365): in its dialog, as on the class
+// management page. Fields 16px apart, a 24px gap, then the footer.
+export const NewClassInModal: Story = {
+  parameters: { layout: "fullscreen" },
+  tags: ["visual-desktop"],
+  render: args => (
+    <AppModal open title="שיעור חדש" width={600}>
+      <ClassForm {...args} />
+    </AppModal>
+  ),
+  args: {
+    timeSlots: mockTimeSlots,
+    onSubmit: async values => console.log("Submit new class:", values),
+    onCancel: () => console.log("Cancelled"),
+    isNewLesson: true,
   },
 };

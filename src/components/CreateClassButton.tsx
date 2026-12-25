@@ -2,20 +2,22 @@ import React from "react";
 import { Button } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
+import "./CreateClassButton.css";
 
 interface CreateClassButtonProps {
   onCreateClass: (timeSlotId: string, dayOfWeek: number) => void;
   timeSlotId: string;
   dayOfWeek: number;
   variant?: "full" | "simple";
-  style?: React.CSSProperties;
+  /** Added to the button's own class. */
+  className?: string;
 }
 
 const CreateClassButton: React.FC<CreateClassButtonProps> = ({
   onCreateClass,
   timeSlotId,
   dayOfWeek,
-  style,
+  className,
 }) => {
   const { t } = useTranslation();
   const handleClick = () => {
@@ -28,12 +30,14 @@ const CreateClassButton: React.FC<CreateClassButtonProps> = ({
         type="dashed"
         icon={<PlusOutlined />}
         onClick={handleClick}
-        style={{ height: "auto", padding: "12px 0", ...style }}>
+        className={
+          className ? `create-class-button ${className}` : "create-class-button"
+        }>
         <div>
-          <div style={{ fontSize: "14px", fontWeight: 500 }}>
+          <div className="create-class-title">
             {t("schedule.page.createNewClassModal")}
           </div>
-          <div style={{ fontSize: "12px", color: "#666", marginTop: 4 }}>
+          <div className="create-class-hint text-small text-secondary">
             {t("schedule.page.createClassHint")}
           </div>
         </div>

@@ -1,0 +1,20 @@
+.student-name {
+  font-weight: 500;
+}
+
+.students-error {
+  margin-bottom: 16px;
+}
+
+/* Green when the student has a parent account, red when not. */
+.parent-icon {
+  font-size: 16px;
+}
+
+.parent-icon--assigned {
+  color: var(--ant-color-success);
+}
+
+.parent-icon--missing {
+  color: var(--ant-color-error);
+}

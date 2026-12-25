@@ -1,13 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Button, Modal, Typography } from "antd";
+import { Button, Typography } from "antd";
 
 const { Text } = Typography;
-import { ToggleFilterGroup } from "../components/ToggleFilterGroup";
-import { FiltersBar } from "../components/FiltersBar";
-import { ScopeFilter } from "../components/ScopeSelector";
+import { AppModal, ToggleGroup, FiltersBar, modalFooter } from "@/primitives";
+import { ScopeFilter } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
-import { RoleTagPicker } from "../components/RoleTagPicker";
+import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,
@@ -16,8 +15,8 @@ import {
 } from "../components/childAccountLink";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import { ALL_ROLES } from "../constants/roles";
-import { validateRoleSet, type RoleSetError } from "../services/roleRules";
-import type { Child, Scope, UserRole } from "../types";
+import { validateRoleSet, type RoleSetError } from "@/services/roleRules";
+import type { Child, Scope, UserRole } from "@/types";
 
 // UserManagementPage's role filter bar and role-edit modal both need real
 // Supabase data to render via the full page, so these stories exercise the
@@ -46,7 +45,7 @@ const meta: Meta = {
   },
   decorators: [
     Story => (
-      <div style={{ direction: "rtl" }}>
+      <div>
         <Story />
       </div>
     ),
@@ -67,7 +66,8 @@ function FilterBarDemo() {
       canRefresh
       onRefresh={() => {}}
       actions={<ScopeFilter value={scopeFilter} onChange={setScopeFilter} />}>
-      <ToggleFilterGroup<UserRole>
+      <ToggleGroup<UserRole>
+        multiple
         value={roleFilter}
         onChange={setRoleFilter}
         options={ALL_ROLES.map(role => ({
@@ -124,30 +124,20 @@ function RoleEditModalDemo({
   return (
     <>
       <Button onClick={() => setOpen(true)}>פתח חלון עריכת תפקידים</Button>
-      <Modal
+      <AppModal
         title="עריכת תפקידים"
         open={open}
         onOk={() => setOpen(false)}
         onCancel={() => setOpen(false)}
         okText="שמור"
-        cancelText="ביטול"
         okButtonProps={{ disabled: !canSave }}
-        footer={(_, { OkBtn, CancelBtn }) => (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 12,
-            }}>
-            {roleSetError && (
-              <Text type="danger" style={{ fontSize: 13 }}>
-                {ROLE_SET_ERRORS[roleSetError]}
-              </Text>
-            )}
-            <CancelBtn />
-            <OkBtn />
-          </div>
+        // RTL: save (rightmost), cancel, then any validation message.
+        footer={modalFooter(
+          roleSetError && (
+            <Text type="danger" style={{ fontSize: 13 }}>
+              {ROLE_SET_ERRORS[roleSetError]}
+            </Text>
+          )
         )}>
         <Typography.Paragraph>
           בחר את התפקידים המאושרים עבור המשתמש:{" "}
@@ -167,7 +157,7 @@ function RoleEditModalDemo({
             onChange={setLinkDraft}
           />
         )}
-      </Modal>
+      </AppModal>
     </>
   );
 }

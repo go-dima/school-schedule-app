@@ -1,0 +1,31 @@
+{
+  "reportNeedlessDisables": true,
+  "rules": {
+    "property-disallowed-list": [["direction"], { "severity": "warning" }],
+    "media-feature-name-disallowed-list": [
+      [
+        "width",
+        "min-width",
+        "max-width",
+        "device-width",
+        "min-device-width",
+        "max-device-width"
+      ],
+      {
+        "message": "Use @container for component and page layout; viewport width queries are for the shell only (docs/adr/0005-responsive-container-queries.md)."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/layouts/**/*.css",
+        "src/pages/AuthPages.css",
+        "src/components/ProfileDropdown.css"
+      ],
+      "rules": {
+        "media-feature-name-disallowed-list": null
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Space, Typography } from "antd";
 import { useTranslation } from "react-i18next";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import { ScheduleTabsBar } from "./ScheduleTabsBar";
 import "./ChildTabs.css";

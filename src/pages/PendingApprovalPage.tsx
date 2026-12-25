@@ -1,5 +1,6 @@
 import React from "react";
-import { Card, Typography, Button, Alert, Space } from "antd";
+import { Card, Typography, Button } from "antd";
+import { AppAlert, Flex } from "@/primitives";
 import {
   ClockCircleOutlined,
   LogoutOutlined,
@@ -26,18 +27,18 @@ const PendingApprovalPage: React.FC = () => {
   return (
     <div className="auth-page">
       <div className="auth-container">
-        <Card className="auth-card" style={{ textAlign: "center" }}>
+        <Card className="auth-card auth-card--centered">
           <div className="auth-header">
-            <Space direction="vertical" size="large" style={{ width: "100%" }}>
-              <ClockCircleOutlined style={{ fontSize: 64, color: "#faad14" }} />
+            <Flex vertical gap="large" align="center">
+              <ClockCircleOutlined className="auth-hero-icon auth-hero-icon--warning" />
               <Title level={2}>{t("auth.pendingApproval.title")}</Title>
-            </Space>
+            </Flex>
           </div>
 
-          <Alert
+          <AppAlert
             message={t("auth.pendingApproval.alertTitle")}
             description={
-              <div style={{ textAlign: "right" }}>
+              <div>
                 <Paragraph>
                   {t("auth.pendingApproval.greeting", {
                     email:
@@ -56,10 +57,9 @@ const PendingApprovalPage: React.FC = () => {
             type="warning"
             showIcon
             icon={<UserOutlined />}
-            style={{ marginBottom: 24, textAlign: "right" }}
           />
 
-          <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+          <Flex vertical gap="middle" align="center">
             <Text type="secondary">
               {t("auth.pendingApproval.contactInfo")}
             </Text>
@@ -69,10 +69,10 @@ const PendingApprovalPage: React.FC = () => {
               icon={<LogoutOutlined />}
               onClick={handleSignOut}
               size="large"
-              style={{ marginTop: 16 }}>
+              className="auth-logout-btn">
               {t("common.buttons.logout")}
             </Button>
-          </Space>
+          </Flex>
         </Card>
       </div>
     </div>

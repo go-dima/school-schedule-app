@@ -1,0 +1,228 @@
+import { useEffect, useRef } from "react";
+import type { KeyboardEvent } from "react";
+import "./ToggleGroup.css";
+
+// Native dblclick fires after two click events close together, so a naive
+// onClick would apply-then-immediately-undo the toggle on every double
+// click. Delaying the toggle by this long lets a following dblclick cancel
+// it outright instead of visibly flashing through the toggled state.
+const DOUBLE_CLICK_GRACE_MS = 250;
+
+/** The antd preset colors ToggleGroup.css has active-state classes for. */
+export type ToggleGroupColor = "red" | "orange" | "blue" | "green" | "purple";
+
+export interface ToggleGroupOption<T extends string> {
+  value: T;
+  label: string;
+  /** Active-state color, matching antd's preset Tag colors (e.g. from
+   * ROLE_TAG_COLORS). Defaults to the component's neutral blue when omitted. */
+  color?: ToggleGroupColor;
+}
+
+interface CommonProps<T extends string> {
+  options: ToggleGroupOption<T>[];
+  disabled?: boolean;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+}
+
+interface MultiProps<T extends string> extends CommonProps<T> {
+  multiple: true;
+  /** Currently-active (ON) values. Pass the full option list as the default
+   * so "nothing filtered" reads as "all on". */
+  value: T[];
+  onChange: (value: T[]) => void;
+  /** Double-click an option to select only it, deselecting the rest.
+   * Defaults to true; pass false to disable. */
+  doubleClickToIsolate?: boolean;
+}
+
+interface SingleProps<T extends string> extends CommonProps<T> {
+  multiple?: false;
+  /** The selected value, or undefined when nothing is chosen yet. */
+  value: T | undefined;
+  onChange: (value: T) => void;
+}
+
+export type ToggleGroupProps<T extends string> = MultiProps<T> | SingleProps<T>;
+
+// Class names for one option button; the colors live in ToggleGroup.css.
+function optionClassName(active: boolean, color?: ToggleGroupColor): string {
+  if (!active) return "toggle-group__option";
+  const activeClass = color
+    ? `toggle-group__option--active-${color}`
+    : "toggle-group__option--active";
+  return `toggle-group__option ${activeClass}`;
+}
+
+// Segmented-look row of plain <button>s styled by our own CSS (not antd
+// Segmented/Radio). With `multiple`, every option is toggled on/off on its
+// own (user-management role filter, scope filter); otherwise exactly one
+// option can be on, and it may start with none on so the user has to choose
+// (signup role). Visual order follows DOM order: in RTL the first option is
+// rightmost.
+export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>) {
+  return props.multiple ? (
+    <MultiToggleGroup {...props} />
+  ) : (
+    <SingleToggleGroup {...props} />
+  );
+}
+
+function MultiToggleGroup<T extends string>({
+  options,
+  value,
+  onChange,
+  doubleClickToIsolate = true,
+  disabled = false,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+}: MultiProps<T>) {
+  const pendingToggle = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (pendingToggle.current) clearTimeout(pendingToggle.current);
+    };
+  }, []);
+
+  const toggle = (optionValue: T) => {
+    onChange(
+      value.includes(optionValue)
+        ? value.filter(v => v !== optionValue)
+        : [...value, optionValue]
+    );
+  };
+
+  const handleClick = (optionValue: T) => {
+    if (!doubleClickToIsolate) {
+      toggle(optionValue);
+      return;
+    }
+    if (pendingToggle.current) clearTimeout(pendingToggle.current);
+    pendingToggle.current = setTimeout(() => {
+      pendingToggle.current = null;
+      toggle(optionValue);
+    }, DOUBLE_CLICK_GRACE_MS);
+  };
+
+  const handleDoubleClick = (optionValue: T) => {
+    if (pendingToggle.current) {
+      clearTimeout(pendingToggle.current);
+      pendingToggle.current = null;
+    }
+    onChange([optionValue]);
+  };
+
+  return (
+    <div
+      className="toggle-group"
+      role="group"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}>
+      {options.map(option => {
+        const active = value.includes(option.value);
+        return (
+          <button
+            key={option.value}
+            type="button"
+            disabled={disabled}
+            className={optionClassName(active, option.color)}
+            aria-pressed={active}
+            onClick={() => handleClick(option.value)}
+            onDoubleClick={
+              doubleClickToIsolate
+                ? () => handleDoubleClick(option.value)
+                : undefined
+            }>
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// WAI-ARIA radio group pattern: only the checked option (or the first, when
+// none is) is in the Tab order, and the arrow keys move and select.
+// Left/right follow the reading direction, so in RTL the left arrow goes to
+// the next option.
+function SingleToggleGroup<T extends string>({
+  options,
+  value,
+  onChange,
+  disabled = false,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+}: SingleProps<T>) {
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const selectedIndex = options.findIndex(o => o.value === value);
+  const tabStop = selectedIndex === -1 ? 0 : selectedIndex;
+
+  const select = (index: number) => {
+    const option = options[index];
+    buttons.current[index]?.focus();
+    if (option.value !== value) onChange(option.value);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const count = options.length;
+    const current = buttons.current.indexOf(event.currentTarget);
+    const rtl =
+      event.currentTarget.closest("[dir]")?.getAttribute("dir") === "rtl";
+    let next: number | undefined;
+    switch (event.key) {
+      case "ArrowDown":
+        next = current + 1;
+        break;
+      case "ArrowUp":
+        next = current - 1;
+        break;
+      case "ArrowRight":
+        next = rtl ? current - 1 : current + 1;
+        break;
+      case "ArrowLeft":
+        next = rtl ? current + 1 : current - 1;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = count - 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    select((next + count) % count);
+  };
+
+  return (
+    <div
+      className="toggle-group"
+      role="radiogroup"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
+      aria-disabled={disabled || undefined}>
+      {options.map((option, index) => {
+        const checked = option.value === value;
+        return (
+          <button
+            key={option.value}
+            ref={el => (buttons.current[index] = el)}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            tabIndex={index === tabStop ? 0 : -1}
+            disabled={disabled}
+            className={optionClassName(checked, option.color)}
+            onClick={() => select(index)}
+            onKeyDown={handleKeyDown}>
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

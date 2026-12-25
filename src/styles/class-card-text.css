@@ -1,32 +1,29 @@
-/* Shared class title/teacher/room text styles, used by both the schedule
-   table view (ScheduleTable.css) and the print popup (loadPrintStyles.ts) */
+/* Class text shared by the lesson cards (.class-card: ClassCard,
+   OverrideCard, MobileLessonCard) and the drawer cards
+   (.class-selection-card: ClassSelectionCard, OverrideSelectionCard).
+   Each card's layout (the teacher/room row, spacing) stays in its own
+   stylesheet. Imported once, from index.css. The print popup does not use
+   this file (loadPrintStyles.ts).
+   Two classes, so the drawer's antd h5 title takes these values too. */
 
-.class-title {
-  font-weight: 600;
+:is(.class-card, .class-selection-card) .class-title {
+  margin: 0;
   font-size: 16px;
-  color: var(--schedule-primary);
-  margin-bottom: 4px;
+  font-weight: 600;
   line-height: 1.2;
+  color: var(--schedule-primary);
   text-align: center;
 }
 
-.class-teacher-room {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 6px;
+:is(.class-card, .class-selection-card) .class-teacher,
+:is(.class-card, .class-selection-card) .class-room {
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.2;
+  color: var(--schedule-text-secondary);
 }
 
-.class-teacher {
-  font-size: 12px;
-  color: var(--schedule-text-secondary);
-  line-height: 1.2;
-}
-
-.class-room {
-  font-size: 12px;
-  color: var(--schedule-text-secondary);
-  line-height: 1.2;
+/* The teacher reads in the title's colour. */
+:is(.class-card, .class-selection-card) .class-teacher {
+  color: var(--schedule-primary);
 }

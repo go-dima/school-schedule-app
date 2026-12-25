@@ -3,11 +3,10 @@ import { useState } from "react";
 import { AutoComplete, Button, Radio } from "antd";
 import { PrinterOutlined } from "@ant-design/icons";
 import ScheduleTable from "../components/ScheduleTable";
-import { FiltersBar } from "../components/FiltersBar";
-import { FilterField } from "../components/FilterField";
+import { FiltersBar, FilterField } from "@/primitives";
 import { ChildGroupTrackSelector } from "../components/ChildGroupTrackSelector";
-import type { Child } from "../types";
-import { DAYS_OF_WEEK } from "../types";
+import type { Child } from "@/types";
+import { DAYS_OF_WEEK } from "@/types";
 import i18n from "../utils/i18n";
 import {
   buildUserSelections,
@@ -76,11 +75,6 @@ function ChildScheduleViewDemo({
         canRefresh
         actions={
           <>
-            <Button icon={<PrinterOutlined />}>
-              {t("schedule.page.exportButtonFor", {
-                name: `${student.firstName} ${student.lastName}`,
-              })}
-            </Button>
             <Radio.Group
               className="draft-committed-toggle"
               optionType="button"
@@ -93,8 +87,21 @@ function ChildScheduleViewDemo({
                 {t("schedule.page.labels.committedView")}
               </Radio.Button>
             </Radio.Group>
+            <Button icon={<PrinterOutlined />}>
+              {t("schedule.page.exportButtonFor", {
+                name: `${student.firstName} ${student.lastName}`,
+              })}
+            </Button>
           </>
         }>
+        <ChildGroupTrackSelector
+          child={student}
+          disabled={viewCommitted}
+          canEditGroup={false}
+          onChange={async (field, value) =>
+            setStudent(prev => ({ ...prev, [field]: value }))
+          }
+        />
         <FilterField label={t("schedule.page.labels.searchClass")}>
           <AutoComplete
             value={searchTerm}
@@ -104,14 +111,6 @@ function ChildScheduleViewDemo({
             allowClear
           />
         </FilterField>
-        <ChildGroupTrackSelector
-          child={student}
-          disabled={viewCommitted}
-          canEditGroup={false}
-          onChange={async (field, value) =>
-            setStudent(prev => ({ ...prev, [field]: value }))
-          }
-        />
       </FiltersBar>
 
       <ScheduleTable

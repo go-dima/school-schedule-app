@@ -1,17 +1,19 @@
 import React, { useEffect, useRef } from "react";
-import { Form, Input, Select, Button, Space, Switch, Row, Col } from "antd";
+import { Form, Input, Select, Button, Switch, Row, Col } from "antd";
 import { PlusOutlined, MinusCircleOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { ScheduleService } from "../services/scheduleService";
-import { StaffScheduleService } from "../services/staffScheduleService";
+import { AppForm, FormItem } from "@/primitives";
+import { ScheduleService } from "@/services/scheduleService";
+import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
-import type { Class, ClassSlot, ClassWithTimeSlot, TimeSlot } from "../types";
-import { GRADES, DAYS_OF_WEEK } from "../types";
+import type { Class, ClassSlot, ClassWithTimeSlot, TimeSlot } from "@/types";
+import { GRADES, DAYS_OF_WEEK } from "@/types";
 import { GetGradeName } from "@/utils/grades";
-import { ScopeSelector } from "./ScopeSelector";
-import { GroupTrackSelect } from "./GroupTrackSelect";
-import { TeacherPicker } from "./TeacherPicker";
-import { renderTimeSlotOption } from "./TimeSlotOption";
+import { ScopeSelector } from "@/elements/ScopeSelector";
+import { GroupTrackSelect } from "@/elements/GroupTrackSelect";
+import { TeacherPicker } from "@/elements/TeacherPicker";
+import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
+import "./ClassForm.css";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -162,9 +164,8 @@ const ClassForm: React.FC<ClassFormProps> = ({
   })();
 
   return (
-    <Form
+    <AppForm
       form={form}
-      layout="vertical"
       onFinish={handleSubmit}
       onFinishFailed={errorInfo => {
         console.error("Form validation failed:", errorInfo);
@@ -194,7 +195,17 @@ const ClassForm: React.FC<ClassFormProps> = ({
               room: "",
               scope: "prod",
             }
-      }>
+      }
+      actions={{
+        save: {
+          htmlType: "submit",
+          loading,
+          children: isNewLesson
+            ? t("form.class.createButton")
+            : t("form.class.updateButton"),
+        },
+        cancel: { onClick: onCancel },
+      }}>
       <Row gutter={16}>
         <Col span={12}>
           <Form.Item
@@ -308,7 +319,7 @@ const ClassForm: React.FC<ClassFormProps> = ({
             <Switch
               checkedChildren={t("form.class.doubleLessonChecked")}
               unCheckedChildren={t("form.class.doubleLessonUnchecked")}
-              style={{ width: 120 }}
+              className="class-form-switch"
             />
           </Form.Item>
         </Col>
@@ -410,7 +421,7 @@ const ClassForm: React.FC<ClassFormProps> = ({
                   </Col>
                 </Row>
               ))}
-              <Form.Item style={{ marginBottom: 0 }}>
+              <FormItem flush>
                 <Button
                   type="dashed"
                   onClick={() => add()}
@@ -419,23 +430,12 @@ const ClassForm: React.FC<ClassFormProps> = ({
                   {t("form.class.addSlotButton")}
                 </Button>
                 <Form.ErrorList errors={errors} />
-              </Form.Item>
+              </FormItem>
             </>
           )}
         </Form.List>
       </Form.Item>
-
-      <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
-        <Space>
-          <Button type="primary" htmlType="submit" loading={loading}>
-            {isNewLesson
-              ? t("form.class.createButton")
-              : t("form.class.updateButton")}
-          </Button>
-          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-        </Space>
-      </Form.Item>
-    </Form>
+    </AppForm>
   );
 };
 

@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Form, Input, Button, Card, Typography, Alert, Space } from "antd";
-import { UserOutlined, SaveOutlined } from "@ant-design/icons";
+import { Form, Input, Card, Typography } from "antd";
+import { UserOutlined } from "@ant-design/icons";
 import { useAuth } from "../contexts/AuthContext";
+import { AppAlert, ActionButton, AppForm, Flex } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { usersApi } from "../services/api";
+import { usersApi } from "@/services/api";
 import "./AuthPages.css";
 
 const { Title, Text } = Typography;
@@ -48,34 +49,41 @@ const ProfileSetupPage: React.FC = () => {
       <div className="auth-container">
         <Card className="auth-card">
           <div className="auth-header">
-            <Space direction="vertical" size="large" style={{ width: "100%" }}>
-              <UserOutlined
-                style={{ fontSize: 64, color: "var(--ant-color-primary)" }}
-              />
+            <Flex vertical gap="large" align="center">
+              <UserOutlined className="auth-hero-icon" />
               <Title level={2}>{t("profileSetup.title")}</Title>
               <Text type="secondary">{t("profileSetup.subtitle")}</Text>
-            </Space>
+            </Flex>
           </div>
 
           {error && (
-            <Alert
+            <AppAlert
               message={t("profile.page.updateError")}
               description={error}
               type="error"
               showIcon
               closable
               onClose={() => setError(null)}
-              className="auth-alert"
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="profile-setup"
             onFinish={onFinish}
-            layout="vertical"
             requiredMark={false}
-            className="auth-form">
+            className="auth-form"
+            footer={
+              <ActionButton
+                action="save"
+                htmlType="submit"
+                size="large"
+                loading={loading}
+                block
+                className="auth-submit-btn">
+                {t("profileSetup.submitButton")}
+              </ActionButton>
+            }>
             <Form.Item
               name="firstName"
               label={t("profile.page.firstNameLabel")}
@@ -106,20 +114,7 @@ const ProfileSetupPage: React.FC = () => {
                 size="large"
               />
             </Form.Item>
-
-            <Form.Item>
-              <Button
-                type="primary"
-                htmlType="submit"
-                size="large"
-                loading={loading}
-                icon={<SaveOutlined />}
-                block
-                className="auth-submit-btn">
-                {t("profileSetup.submitButton")}
-              </Button>
-            </Form.Item>
-          </Form>
+          </AppForm>
 
           <div className="auth-footer">
             <Text type="secondary">{t("profileSetup.footerNote")}</Text>

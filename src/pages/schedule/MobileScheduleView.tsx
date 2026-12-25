@@ -1,12 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Radio, Spin, Typography } from "antd";
-import { ReloadOutlined } from "@ant-design/icons";
+import { Radio, Typography } from "antd";
+import { AppAlert, PageLoading, ActionButton } from "@/primitives";
 import { ChildTabs } from "../../components/ChildTabs";
 import { AddChildButton } from "../../components/AddChildButton";
-import { DraftBanner } from "../../elements/DraftBanner";
-import { CommittedReadOnlyBanner } from "../../elements/CommittedReadOnlyBanner";
-import type { Child, SelectionStatus } from "../../types";
+import { DraftBanner } from "@/elements/DraftBanner";
+import { CommittedReadOnlyBanner } from "@/elements/CommittedReadOnlyBanner";
+import type { Child, SelectionStatus } from "@/types";
 import type { AgendaEntry } from "./dayAgenda";
 import { ScheduleDayView } from "./ScheduleDayView";
 import type { ScheduleCapabilities } from "./scheduleCapabilities";
@@ -59,14 +59,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
   const { t } = useTranslation();
 
   if (pageLoading) {
-    return (
-      <div className="mobile-schedule-loading">
-        <Spin size="large" />
-        <Typography.Text type="secondary">
-          {t("schedule.page.loading")}
-        </Typography.Text>
-      </div>
-    );
+    return <PageLoading label={t("schedule.page.loading")} />;
   }
 
   const hasChildren = userChildren.length > 0;
@@ -114,11 +107,11 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
               </Radio.Group>
             )}
             {caps.canRefresh && (
-              <Button
-                icon={<ReloadOutlined />}
+              <ActionButton
+                action="refresh"
+                iconOnly
                 onClick={handleRefresh}
                 loading={loading}
-                aria-label={t("common.buttons.refresh")}
                 className="mobile-schedule-refresh"
               />
             )}
@@ -126,7 +119,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         )}
 
       {canManageChildren && !hasChildren && (
-        <Alert
+        <AppAlert
           type="info"
           showIcon
           message={t("schedule.page.alerts.noChildrenFound.title")}
@@ -149,7 +142,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         />
       )}
       {!canManageChildren && !childrenLoading && !hasChildren && (
-        <Alert
+        <AppAlert
           type="info"
           showIcon
           message={t("schedule.page.alerts.childNotLinked.title")}
@@ -157,7 +150,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         />
       )}
       {canManageChildren && hasChildren && !selectedChild && (
-        <Alert
+        <AppAlert
           type="warning"
           showIcon
           message={t("schedule.page.alerts.noChildSelected.title")}
@@ -165,7 +158,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
         />
       )}
       {error && (
-        <Alert
+        <AppAlert
           type="error"
           showIcon
           closable

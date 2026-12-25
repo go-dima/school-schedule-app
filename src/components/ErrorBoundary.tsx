@@ -2,6 +2,7 @@ import React from "react";
 import { Button, Result } from "antd";
 import { useTranslation } from "react-i18next";
 import { useRouteError } from "react-router-dom";
+import "./ErrorBoundary.css";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -88,14 +89,7 @@ function DefaultErrorFallback({
   };
 
   return (
-    <div
-      style={{
-        padding: "50px",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        minHeight: "50dvh",
-      }}>
+    <div className="error-boundary-fallback">
       <Result
         status="error"
         title={t("errors.boundary.title")}
@@ -130,14 +124,7 @@ function RouteErrorFallback() {
   };
 
   return (
-    <div
-      style={{
-        padding: "50px",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        minHeight: "50dvh",
-      }}>
+    <div className="error-boundary-fallback">
       <Result
         status="error"
         title={t("errors.boundary.title")}
@@ -179,14 +166,7 @@ export function ContextErrorBoundary({
     const { t } = useTranslation();
 
     return (
-      <div
-        style={{
-          padding: "50px",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100dvh",
-        }}>
+      <div className="error-boundary-fallback error-boundary-fallback--full">
         <Result
           status="error"
           title={t("errors.auth.title")}

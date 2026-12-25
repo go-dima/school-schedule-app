@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { UserRole } from "../types";
+import type { UserRole } from "@/types";
 import { validateRoleSet, type RoleSetError } from "./roleRules";
 
 describe("validateRoleSet", () => {

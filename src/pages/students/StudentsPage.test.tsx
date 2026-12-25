@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import "../../utils/i18n";
 import i18n from "../../utils/i18n";
-import type { Child } from "../../types";
+import type { Child } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import {
   stubMatchMedia,
@@ -18,7 +18,7 @@ vi.mock("../../contexts/AuthContext", () => ({
     permissions: { canManageRoster: true },
   }),
 }));
-vi.mock("../../services/api", () => ({ childrenApi: {} }));
+vi.mock("@/services/api", () => ({ childrenApi: {} }));
 vi.mock("../../utils/env", () => ({
   isTestScopeEnabled: () => false,
   getAllowedScopes: () => ["prod"],
@@ -70,7 +70,7 @@ vi.mock("../../contexts/AllChildrenContext", () => ({
 const { default: StudentsPage } = await import("./StudentsPage");
 
 // The name search comes first in the filters row, then the grade filter.
-const searchBox = () => screen.getAllByRole("combobox")[0] as HTMLInputElement;
+const searchBox = () => screen.getAllByRole("combobox")[1] as HTMLInputElement;
 const typeSearch = (value: string) =>
   fireEvent.change(searchBox(), { target: { value } });
 
@@ -80,7 +80,7 @@ const tableNames = () =>
   );
 
 const pickGrade = (grade: number) => {
-  const gradeSelect = screen.getAllByRole("combobox")[1];
+  const gradeSelect = screen.getAllByRole("combobox")[0];
   fireEvent.mouseDown(gradeSelect);
   const dropdown = document.querySelector(
     ".ant-select-dropdown:not(.ant-select-dropdown-hidden)"
@@ -172,8 +172,8 @@ describe("StudentsPage filters bar", () => {
 
     const sections = document.querySelectorAll(".filters-section");
     expect(sections).toHaveLength(1);
-    // DOM order: search, then grade, in the filters group; Add in actions.
-    // The groups are ltr, so on screen grade is rightmost, then search.
+    // DOM order: grade, then search, in the filters group; Add in actions.
+    // The groups are RTL, so on screen grade is rightmost, then search.
     const [filters, actions] = Array.from(
       sections[0].querySelectorAll(".filters-row > .ant-space")
     );

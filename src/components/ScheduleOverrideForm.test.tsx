@@ -3,12 +3,12 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
-import type { TimeSlot } from "../types";
+import type { TimeSlot } from "@/types";
 
 vi.mock("../hooks/useStaffMembers", () => ({
   useStaffMembers: () => ({ members: [], loading: false }),
 }));
-vi.mock("../services/supabase", () => ({ supabase: {} }));
+vi.mock("@/services/supabase", () => ({ supabase: {} }));
 vi.mock("../utils/env", () => ({
   isTestScopeEnabled: () => true,
   getAllowedScopes: () => ["prod", "test"],

@@ -1,4 +1,4 @@
-import type { UserRoleData } from "../types";
+import type { UserRoleData } from "@/types";
 import { getRoleFlags } from "./roleFlags";
 
 export interface PermissionsState {

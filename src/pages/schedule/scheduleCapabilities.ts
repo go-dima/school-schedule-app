@@ -1,4 +1,4 @@
-import type { UiMode } from "../../services/uiMode";
+import type { UiMode } from "@/services/uiMode";
 import type { StudentPicker } from "../../components/StudentSearchSelector";
 
 /** Which controls the Schedule page offers on a platform. One object per

@@ -2,18 +2,19 @@ import React from "react";
 import { Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { useTranslation } from "react-i18next";
-import { DAYS_OF_WEEK } from "../types";
-import { ScheduleService } from "../services/scheduleService";
+import { DAYS_OF_WEEK } from "@/types";
+import { ScheduleService } from "@/services/scheduleService";
 import {
   getTimeSlotDisplayInfo,
   isLessonTimeSlot,
   isNonLessonTimeSlot,
+  formatTimeRange,
 } from "../utils/timeSlots";
 import type {
   TimeSlot,
   WeeklySchedule,
   ScheduleOverrideWithTimeSlot,
-} from "../types";
+} from "@/types";
 import "./PrintableSchedule.css";
 import { classMatchesGrade } from "@/utils/grades";
 
@@ -199,10 +200,7 @@ const PrintableSchedule: React.FC<PrintableScheduleProps> = ({
       width: 100,
       className: "print-time-column",
       render: (timeSlot: TimeSlot) => {
-        const timeRange = ScheduleService.formatTimeRange(
-          timeSlot.startTime,
-          timeSlot.endTime
-        );
+        const timeRange = formatTimeRange(timeSlot.startTime, timeSlot.endTime);
         const isCompact = isCompactSlot(timeSlot);
 
         return (

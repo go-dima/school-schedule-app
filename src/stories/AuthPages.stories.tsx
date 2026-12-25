@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { userEvent, within } from "@storybook/testing-library";
 import LoginPage from "../pages/LoginPage";
 import SignupPage from "../pages/SignupPage";
+import ProfileSetupPage from "../pages/ProfileSetupPage";
+import SignupVerifyEmailPage from "../pages/SignupVerifyEmailPage";
+import PendingApprovalPage from "../pages/PendingApprovalPage";
 import {
   AuthContext,
   type AuthContextType,
@@ -73,6 +76,37 @@ export const LoginDefault: LoginStory = {
   render: () => <LoginPage />,
 };
 
+// A failed sign-in: the error alert above the form (closable).
+export const LoginError: LoginStory = {
+  decorators: [
+    Story => (
+      <AuthContext.Provider
+        value={{
+          ...mockAuthValue,
+          signIn: async () => {
+            throw new Error("כתובת האימייל או הסיסמה שגויים");
+          },
+        }}>
+        <Story />
+      </AuthContext.Provider>
+    ),
+  ],
+  render: () => <LoginPage />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(
+      canvasElement.querySelector<HTMLInputElement>("#login_email")!,
+      "parent@example.com"
+    );
+    await userEvent.type(
+      canvasElement.querySelector<HTMLInputElement>("#login_password")!,
+      "wrong-password"
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "התחבר" }));
+    await canvas.findByRole("alert");
+  },
+};
+
 // Signup Page Stories
 const signupMeta: Meta<typeof SignupPage> = {
   title: "Pages/SignupPage",
@@ -104,4 +138,19 @@ export const SignupRoleChosen: SignupStory = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("radio", { name: "הורה" }));
   },
+};
+
+// Profile setup (after signup, before approval): first and last name.
+export const ProfileSetupDefault: LoginStory = {
+  render: () => <ProfileSetupPage />,
+};
+
+// After email signup: the success alert, then the "back to login" button.
+export const SignupVerifyEmail: SignupStory = {
+  render: () => <SignupVerifyEmailPage />,
+};
+
+// Signed up and waiting for an admin: the warning alert, then sign-out.
+export const PendingApprovalDefault: LoginStory = {
+  render: () => <PendingApprovalPage />,
 };

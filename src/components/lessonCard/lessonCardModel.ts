@@ -1,7 +1,4 @@
-import type {
-  ClassWithTimeSlot,
-  ScheduleOverrideWithTimeSlot,
-} from "../../types";
+import type { ClassWithTimeSlot, ScheduleOverrideWithTimeSlot } from "@/types";
 
 /** What a lesson card shows, whichever card renders it (desktop grid,
  * mobile day view). The cards decide how much of it to show. */

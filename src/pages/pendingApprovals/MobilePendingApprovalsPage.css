@@ -4,6 +4,12 @@
   gap: 12px;
 }
 
+/* The column's gap spaces the error alert; three classes beat AppAlert's
+   two-class margin (ADR 0006). */
+.mobile-approvals .app-alert.ant-alert {
+  margin-bottom: 0;
+}
+
 .mobile-approvals-header {
   display: flex;
   align-items: center;
@@ -11,13 +17,11 @@
   gap: 8px;
 }
 
-.mobile-approvals-title {
-  margin: 0 !important;
-  min-width: 0;
-}
-
+/* The refresh button on the left (the end in RTL); the page title is the
+   top bar's. */
 .mobile-approvals-refresh {
   flex-shrink: 0;
+  margin-inline-start: auto;
   width: var(--touch-target);
   height: var(--touch-target);
 }
@@ -45,12 +49,4 @@
   font-size: 48px;
   color: #d9d9d9;
   margin-bottom: 16px;
-}
-
-.mobile-approvals-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 64px 0;
 }

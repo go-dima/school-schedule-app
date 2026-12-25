@@ -1,14 +1,6 @@
 import React, { useState } from "react";
-import {
-  Form,
-  Input,
-  Button,
-  Card,
-  Typography,
-  Alert,
-  Divider,
-  Space,
-} from "antd";
+import { Form, Input, Button, Card, Typography, Divider } from "antd";
+import { AppAlert, AppForm, Flex } from "@/primitives";
 import {
   UserOutlined,
   LockOutlined,
@@ -67,25 +59,35 @@ const LoginPage: React.FC = () => {
           </div>
 
           {localError && (
-            <Alert
+            <AppAlert
               message={t("auth.login.error")}
               description={localError}
               type="error"
               showIcon
               closable
               onClose={() => setLocalError(null)}
-              className="auth-alert"
             />
           )}
 
-          <Form
+          <AppForm
             form={form}
             name="login"
             onFinish={onFinish}
-            layout="vertical"
             requiredMark={false}
             noValidate
-            className="auth-form">
+            className="auth-form"
+            footer={
+              <Button
+                type="primary"
+                htmlType="submit"
+                size="large"
+                loading={loading}
+                disabled={loading}
+                block
+                className="auth-submit-btn">
+                {t("auth.login.loginButton")}
+              </Button>
+            }>
             <Form.Item
               name="email"
               label={t("auth.login.emailLabel")}
@@ -115,24 +117,11 @@ const LoginPage: React.FC = () => {
                 size="large"
               />
             </Form.Item>
-
-            <Form.Item>
-              <Button
-                type="primary"
-                htmlType="submit"
-                size="large"
-                loading={loading}
-                disabled={loading}
-                block
-                className="auth-submit-btn">
-                {t("auth.login.loginButton")}
-              </Button>
-            </Form.Item>
-          </Form>
+          </AppForm>
 
           <Divider plain>{t("auth.login.or")}</Divider>
 
-          <Space direction="vertical" size="small" style={{ width: "100%" }}>
+          <Flex vertical gap="small">
             <Button
               icon={<GoogleOutlined />}
               size="large"
@@ -143,7 +132,7 @@ const LoginPage: React.FC = () => {
               className="oauth-btn google-btn">
               {t("auth.login.googleButton")}
             </Button>
-          </Space>
+          </Flex>
 
           <div className="auth-footer">
             <Text>{t("auth.login.signupPrompt")}</Text>

@@ -59,3 +59,10 @@ A Class or Override whose teacher is a user account (`user_id`), not just a name
 **UI Mode**:
 Which UI a user gets: mobile or desktop. Decided by the device (phones and tablets get mobile; computers, including touch laptops, get desktop), unless the user switched it themselves from the profile menu. It applies to every role and never changes on window resize. Same URLs in both modes; pages without a mobile version render their desktop layout inside the mobile shell.
 _Avoid_: Responsive mode, mobile site (there is no separate site or route)
+
+**Primitive**:
+A generic UI building block in `src/primitives` (a re-exported antd component or a thin wrapper with app defaults, such as `AppDrawer` or `PageLoading`). It knows nothing of the school domain: no scopes, roles, tracks, staff or time slots. The only place antd is imported. See ADR 0004.
+_Avoid_: Component (too broad; components in `src/components` are domain-aware)
+
+**Element**:
+A small domain piece in `src/elements` built on Primitives, such as `TrackTag` or `DraftBanner`.

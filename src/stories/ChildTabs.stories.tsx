@@ -3,7 +3,7 @@ import { action } from "@storybook/addon-actions";
 import { Button, Space } from "antd";
 import { PrinterOutlined, ReloadOutlined } from "@ant-design/icons";
 import { ChildTabs } from "../components/ChildTabs";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 
 const makeChild = (
   id: string,

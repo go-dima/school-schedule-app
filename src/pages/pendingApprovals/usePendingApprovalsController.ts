@@ -3,8 +3,9 @@ import { Form, message } from "antd";
 import type { FormInstance } from "antd";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../contexts/AuthContext";
-import { childrenApi, usersApi } from "../../services/api";
-import type { Child, PendingApproval, Scope, UserRole } from "../../types";
+import { usePendingApprovalsCount } from "../../hooks/usePendingApprovalsCount";
+import { childrenApi, usersApi } from "@/services/api";
+import type { Child, PendingApproval, Scope, UserRole } from "@/types";
 import {
   EMPTY_CHILD_LINK_DRAFT,
   childLinkValue,
@@ -60,6 +61,7 @@ export interface PendingApprovalsController {
 export function usePendingApprovalsController(): PendingApprovalsController {
   const { t } = useTranslation();
   const { permissions } = useAuth();
+  const { setCount } = usePendingApprovalsCount();
   const [pendingApprovals, setPendingApprovals] = useState<PendingApproval[]>(
     []
   );
@@ -127,6 +129,8 @@ export function usePendingApprovalsController(): PendingApprovalsController {
     try {
       const data = await usersApi.getPendingApprovalsWithUsers();
       setPendingApprovals(data);
+      // The sidebar and the page title show the count of the list just loaded.
+      setCount(data.length);
       setLastRefresh(new Date());
     } catch (err) {
       setError(

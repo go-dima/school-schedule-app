@@ -1,0 +1,137 @@
+/* FiltersBar */
+
+/* The wrapper is a <fieldset> (see FiltersBarProps.disabled) so the native
+   `disabled` attribute cascades to every real form control inside --
+   Select/AutoComplete/Radio/Button all render actual <input>/<button>
+   elements under the hood -- which blocks keyboard activation, not just
+   pointer interaction, without threading a `disabled` prop through every
+   possible child. <fieldset> has default browser chrome (border, padding,
+   a quirky min-width) that would otherwise distort this flex layout, so
+   reset it back to an invisible, non-participating wrapper.
+   It is also the bar's size container (#309): the bar stacks by the width
+   it has, not by the window. A block-level fieldset (block, or flex in the
+   flat variant), so it always has the full width of its parent. */
+.filters-section {
+  margin-bottom: 8px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  container: filters-bar / inline-size;
+}
+
+.filters-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* kept: layout, no token */
+/* Both groups are RTL; callers list their items right to left, which keeps
+   the bars' long-standing on-screen order (#249). Packing is mirrored to
+   match the old ltr groups: flex-start is the right edge, flex-end the
+   left. */
+.filters-row > .ant-space:first-child {
+  flex: 1;
+  min-width: 300px;
+}
+
+.filters-row > .ant-space:last-child {
+  flex-shrink: 0;
+}
+
+/* Stacked bar. 764px = the widest the bar is at a 768px window (the flat
+   bar of a full-width page story; in the app 664px boxed to 690px flat in
+   the desktop shell, 680px in the mobile shell), so every bar that stacked
+   at 768px still does. At a 1024px window the narrowest bar is 816px, so it
+   stays one row there. */
+@container filters-bar (max-width: 764px) {
+  .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-row > .ant-space {
+    justify-content: flex-end;
+  }
+
+  .filters-row > .ant-space:last-child {
+    justify-content: flex-start;
+  }
+}
+
+/* Two deliberate variants:
+   - boxed (default): gradient "card" look for the admin table pages
+     (Students, Class Management, User Management);
+   - flat: unboxed row for Schedule, which sits under the tab bar. */
+
+/* Boxed variant */
+.filters-section--boxed {
+  padding: 12px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Pack the filters to the right edge of their flex:1 box (flex-start in
+   RTL), so filters and actions land at opposite ends of the bar, as they
+   always have. */
+.filters-section--boxed .filters-row > .ant-space:first-child {
+  justify-content: flex-start;
+}
+
+.filters-section--disabled {
+  opacity: 0.6;
+}
+
+/* Flat variant. The 8px bottom margin comes from .filters-section. */
+.filters-section--flat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* .filters-row is space-between internally, but as a flex item here it
+   shrinks to its content width by default -- giving it no room to actually
+   spread its two Space groups apart. Stretch it to fill .filters-section--flat
+   so space-between has somewhere to put the space. The base .filters-row rules
+   above also give the first Space `flex: 1` and the last `flex-shrink: 0`,
+   tuned for the boxed variant's original content split -- flex:1 on the
+   first group consumes all the free space itself, leaving nothing for
+   space-between to distribute. Reset both back to content-sized boxes here
+   so space-between alone controls the gap between the two groups. */
+.filters-section--flat .filters-row {
+  width: 100%;
+}
+
+.filters-section--flat .filters-row > .ant-space:first-child,
+.filters-section--flat .filters-row > .ant-space:last-child {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.filters-section--flat span {
+  font-weight: 500;
+  color: #262626;
+}
+
+/* Filter widths (#310). Every TextSearch in a bar is at least 200px wide;
+   :where keeps this default at one class, so a filter-control--N class on
+   the control (any control, also outside a bar) sets another floor. */
+:where(.filters-section) .text-search {
+  min-width: 200px;
+}
+
+.filter-control--120 {
+  min-width: 120px;
+}
+
+.filter-control--220 {
+  min-width: 220px;
+}
+
+.filter-control--250 {
+  min-width: 250px;
+}

@@ -1,4 +1,4 @@
-import type { ChildAccountLink, NewLinkedChild } from "../types";
+import type { ChildAccountLink, NewLinkedChild } from "@/types";
 
 export type ChildLinkMode = "existing" | "new";
 

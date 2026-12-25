@@ -1,4 +1,4 @@
-import type { UserRole, UserRoleData } from "../types";
+import type { UserRole, UserRoleData } from "@/types";
 
 export interface RoleFlags {
   isAdmin: boolean;

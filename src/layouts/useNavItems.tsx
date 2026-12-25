@@ -1,4 +1,4 @@
-import { Badge } from "antd";
+import { CountIcon } from "@/primitives";
 import {
   CalendarOutlined,
   BookOutlined,
@@ -11,9 +11,10 @@ import {
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { usePendingApprovals } from "../hooks/usePendingApprovals";
+import { usePendingApprovalsCount } from "../hooks/usePendingApprovalsCount";
 import { ROUTES } from "../routes/paths";
-import type { MenuProps } from "antd";
+import type { MenuProps } from "@/primitives";
+import "./navItems.css";
 
 export const USER_MANAGEMENT_SUBMENU_KEY = "user-management-submenu";
 
@@ -29,7 +30,7 @@ export function useNavItems({
   const { t } = useTranslation();
   const { roleFlags, permissions } = useAuth();
   const isAdmin = roleFlags.isAdmin;
-  const { pendingApprovalsCount } = usePendingApprovals();
+  const { count: pendingApprovalsCount } = usePendingApprovalsCount();
   const navigate = useNavigate();
 
   return [
@@ -38,18 +39,20 @@ export function useNavItems({
       icon: <CalendarOutlined />,
       label: t("navigation.schedule"),
     },
-    {
-      key: ROUTES.CLASS_MANAGEMENT,
-      icon: <BookOutlined />,
-      label: t("navigation.classManagement"),
-      style: permissions.canManageClasses ? {} : { display: "none" },
-    },
-    {
-      key: ROUTES.STUDENTS,
-      icon: <UsergroupAddOutlined />,
-      label: t("navigation.students"),
-      style: permissions.canManageRoster ? {} : { display: "none" },
-    },
+    permissions.canManageClasses
+      ? {
+          key: ROUTES.CLASS_MANAGEMENT,
+          icon: <BookOutlined />,
+          label: t("navigation.classManagement"),
+        }
+      : null,
+    permissions.canManageRoster
+      ? {
+          key: ROUTES.STUDENTS,
+          icon: <UsergroupAddOutlined />,
+          label: t("navigation.students"),
+        }
+      : null,
     isAdmin
       ? {
           key: USER_MANAGEMENT_SUBMENU_KEY,
@@ -66,20 +69,14 @@ export function useNavItems({
             },
             {
               key: ROUTES.USER_MANAGEMENT_PENDING_APPROVALS,
-              icon:
-                pendingApprovalsCount > 0 ? (
-                  <Badge count={pendingApprovalsCount} size="small" />
-                ) : (
-                  <CheckCircleOutlined />
-                ),
+              icon: (
+                <CountIcon
+                  icon={<CheckCircleOutlined />}
+                  count={pendingApprovalsCount}
+                />
+              ),
               label: (
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    width: "100%",
-                  }}>
+                <div className="nav-item-label">
                   <span>{t("navigation.pendingApprovals")}</span>
                 </div>
               ),

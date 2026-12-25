@@ -1,23 +1,22 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Table,
-  Button,
-  Tag,
-  Space,
-  Typography,
-  message,
-  Divider,
-  Modal,
-  Alert,
-} from "antd";
+import { Button, Tag, Space, Typography, message, Divider } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { FiltersBar } from "../components/FiltersBar";
-import { ToggleFilterGroup } from "../components/ToggleFilterGroup";
-import { RoleTagPicker } from "../components/RoleTagPicker";
+import {
+  AppAlert,
+  AppModal,
+  AppTable,
+  confirmDanger,
+  EmailText,
+  FiltersBar,
+  modalFooter,
+  TextSearch,
+  ToggleGroup,
+} from "@/primitives";
+import { RoleTagPicker } from "@/elements/RoleTagPicker";
 import { useAuth } from "../contexts/AuthContext";
-import { ApiError, childrenApi, usersApi } from "../services/api";
+import { ApiError, childrenApi, usersApi } from "@/services/api";
 import type {
   Child,
   ChildAccountLink,
@@ -25,7 +24,7 @@ import type {
   UserRoleData,
   UserRole,
   UserWithRoles,
-} from "../types";
+} from "@/types";
 import { ChildAccountLinkPicker } from "../components/ChildAccountLinkPicker";
 import {
   EMPTY_CHILD_LINK_DRAFT,
@@ -34,13 +33,12 @@ import {
 } from "../components/childAccountLink";
 import { ROLE_TAG_COLORS } from "../constants/roleColors";
 import { ALL_ROLES } from "../constants/roles";
-import { validateRoleSet, type RoleSetError } from "../services/roleRules";
+import { validateRoleSet, type RoleSetError } from "@/services/roleRules";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { isTestScopeEnabled } from "../utils/env";
 import "./UserManagementPage.css";
-import { ScopeFilter, ScopeSelect } from "../components/ScopeSelector";
+import { ScopeFilter, ScopeSelect } from "@/elements/ScopeSelector";
 import { ALL_SCOPES } from "../constants/scopes";
-import { TextSearch } from "../components/TextSearch";
 import { filterByText } from "@/utils/textSearch";
 
 const ROLE_SET_ERROR_KEYS: Record<RoleSetError, string> = {
@@ -82,7 +80,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
   const [actionLoading, setActionLoading] = useState(false);
   const [selectedRoles, setSelectedRoles] = useState<UserRole[]>([]);
   const [validationError, setValidationError] = useState<string | null>(null);
-  // Every role starts ON (toggled via ToggleFilterGroup below) -- semantically
+  // Every role starts ON (toggled via ToggleGroup below) -- semantically
   // equivalent to the old empty-array "no filter" default, but the UI always
   // shows each role's on/off state instead of hiding it behind a dropdown.
   const [roleFilter, setRoleFilter] = useState<UserRole[]>(ALL_ROLES);
@@ -300,12 +298,10 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
     };
 
     if (isSelfDemotion) {
-      Modal.confirm({
+      confirmDanger({
         title: t("userManagement.page.selfDemotion.title"),
         content: t("userManagement.page.selfDemotion.description"),
         okText: t("userManagement.page.selfDemotion.confirmButton"),
-        cancelText: t("common.buttons.cancel"),
-        okButtonProps: { danger: true },
         onOk: performSave,
       });
       return;
@@ -391,9 +387,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
       width: 140,
       dataIndex: "email",
       sorter: (a, b) => a.email.localeCompare(b.email),
-      render: (email: string) => (
-        <Text copyable={{ tooltips: false }}>{email}</Text>
-      ),
+      render: (email: string) => <EmailText email={email} copyable />,
     },
     {
       title: t("userManagement.table.createdAtColumn"),
@@ -404,7 +398,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
       defaultSortOrder: "descend",
       render: (date: string) => (
-        <Text style={{ fontSize: "12px" }}>
+        <Text className="text-small">
           {new Date(date).toLocaleDateString("he-IL")}
         </Text>
       ),
@@ -420,7 +414,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
       render: (date?: string) => {
         if (!date) {
           return (
-            <Text type="secondary" style={{ fontSize: "12px" }}>
+            <Text type="secondary" className="text-small">
               {t("userManagement.table.neverSignedIn")}
             </Text>
           );
@@ -454,7 +448,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
 
         return (
           <Text
-            style={{ fontSize: "12px" }}
+            className="text-small"
             title={signInDate.toLocaleString("he-IL")}>
             {displayText}
           </Text>
@@ -482,17 +476,15 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             <Tag
               key={role.id}
               color={ROLE_TAG_COLORS[role.role]}
-              style={{
-                opacity: role.approved ? 1 : 0.6,
-                margin: "2px",
-                fontSize: "12px",
-              }}>
+              className={
+                role.approved ? "role-tag" : "role-tag role-tag--pending"
+              }>
               {t(`roles.${role.role}`, role.role)}
               {!role.approved && t("userManagement.table.pendingSuffix")}
             </Tag>
           ))}
           {record.roles.length === 0 && (
-            <Text type="secondary" style={{ fontSize: "12px" }}>
+            <Text type="secondary" className="text-small">
               {t("userManagement.table.noRoles")}
             </Text>
           )}
@@ -539,12 +531,11 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
 
   return (
     <div className="page-content">
-      <Alert
+      <AppAlert
         message={t("userManagement.page.alertMessage")}
         description={t("userManagement.page.alertDescription")}
         type="info"
         showIcon
-        style={{ marginBottom: 24 }}
       />
 
       <FiltersBar
@@ -558,18 +549,10 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             <ScopeFilter value={scopeFilter} onChange={setScopeFilter} />
           )
         }>
-        {/* The bar's groups are ltr: the first child is leftmost. On screen,
-            right to left: role toggles, name search | refresh, scope. */}
-        <TextSearch<string>
-          mode="filter"
-          items={nameSuggestions}
-          getText={name => name}
-          value={nameSearch}
-          onChange={setNameSearch}
-          placeholder={t("userManagement.search.placeholder")}
-          style={{ minWidth: 220 }}
-        />
-        <ToggleFilterGroup<UserRole>
+        {/* Listed right to left (the first child is rightmost): role
+            toggles, name search | refresh (FiltersBar adds it first), scope. */}
+        <ToggleGroup<UserRole>
+          multiple
           value={roleFilter}
           onChange={setRoleFilter}
           options={ALL_ROLES.map(role => ({
@@ -578,24 +561,25 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             color: ROLE_TAG_COLORS[role],
           }))}
         />
+        <TextSearch<string>
+          mode="filter"
+          items={nameSuggestions}
+          getText={name => name}
+          value={nameSearch}
+          onChange={setNameSearch}
+          placeholder={t("userManagement.search.placeholder")}
+          className="filter-control--220"
+        />
       </FiltersBar>
 
-      <Table<UserWithRoles>
+      <AppTable<UserWithRoles>
         columns={columns}
         dataSource={filteredUsers}
         rowKey="id"
         loading={loading}
-        size="small"
         pagination={{
           pageSize: 50,
-          showSizeChanger: true,
-          showQuickJumper: true,
-          showTotal: (total, range) =>
-            t("userManagement.table.pagination", {
-              start: range[0],
-              end: range[1],
-              total,
-            }),
+          noun: t("common.table.noun.users"),
         }}
         locale={{
           emptyText: t("userManagement.table.emptyText"),
@@ -603,7 +587,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         scroll={{ x: 1170 }}
       />
 
-      <Modal
+      <AppModal
         title={t("userManagement.modal.title")}
         open={modalVisible}
         onOk={saveRoles}
@@ -613,40 +597,35 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           setValidationError(null);
         }}
         confirmLoading={actionLoading}
-        okText={t("common.buttons.save")}
-        cancelText={t("common.buttons.cancel")}
+        okText={t("common.actions.save")}
         okButtonProps={{
           disabled:
             selectedRoles.length === 0 ||
             (needsChildLink && !childLinkComplete),
         }}
-        footer={(_, { OkBtn, CancelBtn }) => (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 12,
-            }}>
+        // RTL: save (rightmost), cancel, then any validation message.
+        footer={modalFooter(
+          <>
             {selectedRoles.length === 0 && (
-              <Text type="danger" style={{ fontSize: 13 }}>
+              <Text type="danger">
                 {t("userManagement.page.noRolesValidationError")}
               </Text>
             )}
             {needsChildLink && !childLinkComplete && (
-              <Text type="danger" style={{ fontSize: 13 }}>
+              <Text type="danger">
                 {t("pendingApprovals.childLink.incomplete")}
               </Text>
             )}
-            <CancelBtn />
-            <OkBtn />
-          </div>
+          </>
         )}>
         <p>
           {t("userManagement.modal.description")}{" "}
-          <strong>{selectedUser?.email}</strong>:
+          <strong>
+            <EmailText email={selectedUser?.email} />
+          </strong>
+          :
         </p>
-        <div style={{ marginBottom: 16 }}>
+        <div className="role-picker-section">
           <RoleTagPicker
             roles={ALL_ROLES}
             selected={selectedRoles}
@@ -654,13 +633,11 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           />
         </div>
         {needsChildLink && (
-          <div style={{ marginBottom: 16 }}>
+          <div className="child-link-section child-link-section--compact">
             <Divider orientation="right" plain>
               <Text strong>{t("pendingApprovals.childLink.title")}</Text>
             </Divider>
-            <Text
-              type="secondary"
-              style={{ display: "block", marginBottom: 12 }}>
+            <Text type="secondary" className="child-link-description">
               {t("pendingApprovals.childLink.description")}
             </Text>
             <ChildAccountLinkPicker
@@ -673,14 +650,9 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
           </div>
         )}
         {validationError && (
-          <Alert
-            message={validationError}
-            type="error"
-            showIcon
-            style={{ marginTop: 8 }}
-          />
+          <AppAlert message={validationError} type="error" showIcon />
         )}
-      </Modal>
+      </AppModal>
     </div>
   );
 };

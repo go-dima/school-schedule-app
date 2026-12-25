@@ -4,10 +4,10 @@
   gap: 12px;
 }
 
-/* kept: per-instance value, a theme token would be global */
-/* The banners carry their own bottom margin for the desktop page. */
-.mobile-schedule .ant-alert {
-  margin-bottom: 0 !important;
+/* The column's gap spaces the alerts; three classes beat AppAlert's
+   two-class margin (ADR 0006). */
+.mobile-schedule .app-alert.ant-alert {
+  margin-bottom: 0;
 }
 
 .mobile-schedule-toolbar {
@@ -26,14 +26,6 @@
 .mobile-schedule-toolbar .ant-radio-button-wrapper {
   height: var(--touch-target);
   line-height: 42px;
-}
-
-.mobile-schedule-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 64px 0;
 }
 
 /* The week strip sits right under the child tabs: cancel the column gap

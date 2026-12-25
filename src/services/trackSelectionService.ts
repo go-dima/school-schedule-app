@@ -4,7 +4,7 @@ import type {
   ClassWithTimeSlot,
   ScheduleSelectionWithClass,
   SelectionStatus,
-} from "../types";
+} from "@/types";
 import { classMatchesGrade } from "@/utils/grades";
 
 export interface TrackClassChanges {

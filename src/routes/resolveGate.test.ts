@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { resolveGate } from "./resolveGate";
 import { ROUTES } from "./paths";
-import type { User, UserRoleData } from "../types";
+import type { User, UserRoleData } from "@/types";
 
 const makeUser = (overrides: Partial<User> = {}): User => ({
   id: "user-1",

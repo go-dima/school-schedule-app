@@ -1,17 +1,18 @@
 import React from "react";
-import { Alert, Button, Form, Input, Modal, Select, Space } from "antd";
+import { Form, Input, Select } from "antd";
 import { useTranslation } from "react-i18next";
-import { StaffScheduleService } from "../services/staffScheduleService";
+import { StaffScheduleService } from "@/services/staffScheduleService";
 import { useStaffMembers } from "../hooks/useStaffMembers";
 import type {
   ScheduleOverride,
   ScheduleOverrideWithTimeSlot,
   TimeSlot,
-} from "../types";
-import { DAYS_OF_WEEK } from "../types";
-import { ScopeSelector } from "./ScopeSelector";
-import { TeacherPicker } from "./TeacherPicker";
-import { renderTimeSlotOption } from "./TimeSlotOption";
+} from "@/types";
+import { DAYS_OF_WEEK } from "@/types";
+import { ScopeSelector } from "@/elements/ScopeSelector";
+import { TeacherPicker } from "@/elements/TeacherPicker";
+import { renderTimeSlotOption } from "@/elements/TimeSlotOption";
+import { AppAlert, AppForm, confirmDelete } from "@/primitives";
 
 const { Option } = Select;
 
@@ -78,20 +79,16 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
 
   const handleDelete = () => {
     if (!onDelete) return;
-    Modal.confirm({
-      title: t("schedule.override.deleteConfirmTitle"),
-      content: t("schedule.override.deleteConfirmDescription"),
-      okText: t("schedule.override.confirmDelete"),
-      cancelText: t("schedule.override.confirmCancel"),
-      okButtonProps: { danger: true },
+    confirmDelete({
+      entity: t("schedule.override.deleteEntity"),
+      description: t("schedule.override.deleteConfirmDescription"),
       onOk: onDelete,
     });
   };
 
   return (
-    <Form
+    <AppForm
       form={form}
-      layout="vertical"
       onFinish={handleSubmit}
       initialValues={
         initialValues
@@ -106,12 +103,26 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
           : {
               scope: "prod",
             }
-      }>
-      <Alert
+      }
+      actions={{
+        save: {
+          htmlType: "submit",
+          loading,
+          children: isEdit
+            ? t("schedule.override.updateButton")
+            : t("schedule.override.createButton"),
+        },
+        delete: isEdit &&
+          !!onDelete && {
+            onClick: handleDelete,
+            children: t("schedule.override.deleteButton"),
+          },
+        cancel: { onClick: onCancel },
+      }}>
+      <AppAlert
         type="warning"
         showIcon
         message={t("schedule.override.warningAlert")}
-        style={{ marginBottom: 16 }}
       />
 
       <Form.Item
@@ -176,23 +187,7 @@ const ScheduleOverrideForm: React.FC<ScheduleOverrideFormProps> = ({
         value={form.getFieldValue("scope")}
         onChange={value => form.setFieldValue("scope", value)}
       />
-
-      <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
-        <Space>
-          <Button type="primary" htmlType="submit" loading={loading}>
-            {isEdit
-              ? t("schedule.override.updateButton")
-              : t("schedule.override.createButton")}
-          </Button>
-          <Button onClick={onCancel}>{t("common.buttons.cancel")}</Button>
-          {isEdit && onDelete && (
-            <Button danger onClick={handleDelete}>
-              {t("schedule.override.deleteButton")}
-            </Button>
-          )}
-        </Space>
-      </Form.Item>
-    </Form>
+    </AppForm>
   );
 };
 

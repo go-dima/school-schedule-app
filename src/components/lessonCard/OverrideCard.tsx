@@ -1,8 +1,8 @@
 import React from "react";
 import { Card } from "antd";
-import { EditOutlined } from "@ant-design/icons";
+import { ACTIONS } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import type { ScheduleOverrideWithTimeSlot } from "../../types";
+import type { ScheduleOverrideWithTimeSlot } from "@/types";
 import ClassCardHeader from "./ClassCardHeader";
 import { lessonCardClassName, overrideLesson } from "./lessonCardModel";
 import { OverrideSuffixButton } from "@/elements/OverrideSuffixButton";
@@ -35,8 +35,8 @@ const OverrideCard: React.FC<OverrideCardProps> = ({ override, onEdit }) => {
       />
       {onEdit && (
         <OverrideSuffixButton
-          icon={<EditOutlined />}
-          tooltip={t("schedule.override.editButton")}
+          icon={ACTIONS.edit.icon}
+          tooltip={t("common.actions.edit")}
           onClick={() => onEdit(override)}
         />
       )}

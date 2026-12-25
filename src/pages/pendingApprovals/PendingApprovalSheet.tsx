@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { Space } from "antd";
 import { UserOutlined } from "@ant-design/icons";
-import { BottomSheet } from "../../components/BottomSheet";
+import { BottomSheet } from "@/primitives";
 import type { ApprovalFormController } from "./usePendingApprovalsController";
 import { PendingApprovalForm } from "./PendingApprovalForm";
 import "./PendingApprovalSheet.css";

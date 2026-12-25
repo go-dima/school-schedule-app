@@ -6,7 +6,6 @@
   justify-content: center;
   background: var(--brand-gradient);
   padding: 20px;
-  direction: rtl;
 }
 
 .auth-container {
@@ -30,22 +29,12 @@
   margin-bottom: 32px;
 }
 
-.auth-header .ant-typography h2 {
-  color: var(--ant-color-primary);
-  margin-bottom: 8px !important;
-}
-
-.auth-form {
-  direction: rtl;
-}
-
 .auth-form .ant-form-item-label > label {
   font-weight: 600;
   color: #262626;
 }
 
 .auth-form .ant-input-affix-wrapper {
-  direction: rtl;
   text-align: right;
 }
 
@@ -59,7 +48,6 @@
 }
 
 .auth-form .ant-checkbox-group {
-  direction: rtl;
   text-align: right;
 }
 
@@ -67,10 +55,6 @@
   margin-left: 0;
   margin-right: 8px;
   margin-bottom: 8px;
-}
-
-.auth-form .ant-checkbox-wrapper {
-  direction: rtl;
 }
 
 .auth-form .ant-checkbox-wrapper .ant-checkbox {
@@ -107,16 +91,6 @@
   color: #c23321;
 }
 
-.github-btn {
-  border-color: #333;
-  color: #333;
-}
-
-.github-btn:hover {
-  border-color: #24292e;
-  color: #24292e;
-}
-
 .auth-footer {
   text-align: center;
   margin-top: 24px;
@@ -130,9 +104,9 @@
   margin-top: 8px;
 }
 
-/* Signup role request: the ToggleRadioGroup stretched to the card width,
+/* Signup role request: the ToggleGroup stretched to the card width,
    each option an equal share. Layout only; colors come from
-   ToggleFilterGroup.css. */
+   ToggleGroup.css. */
 .auth-role-picker {
   display: flex;
   flex-direction: column;
@@ -140,11 +114,11 @@
   margin-bottom: 24px;
 }
 
-.auth-role-picker .toggle-filter-group {
+.auth-role-picker .toggle-group {
   display: flex;
 }
 
-.auth-role-picker .toggle-filter-group__option {
+.auth-role-picker .toggle-group__option {
   flex: 1;
   padding: 8px 12px;
 }
@@ -153,29 +127,15 @@
   font-size: 13px;
 }
 
-.auth-alert {
-  margin-bottom: 24px;
-  text-align: right;
-}
-
-.success-alert {
-  margin-bottom: 32px;
-  text-align: right;
-}
-
 .success-alert .ant-alert-description p {
   margin-bottom: 8px;
   line-height: 1.6;
 }
 
-/* kept: RTL hack, moves to #305 */
+/* kept: RTL hack */
 /* RTL specific adjustments */
 .auth-form .ant-form-item-explain-error {
   text-align: right;
-}
-
-.auth-form .ant-input-password {
-  direction: rtl;
 }
 
 .auth-form .ant-input-password .ant-input {
@@ -199,10 +159,6 @@
 
   .auth-header {
     margin-bottom: 24px;
-  }
-
-  .auth-header .ant-typography h2 {
-    font-size: 20px;
   }
 
   .auth-submit-btn {
@@ -248,4 +204,23 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* The pending-approval card centres its content. */
+.auth-card--centered {
+  text-align: center;
+}
+
+/* The large icon above a status page's title. */
+.auth-hero-icon {
+  font-size: 64px;
+  color: var(--ant-color-primary);
+}
+
+.auth-hero-icon--warning {
+  color: var(--ant-color-warning);
+}
+
+.ant-btn.auth-logout-btn {
+  margin-top: 16px;
 }

@@ -3,14 +3,23 @@
 /* AppLayout */
 .app-layout {
   min-height: 100vh;
-  direction: rtl;
+  min-height: 100dvh;
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
 }
 
+/* The shell owns the page height and background: pages set neither. A flex
+   column, so a page-level state (PageLoading) can take the free height with
+   flex: 1 instead of its own viewport height.
+   It is also the named `content` size container (#309, ADR 0005): pages
+   query `@container content`, components query their own root. */
 .app-layout-content {
+  container: content / inline-size;
+  display: flex;
+  flex-direction: column;
   padding: 32px;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
   overflow-x: auto;
 }
 
@@ -24,7 +33,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  direction: rtl;
   position: relative;
 }
 
@@ -51,7 +59,6 @@
 }
 
 .app-logo-text {
-  margin: 0 !important;
   background: var(--brand-gradient);
   background-clip: text;
   -webkit-background-clip: text;
@@ -82,31 +89,13 @@
   flex-shrink: 0;
 }
 
+/* PageTitle: the icon slot, then the text, which ellipsises. */
 .page-title {
   margin: 0 !important;
   color: #f8fafc !important;
   font-weight: 600;
   font-size: 20px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-
-.page-breadcrumb {
-  margin-right: 30px;
-}
-
-/* kept: per-instance value, a theme token would be global */
-.page-breadcrumb .ant-breadcrumb-link {
-  color: #64748b;
-  font-size: 12px;
-}
-
-.page-breadcrumb .anticon {
-  color: #94a3b8;
-  margin-left: 4px;
-  font-size: 11px;
+  gap: 10px;
 }
 
 .app-header-right {
@@ -115,9 +104,10 @@
   gap: 16px;
 }
 
-/* Sidebar */
-.app-sidebar {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+/* Sidebar (two classes: beats antd's one-class .ant-layout-sider rules
+   whatever order the styles load in) */
+.sidebar-container .app-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   border-left: 1px solid #e2e8f0;
   box-shadow: 4px 0 20px rgba(148, 163, 184, 0.08);
 }
@@ -167,21 +157,6 @@
   transform: translateX(100%);
 }
 
-.sidebar-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  font-size: 16px;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.sidebar-trigger:hover {
-  transform: scale(1.05);
-}
-
 .sidebar-menu {
   border: none;
   background: transparent;
@@ -190,7 +165,6 @@
 
 /* kept: no token (gradient/transform/shimmer) */
 .sidebar-menu .ant-menu-item {
-  direction: rtl;
   text-align: right;
   margin: 6px 0;
   border-radius: 12px;
@@ -235,7 +209,6 @@
 }
 
 .sidebar-menu .ant-menu-submenu > .ant-menu-submenu-title {
-  direction: rtl;
   text-align: right;
   border-radius: 12px;
   padding: 16px 20px;
@@ -318,22 +291,6 @@
   margin-bottom: 24px;
 }
 
-.page-header {
-  margin-bottom: 32px;
-  border-bottom: 2px solid #f1f5f9;
-  padding-bottom: 20px;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border-radius: 12px;
-  padding: 24px;
-  margin: -32px -32px 32px -32px;
-}
-
-.page-header .page-title {
-  margin: 0 !important;
-  color: #1e293b;
-  font-weight: 700;
-}
-
 .page-title {
   margin: 0 !important;
   color: #334155;
@@ -349,10 +306,6 @@
   .page-title {
     font-size: 18px !important;
     color: #f8fafc !important;
-  }
-
-  .page-breadcrumb {
-    font-size: 11px;
   }
 }
 
@@ -374,6 +327,7 @@
     height: 30px;
   }
 
+  /* kept: !important beats antd's h4 font-size */
   .app-logo-text {
     font-size: 14px !important;
   }
@@ -387,23 +341,15 @@
     font-size: 16px;
   }
 
-  .page-breadcrumb {
-    display: none;
-  }
-
-  .app-sidebar {
-    position: fixed !important;
+  .sidebar-container .app-sidebar {
+    position: fixed;
     z-index: 1000;
     height: 100vh;
+    height: 100dvh;
   }
 
   .page-content {
     border-radius: 12px;
-  }
-
-  .page-header {
-    margin: -20px -20px 24px -20px;
-    padding: 20px;
   }
 }
 
@@ -434,6 +380,7 @@
     font-size: 14px;
   }
 
+  /* kept: !important beats antd's h4 font-size */
   .app-logo-text {
     font-size: 12px !important;
   }
@@ -441,6 +388,7 @@
   .app-layout-content {
     padding: 16px;
     min-height: calc(100vh - 60px);
+    min-height: calc(100dvh - 60px);
   }
 }
 
@@ -448,10 +396,12 @@
 .sidebar-container {
   position: relative;
   height: 100vh;
+  height: 100dvh;
 }
 
 .sidebar-container .app-sidebar {
-  height: calc(100vh - 50px) !important;
+  height: calc(100vh - 50px);
+  height: calc(100dvh - 50px);
 }
 
 /* kept: layout, no token */
@@ -459,13 +409,14 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
 }
 
 .sidebar-trigger-bar {
   position: fixed;
   bottom: 0;
   right: 0;
+  width: 250px;
   height: 50px;
   background: linear-gradient(
     135deg,
@@ -479,6 +430,11 @@
   z-index: 1001;
   box-shadow: 0 -4px 20px
     color-mix(in srgb, var(--ant-color-primary) 20%, transparent);
+}
+
+/* The sidebar's collapsed width. */
+.sidebar-trigger-bar--collapsed {
+  width: 80px;
 }
 
 .sidebar-trigger-bar:hover {
@@ -499,7 +455,6 @@
   padding: 0 16px;
   font-size: 16px;
   gap: 12px;
-  direction: rtl;
 }
 
 .sidebar-trigger-text {
@@ -521,7 +476,8 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .sidebar-container .app-sidebar {
-    height: calc(100vh - 48px) !important;
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
   }
 
   .sidebar-trigger-bar {
@@ -541,7 +497,8 @@
 
 @media (max-width: 480px) {
   .sidebar-container .app-sidebar {
-    height: calc(100vh - 44px) !important;
+    height: calc(100vh - 44px);
+    height: calc(100dvh - 44px);
   }
 
   .sidebar-trigger-bar {
@@ -557,11 +514,4 @@
   .sidebar-trigger-text {
     font-size: 11px;
   }
-}
-
-.by-ui-mode-loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
 }

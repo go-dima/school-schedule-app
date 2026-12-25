@@ -1,0 +1,21 @@
+/* The icon slot keeps its size; the text takes the rest of the row and
+   ellipsises. Flex centring keeps the icon on the text line's centre at
+   every font size. */
+.app-page-title {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.app-page-title__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.app-page-title__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

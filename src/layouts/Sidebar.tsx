@@ -1,5 +1,5 @@
 import React from "react";
-import { Layout, Menu } from "antd";
+import { Layout, Menu } from "@/primitives";
 import { MenuFoldOutlined, MenuUnfoldOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -63,10 +63,9 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
 
       {/* Sidebar trigger bar at bottom */}
       <div
-        className="sidebar-trigger-bar"
-        style={{
-          width: collapsed ? "80px" : "250px",
-        }}
+        className={`sidebar-trigger-bar${
+          collapsed ? " sidebar-trigger-bar--collapsed" : ""
+        }`}
         onClick={onToggle}>
         <div className="sidebar-trigger-content">
           {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}

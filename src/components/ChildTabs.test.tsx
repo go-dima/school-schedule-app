@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
-import type { Child } from "../types";
+import type { Child } from "@/types";
 import { GetGradeName } from "@/utils/grades";
 import { ChildTabs } from "./ChildTabs";
 

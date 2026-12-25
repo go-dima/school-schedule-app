@@ -3,10 +3,12 @@ import type {
   ScheduleOverrideWithChildName,
   ScheduleSelectionWithClass,
   StaffDirectoryEntry,
+  StaffKey,
+  StaffMember,
   StaffSelection,
   TeacherTitlePair,
   WeeklySchedule,
-} from "../types";
+} from "@/types";
 import { classesApi, scheduleApi, scheduleOverridesApi, staffApi } from "./api";
 import { ScheduleService } from "./scheduleService";
 
@@ -16,9 +18,6 @@ const HIDDEN_TEACHER_NAMES = new Set(["חונכ/ת", "כללי", "לא ידוע"
 
 const OVERRIDE_ID_PREFIX = "override:";
 const SELECTION_ID_PREFIX = "selection:";
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Everything ScheduleTable / printSchedule need to render one staff
@@ -36,40 +35,6 @@ export interface StaffView {
   userSelections: ScheduleSelectionWithClass[];
   // Override pseudo-class id -> number of children in that group.
   extraEnrollmentCounts: Map<string, number>;
-}
-
-/**
- * Who a Staff View shows: a user account (classes/overrides linked by
- * user_id, plus the Special Classes they selected for children), or a
- * name-only teacher without an account (matched on `teacher` text).
- */
-export type StaffKey =
-  | { kind: "user"; id: string }
-  | { kind: "name"; name: string };
-
-/**
- * A pickable staff member. `teaches` is false when they have no regular
- * (non-Special) catalog lesson -- still listed, but after everyone who does.
- */
-export interface StaffMember {
-  key: StaffKey;
-  label: string;
-  teaches: boolean;
-}
-
-/** `?selected=` value -> key: a UUID is a user, anything else a name. */
-export function parseStaffKey(
-  param: string | null | undefined
-): StaffKey | undefined {
-  const value = param?.trim();
-  if (!value) return undefined;
-  return UUID_PATTERN.test(value)
-    ? { kind: "user", id: value }
-    : { kind: "name", name: value };
-}
-
-export function staffKeyToParam(key: StaffKey): string {
-  return key.kind === "user" ? key.id : key.name;
 }
 
 export const EMPTY_STAFF_VIEW: StaffView = {

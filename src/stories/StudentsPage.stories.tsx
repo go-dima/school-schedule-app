@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import StudentsPage from "../pages/students/StudentsPage";
 import { AuthContext } from "../contexts/AuthContextObject";
 import { AllChildrenProvider } from "../contexts/AllChildrenContext";
-import { childrenApi } from "../services/api";
+import { childrenApi } from "@/services/api";
 import { mockAdminAuth } from "./fixtures/mockAuth";
 import { mockAllStudents } from "./fixtures/childFixtures";
 import { StubbedApis } from "./fixtures/stubApis";

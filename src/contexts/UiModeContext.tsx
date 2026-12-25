@@ -6,7 +6,7 @@ import {
   parseUiModeOverride,
   resolveUiMode,
   type UiMode,
-} from "../services/uiMode";
+} from "@/services/uiMode";
 import { trackEvent, AnalyticsEvent } from "../utils/analytics";
 import { UiModeContext, type UiModeContextValue } from "./UiModeContextObject";
 

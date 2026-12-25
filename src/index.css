@@ -1,4 +1,5 @@
 @import "./styles/schedule-colors.css";
+@import "./styles/class-card-text.css";
 
 /* Self-hosted Assistant (variable, weights 200-800). Family name "Assistant" keeps the font stacks unchanged. */
 @font-face {
@@ -68,11 +69,48 @@ body {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
-  direction: rtl;
   text-align: right;
 }
 
 #root {
   min-height: 100vh;
   min-height: 100dvh;
+}
+
+/* Small and muted text (#310). Colours are antd tokens (ADR 0003):
+   secondary is 65% black, tertiary 45% (antd Typography type="secondary"). */
+.text-small {
+  font-size: 12px;
+}
+
+.text-secondary {
+  color: var(--ant-color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--ant-color-text-tertiary);
+}
+
+/* Layout helpers (#310). Two classes beat antd's own one-class rules. */
+.full-width {
+  width: 100%;
+}
+
+.ant-typography.title-flush {
+  margin: 0;
+}
+
+/* App defaults (#360): deliberate app-wide overrides of antd, set once here
+   instead of leaking from page CSS. */
+
+/* A tag keeps 4px from the next one (antd: 8px) and none before it. */
+.ant-tag {
+  margin-inline: 0 4px;
+}
+
+/* Alert text starts at the reading start (right), also inside a centred
+   card (the pending approval screen). */
+.ant-alert-message,
+.ant-alert-description {
+  text-align: start;
 }

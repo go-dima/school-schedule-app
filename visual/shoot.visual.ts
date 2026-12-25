@@ -120,10 +120,7 @@ for (const id of ids) {
 
   test(id, async ({ page }, testInfo) => {
     const viewport = testInfo.project.name;
-    test.skip(
-      !allowed.includes(viewport as never),
-      "viewport opted out by tag"
-    );
+    test.skip(!allowed.includes(viewport), "viewport opted out by tag");
 
     // Count every request that leaves localhost, and block it.
     const externals: string[] = [];
