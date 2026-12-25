@@ -28,6 +28,8 @@ keeping its own context lean. Practised on #302 to #307, #334 and the
 - **Plan reviewer**: cheap Haiku agent (`scout` or `model: haiku`), clean context.
 - **Implementer**: subagent in its own git worktree.
 - **PR reviewer**: the `reviewer` subagent (read-only).
+- **Intent reviewer**: cheap Haiku agent, clean context. It sees only the
+  issue and the PR, never the plan or the chat.
 
 ## The loop
 
@@ -42,7 +44,7 @@ graph TD
   C1 --> D["3. Adjustments (authoritative)"]
   C2 --> D --> D2["Spec via /mattpocock-skills:to-spec, posted on #N"]
   D2 --> E["4. Implement: worktree + gh stack, per-layer checks"]
-  E --> F["5. Open PRs with the pr-body skill"] --> G["6. reviewer subagent, fixes merged up"]
+  E --> F["5. Open PRs with the pr-body skill"] --> G["6. reviewer subagent and clean-context intent review, fixes merged up"]
   G --> H["7. User review: approve / discuss per item"]
   H -- "Discuss" --> I["Discuss in chat, then fix, merge up, reshoot"] --> H
   H -- "All approved + user says go" --> J["8. Merge in stack order, close issues, clean worktrees"]
@@ -146,6 +148,16 @@ Write each body with the `pr-body` skill. `Refs #N`; never closing keywords
 ### 6. Review the PR
 
 Run the `reviewer` subagent on each PR. The implementer fixes its findings.
+
+Also run an **intent review** on each PR, as soon as it is open. Use a Haiku
+agent with clean context: give it only the issue (body and comments) and the PR
+(`gh pr view`, `gh pr diff`), not the plan or the chat. It checks each
+acceptance criterion and the issue's "Why" (met, partly, not met, with
+`file:line`), and lists what the PR adds that the issue did not ask for and
+what the issue asked for that the PR leaves out. A deviation that an issue
+comment explains counts as explained. The coordinator relays mismatches to
+the user before step 7. For a stack, review every layer against its own issue.
+
 A fix on a lower layer is merged up into the layers above (merge commit, no
 force-push). A restack goes ahead only with the user's approval, and then
 pushes with `--force-with-lease`.
@@ -206,13 +218,14 @@ Merge only on the user's explicit "go". Then:
 
 ## Common mistakes
 
-| Mistake                                        | Instead                                                   |
-| ---------------------------------------------- | --------------------------------------------------------- |
-| Several decisions in one message               | One decision per message, with a pick                     |
-| Plan counts from memory                        | grep and count; the Haiku review checks them              |
-| `Closes #N` in a PR body                       | `Refs #N`; close after merge                              |
-| Changing code on a "discuss" tick              | Discuss in chat first                                     |
-| Rebasing a lower-layer fix up                  | Merge it up; restack only with approval                   |
-| `!important` or load order to beat antd        | Two or three classes (specificity)                        |
-| Preserving leaked styles to keep pixels        | One shared simple style; show before/after                |
-| Deleting a branch after merge without checking | Diff its files against the PR head (`refs/pull/<N>/head`) |
+| Mistake                                                   | Instead                                                            |
+| --------------------------------------------------------- | ------------------------------------------------------------------ |
+| Several decisions in one message                          | One decision per message, with a pick                              |
+| Plan counts from memory                                   | grep and count; the Haiku review checks them                       |
+| `Closes #N` in a PR body                                  | `Refs #N`; close after merge                                       |
+| Changing code on a "discuss" tick                         | Discuss in chat first                                              |
+| Skipping the intent review because the code review passed | Run both: one checks the code, the other checks the issue's intent |
+| Rebasing a lower-layer fix up                             | Merge it up; restack only with approval                            |
+| `!important` or load order to beat antd                   | Two or three classes (specificity)                                 |
+| Preserving leaked styles to keep pixels                   | One shared simple style; show before/after                         |
+| Deleting a branch after merge without checking            | Diff its files against the PR head (`refs/pull/<N>/head`)          |
