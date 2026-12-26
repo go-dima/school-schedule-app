@@ -127,3 +127,34 @@ export const mockStaffAuth: AuthContextType = {
     isChild: false,
   },
 };
+
+const childRole: UserRoleData = {
+  id: "role-child-1",
+  userId: "child-1",
+  role: "child",
+  approved: true,
+  createdAt: "2024-01-01T00:00:00Z",
+  updatedAt: "2024-01-01T00:00:00Z",
+};
+
+// A child user: picks for their own linked student, in a draft like a parent,
+// but has no children to add or switch between. No admin menu items, so the
+// shell makes no Supabase call.
+export const mockChildAuth: AuthContextType = {
+  ...mockParentAuth,
+  user: { firstName: "נועה", lastName: "כהן", email: "noa@example.com" },
+  userRoles: [childRole],
+  currentRole: childRole,
+  hasRole: role => role === "child",
+  permissions: {
+    ...mockParentAuth.permissions,
+    canManageChildren: false,
+  },
+  roleFlags: {
+    isAdmin: false,
+    isStaff: false,
+    isModerator: false,
+    isParent: false,
+    isChild: true,
+  },
+};

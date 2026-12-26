@@ -318,6 +318,18 @@ export const Default: Story = {
 };
 ```
 
+### Mobile mode
+
+The UI Mode (`mobile` or `desktop`, ADR 0001) also sets the primitives' look: sheets, cards, the filters sheet (ADR 0007). To see it:
+
+- **Chrome DevTools device toolbar:** pick a phone. It emulates a coarse pointer and no hover, which is what detection reads (ADR 0002), so reload after switching.
+- **The profile menu on a computer:** the "תצוגת נייד" switch (mobile view). It stores `uiMode` in localStorage, per browser; switch it back the same way.
+- **Storybook:** `parameters: { mode: "mobile" }` on a story, or the toolbar mode switch. Stories mounted in `MobileShell` follow the shell's mode.
+
+Rollback: per user, the profile menu's "תצוגת שולחן עבודה" (desktop view). For everyone, revert the layer 9 merge commit (#384) or promote the previous Vercel deployment. There is no feature flag.
+
+What only a real phone shows (Android back gesture, keyboard, 200% text, tablet orientation): [docs/mobile-device-checklist.md](docs/mobile-device-checklist.md).
+
 ## Testing
 
 ### Unit Tests

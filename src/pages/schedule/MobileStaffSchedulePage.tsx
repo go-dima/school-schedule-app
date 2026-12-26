@@ -9,14 +9,16 @@ import { useChildDayView } from "./useChildDayView";
 import { useChildScheduleController } from "./useChildScheduleController";
 import { useScheduleViewTab } from "./useScheduleViewTab";
 
-// The mobile page's controls: tapping lessons stays off until #384.
+// The mobile page's controls: tapping a lesson on the students tab opens the
+// class-selection sheet (staff only; see `useChildDayView`).
 const caps = scheduleCapabilities("mobile");
 
 // One school day at a time for staff and admins in mobile UI Mode: the
 // students, my schedule and staff tabs over the day view. The students tab
 // is a child's schedule (the one a tap may edit, behind `caps.canPickClasses`
 // and the viewer's rights, as for parents); my schedule and staff are one
-// staff member's plain week. Not routed yet: #384 sends staff here.
+// staff member's plain week. `MobileSchedulePage` sends staff, admins and
+// moderators here.
 const MobileStaffScheduleContent: React.FC = () => {
   const { staffStudent, view, catalog, selection, overrides, status } =
     useChildScheduleController();

@@ -4,6 +4,7 @@ import { ChildProvider } from "./contexts/ChildContext";
 import { AllChildrenProvider } from "./contexts/AllChildrenContext";
 import { ContextErrorBoundary } from "./components/ErrorBoundary";
 import { UiModeProvider } from "./contexts/UiModeContext";
+import { UiModePrimitives } from "./contexts/UiModePrimitives";
 import { PendingApprovalsCountProvider } from "./contexts/PendingApprovalsCountContext";
 import { router } from "./routes/router";
 import { Button, PageLoading, Result } from "@/primitives";
@@ -46,15 +47,17 @@ function App() {
   return (
     <ContextErrorBoundary>
       <UiModeProvider>
-        <AuthProvider>
-          <PendingApprovalsCountProvider>
-            <ChildProvider>
-              <AllChildrenProvider>
-                <AppContent />
-              </AllChildrenProvider>
-            </ChildProvider>
-          </PendingApprovalsCountProvider>
-        </AuthProvider>
+        <UiModePrimitives>
+          <AuthProvider>
+            <PendingApprovalsCountProvider>
+              <ChildProvider>
+                <AllChildrenProvider>
+                  <AppContent />
+                </AllChildrenProvider>
+              </ChildProvider>
+            </PendingApprovalsCountProvider>
+          </AuthProvider>
+        </UiModePrimitives>
       </UiModeProvider>
     </ContextErrorBoundary>
   );

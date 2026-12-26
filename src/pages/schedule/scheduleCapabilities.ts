@@ -28,17 +28,20 @@ const DESKTOP: ScheduleCapabilities = {
   showReadOnlyNotice: true,
 };
 
-// Mobile is a read-only view for now. Staff and admins get the desktop page
-// in the mobile shell, so the view tabs stay: they open on My Schedule and the
-// student picker is one tap away. Only class managers see the tabs.
+// Mobile: the day view. Parents and children switch between their draft and
+// the committed schedule and pick classes in a sheet; staff pick for a student.
+// The roles still decide who may (a parent cannot edit the committed view).
+// The view tabs stay for class managers: they open on My Schedule and the
+// student picker is one tap away. No print, refresh button, add-child or
+// read-only notice here: the toggle already says the committed view is read
+// only.
 const MOBILE: ScheduleCapabilities = {
-  canChooseDraft: false,
+  canChooseDraft: true,
   canPickView: true,
   canRefresh: false,
   canPrint: false,
   canAddChild: false,
-  // Built in #241 but closed until the last layer (#384) turns it on.
-  canPickClasses: false,
+  canPickClasses: true,
   showReadOnlyNotice: false,
 };
 

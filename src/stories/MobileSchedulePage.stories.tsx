@@ -10,6 +10,7 @@ import {
 } from "../pages/schedule/SlotPickerDrawer";
 import type { Child } from "@/types";
 import { MobileShell } from "./fixtures/mobileShell";
+import { mockChildAuth } from "./fixtures/mockAuth";
 import {
   buildUserSelections,
   conflictingClassIds,
@@ -103,6 +104,15 @@ export const ParentWithTwoChildren: Story = {};
 /** A child user (or a parent of one child) sees no child tabs. */
 export const SingleChild: Story = {
   args: { userChildren: [children[0]], canManageChildren: false },
+};
+
+/** A child user: their own schedule, no child tabs, the draft/committed
+ * switch on top (committed first, read only). */
+export const ChildOwnSchedule: Story = {
+  args: { userChildren: [children[0]], canManageChildren: false },
+  render: args => (
+    <MobileShell auth={mockChildAuth} page={<MobileScheduleView {...args} />} />
+  ),
 };
 
 /** No child chosen: the alert sits between the tabs and nothing else. */
@@ -247,6 +257,13 @@ export const PickingSheetOpen: Story = {
   play: async ({ canvasElement }) => {
     await tapRow(canvasElement, ".schedule-cell.multiple");
   },
+};
+
+/** The draft view: the banner under the switch, rows open the sheet. */
+export const ParentDraftView: Story = {
+  parameters: { mode: "mobile" },
+  args: { viewCommitted: false, viewStatus: "draft" },
+  render: args => <PickingPage args={args} initialIds={selectedClassIds} />,
 };
 
 /** Thursday's conflicting row: the sheet lists both saved classes. */

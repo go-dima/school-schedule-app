@@ -1,22 +1,22 @@
 import React, { useState } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { ScheduleCatalogProvider } from "../../contexts/ScheduleCatalogContext";
-import SchedulePage from "./SchedulePage";
+import MobileStaffSchedulePage from "./MobileStaffSchedulePage";
 import { useChildScheduleController } from "./useChildScheduleController";
 import { scheduleCapabilities } from "./scheduleCapabilities";
 import { MobileScheduleView } from "./MobileScheduleView";
 import { SlotPickerDrawer } from "./SlotPickerDrawer";
 import { useChildDayView } from "./useChildDayView";
 
-// The mobile page's controls: a read-only view of the committed schedule.
+// The mobile page's controls: the draft/committed switch and picking classes
+// on a day, for the roles that may (see `scheduleCapabilities`).
 const caps = scheduleCapabilities("mobile");
 
 // One school day at a time, for parents and children (incl. staff+parent
 // users) in mobile UI Mode: a week strip, then the day's slots as a list.
 // Swipe or tap the strip to change day. Tapping a lesson opens the
-// class-selection sheet, but only when `caps.canPickClasses` is on and the
-// viewer can edit the shown schedule (a parent in the draft view); the last
-// layer (#384) turns it on.
+// class-selection sheet when the viewer can edit the shown schedule (a
+// parent or child in the draft view; the committed view is read only).
 const MobileScheduleContent: React.FC = () => {
   const { child, view, catalog, selection, overrides, status } =
     useChildScheduleController();
@@ -60,12 +60,11 @@ const MobileScheduleContent: React.FC = () => {
   );
 };
 
-// Parents and children (incl. staff+parent users) get the day view; pure
-// staff and admins keep the desktop schedule (Staff View, filters, modals)
-// inside the mobile shell.
+// Parents and children (incl. staff+parent users) get the day view; staff,
+// admins and moderators get the staff page (students, my schedule, staff).
 const MobileSchedulePage: React.FC = () => {
   const { permissions } = useAuth();
-  if (!permissions.canPickSchedule) return <SchedulePage />;
+  if (!permissions.canPickSchedule) return <MobileStaffSchedulePage />;
   return (
     <ScheduleCatalogProvider>
       <MobileScheduleContent />

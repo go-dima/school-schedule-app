@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-10-05
 - Issues: #233 (tracking), #234
+- Amended: #384
 
 ## Context
 
@@ -16,7 +17,7 @@ Phones need a different UI from desktop. The schedule grid (5 days × N time slo
   - The device is detected once per load.
 - The override is a per-browser preference (localStorage key `uiMode`), set from the profile menu.
 - **Same URLs in both modes.** The router swaps a route's _element_ by mode. It does not use separate paths.
-- Pages without a mobile version render their desktop component inside the mobile shell.
+- The schedule and pending approvals have their own mobile page (the router swaps the element by mode). Every other page is one page: its building blocks (sheet, cards, filters sheet) change with the mode through the primitives ([ADR 0007](0007-primitives-mode-and-one-look.md)), so there is no desktop component inside the mobile shell. On the schedule, parents and children get the day view; staff, admins and moderators get the staff day view (`MobileStaffSchedulePage`: students, my schedule, staff). Staff on a phone do not have print, adding class slots, one-off lessons or the group and track edit; the profile menu's "desktop view" has them.
 - Page logic lives in controller hooks shared by the desktop and mobile views.
 
 ## Alternatives rejected
