@@ -262,9 +262,20 @@ describe("StudentsPage cards on a phone", () => {
     expect(document.querySelector("table")).toBeNull();
     expect(tableNames()).toEqual(["נועה כהן", "נועם לוי", "Dana Levi"]);
     const card = document.querySelector(".data-card") as HTMLElement;
+    // The grade is in the meta line (no label), the other facts are rows.
+    expect(card.querySelector(".data-card__meta")?.textContent).toBe(
+      GetGradeName(3)
+    );
+    // The group and track tags are on the far side.
+    expect(card.querySelector(".data-card__aside")?.textContent).toContain(
+      i18n.t("classManagement.table.groupTag", { group: 1 })
+    );
     expect(
       [...card.querySelectorAll("dt")].map(dt => dt.textContent)
-    ).toContain(i18n.t("students.table.grade"));
+    ).not.toContain(i18n.t("students.table.grade"));
+    expect(
+      [...card.querySelectorAll("dt")].map(dt => dt.textContent)
+    ).toContain(i18n.t("students.table.createdDate"));
 
     fireEvent.click(
       card.querySelector(".data-card__actions button") as HTMLElement

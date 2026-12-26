@@ -11,6 +11,7 @@ import {
 import {
   AppModal,
   AppTable,
+  type AppTableColumns,
   confirmDelete,
   FilterPlace,
   FiltersBar,
@@ -24,7 +25,6 @@ import {
   UserDeleteOutlined,
   MoreOutlined,
 } from "@ant-design/icons";
-import type { ColumnsType } from "antd/es/table";
 import { ChildForm } from "../../components/ChildForm";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
 import { GroupTrackTags } from "@/elements/GroupTrackTags";
@@ -65,7 +65,7 @@ const StudentsPage: React.FC = () => {
   // its state stays all-on, and it is neither shown nor counted).
   const showScope = access.isAdmin && isTestScopeEnabled();
 
-  const columns: ColumnsType<ChildWithParent> = [
+  const columns: AppTableColumns<ChildWithParent> = [
     {
       title: t("students.table.name"),
       key: "name",
@@ -81,12 +81,14 @@ const StudentsPage: React.FC = () => {
       dataIndex: "grade",
       key: "grade",
       width: 120,
+      card: "meta",
       render: (grade: number) => GetGradeName(grade),
     },
     {
       title: t("students.table.groupTrack"),
       key: "groupTrack",
       width: 140,
+      card: "aside",
       align: "center",
       render: (_, record) => (
         <GroupTrackTags

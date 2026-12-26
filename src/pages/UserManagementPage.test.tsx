@@ -280,6 +280,46 @@ describe("UserManagementPage cards on a phone", () => {
     fireEvent.click(corner as HTMLElement);
     expect(await screen.findByRole("dialog")).toBeTruthy();
   });
+
+  it("puts the roles on the far side, one tag above the other, and keeps the other facts as rows", async () => {
+    const extra = ["admin", "parent"] as UserRole[];
+    users[0].roles.push(
+      ...extra.map((role, i) => ({
+        id: `u1-extra-${i}`,
+        userId: "u1",
+        role,
+        approved: i === 0,
+        createdAt: "",
+        updatedAt: "",
+      }))
+    );
+    try {
+      render(
+        <PrimitivesModeProvider mode="mobile">
+          <UserManagementPage />
+        </PrimitivesModeProvider>
+      );
+      await waitFor(() =>
+        expect(document.querySelectorAll(".data-card")).toHaveLength(4)
+      );
+
+      const withRoles = Array.from(
+        document.querySelectorAll<HTMLElement>(".data-card")
+      ).find(c => c.querySelectorAll(".role-tag").length === 3) as HTMLElement;
+      expect(withRoles).toBeTruthy();
+      const aside = withRoles.querySelector(".data-card__aside") as HTMLElement;
+      expect(aside.querySelectorAll(".role-tag")).toHaveLength(3);
+      expect(
+        withRoles.querySelector(".data-card__main")?.querySelector(".role-tag")
+      ).toBeNull();
+      // Not a role row: the label/value rows are the user's other facts.
+      expect(
+        Array.from(withRoles.querySelectorAll("dt")).map(dt => dt.textContent)
+      ).not.toContain(i18n.t("userManagement.table.rolesColumn"));
+    } finally {
+      users[0].roles.length = 1;
+    }
+  });
 });
 
 describe("UserManagementPage info box", () => {
