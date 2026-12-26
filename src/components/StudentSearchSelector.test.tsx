@@ -88,6 +88,7 @@ const Picker = ({
       }}
       mode="pick"
       picker={picker}
+      placeholder="בחר"
     />
   );
 };
@@ -282,12 +283,26 @@ describe("StudentSearchSelector", () => {
     it("opens a bottom sheet instead of the dropdown", () => {
       const onSelect = vi.fn();
       render(<Picker onChildSelect={onSelect} picker="sheet" />);
-      fireEvent.click(screen.getByRole("textbox"));
+      fireEvent.click(screen.getByRole("button", { name: /בחר/ }));
 
       expect(document.querySelector(".ant-select")).toBeNull();
       expect(screen.getAllByRole("option")).toHaveLength(3);
       fireEvent.click(screen.getByRole("option", { name: /Dana Levi/ }));
       expect(onSelect).toHaveBeenCalledWith("c3");
+    });
+
+    it("shows the picked student on the button and clears it with נקה", () => {
+      const onSelect = vi.fn();
+      render(<Picker initial="c3" onChildSelect={onSelect} picker="sheet" />);
+      expect(screen.getByRole("button", { name: /Dana Levi/ })).toBeTruthy();
+
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: new RegExp(`^${i18n.t("common.clear")}`),
+        })
+      );
+      expect(onSelect).toHaveBeenCalledWith(undefined);
+      expect(screen.getByRole("button", { name: /בחר/ })).toBeTruthy();
     });
   });
 });

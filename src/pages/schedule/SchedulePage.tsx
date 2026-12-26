@@ -608,6 +608,7 @@ const SchedulePageContent: React.FC = () => {
               value={selectedStaffParam}
               onChange={handleStaffSelect}
               disabled={refreshing}
+              picker={caps.studentPicker}
               placeholder={t("schedule.page.placeholders.selectStaff")}
             />
           </FilterField>

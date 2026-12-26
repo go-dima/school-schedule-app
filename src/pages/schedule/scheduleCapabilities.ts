@@ -14,8 +14,8 @@ export interface ScheduleCapabilities {
   canAddChild: boolean;
   /** The "committed view is read only" notice. */
   showReadOnlyNotice: boolean;
-  /** How the staff student picker opens: an antd dropdown or a bottom
-   * sheet. */
+  /** How the staff student picker and the staff picker open: an antd
+   * dropdown or a bottom sheet. */
   studentPicker: StudentPicker;
 }
 

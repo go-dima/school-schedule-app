@@ -1,18 +1,33 @@
 /* The closed-list picker as a bottom sheet, for mobile UI Mode. The shared
    sheet rules (scroll containment, 16px inputs) are in BottomSheet.css. */
 .text-search-sheet-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
 }
 
-.text-search-sheet-trigger input {
-  cursor: pointer;
-  /* iOS zooms into inputs under 16px. */
-  font-size: 16px;
+/* Two classes beat antd's one-class button rules. Long names wrap rather
+   than truncate; min-height (not height) keeps the 44px touch target. */
+.text-search-sheet-name.ant-btn,
+.text-search-sheet-clear.ant-btn {
+  height: auto;
+  min-height: var(--touch-target);
 }
 
-/* Same tone as antd's own clear icon. */
-.text-search-sheet-trigger .text-search-sheet-clear.ant-btn {
-  color: rgba(0, 0, 0, 0.25);
+.text-search-sheet-name.ant-btn {
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  justify-content: flex-start;
+  /* iOS zooms into text under 16px. */
+  font-size: 16px;
+  text-align: start;
+  white-space: normal;
+}
+
+.text-search-sheet-clear.ant-btn {
+  flex-shrink: 0;
 }
 
 /* kept: per-instance value, a theme token would be global */
