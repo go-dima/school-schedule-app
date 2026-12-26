@@ -5,7 +5,8 @@ import "./DataCard.css";
 
 export interface DataCardRow {
   key: string;
-  label: React.ReactNode;
+  /** Left out (no `dt`) when there is none. */
+  label?: React.ReactNode;
   value: React.ReactNode;
 }
 
@@ -44,7 +45,9 @@ export const DataCard: React.FC<DataCardProps> = ({
       <dl className="data-card__rows">
         {rows.map(row => (
           <div key={row.key} className="data-card__row">
-            <dt className="data-card__label">{row.label}</dt>
+            {row.label != null && (
+              <dt className="data-card__label">{row.label}</dt>
+            )}
             <dd className="data-card__value">{row.value}</dd>
           </div>
         ))}

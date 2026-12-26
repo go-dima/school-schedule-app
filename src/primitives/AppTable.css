@@ -45,3 +45,43 @@
     font-size: 12px;
   }
 }
+
+/* Mobile mode (ADR 0007): the rows are DataCards in a grid. The wrapper is a
+   size container, because a container query styles descendants only, never
+   the container itself (ADR 0005). It is a block div: its width is its
+   parent's. */
+.app-table-cards {
+  container: data-cards / inline-size;
+}
+
+/* antd's table frame has nothing to frame here; the cards have their own. */
+.app-table-cards .app-table.ant-table-wrapper .ant-table {
+  background: transparent;
+}
+
+.app-table-cards__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.app-table-cards__empty {
+  padding: 16px 0;
+}
+
+/* 1 column under 600px, 2 from 600px, 3 from 900px of the table's own
+   width (ADR 0005 "thresholds are measured"): a card is readable at about
+   280px, so two fit at 600 and three at 900. Checked in the mobile shell at
+   375, 768 and 1024 and in Storybook compact (375), medium (700) and
+   expanded (1000). */
+@container data-cards (min-width: 600px) {
+  .app-table-cards__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container data-cards (min-width: 900px) {
+  .app-table-cards__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

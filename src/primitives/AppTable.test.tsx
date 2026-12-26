@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
+import type React from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
 import { AppTable } from "./AppTable";
+import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 
 interface Row {
   id: string;
@@ -175,5 +177,350 @@ describe("AppTable", () => {
 
     expect(table().classList.contains("app-table--card")).toBe(true);
     expect(screen.getByText("מתמטיקה")).toBeTruthy();
+  });
+});
+
+describe("AppTable in mobile mode", () => {
+  beforeAll(stubMatchMedia);
+  afterEach(cleanup);
+
+  interface Slot {
+    id: string;
+    title: string;
+    teacher: string | null;
+    time: number;
+    createdAt: string;
+  }
+  const slots: Slot[] = [
+    { id: "a", title: "ב", teacher: "דנה", time: 2, createdAt: "2026-01-01" },
+    { id: "b", title: "א", teacher: null, time: 3, createdAt: "2026-03-01" },
+    { id: "c", title: "ב", teacher: "יוסי", time: 1, createdAt: "2026-02-01" },
+    { id: "d", title: "ג", teacher: "רונית", time: 1, createdAt: "2026-04-01" },
+    { id: "e", title: "ד", teacher: "מיכל", time: 1, createdAt: "2026-05-01" },
+  ];
+  const slotColumns = [
+    { title: "שיעור", dataIndex: "title", key: "title" },
+    {
+      title: "מורה",
+      dataIndex: "teacher",
+      key: "teacher",
+      render: (teacher: string | null) => teacher,
+    },
+    { title: "פעולות", key: "actions", render: () => <button>עוד</button> },
+  ];
+
+  const renderMobile = (ui: React.ReactElement) =>
+    render(<PrimitivesModeProvider mode="mobile">{ui}</PrimitivesModeProvider>);
+  const cards = () => [...document.querySelectorAll<HTMLElement>(".data-card")];
+  const titles = () =>
+    cards().map(c => c.querySelector(".data-card__title")?.textContent);
+
+  // First on purpose: rc-table warns once per page (warningOnce), so a later
+  // test would not see the warning.
+  it("does not warn about column widths", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    expect(
+      error.mock.calls.filter(([message]) =>
+        /fixed `width`/.test(String(message))
+      )
+    ).toEqual([]);
+    error.mockRestore();
+  });
+
+  it("shows a card per row, not a table", () => {
+    renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    expect(document.querySelector("table")).toBeNull();
+    expect(document.querySelector(".ant-table-thead")).toBeNull();
+    expect(titles()).toEqual(["מתמטיקה", "אנגלית", "מדעים"]);
+    expect(
+      document.querySelector(".data-card__actions button")?.textContent
+    ).toBe("עוד");
+  });
+
+  it("maps the first column to the title, key actions to the corner and the rest to label and value", () => {
+    renderMobile(
+      <AppTable<Slot>
+        columns={slotColumns}
+        dataSource={[slots[0]]}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    const card = cards()[0];
+    expect(card.querySelector(".data-card__title")?.textContent).toBe("ב");
+    expect(card.querySelector(".data-card__actions")?.textContent).toBe("עוד");
+    expect([...card.querySelectorAll("dt")].map(dt => dt.textContent)).toEqual([
+      "מורה",
+    ]);
+    expect([...card.querySelectorAll("dd")].map(dd => dd.textContent)).toEqual([
+      "דנה",
+    ]);
+    expect(card.getAttribute("role")).toBe("listitem");
+    expect(document.querySelector("[role='list']")).toBeTruthy();
+  });
+
+  it("starts in the default sort, one key or several", () => {
+    const { unmount } = renderMobile(
+      <AppTable<Slot>
+        columns={[
+          {
+            title: "שיעור",
+            dataIndex: "title",
+            key: "title",
+            sorter: {
+              compare: (a, b) => a.title.localeCompare(b.title),
+              multiple: 1,
+            },
+            defaultSortOrder: "ascend",
+          },
+          {
+            title: "זמן",
+            dataIndex: "time",
+            key: "time",
+            sorter: { compare: (a, b) => a.time - b.time, multiple: 2 },
+            defaultSortOrder: "ascend",
+          },
+        ]}
+        dataSource={slots}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+    // The higher `multiple` (time) is the first key, the title breaks ties.
+    expect(titles()).toEqual(["ב", "ג", "ד", "ב", "א"]);
+    expect(cards().map(c => c.querySelector("dd")?.textContent)).toEqual([
+      "1",
+      "1",
+      "1",
+      "2",
+      "3",
+    ]);
+    unmount();
+
+    renderMobile(
+      <AppTable<Slot>
+        columns={[
+          { title: "שיעור", dataIndex: "title", key: "title" },
+          {
+            title: "נוצר",
+            dataIndex: "createdAt",
+            key: "createdAt",
+            sorter: (a, b) => a.createdAt.localeCompare(b.createdAt),
+            defaultSortOrder: "descend",
+          },
+        ]}
+        dataSource={slots}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+    expect(titles()).toEqual(["ד", "ג", "א", "ב", "ב"]);
+  });
+
+  it("keeps the source order without a sorter", () => {
+    renderMobile(
+      <AppTable<Slot>
+        columns={slotColumns}
+        dataSource={slots}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+    expect(titles()).toEqual(["ב", "א", "ב", "ג", "ד"]);
+  });
+
+  it("pages the cards with the app's pager", () => {
+    renderMobile(
+      <AppTable<Slot>
+        columns={slotColumns}
+        dataSource={slots}
+        rowKey="id"
+        pagination={{ pageSize: 2, noun: "שיעורים" }}
+      />
+    );
+
+    expect(cards()).toHaveLength(2);
+    expect(titles()).toEqual(["ב", "א"]);
+    expect(pagerTotal()).toBe("1-2 מתוך 5 שיעורים");
+    // A phone has no room for the quick jumper.
+    expect(
+      document.querySelector(".ant-pagination-options-quick-jumper")
+    ).toBeNull();
+
+    fireEvent.click(
+      document.querySelector(".ant-pagination-next") as HTMLElement
+    );
+    expect(titles()).toEqual(["ב", "ג"]);
+    expect(pagerTotal()).toBe("3-4 מתוך 5 שיעורים");
+  });
+
+  it("opens a row from its card: click, Enter, Space, and not other keys", () => {
+    const onRowClick = vi.fn();
+    renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+        onRowClick={onRowClick}
+      />
+    );
+    const [a, b, c] = cards();
+
+    fireEvent.click(a);
+    fireEvent.keyDown(b, { key: "Enter" });
+    fireEvent.keyDown(c, { key: " " });
+    fireEvent.keyDown(c, { key: "a" });
+    fireEvent.keyDown(c, { key: "Enter", repeat: true });
+    fireEvent.keyDown(c, { key: "Enter", ctrlKey: true });
+
+    expect(onRowClick.mock.calls.map(([record]) => record.id)).toEqual([
+      "a",
+      "b",
+      "c",
+    ]);
+    expect(a.tabIndex).toBe(0);
+  });
+
+  it("leaves a click or Enter on a button in the card to the button", () => {
+    const onRowClick = vi.fn();
+    renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+        onRowClick={onRowClick}
+      />
+    );
+    const button = cards()[0].querySelector("button") as HTMLElement;
+
+    fireEvent.click(button);
+    expect(fireEvent.keyDown(button, { key: " " })).toBe(true);
+    fireEvent.keyDown(button, { key: "Enter" });
+    expect(onRowClick).not.toHaveBeenCalled();
+    expect(fireEvent.keyDown(cards()[0], { key: " " })).toBe(false);
+  });
+
+  it("makes no tab stops without onRowClick", () => {
+    renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    expect(cards()[0].hasAttribute("tabindex")).toBe(false);
+  });
+
+  it("shows the spinner while loading", () => {
+    renderMobile(
+      <AppTable<Row>
+        loading
+        columns={columns}
+        dataSource={[]}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    expect(document.querySelector(".ant-spin-spinning")).toBeTruthy();
+  });
+
+  it("shows locale.emptyText, a string or a node, or antd's empty", () => {
+    const { unmount } = renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={[]}
+        rowKey="id"
+        pagination={false}
+        locale={{ emptyText: "אין שיעורים" }}
+      />
+    );
+    expect(screen.getByText("אין שיעורים")).toBeTruthy();
+    expect(cards()).toHaveLength(0);
+    unmount();
+
+    const node = renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={[]}
+        rowKey="id"
+        pagination={false}
+        locale={{ emptyText: <button>הוסף</button> }}
+      />
+    );
+    expect(screen.getByRole("button", { name: "הוסף" })).toBeTruthy();
+    node.unmount();
+
+    renderMobile(
+      <AppTable<Row>
+        columns={columns}
+        dataSource={[]}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+    expect(document.querySelector(".ant-empty")).toBeTruthy();
+  });
+
+  it("leaves out a row whose value is empty, and the label of a column with no text title", () => {
+    renderMobile(
+      <AppTable<Slot>
+        columns={[
+          ...slotColumns.slice(0, 2),
+          { title: <b>זמן</b>, dataIndex: "time", key: "time" },
+        ]}
+        dataSource={[slots[1], slots[0]]}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+    const [noTeacher, withTeacher] = cards();
+
+    // teacher is null on the first: only the time (no label) is left.
+    expect(noTeacher.querySelectorAll("dd")).toHaveLength(1);
+    expect(noTeacher.querySelector("dt")).toBeNull();
+    expect(withTeacher.querySelectorAll("dd")).toHaveLength(2);
+    expect(withTeacher.querySelectorAll("dt")).toHaveLength(1);
+  });
+
+  it("ignores scroll and the card variant, and keeps the caller's class", () => {
+    renderMobile(
+      <AppTable<Row>
+        variant="card"
+        scroll={{ x: 1000 }}
+        className="extra"
+        columns={columns}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    expect(table().classList.contains("extra")).toBe(true);
+    expect(table().classList.contains("app-table--card")).toBe(false);
+    expect(document.querySelector(".ant-table-content")).toBeNull();
+    expect(document.querySelector("[style*='overflow']")).toBeNull();
   });
 });

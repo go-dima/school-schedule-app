@@ -73,7 +73,7 @@ export { AppForm } from "./AppForm";
 export type { AppFormProps } from "./AppForm";
 export { AppModal } from "./AppModal";
 export type { AppModalProps } from "./AppModal";
-export { AppTable } from "./AppTable";
+export { ACTIONS_COLUMN_KEY, AppTable } from "./AppTable";
 export type { AppTablePagination, AppTableProps } from "./AppTable";
 export { DataCard } from "./DataCard";
 export type { DataCardProps, DataCardRow } from "./DataCard";
