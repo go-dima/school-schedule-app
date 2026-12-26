@@ -291,6 +291,20 @@
   margin-bottom: 24px;
 }
 
+/* Mobile mode (ADR 0007, layer 8): a page whose table is cards (only mobile
+   mode renders `.app-table-cards`) gives the cards the whole width: no card
+   around them. `:has()` and not a container query: the wrapper is outside the
+   table's own container, and it is the content that decides. The card
+   around the table is flattened in PageCard.css. */
+.page-content:has(.app-table-cards) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+
 .page-title {
   margin: 0 !important;
   color: #334155;

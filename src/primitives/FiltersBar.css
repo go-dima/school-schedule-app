@@ -174,3 +174,11 @@
   width: 100%;
   min-width: 0;
 }
+
+/* Touch targets (layer 8): the bar's buttons (Add, refresh) and the search
+   are at least --touch-target tall on a phone; the "סינון" button already is
+   (FiltersSheet.css). The desktop bar keeps its 32px controls. */
+.filters-section--mobile .ant-btn,
+.filters-section--mobile .text-search.ant-select .ant-select-selector {
+  min-height: var(--touch-target);
+}
