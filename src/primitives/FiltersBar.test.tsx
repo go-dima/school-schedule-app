@@ -11,6 +11,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
+import { FilterField } from "./FilterField";
 import { FilterPlace } from "./FilterPlace";
 import { FiltersBar } from "./FiltersBar";
 import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
@@ -169,8 +170,14 @@ describe("FiltersBar in mobile mode", () => {
       Array.from(filters.querySelectorAll("input, button")).map(
         e => e.getAttribute("aria-label") ?? e.textContent
       )
-    ).toEqual(["search", expect.stringContaining(i18n.t("filtersBar.title"))]);
-    expect(actions.textContent).toContain("action");
+    ).toEqual([
+      "search",
+      expect.stringContaining(i18n.t("filtersBar.title")),
+      i18n.t("common.actions.refresh"),
+    ]);
+    expect(actions.textContent).toBe("action");
+    // The class the CSS makes the full-width Add row of.
+    expect(actions.classList.contains("filters-actions")).toBe(true);
   });
 
   it("shows the count on the button only when filters are in force", () => {
@@ -212,7 +219,7 @@ describe("FiltersBar in mobile mode", () => {
     expect(filtersButton().getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("moves an action marked for the sheet into it; the others and refresh stay, refresh first", () => {
+  it("moves an action marked for the sheet into it; the others stay on the page", () => {
     renderMobile(
       <FiltersBar
         canRefresh
@@ -233,7 +240,7 @@ describe("FiltersBar in mobile mode", () => {
       Array.from(actions.querySelectorAll("button")).map(b =>
         b.textContent?.trim()
       )
-    ).toEqual([i18n.t("common.actions.refresh"), "add"]);
+    ).toEqual(["add"]);
 
     const sheet = openSheet();
     expect(within(sheet).getByText("scope-toggle")).toBeTruthy();
@@ -399,6 +406,110 @@ describe("FiltersBar in mobile mode", () => {
           .closest("fieldset") as HTMLFieldSetElement
       ).disabled
     ).toBe(true);
+  });
+  describe("refresh", () => {
+    const [refreshName] = [i18n.t("common.actions.refresh")];
+
+    it("is an icon-only button after the filters button, not an action", () => {
+      renderMobile(<Page />);
+
+      const [filters, actions] = groups();
+      const buttons = Array.from(filters.querySelectorAll("button"));
+      expect(buttons).toHaveLength(2);
+      expect(buttons[0]).toBe(filtersButton());
+      expect(buttons[1].textContent).toBe("");
+      expect(buttons[1].getAttribute("aria-label")).toBe(refreshName);
+      expect(buttons[1].title).toBe(refreshName);
+      expect(buttons[1].classList.contains("ant-btn-icon-only")).toBe(true);
+      expect(actions.textContent).toBe("action");
+      expect(screen.getAllByRole("button", { name: refreshName })).toHaveLength(
+        1
+      );
+    });
+
+    it("is left out without canRefresh, and calls onRefresh, shows loading, locks when disabled", () => {
+      const onRefresh = vi.fn();
+      const { rerender } = renderMobile(
+        <FiltersBar>
+          <input aria-label="grade" />
+        </FiltersBar>
+      );
+      expect(screen.queryByRole("button", { name: refreshName })).toBeNull();
+
+      const bar = (props: { refreshing?: boolean; disabled?: boolean }) => (
+        <PrimitivesModeProvider mode="mobile">
+          <FiltersBar canRefresh onRefresh={onRefresh} {...props}>
+            <input aria-label="grade" />
+          </FiltersBar>
+        </PrimitivesModeProvider>
+      );
+      rerender(bar({}));
+      fireEvent.click(screen.getByRole("button", { name: refreshName }));
+      expect(onRefresh).toHaveBeenCalledTimes(1);
+
+      rerender(bar({ refreshing: true }));
+      expect(
+        screen
+          .getByRole("button", { name: refreshName })
+          .classList.contains("ant-btn-loading")
+      ).toBe(true);
+
+      rerender(bar({ disabled: true }));
+      expect(
+        (screen.getByRole("button", { name: refreshName }) as HTMLButtonElement)
+          .disabled
+      ).toBe(true);
+    });
+
+    it("uses refreshLabel as its name", () => {
+      renderMobile(
+        <FiltersBar canRefresh refreshLabel="טען מחדש">
+          <input aria-label="grade" />
+        </FiltersBar>
+      );
+
+      expect(screen.getByRole("button", { name: "טען מחדש" }).title).toBe(
+        "טען מחדש"
+      );
+    });
+
+    it("stays a text action on the page with sheetOnMobile={false}, and when nothing is in the sheet", () => {
+      const { unmount } = renderMobile(
+        <FiltersBar canRefresh sheetOnMobile={false}>
+          <input aria-label="grade" />
+        </FiltersBar>
+      );
+      const [, actions] = groups();
+      expect(actions.textContent).toBe(refreshName);
+      unmount();
+
+      renderMobile(
+        <FiltersBar canRefresh>
+          <FilterPlace on="page">
+            <input aria-label="search" />
+          </FilterPlace>
+        </FiltersBar>
+      );
+      expect(groups()[1].textContent).toBe(refreshName);
+    });
+  });
+
+  it("gives the label of a filter field a class the mobile bar hides", () => {
+    renderMobile(
+      <FiltersBar>
+        <FilterPlace on="page">
+          <FilterField label="חיפוש">
+            <input aria-label="search" />
+          </FilterField>
+        </FilterPlace>
+        <input aria-label="grade" />
+      </FiltersBar>
+    );
+
+    const label = document.querySelector(".filter-field__label");
+    expect(label?.textContent).toBe("חיפוש:");
+    expect(label?.closest(".filters-section--mobile")).not.toBeNull();
+    expect(screen.getByLabelText("search")).toBeTruthy();
   });
 });
 

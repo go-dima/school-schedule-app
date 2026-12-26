@@ -105,6 +105,7 @@ function PickTextSearch<T>(props: TextSearchPickProps<T>) {
       options={options}
       optionRender={option => option.data.content}
       placeholder={placeholder}
+      aria-label={placeholder}
       className={textSearchClass(className)}
       disabled={disabled}
       loading={loading}
@@ -153,6 +154,7 @@ function FilterTextSearch<T>(props: TextSearchFilterProps<T>) {
       allowClear
       notFoundContent={loading ? undefined : null}
       placeholder={placeholder}
+      aria-label={placeholder}
       className={textSearchClass(className)}
       disabled={disabled}
       autoFocus={autoFocus}
