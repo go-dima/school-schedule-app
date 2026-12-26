@@ -5,6 +5,7 @@ import { AuthContext } from "../../contexts/AuthContextObject";
 import { mockParentAuth } from "./mockAuth";
 import type { AuthContextType } from "../../contexts/AuthContextObject";
 import { UiModeContext } from "../../contexts/UiModeContextObject";
+import { UiModePrimitives } from "../../contexts/UiModePrimitives";
 import type { UiMode } from "@/services/uiMode";
 
 /** Renders `page` as the routed content of the real mobile app shell,
@@ -24,12 +25,14 @@ export const MobileShell: React.FC<{
         override: null,
         setOverride: () => {},
       }}>
-      <Routes>
-        {path && <Route path="/" element={<Navigate to={path} replace />} />}
-        <Route element={<MobileAppLayout />}>
-          <Route path="*" element={page} />
-        </Route>
-      </Routes>
+      <UiModePrimitives>
+        <Routes>
+          {path && <Route path="/" element={<Navigate to={path} replace />} />}
+          <Route element={<MobileAppLayout />}>
+            <Route path="*" element={page} />
+          </Route>
+        </Routes>
+      </UiModePrimitives>
     </UiModeContext.Provider>
   </AuthContext.Provider>
 );
