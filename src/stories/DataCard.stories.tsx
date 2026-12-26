@@ -17,7 +17,13 @@ const meta: Meta<typeof DataCard> = {
   title: "Primitives/DataCard",
   tags: ["visual-mobile"],
   component: DataCard,
-  parameters: { layout: "padded", viewport: { defaultViewport: "mobile2" } },
+  // The card is the mobile form of a table row (ADR 0007), so mobile mode: its
+  // corner button is 44px tall from the mobile theme.
+  parameters: {
+    layout: "padded",
+    viewport: { defaultViewport: "mobile2" },
+    mode: "mobile",
+  },
 };
 export default meta;
 type Story = StoryObj<typeof meta>;
