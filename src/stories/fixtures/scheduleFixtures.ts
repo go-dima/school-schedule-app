@@ -1,4 +1,5 @@
 import { ScheduleService } from "@/services/scheduleService";
+import type { StaffView } from "@/services/staffScheduleService";
 import {
   getDefaultTimeSlots,
   isLessonTimeSlot,
@@ -386,3 +387,33 @@ export const staffWeekUserSelections = staffWeekClasses
     updatedAt: "2024-01-01T00:00:00Z",
     class: cls,
   }));
+
+// One staff member's week as Staff View feeds it (`StaffView`): their own
+// lessons, one per slot (the first class offered there), plus the extra
+// lesson in Tuesday's double-lesson slot, which clashes. Every lesson is
+// picked, so no cell is "unselected".
+const staffMemberClasses = (() => {
+  const seen = new Set<string>();
+  const own = mockClasses.filter(cls => {
+    const keys = cls.slots.map(s => `${s.dayOfWeek}-${s.timeSlotId}`);
+    if (keys.some(k => seen.has(k))) return false;
+    keys.forEach(k => seen.add(k));
+    return true;
+  });
+  return [...own, staffExtraClass];
+})();
+export const staffWeekView: StaffView = {
+  classes: staffMemberClasses,
+  weeklySchedule: ScheduleService.buildWeeklySchedule(staffMemberClasses),
+  selectedClasses: staffMemberClasses.map(cls => cls.id),
+  userSelections: staffMemberClasses.map(cls => ({
+    id: `selection-${cls.id}`,
+    userId: "user-1",
+    classId: cls.id,
+    status: "committed" as const,
+    createdAt: "2024-01-01T00:00:00Z",
+    updatedAt: "2024-01-01T00:00:00Z",
+    class: cls,
+  })),
+  extraEnrollmentCounts: new Map(),
+};

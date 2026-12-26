@@ -88,3 +88,42 @@ export const mockAdminAuth: AuthContextType = {
     isChild: false,
   },
 };
+
+const staffRole: UserRoleData = {
+  id: "role-staff-1",
+  userId: "staff-1",
+  role: "staff",
+  approved: true,
+  createdAt: "2024-01-01T00:00:00Z",
+  updatedAt: "2024-01-01T00:00:00Z",
+};
+
+// A staff member with a display name (so a My Schedule tab) who manages
+// classes but cannot pick a schedule. No admin menu items, so the shell makes
+// no Supabase call for them.
+export const mockStaffAuth: AuthContextType = {
+  ...mockParentAuth,
+  user: {
+    id: "staff-1",
+    firstName: "מירב",
+    lastName: "אלון",
+    displayName: "מירב אלון",
+    email: "meirav@example.com",
+  },
+  userRoles: [staffRole],
+  currentRole: staffRole,
+  hasRole: role => role === "staff",
+  permissions: {
+    ...mockAdminAuth.permissions,
+    canApproveSignups: false,
+    canAdjustRoles: false,
+    canDeleteClasses: false,
+  },
+  roleFlags: {
+    isAdmin: false,
+    isStaff: true,
+    isModerator: false,
+    isParent: false,
+    isChild: false,
+  },
+};
