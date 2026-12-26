@@ -5,7 +5,6 @@ import { UserOutlined } from "@ant-design/icons";
 import { BottomSheet } from "@/primitives";
 import type { ApprovalFormController } from "./usePendingApprovalsController";
 import { PendingApprovalForm } from "./PendingApprovalForm";
-import "./PendingApprovalSheet.css";
 
 // The approve-with-role form as a bottom sheet, for mobile UI Mode. Same
 // form as the desktop modal; the sheet body scrolls while its action row
@@ -16,9 +15,13 @@ export const PendingApprovalSheet: React.FC<{
   const { t } = useTranslation();
   return (
     <BottomSheet
-      className="pending-approval-sheet"
       open={controller.open}
-      onClose={controller.close}
+      onClose={() => {
+        if (!controller.submitting) controller.close();
+      }}
+      // Esc and the back gesture are blocked like the close button and the
+      // backdrop, while the approval is being saved.
+      keyboard={!controller.submitting}
       maskClosable={!controller.submitting}
       closable={!controller.submitting}
       title={

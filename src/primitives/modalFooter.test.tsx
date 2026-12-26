@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
-import { act, cleanup, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Modal } from "antd";
 import "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
 import { confirmDanger, confirmDelete, modalFooter } from "./modalFooter";
+import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 
 describe("confirmDanger", () => {
   beforeAll(stubMatchMedia);
@@ -97,5 +98,32 @@ describe("confirmDelete", () => {
     const [ok] = await footerButtons("תיאור");
     act(() => ok.click());
     await waitFor(() => expect(onOk).toHaveBeenCalled());
+  });
+});
+
+describe("a static confirm in mobile mode", () => {
+  beforeAll(stubMatchMedia);
+  afterEach(() => {
+    Modal.destroyAll();
+    cleanup();
+  });
+
+  // Modal.confirm renders outside the React tree, so it never sees the mode:
+  // short confirms stay dialogs on a phone, over a sheet or not.
+  it("stays a dialog, never a sheet", async () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <button
+          onClick={() =>
+            confirmDelete({ entity: "השיעור", description: "לצמיתות." })
+          }>
+          פתח אישור
+        </button>
+      </PrimitivesModeProvider>
+    );
+    act(() => screen.getByText("פתח אישור").click());
+    await waitFor(() => screen.getByText("לצמיתות."));
+    expect(document.querySelector(".ant-modal-confirm")).not.toBeNull();
+    expect(document.querySelector(".ant-drawer")).toBeNull();
   });
 });

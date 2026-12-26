@@ -122,7 +122,6 @@ export type {
   TextSearchExtraOption,
   TextSearchFilterProps,
   TextSearchPickProps,
-  TextSearchPresentation,
   TextSearchProps,
 } from "./TextSearch";
 

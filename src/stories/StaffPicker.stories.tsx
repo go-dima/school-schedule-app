@@ -15,20 +15,14 @@ const MEMBERS: StaffMember[] = [
   { key: { kind: "name", name: "עידו כץ" }, label: "עידו כץ", teaches: false },
 ];
 
-const Demo = ({
-  initial,
-  picker,
-}: {
-  initial?: string;
-  picker?: "dropdown" | "sheet";
-}) => {
+// The view follows the story's `mode` parameter (ADR 0007).
+const Demo = ({ initial }: { initial?: string }) => {
   const [value, setValue] = useState<string | undefined>(initial);
   return (
     <StaffPicker
       members={MEMBERS}
       value={value}
       onChange={setValue}
-      picker={picker}
       placeholder="בחר איש צוות"
     />
   );
@@ -45,19 +39,18 @@ type Story = StoryObj<typeof Demo>;
 /** The desktop dropdown, unchanged. */
 export const Dropdown: Story = {
   tags: ["visual-desktop"],
-  args: { picker: "dropdown" },
+  parameters: { mode: "desktop" },
 };
 
 /** The phone view: a name button that opens a sheet. Nothing picked. */
 export const Sheet: Story = {
   tags: ["visual-mobile"],
-  parameters: { viewport: { defaultViewport: "mobile1" } },
-  args: { picker: "sheet" },
+  parameters: { mode: "mobile", viewport: { defaultViewport: "mobile1" } },
 };
 
 /** Picked, with a long name that wraps instead of truncating. */
 export const SheetPicked: Story = {
   tags: ["visual-mobile"],
-  parameters: { viewport: { defaultViewport: "mobile1" } },
-  args: { picker: "sheet", initial: staffKeyToParam(MEMBERS[2].key) },
+  parameters: { mode: "mobile", viewport: { defaultViewport: "mobile1" } },
+  args: { initial: staffKeyToParam(MEMBERS[2].key) },
 };

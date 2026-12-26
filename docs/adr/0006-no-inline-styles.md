@@ -19,9 +19,9 @@
 - **Components take `className`, not `style`.** `TextSearch` (and the pickers built on it), `GroupTrackSelect` and `CreateClassButton` add the caller's class to their own.
 - **A class overriding an antd rule uses two classes** (`.app-alert.ant-alert`, `.ant-btn.create-class-button`), because antd's own rules sit at one class. Where a shared rule already overrides at two (`.app-form .ant-form-item`), the override uses three (`.ant-form .ant-form-item.form-item--flush`, #365).
 
-## The one exception, for later
+## The one exception
 
-None exist today. If a value is truly continuous (a width dragged by the user, a computed position), set one CSS custom property inline, `style={{ "--x": value }}`, with an `eslint-disable-next-line no-restricted-syntax` comment that says why, and read `var(--x)` in the CSS file. Every other property stays in CSS.
+If a value is truly continuous (a width dragged by the user, a computed position, the on-screen keyboard's height), set one CSS custom property from code and read `var(--x)` in the CSS file. Every other property stays in CSS. The first user is `BottomSheet` (#380): it passes `rootStyle={{ "--sheet-keyboard-inset": "300px" }}` while the keyboard covers the bottom, and `BottomSheet.css` lifts the sheet by it. The lint rules match only a `style` JSX attribute or a `style` key, so `rootStyle` and a `"--x"` key pass without an `eslint-disable` (an unused disable fails lint); say why in a plain comment. A custom property set through a real `style=` attribute still needs the `eslint-disable-next-line no-restricted-syntax` comment with its reason.
 
 ## Consequences
 

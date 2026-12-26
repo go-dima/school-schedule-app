@@ -4,15 +4,13 @@ import { buildOptions, textSearchClass } from "./textSearchOptions";
 import type { TextOption } from "./textSearchOptions";
 import { usePickSearch } from "./usePickSearch";
 import { TextSearchSheet } from "./TextSearchSheet";
+import { usePrimitivesMode } from "./PrimitivesModeContext";
 
 /** An extra dropdown row (e.g. "add student") for a query nothing matches. */
 export interface TextSearchExtraOption {
   label: (query: string) => React.ReactNode;
   onSelect: (query: string) => void;
 }
-
-/** How a pick-mode search opens: an antd dropdown, or a bottom sheet (mobile). */
-export type TextSearchPresentation = "dropdown" | "sheet";
 
 export interface TextSearchCommonProps<T> {
   items: T[];
@@ -33,8 +31,6 @@ export interface TextSearchCommonProps<T> {
 /** Pick one item: the value is its key. */
 export interface TextSearchPickProps<T> extends TextSearchCommonProps<T> {
   mode: "pick";
-  /** Defaults to the dropdown. */
-  presentation?: TextSearchPresentation;
   value: string | null | undefined;
   getKey: (item: T) => string;
   /** The picked item, or undefined when cleared. */
@@ -45,7 +41,6 @@ export interface TextSearchPickProps<T> extends TextSearchCommonProps<T> {
 /** Free text: the value is what was typed; a picked suggestion fills in its text. */
 export interface TextSearchFilterProps<T> extends TextSearchCommonProps<T> {
   mode: "filter";
-  presentation?: never;
   value: string;
   onChange: (text: string) => void;
   getKey?: never;
@@ -61,15 +56,17 @@ export type TextSearchProps<T> =
  * Matching always goes through `matchesText` (trimmed, case-insensitive
  * substring).
  *
- * - `mode="pick"`: the picked item is the value. `presentation` picks the
- *   view: the antd Select dropdown (default), or a bottom sheet on mobile.
- *   Both views run on `usePickSearch`, so they match and pick the same way.
+ * - `mode="pick"`: the picked item is the value. The view follows the UI
+ *   mode (ADR 0007): the antd Select dropdown on desktop, a bottom sheet on
+ *   mobile. Both views run on `usePickSearch`, so they match and pick the
+ *   same way.
  * - `mode="filter"` (antd AutoComplete): the value is the typed text; picking
  *   a suggestion fills in its text. Enter keeps the typed text.
  */
 export function TextSearch<T>(props: TextSearchProps<T>) {
+  const uiMode = usePrimitivesMode();
   if (props.mode === "filter") return <FilterTextSearch {...props} />;
-  return props.presentation === "sheet" ? (
+  return uiMode === "mobile" ? (
     <TextSearchSheet {...props} />
   ) : (
     <PickTextSearch {...props} />
