@@ -18,19 +18,15 @@ The mobile layers that follow (`AppModal`, `AppDrawer`, `TextSearch`, `FiltersBa
 - **Extend, do not twin (S8).** A mobile form of an existing thing goes inside that primitive; callers do not change. A new component exists only where the flow differs. A mobile variant reuses components and i18n keys; a new string goes in `src/locales/he.json`.
 - **Storybook.** The decorator in `.storybook/preview.tsx` wraps every story in `PrimitivesModeProvider` and reads two story parameters, `mode` (`desktop | mobile`) and `container` (`compact` 375px, `medium` 700px, `expanded` 1000px). The toolbar has a matching `mode` and `container` global for browsing; a parameter wins over the toolbar. The visual runner opens plain `iframe.html?id=...` URLs, so only a parameter, not a toolbar global, reaches a snapshot. With no `container` the DOM is the same as before; with one, the story sits in one extra wrapper that is a `content` container of that width (a class in `.storybook/preview.css`, not an inline style). That wrapper does not reach portals, so sheet stories rely on the mode. `Primitives/Mode` shows the probe in each combination.
 
-## Considered: an antd `controlHeight` token for 44px controls
+## The tap target is a theme token (#325)
 
-Not built. What is known, by how it was learned:
+In mobile mode every antd control is 44px from one place, not a height override per component.
 
-- **Tried.** A throwaway server-side render spike (not kept: no story, no test) showed that a nested antd `ConfigProvider theme={{ token: { controlHeight: 44 } }}` emits its own `--ant-control-height:44px` for the form controls inside it (Button, Input, Select).
-- **Derived from antd's formulas, not observed.** Small is 0.75x, so 33px; large is 1.25x, so 55px. `controlHeightSM` and `controlHeightLG` would be set too (for example 36 and 48).
-- **Not checked.**
-  - Portal content (dropdowns, sheets) rendered through the nested provider.
-  - Whether the token reaches #325's other targets. Judged from the repo CSS only: child tabs (`ScheduleTabsBar.css`, `height: 32px`), profile menu items (CSS padding) and table cells (`min-height: 30px`) are set in CSS, not by `controlHeight`, so they would stay on `var(--touch-target)`.
-- **Two sources of 44.** The CSS var stays a literal in `index.css` (CSS cannot read a TS constant), and a token would be a second one.
-- **A visible change.** It changes every control height in mobile mode, so it needs its own screenshots with the pages it affects.
-
-Result: recorded here, to build later as its own change. #325 stays open.
+- **How.** `src/primitives/theme.ts` exports `mobileTheme`: `controlHeight: 44`, `controlHeightSM: 44`, `controlHeightLG: 48`. `PrimitivesModeProvider` wraps its children in a nested antd `ConfigProvider theme={mode === "mobile" ? mobileTheme : undefined}`. It is always mounted, so changing the mode does not remount the tree, and it renders no element. In desktop mode it has no theme, so antd renders as before (`src/primitives/theme.test.ts`, `PrimitivesModeProvider.test.tsx` pin both). The Storybook decorator already wraps every story in `PrimitivesModeProvider`, so the Mode toolbar and `parameters.mode` get it with no other change; `Primitives/Mode` has `ControlsDesktop` and `ControlsMobile` stories.
+- **What is verified.** The nested provider gives its descendants a scope with its own `--ant-control-height:44px` (antd names it `css-var-<id>` and emits the whole variable set there, so the values that do not change stay equal to the `.app-theme` ones). Portals (dropdowns, sheets) read the provider from the React context, so they get it too.
+- **Small and large.** antd derives small as 0.75x and large as 1.25x, which would give 33px and 55px. Small is set to 44 as well, so nothing on a phone is under the tap target; large is 48. Only control heights change, never colour, font, radius or spacing (one look; `theme.test.ts`).
+- **What it does not reach.** Rows and buttons that are not antd controls stay on `var(--touch-target)` in CSS: child tabs, the schedule agenda rows, the card menu button, profile menu items, table cells. Static `message.*` and `Modal.confirm` render outside the tree (ADR 0003) and keep 32px.
+- **Two sources of 44.** The CSS var stays a literal in `src/index.css` (CSS cannot read a TS constant); the theme holds the second one. They are kept equal by hand.
 
 ## Alternatives rejected
 
@@ -41,7 +37,8 @@ Result: recorded here, to build later as its own change. #325 stays open.
 
 ## Consequences
 
-- Until the last layer of the stack, the app does not provide the mode, so no primitive changes and nothing is user-visible.
+- Until the last layer of the stack, the app does not provide the mode, so no primitive changes and nothing is user-visible (Storybook mobile stories show the 44px controls).
+- In mobile mode every antd control is taller (44px); a component that sized itself around the 32px control (a fixed-height row, a one-line bar) is checked in a mobile story at 320px and 375px.
 - A primitive that reads the mode must have a story in both modes (`parameters.mode`).
 - `src/primitives` has no `useUiMode`; lint keeps it out. The two types are the same by hand; the app maps one to the other in one place.
 - **Layer 3: the sheet (#380).**

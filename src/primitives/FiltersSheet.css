@@ -2,7 +2,6 @@
    sheet (scroll containment, 16px inputs, footer) are in BottomSheet.css. */
 
 .filters-sheet-button.ant-btn {
-  min-height: var(--touch-target);
   flex-shrink: 0;
 }
 
@@ -49,25 +48,9 @@
   min-width: 0;
 }
 
-/* Touch-sized controls: a dropdown, and the segments of a toggle group,
-   which share the width. antd's Select is 32px high with its text centred by
-   line-height, so both follow the new height. */
-.filters-sheet .filters-sheet__item .ant-select-single {
-  height: var(--touch-target);
-}
-
-.filters-sheet
-  .filters-sheet__item
-  .ant-select-single
-  .ant-select-selection-item,
-.filters-sheet
-  .filters-sheet__item
-  .ant-select-single
-  .ant-select-selection-placeholder {
-  line-height: calc(var(--touch-target) - 2px);
-}
-
-/* Density: a toggle group fills the width and its options are touch-sized.
+/* Density: a toggle group fills the width and its options are touch-sized (it
+   is not an antd control, so the theme does not reach it; a dropdown and a
+   button here are 44px from mobileTheme).
    The tinted look itself is ToggleGroup.css's. */
 .filters-sheet__item .toggle-group {
   display: flex;

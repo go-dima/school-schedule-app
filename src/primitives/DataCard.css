@@ -81,10 +81,10 @@
 }
 
 /* The actions are at the logical end of the title row (antd's own
-   margin-inline-start: auto), which is the left corner in RTL. */
+   margin-inline-start: auto), which is the left corner in RTL. The height is
+   44px from the mobile theme; a glyph button ("⋮") is as wide as it is tall. */
 .data-card__actions .ant-btn {
   min-width: var(--touch-target);
-  min-height: var(--touch-target);
 }
 
 .data-card__rows,
