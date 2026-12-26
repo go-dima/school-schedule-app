@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { UserOutlined } from "@ant-design/icons";
+import { TeamOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, DataCard, Dropdown, Space, Tag } from "@/primitives";
 
 const rows = [
@@ -79,5 +79,55 @@ export const LongTitleWithIcon: Story = {
     ),
     rows,
     actions: <Button aria-label="פעולות">ניהול תפקידים</Button>,
+  },
+};
+
+// The slots (what AppTable's `card` hints fill): the subtitle after the name,
+// the meta line under it, a bare line, then the rows; the aside on the other
+// side, one tag above the other.
+const slots = {
+  title: "אמנות",
+  subtitle: "אלון כהן",
+  meta: [
+    <Tag key="grade" color="geekblue">
+      א-ב
+    </Tag>,
+    <span key="count">
+      <TeamOutlined /> 3
+    </span>,
+  ],
+  aside: [
+    <Tag key="type" color="green">
+      חובה
+    </Tag>,
+    <Tag key="double" color="orange">
+      שיעור כפול
+    </Tag>,
+    <Tag key="group">קבוצה 1</Tag>,
+  ],
+  rows: [
+    { key: "time", value: "ראשון 08:00 - 08:45" },
+    { key: "room", label: "חדר", value: "12" },
+    { key: "description", label: "תיאור", value: "ציור וקרמיקה" },
+  ],
+  actions: <Button aria-label="פעולות">⋮</Button>,
+};
+
+export const Slots: Story = { args: slots };
+
+// 320px, a long name and teacher, four tags: the title and subtitle end in an
+// ellipsis, the aside keeps its width, nothing scrolls sideways.
+export const SlotsLong: Story = {
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+  args: {
+    ...slots,
+    title: "מתמטיקה מתקדמת לתלמידים מצטיינים",
+    subtitle: "דנה לוי-אברמוביץ",
+    aside: [
+      ...slots.aside,
+      <Tag key="track" color="purple">
+        מסלול 2
+      </Tag>,
+    ],
   },
 };

@@ -5,6 +5,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
 import { AppTable } from "./AppTable";
+import type { AppTableColumn, AppTableColumns } from "./AppTable";
 import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 
 interface Row {
@@ -177,6 +178,35 @@ describe("AppTable", () => {
 
     expect(table().classList.contains("app-table--card")).toBe(true);
     expect(screen.getByText("מתמטיקה")).toBeTruthy();
+  });
+
+  it("ignores the card hints on desktop: the same table, no warning", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const hinted: AppTableColumns<Row> = [
+      { title: "שם", dataIndex: "name", key: "name" },
+      { title: "מורה", dataIndex: "name", key: "t", card: "subtitle" },
+      { title: "שכבה", dataIndex: "name", key: "g", card: "meta" },
+      { title: "זמן", dataIndex: "name", key: "l", card: "line" },
+      { title: "סוג", dataIndex: "name", key: "a", card: "aside" },
+    ];
+    render(
+      <AppTable<Row>
+        columns={hinted}
+        dataSource={rows}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    expect(document.querySelectorAll("th")).toHaveLength(5);
+    expect(document.querySelectorAll("tbody tr")).toHaveLength(3);
+    expect(document.querySelector(".data-card")).toBeNull();
+    expect(
+      error.mock.calls.filter(([message]) =>
+        /card|unknown prop/i.test(String(message))
+      )
+    ).toEqual([]);
+    error.mockRestore();
   });
 });
 
@@ -537,5 +567,132 @@ describe("AppTable in mobile mode", () => {
     expect(table().classList.contains("app-table--card")).toBe(false);
     expect(document.querySelector(".ant-table-content")).toBeNull();
     expect(document.querySelector("[style*='overflow']")).toBeNull();
+  });
+
+  describe("card hints", () => {
+    interface Class {
+      id: string;
+      title: string;
+      teacher: string | null;
+      grade: string | null;
+      count: number;
+      time: string;
+      type: string | null;
+      room: string | null;
+    }
+    const klass: Class = {
+      id: "a",
+      title: "אמנות",
+      teacher: "אלון",
+      grade: "א-ב",
+      count: 3,
+      time: "ראשון 08:00",
+      type: "חובה",
+      room: "12",
+    };
+    const hinted: AppTableColumn<Class>[] = [
+      { title: "שם", dataIndex: "title", key: "title" },
+      { title: "מורה", dataIndex: "teacher", key: "teacher", card: "subtitle" },
+      { title: "שכבה", dataIndex: "grade", key: "grade", card: "meta" },
+      { title: "נרשמים", dataIndex: "count", key: "count", card: "meta" },
+      { title: "זמן", dataIndex: "time", key: "time", card: "line" },
+      { title: "סוג", dataIndex: "type", key: "type", card: "aside" },
+      { title: "חדר", dataIndex: "room", key: "room" },
+      { title: "פעולות", key: "actions", render: () => <button>עוד</button> },
+    ];
+    const show = (record: Class, columns = hinted) =>
+      renderMobile(
+        <AppTable<Class>
+          columns={columns}
+          dataSource={[record]}
+          rowKey="id"
+          pagination={false}
+        />
+      );
+    const text = (selector: string) =>
+      document.querySelector(selector)?.textContent;
+
+    it("puts each hinted column in its slot", () => {
+      show(klass);
+
+      expect(text(".data-card__title")).toBe("אמנותאלון");
+      expect(text(".data-card__subtitle")).toBe("אלון");
+      expect(
+        [...document.querySelectorAll(".data-card__meta-item")].map(
+          item => item.textContent
+        )
+      ).toEqual(["א-ב", "3"]);
+      expect(text(".data-card__aside")).toBe("חובה");
+      expect(text(".data-card__actions")).toBe("עוד");
+    });
+
+    it("shows a line as a bare row before the labelled rows", () => {
+      show(klass);
+
+      const rows = document.querySelector(".data-card__rows") as HTMLElement;
+      const [line, group] = [...rows.children];
+      expect(line.textContent).toBe("ראשון 08:00");
+      expect(line.tagName).toBe("DIV");
+      expect(line.querySelector("dt")).toBeNull();
+      expect(group.tagName).toBe("DL");
+      expect(group.textContent).toBe("חדר12");
+    });
+
+    it("takes the first column without a hint as the title, wherever it is", () => {
+      show(klass, [hinted[1], hinted[0], ...hinted.slice(2)]);
+
+      expect(text(".data-card__name")).toBe("אמנות");
+    });
+
+    it("skips a hinted value that is empty", () => {
+      show({ ...klass, teacher: null, grade: null, type: null });
+
+      expect(document.querySelector(".data-card__subtitle")).toBeNull();
+      expect(
+        [...document.querySelectorAll(".data-card__meta-item")].map(
+          item => item.textContent
+        )
+      ).toEqual(["3"]);
+      expect(document.querySelector(".data-card__aside")).toBeNull();
+    });
+
+    it("leaves out the meta, the aside and the line when none has a value", () => {
+      show({ ...klass, grade: null, count: 0, time: "", type: null }, [
+        ...hinted.slice(0, 2),
+        hinted[2],
+        hinted[4],
+        hinted[5],
+        hinted[6],
+      ]);
+
+      expect(document.querySelector(".data-card__meta")).toBeNull();
+      expect(document.querySelector(".data-card__aside")).toBeNull();
+      expect(
+        document.querySelector(".data-card__rows")?.children[0]?.tagName
+      ).toBe("DL");
+    });
+
+    it("does not pass the hint to antd", () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      show(klass);
+
+      expect(
+        error.mock.calls.filter(([message]) =>
+          /card|unknown prop|fixed `width`/i.test(String(message))
+        )
+      ).toEqual([]);
+      error.mockRestore();
+    });
+
+    it("works with no hint at all, as before", () => {
+      show(
+        klass,
+        hinted.map(({ card: _card, ...column }) => column)
+      );
+
+      expect(text(".data-card__title")).toBe("אמנות");
+      expect(document.querySelector(".data-card__body")).toBeNull();
+      expect(document.querySelectorAll("dt")).toHaveLength(6);
+    });
   });
 });
