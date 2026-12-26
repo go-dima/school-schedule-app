@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { userEvent, waitFor, within } from "@storybook/testing-library";
+import { useState } from "react";
 import { MobileScheduleView } from "../pages/schedule/MobileScheduleView";
 import { buildDayAgenda } from "../pages/schedule/dayAgenda";
 import { scheduleCapabilities } from "../pages/schedule/scheduleCapabilities";
+import {
+  SlotPickerDrawer,
+  type PickedSlot,
+} from "../pages/schedule/SlotPickerDrawer";
 import type { Child } from "@/types";
 import { MobileShell } from "./fixtures/mobileShell";
 import {
@@ -139,5 +145,116 @@ export const Conflict: Story = {
         userSelections: conflictingUserSelections,
         overrides: [],
       }),
+  },
+};
+
+/** Layer 6: lesson rows open the class-selection sheet (a tap on a row). */
+const noop = () => {};
+
+/** Lesson rows are tappable: a chevron and a 44px row; breaks stay plain. */
+export const TappableRows: Story = { args: { onSlotTap: noop } };
+
+/** A conflicting row says why in text, not only in colour. */
+export const TappableConflictRow: Story = {
+  args: {
+    onSlotTap: noop,
+    // 2026-10-08 is a Thursday.
+    now: new Date(2026, 9, 8, 9, 0),
+    entriesForDay: day =>
+      buildDayAgenda({
+        day,
+        timeSlots: mockTimeSlots,
+        weeklySchedule: mockWeeklySchedule,
+        selectedClassIds: conflictingClassIds,
+        userSelections: conflictingUserSelections,
+        overrides: [],
+      }),
+  },
+};
+
+// The page's wiring (MobileSchedulePage): the picked slot, the saved
+// classes in state, and the sheet over the day list.
+const PickingPage: React.FC<{
+  args: React.ComponentProps<typeof MobileScheduleView>;
+  initialIds: string[];
+}> = ({ args, initialIds }) => {
+  const [ids, setIds] = useState(initialIds);
+  const [picked, setPicked] = useState<PickedSlot | null>(null);
+  const [open, setOpen] = useState(false);
+  const selections = buildUserSelections(ids);
+  return (
+    <>
+      <MobileShell
+        page={
+          <MobileScheduleView
+            {...args}
+            entriesForDay={day =>
+              buildDayAgenda({
+                day,
+                timeSlots: mockTimeSlots,
+                weeklySchedule: mockWeeklySchedule,
+                selectedClassIds: ids,
+                userSelections: selections,
+                overrides: [],
+              })
+            }
+            onSlotTap={(day, timeSlot) => {
+              setPicked({ day, timeSlot });
+              setOpen(true);
+            }}
+          />
+        }
+      />
+      <SlotPickerDrawer
+        slot={picked}
+        open={open}
+        onClose={() => setOpen(false)}
+        weeklySchedule={mockWeeklySchedule}
+        timeSlots={mockTimeSlots}
+        selectedClassIds={ids}
+        userSelections={selections}
+        lockedClassIds={[]}
+        draftPickedClassIds={[]}
+        onSelect={async id => {
+          setIds(prev => [...prev, id]);
+          return true;
+        }}
+        onUnselect={async id => {
+          setIds(prev => prev.filter(x => x !== id));
+          return true;
+        }}
+      />
+    </>
+  );
+};
+
+const tapRow = async (canvasElement: HTMLElement, selector: string) => {
+  const row = await waitFor(() => {
+    const el = canvasElement
+      .querySelector(selector)
+      ?.closest<HTMLElement>(".day-agenda-cell--tap");
+    if (!el) throw new Error("row not found");
+    return el;
+  });
+  await userEvent.click(row);
+  await within(document.body).findByRole("button", { name: /אישור/ });
+};
+
+/** A tap on a row with classes on offer: the sheet opens over the list. */
+export const PickingSheetOpen: Story = {
+  parameters: { mode: "mobile" },
+  render: args => <PickingPage args={args} initialIds={selectedClassIds} />,
+  play: async ({ canvasElement }) => {
+    await tapRow(canvasElement, ".schedule-cell.multiple");
+  },
+};
+
+/** Thursday's conflicting row: the sheet lists both saved classes. */
+export const PickingConflictDay: Story = {
+  parameters: { mode: "mobile" },
+  args: { now: new Date(2026, 9, 8, 9, 0) },
+  render: args => <PickingPage args={args} initialIds={conflictingClassIds} />,
+  play: async ({ canvasElement }) => {
+    await tapRow(canvasElement, ".schedule-cell.conflict");
   },
 };

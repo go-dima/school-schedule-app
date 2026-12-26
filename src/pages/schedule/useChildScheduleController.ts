@@ -398,7 +398,7 @@ export function useChildScheduleController() {
     canEdit,
   ]);
 
-  // handleClassSelect awaits the API call and then a refetch before
+  // applyClassChange awaits the API call and then a refetch before
   // isClassSelected reflects the new state -- so a second click on the same
   // class while that round-trip is still in flight sees stale state and
   // fires a second insert for the same (child_id, class_id, status),
@@ -406,17 +406,25 @@ export function useChildScheduleController() {
   // error instead of a no-op. Guard re-entrancy per class instead.
   const pendingSelectionClassIdsRef = React.useRef<Set<string>>(new Set());
 
-  const handleClassSelect = async (classId: string) => {
-    if (!target) return;
-    if (pendingSelectionClassIdsRef.current.has(classId)) return;
+  // One write: select or unselect `classId` for the target. Resolves `true`
+  // when written, `false` when it was refused (no target, a write for this
+  // class still in flight, a locked class) or failed; in every `false` case
+  // the user has already been told (a warning or an error toast), except for
+  // the silent no-target and in-flight refusals. Never rejects.
+  const applyClassChange = async (
+    classId: string,
+    action: "select" | "unselect"
+  ): Promise<boolean> => {
+    if (!target) return false;
+    if (pendingSelectionClassIdsRef.current.has(classId)) return false;
     pendingSelectionClassIdsRef.current.add(classId);
     try {
-      if (isClassSelected(classId)) {
+      if (action === "unselect") {
         // Locked classes (track, group, or mandatory match) can't be
         // unselected.
         if (lockedClassIds.has(classId)) {
           message.warning(t("schedule.page.error.lockedClassCannotUnselect"));
-          return;
+          return false;
         }
         await unselectSchedule(classId);
         trackWithActor(AnalyticsEvent.ClassUnselected, currentRole?.role, {
@@ -428,15 +436,55 @@ export function useChildScheduleController() {
           classId,
         });
       }
+      return true;
     } catch (err) {
       message.error(
         err instanceof Error
           ? err.message
           : t("schedule.page.error.updateClassSelection")
       );
+      return false;
     } finally {
       pendingSelectionClassIdsRef.current.delete(classId);
     }
+  };
+
+  // The desktop grid: one tap flips the class, from the state of this render.
+  const handleClassSelect = async (classId: string) => {
+    await applyClassChange(
+      classId,
+      isClassSelected(classId) ? "unselect" : "select"
+    );
+  };
+
+  // The explicit writes (the mobile sheet's Confirm). A sequence of them
+  // (remove A, add B, put A back) runs against one render's closure, so they
+  // cannot ask `isClassSelected`: `savedIdsRef` is the last rendered
+  // selection, updated by each write that succeeds. A select of a class that
+  // is already saved, or an unselect of one that is not, is a no-op that
+  // resolves `true` (the goal holds); it would otherwise insert a duplicate
+  // row and hit the unique key. `toggle` does not use the guard, so the
+  // desktop path is exactly what it was.
+  const savedIdsRef = React.useRef<Set<string>>(new Set());
+  const selectedClasses = selectedSchedule.map(selection => selection.classId);
+  React.useEffect(() => {
+    savedIdsRef.current = new Set(selectedClasses);
+  });
+
+  const writeExplicit = async (
+    classId: string,
+    action: "select" | "unselect"
+  ): Promise<boolean> => {
+    if (action === "select" && savedIdsRef.current.has(classId)) return true;
+    if (action === "unselect" && !savedIdsRef.current.has(classId)) {
+      return true;
+    }
+    const written = await applyClassChange(classId, action);
+    if (written) {
+      if (action === "select") savedIdsRef.current.add(classId);
+      else savedIdsRef.current.delete(classId);
+    }
+    return written;
   };
 
   // The child whose schedule the print button exports (and names).
@@ -445,7 +493,6 @@ export function useChildScheduleController() {
     ? `${printChild.firstName} ${printChild.lastName}`
     : "";
 
-  const selectedClasses = selectedSchedule.map(selection => selection.classId);
   const hasSelectableTarget =
     (canPickSchedule && !!selectedChild) ||
     (actsAsStaff && staffSelectedChild !== null);
@@ -507,7 +554,11 @@ export function useChildScheduleController() {
       shownChildName: printChildName,
       canSelect: canSelectClasses,
       canView: canViewClasses,
+      // Desktop: flips the class from this render's state.
       toggle: handleClassSelect,
+      // Mobile sheet: explicit writes, `true` when the class ends as asked.
+      select: (classId: string) => writeExplicit(classId, "select"),
+      unselect: (classId: string) => writeExplicit(classId, "unselect"),
       refetch: refetchSelectedSchedule,
     },
     overrides: {

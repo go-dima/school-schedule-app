@@ -40,6 +40,39 @@ export interface DayAgendaInput {
 }
 
 /**
+ * The classes on offer in one day and time slot for a student: filtered by
+ * grade and by the child's group (a class already selected always stays, as
+ * on the desktop grid). The day list and the class-selection sheet both read
+ * a cell through this.
+ */
+export function classesInCell(input: {
+  day: number;
+  timeSlotId: string;
+  weeklySchedule: WeeklySchedule;
+  selectedClassIds: string[];
+  userGrade?: number;
+  childGroupNumber?: number | null;
+}): ClassWithTimeSlot[] {
+  const {
+    day,
+    timeSlotId,
+    weeklySchedule,
+    selectedClassIds,
+    userGrade,
+    childGroupNumber,
+  } = input;
+  return (weeklySchedule[day]?.[timeSlotId] || [])
+    .filter(cls => !userGrade || classMatchesGrade(cls, userGrade))
+    .filter(
+      cls =>
+        childGroupNumber === undefined ||
+        selectedClassIds.includes(cls.id) ||
+        cls.groupNumber === null ||
+        cls.groupNumber === childGroupNumber
+    );
+}
+
+/**
  * One day of the schedule as a list, one entry per time slot in start-time
  * order. Mirrors ScheduleTable's cell rules for a single day column, so the
  * mobile day view and the desktop grid show the same thing: an override
@@ -82,15 +115,14 @@ export function buildDayAgenda(input: DayAgendaInput): AgendaEntry[] {
       return { kind: "overrides", timeSlot, overrides: cellOverrides };
     }
 
-    const inCell = (weeklySchedule[day]?.[timeSlot.id] || [])
-      .filter(cls => !userGrade || classMatchesGrade(cls, userGrade))
-      .filter(
-        cls =>
-          childGroupNumber === undefined ||
-          isSelected(cls) ||
-          cls.groupNumber === null ||
-          cls.groupNumber === childGroupNumber
-      );
+    const inCell = classesInCell({
+      day,
+      timeSlotId: timeSlot.id,
+      weeklySchedule,
+      selectedClassIds,
+      userGrade,
+      childGroupNumber,
+    });
 
     const continuationIds = inCell
       .filter(

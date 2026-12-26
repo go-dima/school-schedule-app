@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildDayAgenda, type AgendaEntry } from "./dayAgenda";
+import { buildDayAgenda, classesInCell, type AgendaEntry } from "./dayAgenda";
 import { isLessonTimeSlot } from "../../utils/timeSlots";
 import {
   conflictingClassIds,
@@ -117,5 +117,54 @@ describe("buildDayAgenda", () => {
     // Sunday's first lesson class (class-0-0) is for grade 1 only.
     const entry = entryFor(agenda(0, { userGrade: 6 }), lessonSlots[0].id);
     expect(entry.kind).toBe("empty");
+  });
+});
+
+describe("classesInCell", () => {
+  const cell = (overrides: Partial<Parameters<typeof classesInCell>[0]> = {}) =>
+    classesInCell({
+      day: 0,
+      timeSlotId: lessonSlots[0].id,
+      weeklySchedule: mockWeeklySchedule,
+      selectedClassIds: [],
+      ...overrides,
+    }).map(c => c.id);
+
+  it("lists the classes offered in one day and slot", () => {
+    expect(cell()).toEqual(["class-0-0"]);
+  });
+
+  it("is empty for a slot with no classes", () => {
+    expect(cell({ day: 3, timeSlotId: lessonSlots[5].id })).toEqual([]);
+  });
+
+  it("filters by grade", () => {
+    expect(cell({ userGrade: 6 })).toEqual([]);
+    expect(cell({ userGrade: 1 })).toEqual(["class-0-0"]);
+  });
+
+  it("filters by the child's group, but keeps a selected class", () => {
+    const grouped = {
+      ...mockWeeklySchedule,
+      0: {
+        ...mockWeeklySchedule[0],
+        [lessonSlots[0].id]: [
+          { ...mockWeeklySchedule[0][lessonSlots[0].id][0], groupNumber: 2 },
+        ],
+      },
+    };
+    expect(cell({ weeklySchedule: grouped, childGroupNumber: 1 })).toEqual([]);
+    expect(cell({ weeklySchedule: grouped, childGroupNumber: 2 })).toEqual([
+      "class-0-0",
+    ]);
+    expect(
+      cell({
+        weeklySchedule: grouped,
+        childGroupNumber: 1,
+        selectedClassIds: ["class-0-0"],
+      })
+    ).toEqual(["class-0-0"]);
+    // No group known: no group filter.
+    expect(cell({ weeklySchedule: grouped })).toEqual(["class-0-0"]);
   });
 });

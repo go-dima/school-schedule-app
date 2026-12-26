@@ -79,6 +79,8 @@ export { DataCard } from "./DataCard";
 export type { DataCardProps, DataCardRow } from "./DataCard";
 export { BottomSheet } from "./BottomSheet";
 export type { BottomSheetProps } from "./BottomSheet";
+export { FormFooter } from "./FormFooter";
+export type { FormFooterProps } from "./FormFooter";
 export { FormItem } from "./FormItem";
 export type { FormItemProps } from "./FormItem";
 export { PageCard } from "./PageCard";

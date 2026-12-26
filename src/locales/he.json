@@ -205,7 +205,10 @@
       "otherAvailableClasses": "שיעורים אחרים זמינים:",
       "availableClasses": "שיעורים זמינים:",
       "dayNamePrefix": "יום {{dayName}}",
-      "draftPickTooltip": "נבחר בטיוטה"
+      "draftPickTooltip": "נבחר בטיוטה",
+      "saveFailed": "השמירה נכשלה, נסו שוב",
+      "replaceFailedRestored": "ההחלפה נכשלה. השיעור הקודם הוחזר",
+      "replaceFailedNotRestored": "ההחלפה נכשלה והשיעור הקודם לא הוחזר. בחרו שיעור שוב"
     },
     "override": {
       "buttonLabel": "הכנס שיעור חורג",

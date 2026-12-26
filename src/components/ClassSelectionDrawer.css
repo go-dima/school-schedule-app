@@ -224,3 +224,22 @@
 .ant-btn.override-create-button {
   margin-top: 16px;
 }
+
+/* Why a class is locked, in text (a phone has no hover for the tooltip). */
+.class-reason {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+/* A class card's toggle in a sheet is a touch target: three classes beat
+   antd's one, so no !important (ADR 0006). */
+.app-sheet .class-selection-card .ant-btn {
+  min-height: var(--touch-target);
+}
+
+/* The sheet footer's error note sits on the buttons; the footer's own gap
+   spaces it, not the alert's bottom margin. */
+.class-selection-drawer .form-footer-note .app-alert.ant-alert {
+  margin-block-end: 0;
+}
