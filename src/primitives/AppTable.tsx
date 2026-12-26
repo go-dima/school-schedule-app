@@ -1,7 +1,7 @@
 import React from "react";
 import { Empty, Table } from "antd";
 import type { TableProps } from "antd";
-import type { ColumnType } from "antd/es/table";
+import type { ColumnGroupType, ColumnType } from "antd/es/table";
 import { useTranslation } from "react-i18next";
 import { DataCard } from "./DataCard";
 import type { DataCardRow } from "./DataCard";
@@ -22,8 +22,19 @@ export interface AppTablePagination {
   unfilteredTotal?: number;
 }
 
+/** Where a column goes in a mobile card (the desktop table ignores it):
+ *  `subtitle` next to the title, `meta` in the line under it, `line` a bare
+ *  row (no label) before the labelled ones, `aside` on the far side, one above
+ *  the other. A column with no hint is a labelled row (the first is the
+ *  title). */
+export type CardSlot = "subtitle" | "meta" | "line" | "aside";
+
+export type AppTableColumn<T> = ColumnType<T> & { card?: CardSlot };
+export type AppTableColumns<T> = (AppTableColumn<T> | ColumnGroupType<T>)[];
+
 export interface AppTableProps<T extends object>
-  extends Omit<TableProps<T>, "pagination" | "onRow"> {
+  extends Omit<TableProps<T>, "pagination" | "onRow" | "columns"> {
+  columns?: AppTableColumns<T>;
   pagination: AppTablePagination | false;
   /** Makes each row open something: click, or Enter/Space on the focused
    *  row (every row is a tab stop). */
@@ -70,10 +81,12 @@ function cellValue<T extends object>(
  *
  * In mobile mode (ADR 0007) the same Table, with the same columns, sorting,
  * pager and loading state, shows its rows as `DataCard`s in a grid whose
- * column count follows its container (1, 2, 3). The first column is the
- * card's title, the column with `key: ACTIONS_COLUMN_KEY` its corner, every
- * other column a label (the column title, when it is text) and a value (the
- * column's `render`); a row whose value is empty is left out. `scroll`,
+ * column count follows its container (1, 2, 3). The column with
+ * `key: ACTIONS_COLUMN_KEY` is the card's corner, the first column without a
+ * `card` hint its title, the hinted ones (`CardSlot`) its subtitle, meta,
+ * bare lines and aside, every other column a label (the column title, when it
+ * is text) and a value (the column's `render`); a value that is empty is left
+ * out. The hint never changes the desktop table. `scroll`,
  * `variant` and the header are not used, and there is no sort control: the
  * cards keep the default order. Grouped columns (`children`) and
  * `rowSelection` are not supported in the cards; no caller uses them. Callers
@@ -132,10 +145,13 @@ export function AppTable<T extends object>({
     typeof locale?.emptyText === "function"
       ? locale.emptyText()
       : locale?.emptyText;
-  const leaves = columns as ColumnType<T>[];
-  const [titleColumn, ...otherColumns] = leaves.filter(
+  const leaves = columns as AppTableColumn<T>[];
+  const cardColumns = leaves.filter(
     column => column.key !== ACTIONS_COLUMN_KEY
   );
+  const titleColumn = cardColumns.find(column => !column.card);
+  const inSlot = (slot: CardSlot) =>
+    cardColumns.filter(column => column.card === slot);
   const actionsColumn = leaves.find(
     column => column.key === ACTIONS_COLUMN_KEY
   );
@@ -149,26 +165,56 @@ export function AppTable<T extends object>({
   };
 
   const cardOf = (record: T, index: number) => {
-    const rows: DataCardRow[] = [];
-    for (const column of otherColumns) {
+    const valuesOf = (columns: AppTableColumn<T>[]) =>
+      columns
+        .map(column => cellValue(column, record, index))
+        .filter(value => !isEmpty(value));
+    const rowOf = (
+      column: AppTableColumn<T>,
+      label: boolean,
+      position: number
+    ): DataCardRow | undefined => {
       const value = cellValue(column, record, index);
-      if (isEmpty(value)) continue;
+      if (isEmpty(value)) return undefined;
       const { title } = column;
-      rows.push({
-        key: String(column.key ?? column.dataIndex ?? rows.length),
+      return {
+        key: String(column.key ?? column.dataIndex ?? position),
         label:
-          typeof title === "string" || typeof title === "number"
+          label && (typeof title === "string" || typeof title === "number")
             ? title
             : undefined,
         value,
-      });
-    }
+      };
+    };
+    const rows = [
+      ...cardColumns.flatMap((column, position) =>
+        column.card === "line" ? [rowOf(column, false, position)] : []
+      ),
+      ...cardColumns.flatMap((column, position) =>
+        !column.card && column !== titleColumn
+          ? [rowOf(column, true, position)]
+          : []
+      ),
+    ].filter((row): row is DataCardRow => row !== undefined);
+    const subtitle = valuesOf(inSlot("subtitle"));
     return (
       <DataCard
         key={keyOf(record, index)}
         role="listitem"
         {...(onRowClick && rowProps(onRowClick, record))}
         title={titleColumn && cellValue(titleColumn, record, index)}
+        subtitle={
+          subtitle.length > 0
+            ? subtitle.map((value, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && " "}
+                  {value}
+                </React.Fragment>
+              ))
+            : undefined
+        }
+        meta={valuesOf(inSlot("meta"))}
+        aside={valuesOf(inSlot("aside"))}
         actions={actionsColumn && cellValue(actionsColumn, record, index)}
         rows={rows}
       />
@@ -190,7 +236,10 @@ export function AppTable<T extends object>({
         sticky
         // That branch warns in dev when a column has no numeric width. No
         // width is used for cards.
-        columns={leaves.map(column => ({ ...column, width: 0 }))}
+        columns={leaves.map(({ card: _card, ...column }) => ({
+          ...column,
+          width: 0,
+        }))}
         rowKey={rowKey}
         components={{
           body: (data: readonly T[]) =>
