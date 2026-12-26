@@ -77,10 +77,10 @@
   width: 100%;
 }
 
+/* The buttons' height is the mobile theme's 44px (ADR 0007). */
 .bottom-sheet .app-form__footer .ant-btn,
 .bottom-sheet .ant-drawer-footer .ant-btn {
   width: 100%;
-  height: var(--touch-target);
   margin: 0;
 }
 

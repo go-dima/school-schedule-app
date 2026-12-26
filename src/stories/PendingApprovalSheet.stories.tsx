@@ -101,6 +101,7 @@ const meta: Meta<typeof SheetHarness> = {
   parameters: {
     layout: "fullscreen",
     viewport: { defaultViewport: "mobile2" },
+    mode: "mobile",
   },
 };
 

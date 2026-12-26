@@ -22,8 +22,6 @@
 .mobile-approvals-refresh {
   flex-shrink: 0;
   margin-inline-start: auto;
-  width: var(--touch-target);
-  height: var(--touch-target);
 }
 
 .mobile-approvals-last-refresh {

@@ -18,14 +18,7 @@
 }
 
 .mobile-schedule-refresh {
-  width: var(--touch-target);
-  height: var(--touch-target);
   flex-shrink: 0;
-}
-
-.mobile-schedule-toolbar .ant-radio-button-wrapper {
-  height: var(--touch-target);
-  line-height: 42px;
 }
 
 /* The week strip sits right under the child tabs: cancel the column gap

@@ -51,6 +51,5 @@
 
 .pending-approval-card-actions .ant-btn {
   width: 100%;
-  height: var(--touch-target);
   margin: 0;
 }

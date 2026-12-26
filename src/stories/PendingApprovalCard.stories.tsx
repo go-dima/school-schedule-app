@@ -29,7 +29,9 @@ const meta: Meta<typeof PendingApprovalCard> = {
   tags: ["visual-mobile"],
   component: PendingApprovalCard,
   args: { busy: false, onApprove: () => {}, onReject: () => {} },
-  parameters: { viewport: { defaultViewport: "mobile1" } },
+  // The card is the mobile list item; its buttons are 44px from the mobile
+  // theme (ADR 0007).
+  parameters: { viewport: { defaultViewport: "mobile1" }, mode: "mobile" },
   decorators: [
     Story => (
       <div style={{ padding: 12, background: "#f8fafc", maxWidth: 420 }}>

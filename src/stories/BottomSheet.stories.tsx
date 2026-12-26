@@ -39,6 +39,9 @@ const meta: Meta<typeof Demo> = {
   parameters: {
     layout: "fullscreen",
     viewport: { defaultViewport: "mobile2" },
+    // The sheet is the mobile shell; its footer buttons are 44px from the
+    // mobile theme (ADR 0007).
+    mode: "mobile",
   },
 };
 export default meta;
