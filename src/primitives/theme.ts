@@ -23,7 +23,7 @@ export const theme: ThemeConfig = {
 // target (`--touch-target` in src/index.css; CSS cannot read this constant, so
 // the two literals are kept equal by hand). Only control heights change: the
 // colours, fonts, radius and spacing stay the one theme (one look). Component
-// tokens only undo what controlHeight would otherwise change (an avatar).
+// tokens only undo what controlHeight would otherwise change (avatar, spinner).
 // `PrimitivesModeProvider` merges it over `theme` in mobile mode.
 const TOUCH_TARGET = 44;
 
@@ -32,12 +32,16 @@ export const mobileTheme: ThemeConfig = {
     controlHeight: TOUCH_TARGET,
     // A small control is not smaller than the tap target on a phone.
     controlHeightSM: TOUCH_TARGET,
-    controlHeightLG: TOUCH_TARGET + 4,
+    // Large is the tap target too, so the login form's large inputs stay
+    // touch-sized.
+    controlHeightLG: TOUCH_TARGET,
   },
   components: {
     // antd sizes an avatar from controlHeight: without this the header's
     // avatar grows to 44px and overflows its bar. Same sizes as the default
     // theme (32 / 40 / 24).
     Avatar: { containerSize: 32, containerSizeLG: 40, containerSizeSM: 24 },
+    // The same for a spinner: its dots follow the control heights.
+    Spin: { dotSize: 20, dotSizeSM: 14, dotSizeLG: 32 },
   },
 };
