@@ -54,10 +54,16 @@ describe("useChildDayView", () => {
     );
   });
 
-  it("has no tap handler while the capability is off (mobile today)", () => {
+  it("has no tap handler while the capability is off", () => {
+    expect(
+      render(true, { ...open, canPickClasses: false }).current.onSlotTap
+    ).toBeUndefined();
+  });
+
+  it("the mobile capabilities allow picking", () => {
     expect(
       render(true, scheduleCapabilities("mobile")).current.onSlotTap
-    ).toBeUndefined();
+    ).toBeTypeOf("function");
   });
 
   it("has no tap handler when the viewer cannot edit this schedule", () => {

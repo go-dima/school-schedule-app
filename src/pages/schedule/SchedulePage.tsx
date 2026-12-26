@@ -62,8 +62,9 @@ const SchedulePageContent: React.FC = () => {
   const { isAdmin } = roleFlags;
   const { child, staffStudent, view, catalog, selection, overrides, status } =
     useChildScheduleController();
-  // Controls by platform, the same for every role: staff and admins get this
-  // page in the mobile shell too, with the mobile capabilities.
+  // Controls by platform, the same for every role. The mobile app routes to
+  // its own pages (`MobileSchedulePage`), so this page renders in desktop
+  // mode; the mobile branches below are left for a cleanup.
   const { mode: platform } = useUiMode();
   const caps = scheduleCapabilities(platform);
 

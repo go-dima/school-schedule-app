@@ -14,15 +14,14 @@ describe("scheduleCapabilities", () => {
     });
   });
 
-  it("offers only the view tabs on mobile (read-only committed view)", () => {
+  it("offers the draft switch, picking and the view tabs on mobile", () => {
     expect(scheduleCapabilities("mobile")).toEqual({
-      canChooseDraft: false,
+      canChooseDraft: true,
       canPickView: true,
       canRefresh: false,
       canPrint: false,
       canAddChild: false,
-      // Closed until the last layer (#384) turns mobile selection on.
-      canPickClasses: false,
+      canPickClasses: true,
       showReadOnlyNotice: false,
     });
   });

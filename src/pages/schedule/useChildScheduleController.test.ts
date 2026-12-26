@@ -37,7 +37,9 @@ vi.mock("../../utils/analytics", () => ({
 }));
 
 const auth = {
-  role: "parent" as "parent" | "child" | "staff" | "admin",
+  role: "parent" as "parent" | "child" | "staff" | "admin" | "moderator",
+  // A second approved role (staff+parent holds both, acting as the parent).
+  alsoStaff: false,
   canPickSchedule: true,
   canManageClasses: false,
 };
@@ -46,7 +48,7 @@ vi.mock("../../contexts/AuthContext", () => ({
     currentRole: { role: auth.role },
     roleFlags: {
       isAdmin: auth.role === "admin",
-      isStaff: auth.role === "staff",
+      isStaff: auth.role === "staff" || auth.alsoStaff,
     },
     permissions: {
       canPickSchedule: auth.canPickSchedule,
@@ -155,6 +157,7 @@ describe("useChildScheduleController selection actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     auth.role = "parent";
+    auth.alsoStaff = false;
     auth.canPickSchedule = true;
     auth.canManageClasses = false;
     childCtx.selectedChild = make("kid");
@@ -398,6 +401,72 @@ describe("useChildScheduleController selection actions", () => {
       const result = render();
       // The controller opens on the committed (read-only) view.
       expect(result.current.view.committed).toBe(true);
+      expect(result.current.selection.canSelect).toBe(false);
+      act(() => result.current.view.setCommitted(false));
+      expect(result.current.selection.canSelect).toBe(true);
+    });
+  });
+
+  // Who may pick classes, per role, on any platform (the mobile day view and
+  // the desktop grid share this controller): the staff role picks for a
+  // student in the committed schedule; admin and moderator alone cannot (they
+  // read it); parent and child pick only in their draft.
+  describe("who can pick", () => {
+    const asStaffLike = (role: typeof auth.role) => {
+      auth.role = role;
+      auth.canPickSchedule = false;
+      auth.canManageClasses = true;
+      childCtx.selectedChild = undefined;
+      allChildrenCtx.selectedChild = make("student");
+    };
+
+    it("staff can pick for the picked student", () => {
+      asStaffLike("staff");
+      expect(render().current.selection.canSelect).toBe(true);
+    });
+
+    it.each(["admin", "moderator"] as const)(
+      "%s alone cannot pick, even with a student picked",
+      role => {
+        asStaffLike(role);
+        const result = render();
+        expect(result.current.selection.canSelect).toBe(false);
+        // Nothing to write to either.
+        expect(mocks.useSelectedScheduleArgs).toHaveBeenLastCalledWith(
+          undefined,
+          expect.anything()
+        );
+      }
+    );
+
+    it("an admin who also holds the staff role picks, committed", () => {
+      asStaffLike("admin");
+      auth.alsoStaff = true;
+      const result = render();
+      expect(result.current.selection.canSelect).toBe(true);
+      expect(mocks.useSelectedScheduleArgs).toHaveBeenLastCalledWith(
+        { childId: "student" },
+        "committed"
+      );
+    });
+
+    it("staff+parent acts as the parent: draft only, own child", () => {
+      auth.role = "parent";
+      auth.alsoStaff = true;
+      allChildrenCtx.selectedChild = make("student");
+      const result = render();
+      expect(result.current.selection.canSelect).toBe(false);
+      act(() => result.current.view.setCommitted(false));
+      expect(result.current.selection.canSelect).toBe(true);
+      expect(mocks.useSelectedScheduleArgs).toHaveBeenLastCalledWith(
+        { childId: "kid" },
+        "draft"
+      );
+    });
+
+    it("a child user picks only in their draft", () => {
+      auth.role = "child";
+      const result = render();
       expect(result.current.selection.canSelect).toBe(false);
       act(() => result.current.view.setCommitted(false));
       expect(result.current.selection.canSelect).toBe(true);

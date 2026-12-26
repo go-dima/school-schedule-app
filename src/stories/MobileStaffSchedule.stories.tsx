@@ -176,13 +176,13 @@ export const MyScheduleError: Story = {
 /** The students tab with nobody picked: the picker and a prompt. */
 export const StudentsNoneSelected: Story = { args: { tab: "student" } };
 
-/** A picked student's week: plain rows (picking classes is off until the
- * last layer). */
+/** A picked student's week: plain rows (no `onSlotTap`, as for a viewer who
+ * may not pick, e.g. an admin). */
 export const StudentSelected: Story = {
   args: { tab: "student", students: studentPicked("student-3") },
 };
 
-/** The same with the picking gate open: lesson rows are buttons. */
+/** The same for a viewer who may pick (staff): lesson rows are buttons. */
 export const StudentSelectedTappable: Story = {
   args: {
     tab: "student",
