@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
+import { Button, ConfigProvider } from "antd";
 import { createPortal } from "react-dom";
 import { afterEach, describe, expect, it } from "vitest";
 import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 import { usePrimitivesMode } from "./PrimitivesModeContext";
+import { theme } from "./theme";
 
 const Probe = ({ id }: { id: string }) => {
   const mode = usePrimitivesMode();
@@ -49,5 +51,49 @@ describe("PrimitivesMode", () => {
       </PrimitivesModeProvider>
     );
     expect(screen.getByTestId("portal").textContent).toBe("mobile");
+  });
+
+  describe("antd control height", () => {
+    // antd with cssVar writes the height as a variable on the component's
+    // own scope; read the computed value the Button's scope declares.
+    const buttonHeight = (mode?: "desktop" | "mobile") => {
+      // Same order as the app: the theme above, the mode provider inside it.
+      const { container } = render(
+        <ConfigProvider theme={theme}>
+          {mode ? (
+            <PrimitivesModeProvider mode={mode}>
+              <Button>x</Button>
+            </PrimitivesModeProvider>
+          ) : (
+            <Button>x</Button>
+          )}
+        </ConfigProvider>
+      );
+      const root = container.querySelector("button")!;
+      const css = Array.from(document.querySelectorAll("style"))
+        .map(s => s.textContent ?? "")
+        .join("\n");
+      const scope = Array.from(root.classList).filter(
+        c => c.startsWith("css-var") || c === "app-theme"
+      );
+      const heights = scope.flatMap(c =>
+        Array.from(
+          css.matchAll(
+            new RegExp(`\\.${c}\\s*\\{[^}]*--ant-control-height:(\\d+)px`, "g")
+          )
+        ).map(m => Number(m[1]))
+      );
+      return heights[heights.length - 1];
+    };
+
+    it("is antd's 32px with no provider and in desktop mode", () => {
+      expect(buttonHeight()).toBe(32);
+      cleanup();
+      expect(buttonHeight("desktop")).toBe(32);
+    });
+
+    it("is 44px in mobile mode", () => {
+      expect(buttonHeight("mobile")).toBe(44);
+    });
   });
 });

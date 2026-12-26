@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { ConfigProvider, theme as antdTheme } from "antd";
 import { createCache, extractStyle, StyleProvider } from "@ant-design/cssinjs";
-import { theme, THEME_ROOT_CLASS } from "./theme";
+import { mobileTheme, theme, THEME_ROOT_CLASS } from "./theme";
 
 describe("theme", () => {
   it("uses the root class as the fixed cssVar key", () => {
@@ -30,5 +30,32 @@ describe("theme", () => {
     expect(extractStyle(cache)).toMatch(
       new RegExp(`\\.${THEME_ROOT_CLASS}\\s*\\{[^}]*--ant-color-primary:`)
     );
+  });
+
+  it("keeps desktop controls at antd's default heights", () => {
+    const token = antdTheme.getDesignToken(theme);
+    expect(token.controlHeight).toBe(32);
+    expect(token.controlHeightSM).toBe(24);
+    expect(token.controlHeightLG).toBe(40);
+  });
+
+  it("makes every control at least 44px (--touch-target) in mobile mode", () => {
+    // The theme-level tap target of ADR 0007 / #325: one token instead of a
+    // height override per component.
+    const token = antdTheme.getDesignToken({
+      ...theme,
+      token: { ...theme.token, ...mobileTheme.token },
+    });
+    expect(token.controlHeight).toBe(44);
+    expect(token.controlHeightSM).toBeGreaterThanOrEqual(44);
+    expect(token.controlHeightLG).toBeGreaterThanOrEqual(44);
+  });
+
+  it("changes nothing but control heights in mobile mode (one look)", () => {
+    expect(Object.keys(mobileTheme.token ?? {}).sort()).toEqual([
+      "controlHeight",
+      "controlHeightLG",
+      "controlHeightSM",
+    ]);
   });
 });
