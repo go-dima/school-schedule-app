@@ -30,15 +30,20 @@ built, reviewed or shipped.
 
 ## Labels
 
-Set them when planning is done (table below). Use only labels that exist
-(`gh label list`); create a new one only when the user asks.
+Set them on the issue when planning is done, and the same ones (plus a
+`review/*` label) on its PR when it opens.
 
-| Kind         | Labels                                                                                  | Rule                                                                                                                                |
-| ------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Triage       | `needs-triage`, `ready-for-agent`, `wontfix`, ...                                       | Names: `docs/agents/triage-labels.md`.                                                                                              |
-| Size         | `size/xs` (< 50 changed lines), `size/s` (50-150), `size/m` (150-400), `size/l` (> 400) | One, estimated from the plan; deletions and moves count. Fix it after the PR opens if the diff says otherwise.                      |
-| Type         | `bug`, `enhancement`, `documentation`                                                   | One, when it fits.                                                                                                                  |
-| Area / track | `tech-debt`, `mobile`, `workflow`, a track label (e.g. `web-modernization`)             | Any that fit: `tech-debt` cleanup with no user-visible gain; `mobile` mobile-only views; `workflow` agent skills, CI, repo tooling. |
+| Kind         | Labels                                                                      | Rule                                                                                                                                                                                                                             |
+| ------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Triage       | `needs-triage`, `ready-for-agent`, `wontfix`, ...                           | Issues only. Names: `docs/agents/triage-labels.md`.                                                                                                                                                                              |
+| Size         | `size/xs`, `size/s`, `size/m`, `size/l`                                     | One, by effort and risk, not line count: `xs` one spot (a constant, a rule); `s` one area; `m` several components or a feature slice; `l` cross-cutting or a new pattern. A mechanical move or rename of many lines stays small. |
+| Type         | `bug`, `enhancement`, `documentation`                                       | One, when it fits.                                                                                                                                                                                                               |
+| Area / track | `tech-debt`, `mobile`, `workflow`, a track label (e.g. `web-modernization`) | Any that fit: `tech-debt` cleanup with no user-visible gain; `mobile` mobile views and mobile mode; `workflow` agent skills, CI, repo tooling.                                                                                   |
+| Review       | `review/quick`, `review/normal`, `review/deep`                              | PRs only, one: `quick` mechanical or CSS-only; `normal` logic moved, check parity; `deep` new behavior, decisions or UI.                                                                                                         |
+
+Use labels that exist (`gh label list`). When none fits, suggest a new one to
+the user (name, description, which issues get it) and create it only after
+they agree.
 
 ## State changes
 
@@ -47,7 +52,7 @@ Set them when planning is done (table below). Use only labels that exist
 | Planning starts (1)                                                                                           | `in-progress`     |                                                                                            |                                                                                                                     |
 | Planning done, before the user approves implementation (3, after the adjustments; with `to-spec` when it ran) | `ready`           | add `ready-for-agent`, a size, a type and areas ([Labels](#labels)); remove `needs-triage` | The plan, high level: TLDR, user decisions, PR shape (or the spec, when `to-spec` ran). Plans stay out of the repo. |
 | Implementation starts (4)                                                                                     | `in-progress`     |                                                                                            | `Working in worktree <path>, branch <branch>, from origin/main <sha>`                                               |
-| PR opens (5)                                                                                                  | `in-review`       |                                                                                            | `In review: #<PR>` (and the stack, e.g. `stack #393: #387 → #391 → #392`)                                           |
+| PR opens (5)                                                                                                  | `in-review`       | the issue's labels on the PR, plus one `review/*`                                          | `In review: #<PR>` (and the stack, e.g. `stack #393: #387 → #391 → #392`)                                           |
 | Branch updated from main (merge commit, any time before merge)                                                | unchanged         |                                                                                            | `Updated from main <main sha> (merge <sha>)`, plus conflicts resolved, if any                                       |
 | A "discuss" item sends work back (7)                                                                          | stays `in-review` |                                                                                            | Only when the scope changes: what changed and why                                                                   |
 | PR merged (8)                                                                                                 | `done`            |                                                                                            | Close with `gh issue close <N> --comment "Done in #<PR> (merged as <sha>)."`                                        |
