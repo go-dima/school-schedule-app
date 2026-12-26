@@ -24,24 +24,34 @@ built, reviewed or shipped.
   (`backlog`, `ready`, `in-progress`, `in-review`, `done`, `rejected`). It adds
   the issue to the board when missing. Needs the gh `project` scope
   (`gh auth refresh -s project`).
-- Labels: `gh issue edit <N> --add-label ... --remove-label ...`. Triage label
-  names: `docs/agents/triage-labels.md`. Size: `size/xs` (a few lines), `size/s`
-  (one area), `size/m` (several components), `size/l` (many files or a
-  cross-cutting change); pick one from the plan's file count and risk.
+- Labels: `gh issue edit <N> --add-label ... --remove-label ...` (see
+  [Labels](#labels)).
 - Comments: `gh issue comment <N> --body "..."`.
+
+## Labels
+
+Set them when planning is done (table below). Use only labels that exist
+(`gh label list`); create a new one only when the user asks.
+
+| Kind         | Labels                                                                                  | Rule                                                                                                                                |
+| ------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Triage       | `needs-triage`, `ready-for-agent`, `wontfix`, ...                                       | Names: `docs/agents/triage-labels.md`.                                                                                              |
+| Size         | `size/xs` (< 50 changed lines), `size/s` (50-150), `size/m` (150-400), `size/l` (> 400) | One, estimated from the plan; deletions and moves count. Fix it after the PR opens if the diff says otherwise.                      |
+| Type         | `bug`, `enhancement`, `documentation`                                                   | One, when it fits.                                                                                                                  |
+| Area / track | `tech-debt`, `mobile`, `workflow`, a track label (e.g. `web-modernization`)             | Any that fit: `tech-debt` cleanup with no user-visible gain; `mobile` mobile-only views; `workflow` agent skills, CI, repo tooling. |
 
 ## State changes
 
-| When (issue-loop step)                                                                                        | Board Status      | Labels                                                                                            | Issue comment                                                                                                       |
-| ------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Planning starts (1)                                                                                           | `in-progress`     |                                                                                                   |                                                                                                                     |
-| Planning done, before the user approves implementation (3, after the adjustments; with `to-spec` when it ran) | `ready`           | add `ready-for-agent` and a size (`size/xs`, `size/s`, `size/m`, `size/l`); remove `needs-triage` | The plan, high level: TLDR, user decisions, PR shape (or the spec, when `to-spec` ran). Plans stay out of the repo. |
-| Implementation starts (4)                                                                                     | `in-progress`     |                                                                                                   | `Working in worktree <path>, branch <branch>, from origin/main <sha>`                                               |
-| PR opens (5)                                                                                                  | `in-review`       |                                                                                                   | `In review: #<PR>` (and the stack, e.g. `stack #393: #387 → #391 → #392`)                                           |
-| Branch updated from main (merge commit, any time before merge)                                                | unchanged         |                                                                                                   | `Updated from main <main sha> (merge <sha>)`, plus conflicts resolved, if any                                       |
-| A "discuss" item sends work back (7)                                                                          | stays `in-review` |                                                                                                   | Only when the scope changes: what changed and why                                                                   |
-| PR merged (8)                                                                                                 | `done`            |                                                                                                   | Close with `gh issue close <N> --comment "Done in #<PR> (merged as <sha>)."`                                        |
-| Dropped or superseded                                                                                         | `rejected`        | `wontfix` when it will not be done                                                                | Close with `--reason "not planned"` and the reason (or `Duplicate of #M`)                                           |
+| When (issue-loop step)                                                                                        | Board Status      | Labels                                                                                     | Issue comment                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Planning starts (1)                                                                                           | `in-progress`     |                                                                                            |                                                                                                                     |
+| Planning done, before the user approves implementation (3, after the adjustments; with `to-spec` when it ran) | `ready`           | add `ready-for-agent`, a size, a type and areas ([Labels](#labels)); remove `needs-triage` | The plan, high level: TLDR, user decisions, PR shape (or the spec, when `to-spec` ran). Plans stay out of the repo. |
+| Implementation starts (4)                                                                                     | `in-progress`     |                                                                                            | `Working in worktree <path>, branch <branch>, from origin/main <sha>`                                               |
+| PR opens (5)                                                                                                  | `in-review`       |                                                                                            | `In review: #<PR>` (and the stack, e.g. `stack #393: #387 → #391 → #392`)                                           |
+| Branch updated from main (merge commit, any time before merge)                                                | unchanged         |                                                                                            | `Updated from main <main sha> (merge <sha>)`, plus conflicts resolved, if any                                       |
+| A "discuss" item sends work back (7)                                                                          | stays `in-review` |                                                                                            | Only when the scope changes: what changed and why                                                                   |
+| PR merged (8)                                                                                                 | `done`            |                                                                                            | Close with `gh issue close <N> --comment "Done in #<PR> (merged as <sha>)."`                                        |
+| Dropped or superseded                                                                                         | `rejected`        | `wontfix` when it will not be done                                                         | Close with `--reason "not planned"` and the reason (or `Duplicate of #M`)                                           |
 
 One issue, several PRs (a stack layer per issue is the norm): the issue moves
 to `in-review` when its own PR opens and to `done` when that PR merges.
