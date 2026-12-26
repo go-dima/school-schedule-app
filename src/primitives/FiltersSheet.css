@@ -78,3 +78,52 @@
   min-height: var(--touch-target);
   padding-inline: 4px;
 }
+
+/* A tinted ToggleGroup (the user roles) keeps its role colour while an option
+   is off, dimmed, as the role picker's tags do; an option that is on is the
+   full colour, bold and ringed, so the state reads at a glance. Same palette
+   as ToggleGroup.css and the role Tags (antd presets). Sheet only: the bar
+   keeps the desktop toggle as it was. */
+.filters-sheet .toggle-group--tinted .toggle-group__option--color-red {
+  --tint-bg: var(--ant-red-1);
+  --tint-fg: var(--ant-red-7);
+  --tint-ring: var(--ant-red-4);
+}
+
+.filters-sheet .toggle-group--tinted .toggle-group__option--color-orange {
+  --tint-bg: var(--ant-orange-1);
+  --tint-fg: var(--ant-orange-7);
+  --tint-ring: var(--ant-orange-4);
+}
+
+.filters-sheet .toggle-group--tinted .toggle-group__option--color-blue {
+  --tint-bg: var(--ant-blue-1);
+  --tint-fg: var(--ant-blue-7);
+  --tint-ring: var(--ant-blue-4);
+}
+
+.filters-sheet .toggle-group--tinted .toggle-group__option--color-green {
+  --tint-bg: var(--ant-green-1);
+  --tint-fg: var(--ant-green-7);
+  --tint-ring: var(--ant-green-4);
+}
+
+.filters-sheet .toggle-group--tinted .toggle-group__option--color-purple {
+  --tint-bg: var(--ant-purple-1);
+  --tint-fg: var(--ant-purple-7);
+  --tint-ring: var(--ant-purple-4);
+}
+
+.filters-sheet .toggle-group--tinted .toggle-group__option[class*="--color-"] {
+  background: var(--tint-bg);
+  color: var(--tint-fg);
+  opacity: 0.6;
+}
+
+.filters-sheet
+  .toggle-group--tinted
+  .toggle-group__option[class*="--color-"][class*="--active-"] {
+  opacity: 1;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 2px var(--tint-ring);
+}

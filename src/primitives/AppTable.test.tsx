@@ -187,7 +187,13 @@ describe("AppTable", () => {
       { title: "מורה", dataIndex: "name", key: "t", card: "subtitle" },
       { title: "שכבה", dataIndex: "name", key: "g", card: "meta" },
       { title: "זמן", dataIndex: "name", key: "l", card: "line" },
-      { title: "סוג", dataIndex: "name", key: "a", card: "aside" },
+      {
+        title: "סוג",
+        dataIndex: "name",
+        key: "a",
+        card: "aside",
+        cardOrder: 1,
+      },
     ];
     render(
       <AppTable<Row>
@@ -624,6 +630,34 @@ describe("AppTable in mobile mode", () => {
       ).toEqual(["א-ב", "3"]);
       expect(text(".data-card__aside")).toBe("חובה");
       expect(text(".data-card__actions")).toBe("עוד");
+    });
+
+    it("orders the columns of a slot by cardOrder, then by table order", () => {
+      show(klass, [
+        { title: "שם", dataIndex: "title", key: "title" },
+        {
+          title: "נרשמים",
+          dataIndex: "count",
+          key: "count",
+          card: "aside",
+          cardOrder: 1,
+        },
+        { title: "שכבה", dataIndex: "grade", key: "grade", card: "aside" },
+        { title: "סוג", dataIndex: "type", key: "type", card: "aside" },
+        {
+          title: "חדר",
+          dataIndex: "room",
+          key: "room",
+          card: "aside",
+          cardOrder: -1,
+        },
+      ]);
+
+      expect(
+        [...document.querySelectorAll(".data-card__aside-item")].map(
+          item => item.textContent
+        )
+      ).toEqual(["12", "א-ב", "חובה", "3"]);
     });
 
     it("shows a line as a bare row before the labelled rows", () => {

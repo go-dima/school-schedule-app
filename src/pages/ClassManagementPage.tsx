@@ -420,7 +420,7 @@ const ClassManagementPage: React.FC = () => {
       dataIndex: "grades",
       key: "grades",
       width: 90,
-      card: "meta",
+      card: "aside",
       render: (grades: number[]) => (
         <GradesRangeTag grades={grades} color="geekblue" />
       ),
@@ -452,7 +452,9 @@ const ClassManagementPage: React.FC = () => {
       title: t("classManagement.table.enrollmentColumn"),
       key: "enrollment",
       width: 100,
-      card: "meta",
+      // After the type (the grade, the type, then the count, top to bottom).
+      card: "aside",
+      cardOrder: 1,
       align: "center" as const,
       sorter: (a, b) =>
         (enrollmentCounts.get(a.id) || 0) - (enrollmentCounts.get(b.id) || 0),

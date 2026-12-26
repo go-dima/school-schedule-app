@@ -809,7 +809,7 @@ describe("ClassManagementPage cards on a phone", () => {
     expect(rowTitles()).toEqual(allTitles);
   });
 
-  it("reads as the name with its teacher, the grade and the count, the time, and the type on the other side", async () => {
+  it("reads as the name with its teacher, the time, and the grade, the type and the count on the other side", async () => {
     getClassEnrollmentCounts.mockResolvedValue(new Map([["k4", 3]]));
     await renderMobile();
     const card = cardOf("ד דרמה");
@@ -818,11 +818,9 @@ describe("ClassManagementPage cards on a phone", () => {
     expect(card.querySelector(".data-card__subtitle")?.textContent).toBe(
       "Dana Levi"
     );
-    expect(
-      Array.from(card.querySelectorAll(".data-card__meta-item")).map(item =>
-        item.textContent?.trim()
-      )
-    ).toEqual([GetGradeName(3), "3"]);
+    // Nothing under the name but the time: the grade and the count are on the
+    // other side.
+    expect(card.querySelector(".data-card__meta")).toBeNull();
 
     const rows = card.querySelector(".data-card__rows") as HTMLElement;
     const time = rows.firstElementChild as HTMLElement;
@@ -836,13 +834,19 @@ describe("ClassManagementPage cards on a phone", () => {
       Array.from(rows.querySelectorAll("dt")).map(dt => dt.textContent)
     ).toEqual([i18n.t("classManagement.table.roomColumn")]);
 
-    // The type tags are on the far side, one above the other, and the track
-    // is one of them.
+    // The far side, top to bottom: the grade, the type tags (the track is one
+    // of them), then the enrolled count.
     const aside = card.querySelector(".data-card__aside") as HTMLElement;
     expect(card.querySelector(".data-card__main")?.contains(aside)).toBe(false);
-    expect(aside.textContent).toContain(
+    const items = Array.from(
+      aside.querySelectorAll(".data-card__aside-item")
+    ) as HTMLElement[];
+    expect(items).toHaveLength(3);
+    expect(items[0].textContent).toBe(GetGradeName(3));
+    expect(items[1].textContent).toContain(
       i18n.t("classManagement.table.trackTag", { track: 1 })
     );
+    expect(items[2].textContent?.trim()).toBe("3");
   });
 
   it("opens the enrollment drawer on a card click and on Enter", async () => {

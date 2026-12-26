@@ -175,14 +175,21 @@
   min-width: 0;
 }
 
-/* Touch targets (layer 8): every antd button in the mobile bar (Add and
-   refresh today) and the search are at least --touch-target tall on a phone,
-   by design: a button a page puts in the bar is a touch target. The "סינון"
-   button already is (FiltersSheet.css). The desktop bar keeps its 32px
-   controls. */
-.filters-section--mobile .ant-btn,
-.filters-section--mobile .text-search.ant-select .ant-select-selector {
+/* Touch targets: every antd button in the mobile bar (Add and refresh today)
+   and the search are at least --touch-target tall on a phone, by design: a
+   button a page puts in the bar is a touch target. The "סינון" button already
+   is (FiltersSheet.css). The desktop bar keeps its 32px controls. */
+.filters-section--mobile .ant-btn {
   min-height: var(--touch-target);
+}
+
+/* The search is as tall as the buttons beside it: antd gives the select its
+   own 32px height, and a taller selector would hang below it, off the buttons'
+   line. The box and its selector are both --touch-target, so they share one
+   top and one height. */
+.filters-section--mobile .text-search.ant-select,
+.filters-section--mobile .text-search.ant-select .ant-select-selector {
+  height: var(--touch-target);
 }
 
 /* The "סינון" button and the refresh icon end the filters group as one item
@@ -202,6 +209,12 @@
 /* The search says what it is in its placeholder: its label goes (it was
    ~50px of a 325px row, and only on the classes page). */
 .filters-section--mobile .filter-field__label {
+  display: none;
+}
+
+/* ...and so does the Space item around it, or its gap would stay as an empty
+   8px beside the search. */
+.filters-section--mobile .ant-space-item:has(> .filter-field__label) {
   display: none;
 }
 
