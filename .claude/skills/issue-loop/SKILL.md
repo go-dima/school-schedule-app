@@ -50,7 +50,12 @@ graph TD
   H -- "All approved + user says go" --> J["8. Merge in stack order, close issues, clean worktrees"]
 ```
 
+Every state change below is logged on the issue with the `work-log` skill
+(board Status, labels, PR links, comments).
+
 ### 1. Plan
+
+Work log: issue → `in-progress`.
 
 Start from a freshly fetched `origin/main`. The plan is precise to the
 change: exact files, lines and counts, no generic steps. The planner writes
@@ -98,7 +103,13 @@ the issue body when the user asks), not as a new issue. The spec has no file
 paths (its rule); the exact paths stay in `plans/<N>.md`, which the
 implementer follows.
 
+Planning is done here, before the user approves implementation. Work log:
+issue → `ready`, add `ready-for-agent` (remove `needs-triage`), and comment
+the plan in short (or the spec).
+
 ### 4. Implement
+
+Work log: issue → `in-progress`.
 
 The trunk is `main`. The implementer works in a new worktree branched from a
 freshly fetched `origin/main`; the first stack layer starts there too:
@@ -142,8 +153,9 @@ A visible change gets before/after screenshots (see `pr-body`).
 
 ### 5. Open PRs
 
-Write each body with the `pr-body` skill. `Refs #N`; never closing keywords
-(`Closes/Fixes/Resolves`). Screenshots go to the `pr-assets` branch.
+Write each body with the `pr-body` skill. Work log: issue → `in-review`,
+comment `In review: #<PR>` (and the stack). `Closes #N` in the body (it closes
+the issue on merge). Screenshots go to the `pr-assets` branch.
 
 ### 6. Review the PR
 
@@ -182,8 +194,8 @@ user's ticks when you rewrite the body (start from the live body).
 
 Merge only on the user's explicit "go". Then:
 
-1. Close the issue with a comment linking its PR and merge commit. Only
-   after merge, never when the PR opens.
+1. Work log: issue → `done`; close it with a comment linking its PR and
+   merge commit. Only after merge, never when the PR opens.
 2. Remove merged worktrees and local branches. Squash merges make
    `git log origin/main..<b>` non-empty even when everything shipped, so
    log or ancestry checks are useless. Instead compare the branch's changed
@@ -214,7 +226,7 @@ Merge only on the user's explicit "go". Then:
 - **Skills when present**: `modern-web-guidance` before HTML/CSS/client JS
   work; `/egm:egm-review` (user-run) for big plans;
   `/mattpocock-skills:to-spec` (user-run) to finalize the spec; `pr-body` for
-  PR bodies.
+  PR bodies; `work-log` at every state change.
 
 ## Common mistakes
 
@@ -222,7 +234,8 @@ Merge only on the user's explicit "go". Then:
 | --------------------------------------------------------- | ------------------------------------------------------------------ |
 | Several decisions in one message                          | One decision per message, with a pick                              |
 | Plan counts from memory                                   | grep and count; the Haiku review checks them                       |
-| `Closes #N` in a PR body                                  | `Refs #N`; close after merge                                       |
+| Closing the issue when the PR opens                       | `Closes #N` in the body; the issue closes on merge                 |
+| Issue still in Backlog while work runs                    | `work-log` at each step                                            |
 | Changing code on a "discuss" tick                         | Discuss in chat first                                              |
 | Skipping the intent review because the code review passed | Run both: one checks the code, the other checks the issue's intent |
 | Rebasing a lower-layer fix up                             | Merge it up; restack only with approval                            |

@@ -50,7 +50,11 @@ approve item by item.
 - **CHECK**: what the reviewer must make sure of, each bullet starting with
   "Make sure ...". Then the evidence: what passed (`npm test` count,
   `npm run lint`, `tsc --noEmit`, `npm run test:visual -- --base <ref>`
-  result) and what was not run or not tested. Screenshots are the best
+  result) and what was not run or not tested. Then `Preview:` with the
+  Vercel branch URL (`https://school-schedule-app-git-<branch>-<team>.vercel.app`,
+  the `previewUrl` in the Vercel bot's PR comment). It always serves the
+  branch's latest deploy, so the body never goes stale; the bot's own comment
+  carries the per-commit deploys, so do not add one. Screenshots are the best
   evidence for a visual change; a test that failed before and passes after is
   the next best (name it). Then merge danger:
   - `Door:` two-way (cheap to revert) or one-way (a migration, a data
@@ -62,8 +66,11 @@ approve item by item.
   Migrations: put the "apply `migrations/NNN_*.sql` first" warning at the top
   as a `>` quote; the user runs migrations, never the agent.
 - **TRACK**, as in the template:
-  - Issues close only after merge. Never write `Closes #N`, `Fixes #N` or
-    `Resolves #N` unless the user asks. Write `Closes: none (refs #N; close after merge)`.
+  - `Closes: #N`. GitHub links the PR in the issue's Development panel, for
+    stacked layers too. It closes the issue on merge only when the PR merges
+    into `main`; for a layer merged into its parent branch, the `work-log`
+    skill closes the issue by hand if it is still open. No issue:
+    `Closes: none`.
   - Stacked PRs: `Stack: layer i of k`, `Branch: head → base`,
     `Depends on: #N`, `Next layer: #M or none`. Also start the body with
     `Stacked on #N; part i/k.` when the base is not `main`.
@@ -219,6 +226,7 @@ Write the body to a file and pass `--body-file`. Then check:
       or `npx -y @mermaid-js/mermaid-cli -i flow.mmd -o flow.svg`).
 - [ ] Every image URL returns 200:
       `grep -o 'https://raw.githubusercontent[^)]*' body.md | xargs -n1 curl -s -o /dev/null -w '%{http_code} %{url_effective}\n'`.
-- [ ] No `Closes/Fixes/Resolves #N` (unless the user asked).
+- [ ] `Closes: #N` for the PR's issue (or `Closes: none`).
+- [ ] `Preview:` line with the Vercel branch URL.
 - [ ] Stacked: `Stacked on #N; part i/k.` and the TRACK stack lines.
 - [ ] Attribution footer from your harness, last.
