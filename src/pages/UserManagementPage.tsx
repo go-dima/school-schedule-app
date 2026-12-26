@@ -550,18 +550,13 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         onRefresh={loadUsers}
         refreshing={loading}
         disabled={loading}
-        // The roles and the scope are in a phone's sheet; the name search
-        // stays on the bar and is not counted.
-        activeCount={
-          (roleFilter.length < ALL_ROLES.length ? 1 : 0) +
-          (showScope && scopeFilter.length < ALL_SCOPES.length ? 1 : 0)
-        }
         onClearAll={clearFilters}
         // Scope sits on the actions side, beside the refresh button.
         actions={
           showScope && (
             <FilterPlace
               on="sheet"
+              active={scopeFilter.length < ALL_SCOPES.length}
               label={t("userManagement.table.scopeColumn")}>
               <ScopeFilter value={scopeFilter} onChange={setScopeFilter} />
             </FilterPlace>
@@ -571,10 +566,12 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
             toggles, name search | refresh (FiltersBar adds it first), scope.
             On a phone only the name search stays on the bar (FilterPlace);
             the rest is in the sheet. */}
-        <FilterPlace on="sheet" label={t("userManagement.table.rolesColumn")}>
+        <FilterPlace
+          on="sheet"
+          active={roleFilter.length < ALL_ROLES.length}
+          label={t("userManagement.table.rolesColumn")}>
           <ToggleGroup<UserRole>
             multiple
-            tinted
             value={roleFilter}
             onChange={setRoleFilter}
             options={ALL_ROLES.map(role => ({

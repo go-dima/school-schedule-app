@@ -213,12 +213,12 @@ const t = (key: string, options?: Record<string, unknown>) =>
 // colon, whether the colon comes from the i18n string or from FilterField.
 const shownLabel = (labelKey: string) => `${t(labelKey).replace(/:$/, "")}:`;
 
-// Each filter pair in the bar, in DOM order: a Space whose first item is the
+// Each filter pair in the bar, in DOM order: a FilterField whose first child is the
 // label (rightmost in RTL). The clear button isn't a pair, so it's skipped.
 const filterPairs = () =>
   Array.from(
     document.querySelectorAll(
-      ".filters-row > .ant-space:first-child > .ant-space-item > .ant-space"
+      ".filters-row > .filters-bar__filters > .ant-space-item > .filter-field"
     )
   );
 
@@ -344,7 +344,11 @@ describe("ClassManagementPage filters (current behavior)", () => {
 });
 
 const filterGroups = () =>
-  Array.from(document.querySelectorAll(".filters-row > .ant-space"));
+  Array.from(
+    document.querySelectorAll(
+      ".filters-row > .filters-bar__filters, .filters-row > .filters-actions"
+    )
+  );
 
 const textsOf = (root: Element, selector: string) =>
   Array.from(root.querySelectorAll(selector)).map(el => el.textContent?.trim());
