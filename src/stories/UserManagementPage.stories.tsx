@@ -1,4 +1,7 @@
-import { noSidewaysScroll } from "./fixtures/noSidewaysScroll";
+import {
+  assertNoSidewaysScroll,
+  noSidewaysScroll,
+} from "./fixtures/noSidewaysScroll";
 import type { Meta, StoryObj } from "@storybook/react";
 import { userEvent, waitFor, within } from "@storybook/testing-library";
 import i18n from "../utils/i18n";
@@ -176,5 +179,6 @@ export const MobileRolesSheet: Story = {
       await userEvent.click(button);
     });
     await within(document.body).findByRole("dialog");
+    assertNoSidewaysScroll();
   },
 };

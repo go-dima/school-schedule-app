@@ -1,4 +1,7 @@
-import { noSidewaysScroll } from "./fixtures/noSidewaysScroll";
+import {
+  assertNoSidewaysScroll,
+  noSidewaysScroll,
+} from "./fixtures/noSidewaysScroll";
 import { useEffect, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { userEvent, waitFor, within } from "@storybook/testing-library";
@@ -258,12 +261,14 @@ export const MobileAddSheet: Story = {
   tags: ["visual-mobile"],
   render: () => <MobileClassesPage />,
   play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
     await userEvent.click(
       await within(canvasElement).findByRole("button", {
         name: /הוסף שיעור חדש/,
       })
     );
     await within(document.body).findByRole("dialog");
+    assertNoSidewaysScroll();
   },
 };
 
@@ -287,6 +292,7 @@ export const MobileRoster: Story = {
       await userEvent.click(cards[0]);
     });
     await within(document.body).findByRole("dialog");
+    assertNoSidewaysScroll();
   },
 };
 

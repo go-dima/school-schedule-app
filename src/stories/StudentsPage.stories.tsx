@@ -1,4 +1,7 @@
-import { noSidewaysScroll } from "./fixtures/noSidewaysScroll";
+import {
+  assertNoSidewaysScroll,
+  noSidewaysScroll,
+} from "./fixtures/noSidewaysScroll";
 import type { Meta, StoryObj } from "@storybook/react";
 import { GetGradeName } from "../utils/grades";
 import {
@@ -121,6 +124,10 @@ export const MobileEmpty: Story = {
   parameters: { mode: "mobile", fetchStudents: async () => [] },
   tags: ["visual-mobile"],
   render: () => <MobileStudentsPage />,
+  play: async ({ canvasElement }) => {
+    await within(canvasElement).findByText("אין תלמידים במערכת");
+    assertNoSidewaysScroll();
+  },
 };
 
 // "הוסף תלמיד" opens the student form as a sheet over the page.
@@ -129,9 +136,11 @@ export const MobileAddSheet: Story = {
   tags: ["visual-mobile"],
   render: () => <MobileStudentsPage />,
   play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
     await userEvent.click(
       await within(canvasElement).findByRole("button", { name: /הוסף תלמיד/ })
     );
     await within(document.body).findByRole("dialog");
+    assertNoSidewaysScroll();
   },
 };
