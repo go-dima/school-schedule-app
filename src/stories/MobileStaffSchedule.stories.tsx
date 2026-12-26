@@ -114,13 +114,15 @@ const meta: Meta<typeof Harness> = {
   render: args => (
     <StubbedApis
       patches={[[childrenApi, "getAllChildren", async () => mockStudents]]}>
-      <AllChildrenProvider>
-        <MobileShell
-          auth={mockStaffAuth}
-          page={<Harness {...args} />}
-          path="/schedule"
-        />
-      </AllChildrenProvider>
+      <MobileShell
+        auth={mockStaffAuth}
+        page={
+          <AllChildrenProvider>
+            <Harness {...args} />
+          </AllChildrenProvider>
+        }
+        path="/schedule"
+      />
     </StubbedApis>
   ),
   parameters: {
