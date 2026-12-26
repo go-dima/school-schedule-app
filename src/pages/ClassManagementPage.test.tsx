@@ -89,10 +89,13 @@ vi.mock("@/services/api", () => ({
 vi.mock("@/services/enrollmentService", () => ({
   EnrollmentService: { getClassEnrollmentCounts },
 }));
+// Flipped by the scope-filter test: who may see it, and whether test data is on.
+const gate = vi.hoisted(() => ({ admin: false, testScope: false }));
+
 vi.mock("../contexts/AuthContext", () => ({
   useAuth: () => ({
     currentRole: { role: "staff" },
-    roleFlags: { isAdmin: false },
+    roleFlags: { isAdmin: gate.admin },
     permissions: {
       canManageClasses: true,
       canCreateClasses: true,
@@ -109,7 +112,7 @@ vi.mock("../components/ClassEnrollmentDrawer", () => ({
 }));
 vi.mock("../components/ClassForm", () => ({ default: () => null }));
 vi.mock("../utils/env", () => ({
-  isTestScopeEnabled: () => false,
+  isTestScopeEnabled: () => gate.testScope,
   getAllowedScopes: () => ["prod"],
   env: {},
 }));
@@ -807,5 +810,41 @@ describe("ClassManagementPage cards on a phone", () => {
 
     expect(screen.queryByTestId("enrollment-drawer")).toBeNull();
     expect(await screen.findByText(i18n.t("common.actions.edit"))).toBeTruthy();
+  });
+});
+
+describe("ClassManagementPage scope filter on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  it("counts a narrowed scope only while the scope filter is shown", async () => {
+    gate.testScope = true;
+    gate.admin = true;
+    // A new element each time, so the rerender is not skipped.
+    const ui = () => (
+      <PrimitivesModeProvider mode="mobile">
+        <ClassManagementPage />
+      </PrimitivesModeProvider>
+    );
+    const { rerender } = render(ui());
+    await waitFor(() => expect(rowTitles()).toHaveLength(4));
+    const button = () =>
+      screen.getByRole("button", {
+        name: new RegExp(i18n.t("filtersBar.title")),
+      });
+    fireEvent.click(button());
+    // Turn the test scope off (the scope toggles apply on a single click).
+    fireEvent.click(
+      within(screen.getByRole("dialog")).getByRole("button", {
+        name: i18n.t("scope.test"),
+      })
+    );
+    expect(button().textContent).toContain("(1)");
+
+    // The state is still narrowed, but nobody can see or change it.
+    gate.testScope = false;
+    rerender(ui());
+
+    expect(button().textContent).not.toMatch(/\(/);
+    gate.admin = false;
   });
 });

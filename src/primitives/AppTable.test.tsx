@@ -447,7 +447,7 @@ describe("AppTable in mobile mode", () => {
     expect(document.querySelector(".ant-spin-spinning")).toBeTruthy();
   });
 
-  it("shows locale.emptyText, a string or a node, or antd's empty", () => {
+  it("shows locale.emptyText, a string or a node, or antd's table empty, in a centred block", () => {
     const { unmount } = renderMobile(
       <AppTable<Row>
         columns={columns}
@@ -457,7 +457,8 @@ describe("AppTable in mobile mode", () => {
         locale={{ emptyText: "אין שיעורים" }}
       />
     );
-    expect(screen.getByText("אין שיעורים")).toBeTruthy();
+    const text = screen.getByText("אין שיעורים");
+    expect(text.closest(".app-table-cards__empty")).not.toBeNull();
     expect(cards()).toHaveLength(0);
     unmount();
 
@@ -470,7 +471,11 @@ describe("AppTable in mobile mode", () => {
         locale={{ emptyText: <button>הוסף</button> }}
       />
     );
-    expect(screen.getByRole("button", { name: "הוסף" })).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "הוסף" })
+        .closest(".app-table-cards__empty")
+    ).not.toBeNull();
     node.unmount();
 
     renderMobile(
@@ -481,7 +486,13 @@ describe("AppTable in mobile mode", () => {
         pagination={false}
       />
     );
-    expect(document.querySelector(".ant-empty")).toBeTruthy();
+    expect(
+      document.querySelector(".app-table-cards__empty .ant-empty")
+    ).toBeTruthy();
+    // The simple image, as the desktop table's empty state (not the box).
+    expect(
+      document.querySelector(".ant-empty-image svg")?.getAttribute("viewBox")
+    ).toBe("0 0 64 41");
   });
 
   it("leaves out a row whose value is empty, and the label of a column with no text title", () => {
@@ -498,11 +509,15 @@ describe("AppTable in mobile mode", () => {
     );
     const [noTeacher, withTeacher] = cards();
 
-    // teacher is null on the first: only the time (no label) is left.
-    expect(noTeacher.querySelectorAll("dd")).toHaveLength(1);
-    expect(noTeacher.querySelector("dt")).toBeNull();
-    expect(withTeacher.querySelectorAll("dd")).toHaveLength(2);
+    // teacher is null on the first: only the time (no label, so a bare
+    // value, not a dd) is left.
+    expect(noTeacher.querySelector("dl")).toBeNull();
+    expect(noTeacher.querySelector(".data-card__rows")?.textContent).toBe("3");
+    expect(withTeacher.querySelectorAll("dd")).toHaveLength(1);
     expect(withTeacher.querySelectorAll("dt")).toHaveLength(1);
+    expect(
+      withTeacher.querySelector(".data-card__rows")?.textContent
+    ).toContain("2");
   });
 
   it("ignores scroll and the card variant, and keeps the caller's class", () => {

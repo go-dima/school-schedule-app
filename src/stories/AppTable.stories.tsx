@@ -134,6 +134,20 @@ export const MobileEmpty: Story = {
   ),
 };
 
+// A string locale.emptyText (the users page) is centred like the default.
+export const MobileEmptyText: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Row>
+      columns={mobileColumns}
+      dataSource={[]}
+      rowKey="id"
+      pagination={{ pageSize: 20, noun: "שיעורים" }}
+      locale={{ emptyText: "אין שיעורים להצגה" }}
+    />
+  ),
+};
+
 export const MobileLoading: Story = {
   ...mobile,
   render: () => (

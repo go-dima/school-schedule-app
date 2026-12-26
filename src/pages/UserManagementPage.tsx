@@ -554,7 +554,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         // stays on the bar and is not counted.
         activeCount={
           (roleFilter.length < ALL_ROLES.length ? 1 : 0) +
-          (scopeFilter.length < ALL_SCOPES.length ? 1 : 0)
+          (showScope && scopeFilter.length < ALL_SCOPES.length ? 1 : 0)
         }
         onClearAll={clearFilters}
         // Scope sits on the actions side, beside the refresh button.

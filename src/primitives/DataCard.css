@@ -26,6 +26,23 @@
   font-weight: 600;
 }
 
+/* A title that is an icon and a name (a Space, as in the users table): the
+   name's item shrinks and ends in the ellipsis, the icon's does not. */
+.data-card__title .ant-space {
+  display: flex;
+  max-width: 100%;
+}
+
+.data-card__title .ant-space-item {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-card__title .ant-space-item:not(:last-child) {
+  flex-shrink: 0;
+}
+
 /* The actions are at the logical end of the title row (antd's own
    margin-inline-start: auto), which is the left corner in RTL. */
 .data-card__actions .ant-btn {
@@ -33,7 +50,8 @@
   min-height: var(--touch-target);
 }
 
-.data-card__rows {
+.data-card__rows,
+.data-card__group {
   display: flex;
   flex-direction: column;
   gap: 4px;

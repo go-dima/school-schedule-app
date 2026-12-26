@@ -46,6 +46,9 @@ const NO_TRACK_FILTER = 0;
 const ClassManagementPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentRole, permissions, roleFlags } = useAuth();
+  // The scope filter is admin-only and hidden where test data is off (then
+  // its state stays all-on, and it is neither shown nor counted).
+  const showScope = roleFlags.isAdmin && isTestScopeEnabled();
   const [classes, setClasses] = useState<ClassWithTimeSlot[]>([]);
   const [timeSlots, setTimeSlots] = useState<TimeSlot[]>([]);
   const [loading, setLoading] = useState(true);
@@ -101,7 +104,7 @@ const ClassManagementPage: React.FC = () => {
     selectedGrade !== null,
     selectedDay !== null,
     selectedTrack !== null,
-    selectedScopes.length < ALL_SCOPES.length,
+    showScope && selectedScopes.length < ALL_SCOPES.length,
   ].filter(Boolean).length;
 
   // Filter and sort classes based on selected filters
@@ -572,7 +575,7 @@ const ClassManagementPage: React.FC = () => {
               onClick={handleAddClass}>
               {t("classManagement.page.addNewClass")}
             </Button>
-            {roleFlags.isAdmin && (
+            {showScope && (
               <FilterPlace
                 on="sheet"
                 label={t("classManagement.table.environmentColumn")}>
