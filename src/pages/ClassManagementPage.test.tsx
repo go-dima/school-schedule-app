@@ -121,9 +121,10 @@ vi.mock("../utils/analytics", () => ({
 
 const { default: ClassManagementPage } = await import("./ClassManagementPage");
 
+// A table row, or a card in mobile mode.
 const rowTitles = () =>
-  Array.from(document.querySelectorAll(".ant-table-row")).map(row =>
-    row.querySelector("td")?.textContent?.trim()
+  Array.from(document.querySelectorAll(".ant-table-row, .data-card")).map(row =>
+    row.querySelector("td, .data-card__title")?.textContent?.trim()
   );
 
 // Found by its placeholder while it's still empty, then reused.
@@ -753,5 +754,58 @@ describe("ClassManagementPage filters on a phone", () => {
     });
 
     expect(visibleOptions()).toEqual(["אורית שמש", "מירב אלון"]);
+  });
+});
+
+// Mobile mode (#382): the table is cards; a card opens the enrollment drawer
+// like a row, and its corner menu is its own.
+describe("ClassManagementPage cards on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  const cardOf = (title: string) =>
+    Array.from(document.querySelectorAll<HTMLElement>(".data-card")).find(
+      card =>
+        card.querySelector(".data-card__title")?.textContent?.trim() === title
+    ) as HTMLElement;
+  const renderMobile = async () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <ClassManagementPage />
+      </PrimitivesModeProvider>
+    );
+    await waitFor(() => expect(rowTitles()).toHaveLength(4));
+  };
+
+  it("shows a card per class, in the table's default order", async () => {
+    await renderMobile();
+
+    expect(document.querySelector("table")).toBeNull();
+    expect(rowTitles()).toEqual(allTitles);
+  });
+
+  it("opens the enrollment drawer on a card click and on Enter", async () => {
+    await renderMobile();
+
+    fireEvent.click(cardOf("א אמנות"));
+    expect(screen.getByTestId("enrollment-drawer").textContent).toBe("א אמנות");
+
+    const card = cardOf("ב ביולוגיה");
+    card.focus();
+    fireEvent.keyDown(card, { key: "Enter" });
+    expect(screen.getByTestId("enrollment-drawer").textContent).toBe(
+      "ב ביולוגיה"
+    );
+  });
+
+  it("opens the corner menu without opening the drawer", async () => {
+    await renderMobile();
+    const more = cardOf("א אמנות").querySelector(
+      ".data-card__actions button"
+    ) as HTMLElement;
+
+    fireEvent.click(more);
+
+    expect(screen.queryByTestId("enrollment-drawer")).toBeNull();
+    expect(await screen.findByText(i18n.t("common.actions.edit"))).toBeTruthy();
   });
 });

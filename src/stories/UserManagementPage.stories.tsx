@@ -1,3 +1,4 @@
+import { noSidewaysScroll } from "./fixtures/noSidewaysScroll";
 import type { Meta, StoryObj } from "@storybook/react";
 import { userEvent } from "@storybook/testing-library";
 import i18n from "../utils/i18n";
@@ -95,8 +96,8 @@ export const Loading: Story = {
 };
 
 // The phone bar (ADR 0007): the name search and "סינון" on the bar, the role
-// toggles (and the scope, for an admin) in the sheet. The table is still the
-// desktop one here.
+// toggles (and the scope, for an admin) in the sheet. The table is cards
+// (#382).
 export const MobileFilters: Story = {
   parameters: { mode: "mobile" },
   tags: ["visual-mobile"],
@@ -125,5 +126,15 @@ export const MobileFiltersApplied: Story = {
       sheet.getByRole("button", { name: i18n.t("roles.parent") })
     );
     await closeFiltersSheet(sheet);
+  },
+};
+
+// The table as cards (#382): one column at 375 and 320, two at 768, three at
+// 1024 (the page's own width). Untagged, so the runner shoots every width,
+// 320 / 768 / 1024 with VISUAL_WIDTHS; the play fails on a sideways scroll.
+export const MobileCards: Story = {
+  parameters: { mode: "mobile" },
+  play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
   },
 };

@@ -1,3 +1,4 @@
+import { noSidewaysScroll } from "./fixtures/noSidewaysScroll";
 import { useEffect, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { GetGradeName } from "../utils/grades";
@@ -172,7 +173,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 // The phone bar (ADR 0007): the class search and "סינון" on the bar, the
-// other filters in the sheet. The table is still the desktop one here.
+// other filters in the sheet. The table is cards (#382).
 export const MobileFilters: Story = {
   parameters: { mode: "mobile" },
   tags: ["visual-mobile"],
@@ -202,5 +203,15 @@ export const MobileFiltersApplied: Story = {
       GetGradeName(4)
     );
     await closeFiltersSheet(sheet);
+  },
+};
+
+// The table as cards (#382): one column at 375 and 320, two at 768, three at
+// 1024 (the page's own width). Untagged, so the runner shoots every width,
+// 320 / 768 / 1024 with VISUAL_WIDTHS; the play fails on a sideways scroll.
+export const MobileCards: Story = {
+  parameters: { mode: "mobile" },
+  play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
   },
 };

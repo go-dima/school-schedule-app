@@ -6,8 +6,10 @@
   border-radius: 10px;
 }
 
+/* Room around a 44px corner button, so it does not touch the card's edge. */
 .data-card .ant-card-head {
   min-height: var(--touch-target);
+  padding-block: 4px;
 }
 
 /* The title takes the room the actions leave and ends in an ellipsis. */
@@ -43,6 +45,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 8px;
+}
+
+/* A value that rendered nothing (a component with nothing to show, which
+   AppTable cannot tell from an element) leaves no row, not a lone label. */
+.data-card__row:has(> .data-card__value:empty) {
+  display: none;
 }
 
 .data-card__label {

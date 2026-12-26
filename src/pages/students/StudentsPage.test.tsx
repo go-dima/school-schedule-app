@@ -75,9 +75,10 @@ const searchBox = () => screen.getAllByRole("combobox")[1] as HTMLInputElement;
 const typeSearch = (value: string) =>
   fireEvent.change(searchBox(), { target: { value } });
 
+// A table row, or a card in mobile mode.
 const tableNames = () =>
-  Array.from(document.querySelectorAll(".ant-table-row")).map(row =>
-    row.querySelector("td")?.textContent?.trim()
+  Array.from(document.querySelectorAll(".ant-table-row, .data-card")).map(row =>
+    row.querySelector("td, .data-card__title")?.textContent?.trim()
   );
 
 const pickGrade = (grade: number) => {
@@ -240,5 +241,31 @@ describe("StudentsPage filters on a phone", () => {
     expect(tableNames()).toEqual(["נועה כהן", "נועם לוי", "Dana Levi"]);
     expect(filtersButton().textContent).not.toMatch(/\(/);
     expect(search.value).toBe("");
+  });
+});
+
+// Mobile mode (#382): the table is cards, the name is the title and the menu
+// is in the corner.
+describe("StudentsPage cards on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  it("shows a card per student, with the menu in the corner", async () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <StudentsPage />
+      </PrimitivesModeProvider>
+    );
+
+    expect(document.querySelector("table")).toBeNull();
+    expect(tableNames()).toEqual(["נועה כהן", "נועם לוי", "Dana Levi"]);
+    const card = document.querySelector(".data-card") as HTMLElement;
+    expect(
+      [...card.querySelectorAll("dt")].map(dt => dt.textContent)
+    ).toContain(i18n.t("students.table.grade"));
+
+    fireEvent.click(
+      card.querySelector(".data-card__actions button") as HTMLElement
+    );
+    expect(await screen.findByText(i18n.t("common.actions.edit"))).toBeTruthy();
   });
 });
