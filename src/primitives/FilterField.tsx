@@ -1,5 +1,5 @@
 import React from "react";
-import { Space } from "antd";
+import "./FilterField.css";
 
 interface FilterLabelProps {
   label: string;
@@ -16,33 +16,35 @@ export const FilterLabel: React.FC<FilterLabelProps> = ({
 interface FilterFieldProps {
   label: string;
   /**
-   * The mobile bar hides this label (it is the control's own name, e.g. the
-   * search's placeholder, and the bar has no room for both). Only for a
-   * control that names itself with an aria-label; any other field keeps its
-   * label on the bar. The sheet and desktop always show it.
+   * The compact bar (mobile mode) hides this label: the control names itself
+   * (e.g. the search's placeholder) and the bar has no room for both. Only
+   * for a control with an aria-label; any other field keeps its label on the
+   * bar. The sheet and the desktop bar always show it.
    */
-  labelHiddenOnPhone?: boolean;
+  compactHidesLabel?: boolean;
   children: React.ReactNode;
 }
 
 // Shared "label to the right of its control" pairing used across FiltersBar
 // consumers (Schedule, User Management) so individual filters share one
-// consistent look instead of each re-wrapping <Space size="small"> by hand.
+// consistent look instead of each re-wrapping a Space by hand. Its own classes
+// (not antd's) are what the bar's and the sheet's CSS hang on: the control sits
+// in `filter-field__control`, which a compact bar lets grow.
 // RTL: the first child renders rightmost, so the label comes first.
 export const FilterField: React.FC<FilterFieldProps> = ({
   label,
-  labelHiddenOnPhone,
+  compactHidesLabel,
   children,
 }) => (
-  <Space size="small">
+  <div className="filter-field">
     <FilterLabel
       label={label}
       className={
-        labelHiddenOnPhone
-          ? "filter-field__label filter-field__label--phone-hidden"
+        compactHidesLabel
+          ? "filter-field__label filter-field__label--compact-hidden"
           : "filter-field__label"
       }
     />
-    {children}
-  </Space>
+    <div className="filter-field__control">{children}</div>
+  </div>
 );

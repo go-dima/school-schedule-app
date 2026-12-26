@@ -4,12 +4,13 @@ import { presetPalettes } from "@ant-design/colors";
 import { describe, expect, it } from "vitest";
 import type { ToggleGroupColor } from "./ToggleGroup";
 
-// The tinted toggle in the filters sheet paints role colours from antd preset
-// steps (FiltersSheet.css). This reads those steps from the CSS and checks
-// WCAG AA text contrast (4.5:1) of an option's label, off and on. Run with
+// A tinted ToggleGroup paints role colours from antd preset steps
+// (ToggleGroup.css). This reads those steps from the CSS and checks WCAG AA
+// text contrast (4.5:1) of an option's label, off and on. Run with
 // CONTRAST_TABLE=1 to print the ratios.
 
-const css = readFileSync(resolve(__dirname, "FiltersSheet.css"), "utf8");
+const css = readFileSync(resolve(__dirname, "ToggleGroup.css"), "utf8");
+const sheetCss = readFileSync(resolve(__dirname, "FiltersSheet.css"), "utf8");
 
 const channel = (hex: string, i: number) =>
   parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16) / 255;
@@ -53,7 +54,7 @@ const step = (color: string, name: "bg" | "fg") => {
 const offShare =
   Number(css.match(/var\(--tint-bg\) (\d+)%, #fff\)/)?.[1] ?? NaN) / 100;
 
-describe("tinted toggle contrast (filters sheet)", () => {
+describe("tinted toggle contrast", () => {
   // Every colour a role can have (ROLE_TAG_COLORS values are these).
   const colors: ToggleGroupColor[] = [
     "red",
@@ -70,6 +71,18 @@ describe("tinted toggle contrast (filters sheet)", () => {
       off: contrast(fg, mix(bg, offShare, "#ffffff")),
       on: contrast(fg, bg),
     };
+  });
+
+  it("lives in ToggleGroup.css, scoped to the tinted group, not to a host", () => {
+    expect(css).toMatch(
+      /\.toggle-group--tinted \.toggle-group__option--color-red/
+    );
+    expect(css).toMatch(
+      /\.toggle-group--tinted \.toggle-group__option--tinted\.toggle-group__option--on/
+    );
+    expect(css).not.toContain(".filters-sheet");
+    // The sheet keeps its density only: no palette, no tinted states.
+    expect(sheetCss).not.toMatch(/--tint-|--tinted|--color-/);
   });
 
   it("reads the off wash from the CSS", () => {

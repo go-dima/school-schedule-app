@@ -194,12 +194,6 @@ const StudentsPage: React.FC = () => {
           rightmost. On screen, right to left: grade, name search | Add,
           scope (admin). */}
       <FiltersBar
-        // The grade and the scope are in a phone's sheet; the search stays on
-        // the bar and is not counted.
-        activeCount={
-          (filters.grade === undefined ? 0 : 1) +
-          (showScope && filters.scopes.length < ALL_SCOPES.length ? 1 : 0)
-        }
         onClearAll={filters.clear}
         actions={
           <>
@@ -210,7 +204,10 @@ const StudentsPage: React.FC = () => {
               {t("students.page.addButton")}
             </Button>
             {showScope && (
-              <FilterPlace on="sheet" label={t("students.table.scope")}>
+              <FilterPlace
+                on="sheet"
+                active={filters.scopes.length < ALL_SCOPES.length}
+                label={t("students.table.scope")}>
                 <ScopeFilter
                   value={filters.scopes}
                   onChange={filters.setScopes}
@@ -222,7 +219,10 @@ const StudentsPage: React.FC = () => {
         {/* Listed right to left (the first child is rightmost): grade, then
             search. Actions, right to left: add, scope. On a phone only the
             search stays on the bar (FilterPlace); the rest is in the sheet. */}
-        <FilterPlace on="sheet" label={t("students.table.grade")}>
+        <FilterPlace
+          on="sheet"
+          active={filters.grade !== undefined}
+          label={t("students.table.grade")}>
           <Select
             value={filters.grade}
             onChange={filters.setGrade}
