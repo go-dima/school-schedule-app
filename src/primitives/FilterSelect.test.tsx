@@ -46,11 +46,9 @@ describe("FilterSelect", () => {
         options={options}
       />
     );
-    const items = Array.from(
-      container.querySelectorAll(".ant-space > .ant-space-item")
+    const [label, control] = Array.from(
+      container.querySelector(".filter-field")!.children
     );
-
-    const [label, control] = items.slice(-2);
 
     expect(label.textContent).toBe("כיתה:");
     expect(control.querySelector("[role=combobox]")).not.toBeNull();

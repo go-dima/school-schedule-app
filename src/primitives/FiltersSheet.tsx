@@ -5,6 +5,7 @@ import { BottomSheet } from "./BottomSheet";
 import { FilterLabel } from "./FilterField";
 import type { PlacedItem } from "./splitByPlace";
 import { FormFooter } from "./FormFooter";
+import { TintedToggleGroups } from "./ToggleGroup";
 import "./FiltersSheet.css";
 
 interface FiltersSheetButtonProps {
@@ -51,7 +52,9 @@ interface FiltersSheetProps {
 /**
  * The filters of a `FiltersBar` in mobile mode. Filters apply as they are
  * chosen, so there is no apply button: the footer closes the sheet ("סגור")
- * and clears everything ("נקה"; locked with the rest while `disabled`).
+ * and clears everything ("נקה"; locked with the rest while `disabled`). A
+ * role toggle group in it is tinted (it keeps its colour while off): the
+ * sheet says so, the page passes nothing.
  */
 export function FiltersSheet({
   open,
@@ -82,19 +85,21 @@ export function FiltersSheet({
       }>
       {/* The sheet is a portal, outside the bar's disabled fieldset, so it
           locks its own controls the same way. */}
-      <fieldset className="filters-sheet__items" disabled={disabled}>
-        {items.map(item => (
-          <div key={item.key} className="filters-sheet__item">
-            {item.label && (
-              <FilterLabel
-                className="filters-sheet__label"
-                label={item.label}
-              />
-            )}
-            {item.node}
-          </div>
-        ))}
-      </fieldset>
+      <TintedToggleGroups>
+        <fieldset className="filters-sheet__items" disabled={disabled}>
+          {items.map(item => (
+            <div key={item.key} className="filters-sheet__item">
+              {item.label && (
+                <FilterLabel
+                  className="filters-sheet__label"
+                  label={item.label}
+                />
+              )}
+              {item.node}
+            </div>
+          ))}
+        </fieldset>
+      </TintedToggleGroups>
     </BottomSheet>
   );
 }

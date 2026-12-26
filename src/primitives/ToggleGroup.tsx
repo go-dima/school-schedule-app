@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import type { KeyboardEvent } from "react";
 import "./ToggleGroup.css";
 
@@ -7,6 +8,18 @@ import "./ToggleGroup.css";
 // click. Delaying the toggle by this long lets a following dblclick cancel
 // it outright instead of visibly flashing through the toggled state.
 const DOUBLE_CLICK_GRACE_MS = 250;
+
+const TintContext = createContext(false);
+
+/**
+ * A host that tints the groups inside it: a `ToggleGroup` with no `tinted` of
+ * its own takes this (`tinted={false}` still opts out). The filters sheet is
+ * one, so a page's role filter is tinted there and plain on the bar, with the
+ * page passing nothing.
+ */
+export const TintedToggleGroups = ({ children }: { children: ReactNode }) => (
+  <TintContext.Provider value={true}>{children}</TintContext.Provider>
+);
 
 /** The antd preset colors ToggleGroup.css has active-state classes for. */
 export type ToggleGroupColor = "red" | "orange" | "blue" | "green" | "purple";
@@ -25,9 +38,12 @@ interface CommonProps<T extends string> {
   /**
    * Every option with a colour is marked `toggle-group__option--tinted` and
    * names it (`toggle-group__option--color-<color>`), on or off (and
-   * `--on` while on), and the group is marked `toggle-group--tinted`, so a
-   * host can show an option's colour while it is off (the filters sheet
-   * does). The group itself paints nothing more.
+   * `--on` while on), and the group is marked `toggle-group--tinted`: an
+   * option keeps its colour while it is off, and the one that is on is the
+   * full wash, bold, with a thin ring (ToggleGroup.css). It works wherever the
+   * group is; a group that does not say takes its host's choice
+   * (`TintedToggleGroups`, the filters sheet), and a host otherwise only sets
+   * density.
    */
   tinted?: boolean;
   "aria-label"?: string;
@@ -96,10 +112,13 @@ const groupClassName = (tinted?: boolean) =>
 // (signup role). Visual order follows DOM order: in RTL the first option is
 // rightmost.
 export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>) {
+  // A group that does not say takes what its host says (TintedToggleGroups).
+  const inherited = useContext(TintContext);
+  const tinted = props.tinted ?? inherited;
   return props.multiple ? (
-    <MultiToggleGroup {...props} />
+    <MultiToggleGroup {...props} tinted={tinted} />
   ) : (
-    <SingleToggleGroup {...props} />
+    <SingleToggleGroup {...props} tinted={tinted} />
   );
 }
 
