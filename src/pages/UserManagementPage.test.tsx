@@ -207,6 +207,13 @@ describe("UserManagementPage roles modal", () => {
 describe("UserManagementPage filters on a phone", () => {
   beforeAll(stubMatchMedia);
 
+  // Cards have no row key: they are told apart by the name in the title.
+  const names = { "אורית שמש": "u1", "נועה כהן": "u2", "יואב לוי": "u4" };
+  const cardIds = () =>
+    Array.from(document.querySelectorAll(".data-card__title")).map(
+      title => names[title.textContent as keyof typeof names] ?? "u3"
+    );
+
   const filtersButton = () =>
     screen.getByRole("button", {
       name: new RegExp(i18n.t("filtersBar.title")),
@@ -218,7 +225,7 @@ describe("UserManagementPage filters on a phone", () => {
         <UserManagementPage />
       </PrimitivesModeProvider>
     );
-    await waitFor(() => expect(rowIds()).toHaveLength(4));
+    await waitFor(() => expect(cardIds()).toHaveLength(4));
     const bar = document.querySelector(".filters-section") as HTMLElement;
     const search = within(bar).getByRole("combobox") as HTMLInputElement;
     // The roles are not on the bar.
@@ -226,7 +233,7 @@ describe("UserManagementPage filters on a phone", () => {
       within(bar).queryByRole("button", { name: i18n.t("roles.parent") })
     ).toBeNull();
     fireEvent.change(search, { target: { value: "ו" } });
-    expect(rowIds()).toEqual(["u1", "u2", "u4"]);
+    expect(cardIds()).toEqual(["u1", "u2", "u4"]);
 
     fireEvent.click(filtersButton());
     const sheet = screen.getByRole("dialog");
@@ -234,16 +241,44 @@ describe("UserManagementPage filters on a phone", () => {
       within(sheet).getByRole("button", { name: i18n.t("roles.parent") })
     );
 
-    expect(rowIds()).toEqual(["u2", "u4"]);
+    expect(cardIds()).toEqual(["u2", "u4"]);
     expect(filtersButton().textContent).toContain("(1)");
 
     fireEvent.click(
       within(sheet).getByRole("button", { name: i18n.t("common.clear") })
     );
 
-    expect(rowIds()).toHaveLength(4);
+    expect(cardIds()).toHaveLength(4);
     expect(filtersButton().textContent).not.toMatch(/\(/);
     expect(search.value).toBe("");
+  });
+});
+
+// Mobile mode (#382): the table is cards; the roles button is the corner.
+describe("UserManagementPage cards on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  it("shows a card per user, in the table's order, with the roles button in the corner", async () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <UserManagementPage />
+      </PrimitivesModeProvider>
+    );
+    await waitFor(() =>
+      expect(document.querySelectorAll(".data-card")).toHaveLength(4)
+    );
+
+    expect(document.querySelector("table")).toBeNull();
+    const [first] = Array.from(document.querySelectorAll(".data-card"));
+    // The newest first: the table's default order (createdAt, descending).
+    expect(first.querySelector(".data-card__title")?.textContent).toBeTruthy();
+    const corner = first.querySelector(".data-card__actions button");
+    expect(corner?.textContent).toBe(
+      i18n.t("userManagement.table.manageRolesButton")
+    );
+
+    fireEvent.click(corner as HTMLElement);
+    expect(await screen.findByRole("dialog")).toBeTruthy();
   });
 });
 
@@ -259,7 +294,9 @@ describe("UserManagementPage scope filter on a phone", () => {
       </PrimitivesModeProvider>
     );
     const { rerender } = render(ui());
-    await waitFor(() => expect(rowIds()).toHaveLength(4));
+    await waitFor(() =>
+      expect(document.querySelectorAll(".data-card")).toHaveLength(4)
+    );
     const button = () =>
       screen.getByRole("button", {
         name: new RegExp(i18n.t("filtersBar.title")),

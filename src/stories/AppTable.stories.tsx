@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { AppTable, PageCard, Tag } from "@/primitives";
+import { MoreOutlined } from "@ant-design/icons";
+import { AppTable, Button, Dropdown, PageCard, Tag } from "@/primitives";
 
 interface Row {
   id: string;
@@ -65,4 +66,122 @@ export const CardWithClickableRows: Story = {
       />
     </PageCard>
   ),
+};
+
+// Mobile mode (ADR 0007, #382): the same table shows its rows as cards. The
+// first column is the title, the "actions" column the corner, the others a
+// label and a value. The grid has 1 / 2 / 3 columns by the table's own width:
+// compact (375px) is 1, medium (700px) 2, expanded (1000px) 3.
+const mobileColumns = [
+  ...columns,
+  {
+    title: "פעולות",
+    key: "actions",
+    render: () => (
+      <Dropdown menu={{ items: [{ key: "edit", label: "עריכה" }] }}>
+        <Button type="text" size="small" icon={<MoreOutlined />} title="עוד" />
+      </Dropdown>
+    ),
+  },
+];
+
+const manyRows: Row[] = Array.from({ length: 12 }, (_, i) => ({
+  ...rows[i % rows.length],
+  id: String(i + 1),
+  title: `${rows[i % rows.length].title} ${i + 1}`,
+}));
+
+const mobile = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+} satisfies Story;
+
+export const MobileCards: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Row>
+      columns={mobileColumns}
+      dataSource={rows}
+      rowKey="id"
+      pagination={{ pageSize: 20, noun: "שיעורים" }}
+    />
+  ),
+};
+
+// Rows open on a click or on Enter/Space; the corner menu is its own.
+export const MobileClickableCards: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Row>
+      columns={mobileColumns}
+      dataSource={rows}
+      rowKey="id"
+      pagination={{ pageSize: 20, noun: "שיעורים" }}
+      onRowClick={() => {}}
+    />
+  ),
+};
+
+export const MobileEmpty: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Row>
+      columns={mobileColumns}
+      dataSource={[]}
+      rowKey="id"
+      pagination={{ pageSize: 20, noun: "שיעורים" }}
+    />
+  ),
+};
+
+// A string locale.emptyText (the users page) is centred like the default.
+export const MobileEmptyText: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Row>
+      columns={mobileColumns}
+      dataSource={[]}
+      rowKey="id"
+      pagination={{ pageSize: 20, noun: "שיעורים" }}
+      locale={{ emptyText: "אין שיעורים להצגה" }}
+    />
+  ),
+};
+
+export const MobileLoading: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Row>
+      loading
+      columns={mobileColumns}
+      dataSource={rows}
+      rowKey="id"
+      pagination={{ pageSize: 20, noun: "שיעורים" }}
+    />
+  ),
+};
+
+// The pager on a phone: no quick jumper, fewer page buttons.
+export const MobilePaged: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Row>
+      columns={mobileColumns}
+      dataSource={manyRows}
+      rowKey="id"
+      pagination={{ pageSize: 4, noun: "שיעורים" }}
+    />
+  ),
+};
+
+// Untagged, so they are shot at 1280 too: the container is 700 / 1000px
+// there (at 375 a container is capped at the viewport).
+export const MobileMedium: Story = {
+  parameters: { mode: "mobile", container: "medium" },
+  render: MobileCards.render,
+};
+
+export const MobileExpanded: Story = {
+  parameters: { mode: "mobile", container: "expanded" },
+  render: MobileCards.render,
 };

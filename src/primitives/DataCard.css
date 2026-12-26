@@ -1,0 +1,82 @@
+/* The data card (#382). antd's own rules sit at one class, so the overrides
+   here use two and win without !important (ADR 0006). */
+
+/* kept: same radius as PendingApprovalCard; the theme sets none */
+.data-card.ant-card {
+  border-radius: 10px;
+}
+
+/* Room around a 44px corner button, so it does not touch the card's edge. */
+.data-card .ant-card-head {
+  min-height: var(--touch-target);
+  padding-block: 4px;
+}
+
+/* The title takes the room the actions leave and ends in an ellipsis. */
+.data-card .ant-card-head-title {
+  min-width: 0;
+}
+
+.data-card__title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* A title that is an icon and a name (a Space, as in the users table): the
+   name's item shrinks and ends in the ellipsis, the icon's does not. */
+.data-card__title .ant-space {
+  display: flex;
+  max-width: 100%;
+}
+
+.data-card__title .ant-space-item {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-card__title .ant-space-item:not(:last-child) {
+  flex-shrink: 0;
+}
+
+/* The actions are at the logical end of the title row (antd's own
+   margin-inline-start: auto), which is the left corner in RTL. */
+.data-card__actions .ant-btn {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
+.data-card__rows,
+.data-card__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+/* Label, then value; a long value wraps under its label. */
+.data-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+/* A value that rendered nothing (a component with nothing to show, which
+   AppTable cannot tell from an element) leaves no row, not a lone label. */
+.data-card__row:has(> .data-card__value:empty) {
+  display: none;
+}
+
+.data-card__label {
+  color: var(--ant-color-text-secondary);
+}
+
+.data-card__value {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
