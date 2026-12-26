@@ -11,6 +11,8 @@ export interface ScheduleCapabilities {
   canRefresh: boolean;
   canPrint: boolean;
   canAddChild: boolean;
+  /** Tapping a lesson row opens the class-selection sheet (mobile). */
+  canPickClasses: boolean;
   /** The "committed view is read only" notice. */
   showReadOnlyNotice: boolean;
 }
@@ -21,6 +23,8 @@ const DESKTOP: ScheduleCapabilities = {
   canRefresh: true,
   canPrint: true,
   canAddChild: true,
+  // The desktop grid opens its own drawer; this flag is for the day list.
+  canPickClasses: true,
   showReadOnlyNotice: true,
 };
 
@@ -33,6 +37,8 @@ const MOBILE: ScheduleCapabilities = {
   canRefresh: false,
   canPrint: false,
   canAddChild: false,
+  // Built in #241 but closed until the last layer (#384) turns it on.
+  canPickClasses: false,
   showReadOnlyNotice: false,
 };
 

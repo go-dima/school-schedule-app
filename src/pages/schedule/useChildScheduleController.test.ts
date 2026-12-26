@@ -134,7 +134,7 @@ vi.mock("../../hooks/useSelectedSchedule", () => ({
   },
 }));
 vi.mock("../../hooks/useDraftSelectionAwareness", () => ({
-  useDraftSelectionAwareness: () => ({ draftClassIds: [] }),
+  useDraftSelectionAwareness: () => ({ draftClassIds: new Set<string>() }),
 }));
 vi.mock("../../hooks/useScheduleOverrides", () => ({
   useScheduleOverrides: () => ({

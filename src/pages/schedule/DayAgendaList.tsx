@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Card } from "antd";
+import { LeftOutlined } from "@ant-design/icons";
 import { MobileLessonCard } from "../../components/lessonCard/MobileLessonCard";
 import {
   classLesson,
@@ -11,6 +12,7 @@ import {
   isBreakTimeSlot,
   isMeetingTimeSlot,
 } from "../../utils/timeSlots";
+import type { TimeSlot } from "@/types";
 import type { AgendaEntry } from "./dayAgenda";
 // Same cell and card styles as the desktop grid.
 import "../../components/ScheduleTable.css";
@@ -18,11 +20,21 @@ import "./DayAgendaList.css";
 
 // One school day as a vertical list: the time on the right (RTL), and
 // beside it the same cell the desktop grid shows for that day and slot.
-// Read only. Like the desktop grid, cards carry no lock marks.
-export const DayAgendaList: React.FC<{ entries: AgendaEntry[] }> = ({
-  entries,
-}) => {
+// Read only, unless `onSlotTap` is given: then a lesson row (a selected
+// class, or classes on offer) is a button that opens the class-selection
+// sheet, and a conflicting row says why in text. Breaks, meetings, overrides
+// and slots with nothing on offer never open it. Like the desktop grid,
+// cards carry no lock marks.
+export const DayAgendaList: React.FC<{
+  entries: AgendaEntry[];
+  onSlotTap?: (timeSlot: TimeSlot) => void;
+}> = ({ entries, onSlotTap }) => {
   const { t } = useTranslation();
+
+  const optionCountText = (count: number) =>
+    count === 1
+      ? t("schedule.table.oneClass")
+      : t("schedule.table.multipleClasses", { count });
 
   const cell = (entry: AgendaEntry) => {
     switch (entry.kind) {
@@ -81,11 +93,7 @@ export const DayAgendaList: React.FC<{ entries: AgendaEntry[] }> = ({
             <Card size="small" className="class-card">
               <div className="multiple-classes">
                 <div className="class-count">
-                  {entry.optionCount === 1
-                    ? t("schedule.table.oneClass")
-                    : t("schedule.table.multipleClasses", {
-                        count: entry.optionCount,
-                      })}
+                  {optionCountText(entry.optionCount)}
                 </div>
               </div>
             </Card>
@@ -100,6 +108,42 @@ export const DayAgendaList: React.FC<{ entries: AgendaEntry[] }> = ({
     }
   };
 
+  // A tappable row: the cell, the reason when it conflicts, and a chevron at
+  // the reading end (left in RTL). Not a <button>: the cell holds cards.
+  const tappableCell = (
+    entry: Extract<AgendaEntry, { kind: "selected" | "unselected" }>,
+    tap: (timeSlot: TimeSlot) => void
+  ) => {
+    const content =
+      entry.kind === "selected"
+        ? entry.classes.map(cls => cls.title).join(", ")
+        : optionCountText(entry.optionCount);
+    return (
+      <div
+        className="day-agenda-cell day-agenda-cell--tap"
+        role="button"
+        tabIndex={0}
+        aria-label={`${entry.timeSlot.startTime.slice(0, 5)} ${content}`}
+        onClick={() => tap(entry.timeSlot)}
+        onKeyDown={e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            tap(entry.timeSlot);
+          }
+        }}>
+        <div className="day-agenda-cell-body">
+          {cell(entry)}
+          {entry.kind === "selected" && entry.hasConflict && (
+            <div className="day-agenda-note">
+              {t("schedule.table.conflictTooltip")}
+            </div>
+          )}
+        </div>
+        <LeftOutlined className="day-agenda-chevron" aria-hidden />
+      </div>
+    );
+  };
+
   return (
     <ol className="day-agenda">
       {entries.map(entry => {
@@ -111,7 +155,12 @@ export const DayAgendaList: React.FC<{ entries: AgendaEntry[] }> = ({
             <div className="day-agenda-time">
               {entry.timeSlot.startTime.slice(0, 5)}
             </div>
-            <div className="day-agenda-cell">{cell(entry)}</div>
+            {onSlotTap &&
+            (entry.kind === "selected" || entry.kind === "unselected") ? (
+              tappableCell(entry, onSlotTap)
+            ) : (
+              <div className="day-agenda-cell">{cell(entry)}</div>
+            )}
           </li>
         );
       })}

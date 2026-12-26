@@ -6,7 +6,7 @@ import { ChildTabs } from "../../components/ChildTabs";
 import { AddChildButton } from "../../components/AddChildButton";
 import { DraftBanner } from "@/elements/DraftBanner";
 import { CommittedReadOnlyBanner } from "@/elements/CommittedReadOnlyBanner";
-import type { Child, SelectionStatus } from "@/types";
+import type { Child, SelectionStatus, TimeSlot } from "@/types";
 import type { AgendaEntry } from "./dayAgenda";
 import { ScheduleDayView } from "./ScheduleDayView";
 import type { ScheduleCapabilities } from "./scheduleCapabilities";
@@ -31,6 +31,8 @@ export interface MobileScheduleViewProps {
   handleRefresh: () => void;
   handleParentChildAdded: (child: Child) => void;
   handleParentChildSelect: (child: Child) => void;
+  /** Makes the lesson rows tappable (the class-selection sheet). */
+  onSlotTap?: (day: number, timeSlot: TimeSlot) => void;
 }
 
 // The mobile Schedule page's layout, from plain props, so Storybook can
@@ -55,6 +57,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
   handleRefresh,
   handleParentChildAdded,
   handleParentChildSelect,
+  onSlotTap,
 }) => {
   const { t } = useTranslation();
 
@@ -177,6 +180,7 @@ export const MobileScheduleView: React.FC<MobileScheduleViewProps> = ({
             now={now}
             entriesForDay={entriesForDay}
             loading={scheduleGridLoading}
+            onSlotTap={onSlotTap}
           />
         </>
       )}

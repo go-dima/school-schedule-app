@@ -9,6 +9,7 @@ describe("scheduleCapabilities", () => {
       canRefresh: true,
       canPrint: true,
       canAddChild: true,
+      canPickClasses: true,
       showReadOnlyNotice: true,
     });
   });
@@ -20,6 +21,8 @@ describe("scheduleCapabilities", () => {
       canRefresh: false,
       canPrint: false,
       canAddChild: false,
+      // Closed until the last layer (#384) turns mobile selection on.
+      canPickClasses: false,
       showReadOnlyNotice: false,
     });
   });

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Spin } from "antd";
 import { useSwipe } from "../../hooks/useSwipe";
+import type { TimeSlot } from "@/types";
 import type { AgendaEntry } from "./dayAgenda";
 import {
   LAST_SCHOOL_DAY,
@@ -19,7 +20,9 @@ export const ScheduleDayView: React.FC<{
   now: Date;
   entriesForDay: (day: number) => AgendaEntry[];
   loading?: boolean;
-}> = ({ now, entriesForDay, loading = false }) => {
+  /** Makes the lesson rows tappable (the class-selection sheet). */
+  onSlotTap?: (day: number, timeSlot: TimeSlot) => void;
+}> = ({ now, entriesForDay, loading = false, onSlotTap }) => {
   const weekDates = useMemo(() => schoolWeekDates(now), [now]);
   const today = now.getDay() <= LAST_SCHOOL_DAY ? now.getDay() : null;
   const [day, setDay] = useState(() => initialScheduleDay(now));
@@ -56,7 +59,10 @@ export const ScheduleDayView: React.FC<{
             className={
               slideFrom ? `day-agenda-slide-from-${slideFrom}` : undefined
             }>
-            <DayAgendaList entries={entriesForDay(day)} />
+            <DayAgendaList
+              entries={entriesForDay(day)}
+              onSlotTap={onSlotTap && (timeSlot => onSlotTap(day, timeSlot))}
+            />
           </div>
         </div>
       </Spin>
