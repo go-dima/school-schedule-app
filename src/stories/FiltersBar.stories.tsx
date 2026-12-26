@@ -111,7 +111,7 @@ export const Flat: Story = {
 const SCOPES = ["prod", "test"] as const;
 type DemoScope = (typeof SCOPES)[number];
 
-const MobileDemo = () => {
+const MobileDemo = ({ withAdd = true }: { withAdd?: boolean }) => {
   const [search, setSearch] = useState("");
   const [grade, setGrade] = useState<number | null>(2);
   const [scopes, setScopes] = useState<DemoScope[]>([...SCOPES]);
@@ -134,9 +134,11 @@ const MobileDemo = () => {
       }}
       actions={
         <>
-          <Button type="primary" icon={<PlusOutlined />}>
-            הוסף
-          </Button>
+          {withAdd && (
+            <Button type="primary" icon={<PlusOutlined />}>
+              הוסף
+            </Button>
+          )}
           <FilterPlace on="sheet" label="סביבה">
             <ToggleGroup<DemoScope>
               multiple
@@ -196,12 +198,30 @@ const gradeFilterState = (
 );
 
 /**
- * The phone bar, closed. Right to left: the search, then "סינון (3)" (the
- * grade, the student and the scope are in the sheet; the count shows them)
- * ‖ refresh, add.
+ * The phone bar, closed. Two rows. Right to left, the first: the search, then
+ * "סינון (3)" (the grade, the student and the scope are in the sheet; the
+ * count shows them), then the refresh icon. The second: Add, full width.
  */
 export const MobileBoxed: Story = {
   parameters: { layout: "fullscreen", mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileDemo />,
+};
+
+/** No Add action (the users page): one row, the search, "סינון", refresh. */
+export const MobileRefreshOnly: Story = {
+  parameters: { layout: "fullscreen", mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileDemo withAdd={false} />,
+};
+
+/** 320px: the search gets about 135px, its placeholder ends in an ellipsis. */
+export const MobileNarrow: Story = {
+  parameters: {
+    layout: "fullscreen",
+    mode: "mobile",
+    viewport: { defaultViewport: "mobile1" },
+  },
   tags: ["visual-mobile"],
   render: () => <MobileDemo />,
 };

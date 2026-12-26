@@ -165,9 +165,17 @@ export function getTimeSlotDisplayInfo(timeSlot: TimeSlot): {
   }
 }
 
+// Left-to-right isolate: the run inside it is laid out left to right whatever
+// is around it (a Hebrew day name, a slot name, a left-to-right page).
+const LRI = "\u2066";
+const PDI = "\u2069";
+
 /**
- * "HH:MM:SS" pair -> "end - start" (HH:MM), read right to left. One side
- * missing: the other one alone.
+ * "HH:MM:SS" pair -> "start - end" (HH:MM) as an isolated left-to-right run,
+ * so every place that shows a range has the start on the left and the end on
+ * the right, the convention in Hebrew. (Unmarked, the order on screen would
+ * depend on the text around the range.) One side missing: the other one
+ * alone.
  */
 export function formatTimeRange(startTime: string, endTime: string): string {
   const formatTime = (time: string): string => {
@@ -195,5 +203,5 @@ export function formatTimeRange(startTime: string, endTime: string): string {
   if (!formattedEnd) return formattedStart;
 
   // Both times available, return range
-  return `${formattedEnd} - ${formattedStart}`;
+  return `${LRI}${formattedStart} - ${formattedEnd}${PDI}`;
 }

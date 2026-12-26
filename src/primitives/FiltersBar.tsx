@@ -27,7 +27,8 @@ interface FiltersBarProps {
   variant?: "boxed" | "flat";
   /**
    * When true, renders a built-in refresh button first in the actions
-   * group, which makes it the rightmost action.
+   * group, which makes it the rightmost action. In mobile mode with the
+   * filters sheet it is an icon-only button after the "סינון" button instead.
    */
   canRefresh?: boolean;
   onRefresh?: () => void;
@@ -72,7 +73,8 @@ interface FiltersBarProps {
 // FiltersBar.css only; pages pass controls, never a style.
 // Both groups follow the app's RTL: the first child is rightmost, and a
 // wrapping filters group keeps its first (rightmost) filters on line 1.
-// Right to left: children in order | refresh, then actions in order.
+// Right to left: children in order | refresh, then actions in order. On a
+// phone (sheet): page filters, "סינון", refresh icon | the actions, one row.
 // Keyboard Tab order follows the DOM, so it also runs right to left.
 // In mobile mode the filters marked for the sheet move into it (see
 // FilterPlace); callers never read the mode.
@@ -118,10 +120,22 @@ interface MobileFiltersBarProps extends FiltersBarProps {
   inSheet: PlacedItem[];
 }
 
-// The mobile bar: the page filters, the "סינון" button right after them
-// (on screen, to their left), the actions; the rest is in the sheet.
+// The mobile bar: the page filters, then the "סינון" button and the refresh
+// icon (on screen, to their left) on one row; the actions (Add) on a row of
+// their own; the rest is in the sheet. Refresh is not an action here: it is
+// secondary, so it is an icon next to the filters button.
 function MobileFiltersBar(props: MobileFiltersBarProps) {
-  const { page, inSheet, activeCount, onClearAll, disabled = false } = props;
+  const {
+    page,
+    inSheet,
+    activeCount,
+    onClearAll,
+    canRefresh,
+    onRefresh,
+    refreshing,
+    refreshLabel,
+    disabled = false,
+  } = props;
   const [open, setOpen] = useState(false);
   const nodes = (items: PlacedItem[]) =>
     items.map(item => (
@@ -131,15 +145,28 @@ function MobileFiltersBar(props: MobileFiltersBarProps) {
     <Bar
       {...props}
       className="filters-section--mobile"
+      canRefresh={false}
       filters={
         <>
           {nodes(page.filters)}
-          <FiltersSheetButton
-            activeCount={activeCount}
-            open={open}
-            disabled={disabled}
-            onClick={() => setOpen(true)}
-          />
+          <div className="filters-bar__tail">
+            <FiltersSheetButton
+              activeCount={activeCount}
+              open={open}
+              disabled={disabled}
+              onClick={() => setOpen(true)}
+            />
+            {canRefresh && (
+              <ActionButton
+                action="refresh"
+                iconOnly
+                onClick={onRefresh}
+                disabled={disabled}
+                loading={refreshing}>
+                {refreshLabel}
+              </ActionButton>
+            )}
+          </div>
         </>
       }
       actions={page.actions.length > 0 ? nodes(page.actions) : undefined}
@@ -189,7 +216,7 @@ function Bar({
       <div className="filters-row">
         <Space wrap>{filters}</Space>
         {(actions || canRefresh) && (
-          <Space>
+          <Space className="filters-actions">
             {canRefresh && (
               <ActionButton
                 action="refresh"

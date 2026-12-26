@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { MoreOutlined, TeamOutlined } from "@ant-design/icons";
 import { AppTable, Button, Dropdown, PageCard, Space, Tag } from "@/primitives";
 import type { AppTableColumns } from "@/primitives";
+import { formatTimeRange } from "../utils/timeSlots";
 
 interface Row {
   id: string;
@@ -199,7 +200,7 @@ interface Slotted extends Row {
 const slotted: Slotted[] = rows.map((row, i) => ({
   ...row,
   count: i,
-  time: "ראשון 08:00 - 08:45",
+  time: `ראשון ${formatTimeRange("08:00:00", "08:45:00")}`,
   types: i % 2 ? ["חובה"] : ["בחירה", "שיעור כפול", "קבוצה 1"],
 }));
 
