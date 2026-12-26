@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveScheduleTab, viewParamFor } from "./scheduleView";
+import { resolveScheduleTab, scheduleTabs, viewParamFor } from "./scheduleView";
 import type { ScheduleTab, ScheduleTabInput } from "./scheduleView";
 
 type Role = "staff" | "staff, no name" | "staff+parent" | "parent" | "child";
@@ -176,4 +176,31 @@ describe("viewParamFor", () => {
       expect(viewParamFor(tab, { platform, ...ROLES[role] })).toBe(expected);
     }
   );
+});
+
+// The tab list the Schedule page offers, in on-screen order for RTL (first =
+// rightmost). Pinned to what SchedulePage built inline before it was moved.
+describe("scheduleTabs", () => {
+  const tabsFor = (role: Role) =>
+    scheduleTabs({
+      canUseStaffView: ROLES[role].canUseStaffView,
+      canUseMyView: ROLES[role].canUseMyView,
+    });
+
+  it("gives staff students, my schedule, staff", () => {
+    expect(tabsFor("staff")).toEqual(["student", "mine", "staff"]);
+  });
+
+  it("leaves out my schedule without a display name", () => {
+    expect(tabsFor("staff, no name")).toEqual(["student", "staff"]);
+  });
+
+  it("gives a staff+parent user the staff tabs (the parent view is chosen elsewhere)", () => {
+    expect(tabsFor("staff+parent")).toEqual(["student", "mine", "staff"]);
+  });
+
+  it("gives parents and children only the student tab", () => {
+    expect(tabsFor("parent")).toEqual(["student"]);
+    expect(tabsFor("child")).toEqual(["student"]);
+  });
 });

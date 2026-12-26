@@ -54,3 +54,13 @@ export function viewParamFor(
 ): ScheduleTab | null {
   return tab === defaultScheduleTab(input) ? null : tab;
 }
+
+/** The tabs a viewer may open, in order (RTL: the first is rightmost). Only
+ * class managers get more than the student view; My Schedule needs a name. */
+export function scheduleTabs(
+  input: Pick<ScheduleTabInput, "canUseStaffView" | "canUseMyView">
+): ScheduleTab[] {
+  const { canUseStaffView, canUseMyView } = input;
+  if (!canUseStaffView) return ["student"];
+  return canUseMyView ? ["student", "mine", "staff"] : ["student", "staff"];
+}

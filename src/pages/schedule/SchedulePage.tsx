@@ -21,19 +21,16 @@ import {
   TextSearch,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
 import { LockOutlined } from "@ant-design/icons";
 import { useAuth } from "../../contexts/AuthContext";
 import { ScheduleCatalogProvider } from "../../contexts/ScheduleCatalogContext";
 import { useStaffSchedule } from "../../hooks/useStaffSchedule";
-import type { StaffKey } from "@/types";
-import { parseStaffKey, staffKeyToParam } from "../../utils/staffKey";
+import { staffKeyToParam } from "../../utils/staffKey";
 import ScheduleTable from "../../components/ScheduleTable";
 import { CreateClassModal } from "../../components/CreateClassModal";
 import { ScheduleOverrideModal } from "../../components/ScheduleOverrideModal";
 import type { ScheduleOverrideFormValues } from "../../components/ScheduleOverrideForm";
 import { ChildTabs } from "../../components/ChildTabs";
-import { ScheduleTabsBar } from "../../components/ScheduleTabsBar";
 import { AddChildButton } from "../../components/AddChildButton";
 import { StudentSearchSelector } from "../../components/StudentSearchSelector";
 import { StaffPicker } from "@/elements/StaffPicker";
@@ -47,7 +44,8 @@ import type { Class, TimeSlot, ScheduleOverrideWithTimeSlot } from "@/types";
 import "./SchedulePage.css";
 import { useChildScheduleController } from "./useChildScheduleController";
 import { scheduleCapabilities } from "./scheduleCapabilities";
-import { resolveScheduleTab, viewParamFor } from "./scheduleView";
+import { useScheduleViewTab } from "./useScheduleViewTab";
+import { ScheduleViewTabs } from "./ScheduleViewTabs";
 import { useUiMode } from "../../contexts/UiModeContext";
 import { GetGradeName } from "@/utils/grades";
 import { printSchedule } from "../../utils/printSchedule";
@@ -69,35 +67,19 @@ const SchedulePageContent: React.FC = () => {
   const { mode: platform } = useUiMode();
   const caps = scheduleCapabilities(platform);
 
-  // Staff View: one staff member's week instead of a student's. URL-backed
-  // so it survives refresh and can be linked:
-  // - `?view=staff&selected=<user id | name>`: any staff member (צוות tab)
-  // - `?view=mine`: the signed-in staff member's own week (המערכת שלי tab),
-  //   offered only once they have a display name
-  // Only class managers (admin/staff/moderator) may enter either; the param
-  // is ignored for everyone else.
-  const [searchParams, setSearchParams] = useSearchParams();
-  const canUseStaffView = permissions.canManageClasses;
-  const canUseMyView = canUseStaffView && !!user?.displayName;
-  const viewParam = searchParams.get("view");
-  // Staff on mobile land on My Schedule when the URL names no view.
-  const viewMode = resolveScheduleTab({
-    platform,
-    viewParam,
-    canUseStaffView,
-    canUseMyView,
-    canPickSchedule: permissions.canPickSchedule,
-  });
-  const isStaffTab = viewMode === "staff";
-  const isMyView = viewMode === "mine";
-  // Either tab shows one staff member's read-only week.
-  const isStaffView = isStaffTab || isMyView;
-  const selectedStaffParam = isStaffTab
-    ? searchParams.get("selected") || undefined
-    : undefined;
-  const staffKey: StaffKey | undefined = isMyView
-    ? { kind: "user", id: user.id }
-    : parseStaffKey(selectedStaffParam);
+  // Which tab shows (students, my schedule, staff), URL-backed: see
+  // useScheduleViewTab.
+  const {
+    tab: viewMode,
+    tabs: viewTabs,
+    isStaffTab,
+    isMyView,
+    isStaffView,
+    selectedStaffParam,
+    staffKey,
+    setTab: handleViewModeChange,
+    selectStaff: handleStaffSelect,
+  } = useScheduleViewTab({ platform });
   const {
     staff: staffMembers,
     staffLoading: staffMembersLoading,
@@ -111,46 +93,6 @@ const SchedulePageContent: React.FC = () => {
     ? user.displayName
     : (staffMembers.find(m => staffKeyToParam(m.key) === selectedStaffParam)
         ?.label ?? (staffKey?.kind === "name" ? staffKey.name : undefined));
-
-  const handleViewModeChange = (mode: "student" | "mine" | "staff") => {
-    setSearchParams(
-      prev => {
-        const next = new URLSearchParams(prev);
-        const param = viewParamFor(mode, {
-          platform,
-          canUseMyView,
-          canPickSchedule: permissions.canPickSchedule,
-        });
-        if (param === null) {
-          next.delete("view");
-        } else {
-          next.set("view", param);
-        }
-        if (mode !== "staff") next.delete("selected");
-        return next;
-      },
-      { replace: true }
-    );
-    trackWithActor(AnalyticsEvent.StaffViewToggled, currentRole?.role, {
-      view: mode,
-    });
-  };
-
-  // `param` is staffKeyToParam(member.key): a user id or a name.
-  const handleStaffSelect = (param: string | undefined) => {
-    setSearchParams(
-      prev => {
-        const next = new URLSearchParams(prev);
-        if (param) next.set("selected", param);
-        else next.delete("selected");
-        return next;
-      },
-      { replace: true }
-    );
-    if (param) {
-      trackWithActor(AnalyticsEvent.StaffViewStaffSelected, currentRole?.role);
-    }
-  };
 
   const [createClassModalOpen, setCreateClassModalOpen] = useState(false);
   const [createClassTimeSlotId, setCreateClassTimeSlotId] = useState<
@@ -443,7 +385,7 @@ const SchedulePageContent: React.FC = () => {
 
   // Which tab bars show, top to bottom. Each is hidden when it would offer
   // only one choice (e.g. no staff/student tabs for non-managers).
-  const showViewTabs = canUseStaffView && caps.canPickView;
+  const showViewTabs = viewTabs.length > 1 && caps.canPickView;
   const showChildTabs = !isStaffView && child.canManage;
   const hasTabBar = showViewTabs || showChildTabs;
   const tabBarActions = (
@@ -465,24 +407,15 @@ const SchedulePageContent: React.FC = () => {
 
   return (
     <div className="page-content">
-      {/* Tab bars above the filters bar, sharing ScheduleTabsBar: the
+      {/* Tab bars above the filters bar, both ScheduleTabsBar: the
           staff/student view tabs (class managers) and the per-child tabs
           (parents, student view). Refresh/print sit at the end of the
           top-most bar; with no tab bar they stay in the filters bar. */}
       {showViewTabs && (
-        <ScheduleTabsBar
-          activeKey={isMyView ? "mine" : isStaffTab ? "staff" : "student"}
-          onChange={key =>
-            handleViewModeChange(key as "student" | "mine" | "staff")
-          }
-          // RTL: first item renders rightmost. Check the on-screen order.
-          items={[
-            { key: "student", label: t("schedule.page.labels.studentView") },
-            ...(canUseMyView
-              ? [{ key: "mine", label: t("schedule.page.labels.myView") }]
-              : []),
-            { key: "staff", label: t("schedule.page.labels.staffView") },
-          ]}
+        <ScheduleViewTabs
+          tabs={viewTabs}
+          tab={viewMode}
+          onChange={handleViewModeChange}
           extra={tabBarActions}
         />
       )}
@@ -506,7 +439,8 @@ const SchedulePageContent: React.FC = () => {
         variant="flat"
         // Its pickers and class search are the page's main controls, and the
         // group and track selects edit the student, they do not filter: all
-        // stay on the bar. The staff mobile flow is layer 7 (#264).
+        // stay on the bar. The staff mobile flow is MobileStaffScheduleView
+        // (#264).
         sheetOnMobile={false}
         canRefresh={!hasTabBar && caps.canRefresh}
         onRefresh={handleRefresh}
