@@ -37,7 +37,7 @@ describe("DataCard", () => {
   it("renders each row as a label (dt) and a value (dd), in order", () => {
     render(<DataCard title="מתמטיקה" rows={rows} />);
 
-    const list = document.querySelector("dl.data-card__rows") as HTMLElement;
+    const list = document.querySelector("dl") as HTMLElement;
     expect([...list.querySelectorAll("dt")].map(dt => dt.textContent)).toEqual([
       "מורה",
       "חדר",
@@ -78,5 +78,37 @@ describe("DataCard", () => {
     fireEvent.keyDown(root(), { key: "Enter" });
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(onKeyDown).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a row with no label out of the dl, in its place", () => {
+    render(
+      <DataCard
+        title="מתמטיקה"
+        rows={[rows[0], { key: "time", value: "08:00" }, rows[1]]}
+      />
+    );
+
+    // Every dd has its dt: a label-less value is not a dd.
+    for (const dd of document.querySelectorAll("dd")) {
+      expect(dd.previousElementSibling?.tagName).toBe("DT");
+    }
+    const bare = screen.getByText("08:00");
+    expect(bare.closest("dl")).toBeNull();
+    // Order is kept: first row, the bare value, last row.
+    const order = [screen.getByText("דנה לוי"), bare, screen.getByText("12")];
+    for (let i = 0; i < order.length - 1; i++) {
+      expect(
+        order[i].compareDocumentPosition(order[i + 1]) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+    }
+  });
+
+  it("is named by its title", () => {
+    render(<DataCard title="מתמטיקה" rows={rows} />);
+
+    const id = root().getAttribute("aria-labelledby");
+    expect(id).toBeTruthy();
+    expect(document.getElementById(id as string)?.textContent).toBe("מתמטיקה");
   });
 });

@@ -65,8 +65,10 @@
   gap: 16px;
 }
 
+/* As the desktop table's empty cell: centred, 16px around. */
 .app-table-cards__empty {
   padding: 16px 0;
+  text-align: center;
 }
 
 /* 1 column under 600px, 2 from 600px, 3 from 900px of the table's own

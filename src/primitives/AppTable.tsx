@@ -75,7 +75,9 @@ function cellValue<T extends object>(
  * other column a label (the column title, when it is text) and a value (the
  * column's `render`); a row whose value is empty is left out. `scroll`,
  * `variant` and the header are not used, and there is no sort control: the
- * cards keep the default order. Callers do not change.
+ * cards keep the default order. Grouped columns (`children`) and
+ * `rowSelection` are not supported in the cards; no caller uses them. Callers
+ * do not change.
  */
 export function AppTable<T extends object>({
   pagination,
@@ -123,7 +125,9 @@ export function AppTable<T extends object>({
     );
   }
 
-  const { columns = [], rowKey, scroll: _scroll, locale, ...rest } = props;
+  const { columns = [], rowKey, locale, ...rest } = props;
+  // `rest` is a copy: the cards do not scroll.
+  delete rest.scroll;
   const emptyText =
     typeof locale?.emptyText === "function"
       ? locale.emptyText()
@@ -192,7 +196,7 @@ export function AppTable<T extends object>({
           body: (data: readonly T[]) =>
             data.length === 0 ? (
               <div className="app-table-cards__empty">
-                {emptyText ?? <Empty />}
+                {emptyText ?? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />}
               </div>
             ) : (
               <div className="app-table-cards__grid" role="list">

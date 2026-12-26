@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button, DataCard, Dropdown, Tag } from "@/primitives";
+import { UserOutlined } from "@ant-design/icons";
+import { Button, DataCard, Dropdown, Space, Tag } from "@/primitives";
 
 const rows = [
   { key: "teacher", label: "מורה", value: "דנה לוי" },
@@ -63,5 +64,20 @@ export const Clickable: Story = {
     tabIndex: 0,
     onClick: () => {},
     actions: <Button aria-label="פעולות">⋮</Button>,
+  },
+};
+
+// A title that is an icon and a name (the users table): the name ends in an
+// ellipsis, the icon stays.
+export const LongTitleWithIcon: Story = {
+  args: {
+    title: (
+      <Space>
+        <UserOutlined />
+        <span>אורית שמש-לוי אברמוביץ בן-דוד מהעיר ירושלים</span>
+      </Space>
+    ),
+    rows,
+    actions: <Button aria-label="פעולות">ניהול תפקידים</Button>,
   },
 };
