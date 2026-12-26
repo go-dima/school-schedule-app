@@ -58,6 +58,9 @@ describe("theme", () => {
       "controlHeightSM",
     ]);
     // The only component tokens undo a side effect of controlHeight.
-    expect(Object.keys(mobileTheme.components ?? {})).toEqual(["Avatar"]);
+    expect(Object.keys(mobileTheme.components ?? {}).sort()).toEqual([
+      "Avatar",
+      "Spin",
+    ]);
   });
 });
