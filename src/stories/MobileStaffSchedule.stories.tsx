@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, within } from "@storybook/testing-library";
+import { userEvent, waitFor, within } from "@storybook/testing-library";
 import { useState } from "react";
 import { AllChildrenProvider } from "../contexts/AllChildrenContext";
 import { childrenApi } from "@/services/api";
@@ -12,12 +12,18 @@ import {
   buildDayAgenda,
   buildStaffDayAgenda,
 } from "../pages/schedule/dayAgenda";
+import {
+  SlotPickerDrawer,
+  type PickedSlot,
+} from "../pages/schedule/SlotPickerDrawer";
 import type { ScheduleTab } from "../pages/schedule/scheduleView";
 import { staffKeyToParam } from "../utils/staffKey";
 import type { StaffMember } from "@/types";
+import type { AuthContextType } from "../contexts/AuthContextObject";
 import { MobileShell } from "./fixtures/mobileShell";
-import { mockStaffAuth } from "./fixtures/mockAuth";
+import { mockAdminAuth, mockStaffAuth } from "./fixtures/mockAuth";
 import {
+  buildUserSelections,
   mockOverrides,
   mockTimeSlots,
   mockUserSelections,
@@ -46,12 +52,20 @@ type HarnessProps = Omit<
 > & {
   /** The staff week shown on the my schedule and staff tabs. */
   staffWeek?: StaffView;
+  /** The students tab's saved classes (default: the fixture's). */
+  savedIds?: string[];
+  auth?: AuthContextType;
 };
 
 // `tab`, `students.selectedId` and `staff.selected` seed the state; the
 // harness owns them from then on. The week follows the tab: a child's
 // schedule on students, a staff member's week on the other two.
-const Harness = ({ staffWeek = staffWeekView, ...args }: HarnessProps) => {
+const Harness = ({
+  staffWeek = staffWeekView,
+  savedIds,
+  auth: _auth,
+  ...args
+}: HarnessProps) => {
   const [tab, setTab] = useState<ScheduleTab>(args.tab);
   const [studentId, setStudentId] = useState(args.students.selectedId);
   const [staffParam, setStaffParam] = useState(args.staff.selected);
@@ -72,9 +86,11 @@ const Harness = ({ staffWeek = staffWeekView, ...args }: HarnessProps) => {
               day,
               timeSlots: mockTimeSlots,
               weeklySchedule: mockWeeklySchedule,
-              selectedClassIds,
-              userSelections: mockUserSelections,
-              overrides: mockOverrides,
+              selectedClassIds: savedIds ?? selectedClassIds,
+              userSelections: savedIds
+                ? buildUserSelections(savedIds)
+                : mockUserSelections,
+              overrides: savedIds ? [] : mockOverrides,
             })
           : buildStaffDayAgenda(day, mockTimeSlots, staffWeek)
       }
@@ -115,7 +131,7 @@ const meta: Meta<typeof Harness> = {
     <StubbedApis
       patches={[[childrenApi, "getAllChildren", async () => mockStudents]]}>
       <MobileShell
-        auth={mockStaffAuth}
+        auth={args.auth ?? mockStaffAuth}
         page={
           <AllChildrenProvider>
             <Harness {...args} />
@@ -268,5 +284,89 @@ export const Narrow320: Story = {
     await userEvent.click(
       await within(canvasElement).findByRole("tab", { name: "צוות" })
     );
+  },
+};
+
+// --- Picking and the read-only roles ---
+
+// The page's wiring (MobileStaffSchedulePage): the picked slot, the saved
+// classes in state, and the sheet over the day list.
+const PickingHarness = (args: HarnessProps) => {
+  const [ids, setIds] = useState(selectedClassIds);
+  const [picked, setPicked] = useState<PickedSlot | null>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Harness
+        {...args}
+        savedIds={ids}
+        onSlotTap={(day, timeSlot) => {
+          setPicked({ day, timeSlot });
+          setOpen(true);
+        }}
+      />
+      <SlotPickerDrawer
+        slot={picked}
+        open={open}
+        onClose={() => setOpen(false)}
+        weeklySchedule={mockWeeklySchedule}
+        timeSlots={mockTimeSlots}
+        selectedClassIds={ids}
+        userSelections={buildUserSelections(ids)}
+        lockedClassIds={[]}
+        draftPickedClassIds={[]}
+        onSelect={async id => {
+          setIds(prev => [...prev, id]);
+          return true;
+        }}
+        onUnselect={async id => {
+          setIds(prev => prev.filter(x => x !== id));
+          return true;
+        }}
+      />
+    </>
+  );
+};
+
+/** Staff tap a lesson on a picked student: the class sheet opens over the
+ * list (the committed schedule is theirs to edit). */
+export const StudentPickingSheetOpen: Story = {
+  args: { tab: "student", students: studentPicked("student-3") },
+  render: args => (
+    <StubbedApis
+      patches={[[childrenApi, "getAllChildren", async () => mockStudents]]}>
+      <MobileShell
+        auth={mockStaffAuth}
+        page={
+          <AllChildrenProvider>
+            <PickingHarness {...args} />
+          </AllChildrenProvider>
+        }
+        path="/schedule"
+      />
+    </StubbedApis>
+  ),
+  play: async ({ canvasElement }) => {
+    const row = await waitFor(() => {
+      const el = canvasElement
+        .querySelector(".schedule-cell.multiple")
+        ?.closest<HTMLElement>(".day-agenda-cell--tap");
+      if (!el) throw new Error("row not found");
+      return el;
+    });
+    await userEvent.click(row);
+    await within(document.body).findByRole("button", { name: /אישור/ });
+  },
+};
+
+/** An admin (without the staff role) reads the students tab: plain rows,
+ * nothing opens, as on the desktop page where only staff pick. */
+export const AdminStudentsTab: Story = {
+  args: {
+    // No display name: no my schedule tab.
+    tabs: ["student", "staff"],
+    tab: "student",
+    students: studentPicked("student-3"),
+    auth: mockAdminAuth,
   },
 };
