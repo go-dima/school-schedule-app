@@ -223,8 +223,10 @@ export const MobileFiltersApplied: Story = {
 };
 
 // The table as cards (#382): one column at 375 and 320, two at 768, three at
-// 1024 (the page's own width). Untagged, so the runner shoots every width,
-// 320 / 768 / 1024 with VISUAL_WIDTHS; the play fails on a sideways scroll.
+// 1024 (the page's own width). A card is the name with its teacher, the grade
+// and the enrolled count, the time, and the type tags on the far side.
+// Untagged, so the runner shoots every width, 320 / 768 / 1024 with
+// VISUAL_WIDTHS; the play fails on a sideways scroll.
 export const MobileCards: Story = {
   parameters: { mode: "mobile" },
   play: async ({ canvasElement }) => {
@@ -235,9 +237,11 @@ export const MobileCards: Story = {
 // Layer 8 (#383): the whole page in the real mobile shell (header with the
 // page title, the shell's own content area). The info box is gone, the cards
 // use the width (no card around them), the bar's controls are 44px. RTL, on
-// screen right to left: the bar is the class search, then "סינון" | refresh,
-// "הוסף שיעור חדש"; a card is the title (rightmost), the actions in its left
-// corner.
+// screen right to left: the bar is the class search, "סינון", the refresh
+// icon, and under them "הוסף שיעור חדש" across the width; a card is the name
+// with its teacher in parentheses (rightmost), the actions in its left
+// corner, the grade and the count under the name, the time under them, and
+// the type tags on the left, one above the other.
 const MobileClassesPage = () => (
   <MobileShell
     auth={mockAdminAuth}

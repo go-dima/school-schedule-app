@@ -2,11 +2,11 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Tag, Space, Typography, message, Divider } from "antd";
 import { UserOutlined, SettingOutlined } from "@ant-design/icons";
-import type { ColumnsType } from "antd/es/table";
 import {
   AppAlert,
   AppModal,
   AppTable,
+  type AppTableColumns,
   confirmDanger,
   EmailText,
   FilterPlace,
@@ -343,7 +343,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
     [roleScopeUsers]
   );
 
-  const columns: ColumnsType<UserWithRoles> = [
+  const columns: AppTableColumns<UserWithRoles> = [
     {
       title: t("userManagement.table.nameColumn"),
       key: "name",
@@ -466,6 +466,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
       title: t("userManagement.table.rolesColumn"),
       key: "roles",
       width: 50,
+      card: "aside",
       sorter: (a, b) =>
         a.roles
           .map(role => t(`roles.${role.role}`, role.role))

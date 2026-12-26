@@ -125,9 +125,18 @@ vi.mock("../utils/analytics", () => ({
 const { default: ClassManagementPage } = await import("./ClassManagementPage");
 
 // A table row, or a card in mobile mode.
+// A card's name is its title without the subtitle (the teacher).
+const cardName = (card: Element) =>
+  (
+    card.querySelector(".data-card__name") ??
+    card.querySelector(".data-card__title")
+  )?.textContent?.trim();
 const rowTitles = () =>
-  Array.from(document.querySelectorAll(".ant-table-row, .data-card")).map(row =>
-    row.querySelector("td, .data-card__title")?.textContent?.trim()
+  Array.from(document.querySelectorAll(".ant-table-row, .data-card")).map(
+    row =>
+      row.classList.contains("data-card")
+        ? cardName(row)
+        : row.querySelector("td")?.textContent?.trim()
   );
 
 // Found by its placeholder while it's still empty, then reused.
@@ -777,8 +786,7 @@ describe("ClassManagementPage cards on a phone", () => {
 
   const cardOf = (title: string) =>
     Array.from(document.querySelectorAll<HTMLElement>(".data-card")).find(
-      card =>
-        card.querySelector(".data-card__title")?.textContent?.trim() === title
+      card => cardName(card) === title
     ) as HTMLElement;
   const renderMobile = async () => {
     render(
@@ -799,6 +807,42 @@ describe("ClassManagementPage cards on a phone", () => {
 
     expect(document.querySelector("table")).toBeNull();
     expect(rowTitles()).toEqual(allTitles);
+  });
+
+  it("reads as the name with its teacher, the grade and the count, the time, and the type on the other side", async () => {
+    getClassEnrollmentCounts.mockResolvedValue(new Map([["k4", 3]]));
+    await renderMobile();
+    const card = cardOf("ד דרמה");
+
+    expect(card.querySelector(".data-card__name")?.textContent).toBe("ד דרמה");
+    expect(card.querySelector(".data-card__subtitle")?.textContent).toBe(
+      "Dana Levi"
+    );
+    expect(
+      Array.from(card.querySelectorAll(".data-card__meta-item")).map(item =>
+        item.textContent?.trim()
+      )
+    ).toEqual([GetGradeName(3), "3"]);
+
+    const rows = card.querySelector(".data-card__rows") as HTMLElement;
+    const time = rows.firstElementChild as HTMLElement;
+    // The time is a bare line (no label) before the labelled rows.
+    expect(time.querySelector("dt")).toBeNull();
+    expect(time.textContent).toContain(
+      DAYS_OF_WEEK.find(day => day.key === 0)?.name
+    );
+    expect(time.textContent).toContain("08:00");
+    expect(
+      Array.from(rows.querySelectorAll("dt")).map(dt => dt.textContent)
+    ).toEqual([i18n.t("classManagement.table.roomColumn")]);
+
+    // The type tags are on the far side, one above the other, and the track
+    // is one of them.
+    const aside = card.querySelector(".data-card__aside") as HTMLElement;
+    expect(card.querySelector(".data-card__main")?.contains(aside)).toBe(false);
+    expect(aside.textContent).toContain(
+      i18n.t("classManagement.table.trackTag", { track: 1 })
+    );
   });
 
   it("opens the enrollment drawer on a card click and on Enter", async () => {

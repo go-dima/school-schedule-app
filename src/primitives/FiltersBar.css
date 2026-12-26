@@ -184,3 +184,40 @@
 .filters-section--mobile .text-search.ant-select .ant-select-selector {
   min-height: var(--touch-target);
 }
+
+/* The "סינון" button and the refresh icon end the filters group as one item
+   (the last, so the search is the one that grows). */
+.filters-bar__tail {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+/* The refresh icon is a touch target as wide as it is tall. */
+.filters-section--mobile .filters-bar__tail .ant-btn-icon-only {
+  width: var(--touch-target);
+  min-width: var(--touch-target);
+}
+
+/* The search says what it is in its placeholder: its label goes (it was
+   ~50px of a 325px row, and only on the classes page). */
+.filters-section--mobile .filter-field__label {
+  display: none;
+}
+
+/* Stacked mobile bar: the actions (Add) are one full-width row, the easiest
+   target on the page, instead of a content-sized button at one end. */
+@container filters-bar (max-width: 764px) {
+  .filters-section--mobile .filters-actions {
+    display: flex;
+    width: 100%;
+  }
+
+  .filters-section--mobile .filters-actions > .ant-space-item {
+    flex: 1;
+  }
+
+  .filters-section--mobile .filters-actions .ant-btn {
+    width: 100%;
+  }
+}

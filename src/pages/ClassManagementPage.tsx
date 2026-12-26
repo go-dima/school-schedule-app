@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Button, Space, message, Tag, Dropdown, MenuProps } from "antd";
 import { PlusOutlined, MoreOutlined } from "@ant-design/icons";
-import type { ColumnsType } from "antd/es/table";
 import {
   actionMenuItem,
   AppAlert,
   AppModal,
   AppTable,
+  type AppTableColumns,
   confirmDelete,
   FilterField,
   FilterPlace,
@@ -379,7 +379,7 @@ const ClassManagementPage: React.FC = () => {
     );
   };
 
-  const columns: ColumnsType<ClassWithTimeSlot> = [
+  const columns: AppTableColumns<ClassWithTimeSlot> = [
     {
       title: t("classManagement.table.nameColumn"),
       dataIndex: "title",
@@ -405,6 +405,7 @@ const ClassManagementPage: React.FC = () => {
       key: "teacher",
       width: 110,
       ellipsis: true,
+      card: "subtitle",
     },
     {
       title: t("classManagement.table.roomColumn"),
@@ -419,6 +420,7 @@ const ClassManagementPage: React.FC = () => {
       dataIndex: "grades",
       key: "grades",
       width: 90,
+      card: "meta",
       render: (grades: number[]) => (
         <GradesRangeTag grades={grades} color="geekblue" />
       ),
@@ -427,6 +429,7 @@ const ClassManagementPage: React.FC = () => {
       title: t("classManagement.table.timeColumn"),
       key: "timeSlot",
       width: 150,
+      card: "line",
       sorter: {
         compare: (a, b) => {
           const aPrimary = ScheduleService.getPrimarySlot(a);
@@ -449,6 +452,7 @@ const ClassManagementPage: React.FC = () => {
       title: t("classManagement.table.enrollmentColumn"),
       key: "enrollment",
       width: 100,
+      card: "meta",
       align: "center" as const,
       sorter: (a, b) =>
         (enrollmentCounts.get(a.id) || 0) - (enrollmentCounts.get(b.id) || 0),
@@ -460,6 +464,7 @@ const ClassManagementPage: React.FC = () => {
       title: t("classManagement.table.typeColumn"),
       key: "classType",
       width: 100,
+      card: "aside",
       render: (_, record) => (
         <Space direction="vertical" size="small">
           <LessonTypeTag isMandatory={record.isMandatory} />

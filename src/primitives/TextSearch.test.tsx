@@ -346,3 +346,20 @@ describe("TextSearch follows the mode", () => {
     }
   });
 });
+
+describe("TextSearch accessible name", () => {
+  it("is the placeholder, so a bar that hides the label still names the control", () => {
+    render(
+      <TextSearch
+        mode="filter"
+        items={people}
+        getText={p => p.name}
+        value=""
+        onChange={() => {}}
+        placeholder="חיפוש שיעור"
+      />
+    );
+
+    expect(screen.getByRole("combobox", { name: "חיפוש שיעור" })).toBeTruthy();
+  });
+});

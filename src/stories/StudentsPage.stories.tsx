@@ -101,7 +101,9 @@ export const MobileCards: Story = {
 
 // Layer 8 (#383): the whole page in the real mobile shell: the cards use the
 // width (no card around them), the bar's controls are 44px. RTL, on screen
-// right to left: the name search, "סינון" | refresh, "הוסף תלמיד".
+// right to left: the name search, "סינון", the refresh icon, and under them
+// "הוסף תלמיד" across the width; a card is the name, the grade under it, and
+// the group and track tags on the left.
 const MobileStudentsPage = () => (
   <MobileShell
     auth={mockAdminAuth}

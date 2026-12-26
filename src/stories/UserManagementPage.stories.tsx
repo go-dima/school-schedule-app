@@ -24,7 +24,8 @@ const makeUser = (
   id: string,
   roles: UserRole[],
   names: { firstName?: string; lastName?: string; displayName?: string },
-  lastSignInAt?: string
+  lastSignInAt?: string,
+  pending: UserRole[] = []
 ): UserWithRoles => ({
   id,
   email: `${id}@example.com`,
@@ -36,7 +37,7 @@ const makeUser = (
     id: `${id}-${role}`,
     userId: id,
     role,
-    approved: true,
+    approved: !pending.includes(role),
     createdAt: "2026-01-10T08:00:00Z",
     updatedAt: "2026-01-10T08:00:00Z",
   })),
@@ -64,6 +65,16 @@ const users: UserWithRoles[] = [
   makeUser("u4", ["child"], { firstName: "יואב", lastName: "לוי" }),
   makeUser("u5", ["parent", "staff"], { firstName: "יעל", lastName: "בר" }),
 ];
+
+// Every role, one of them pending, and a long name: the card's roles column
+// is as tall as it gets (MobileCards).
+const allRoles = makeUser(
+  "u6",
+  ["admin", "staff", "parent", "child"],
+  { firstName: "מיכל", lastName: "אברמוביץ-שפירא בן-דוד" },
+  "2026-02-05T08:15:00Z",
+  ["parent"]
+);
 
 const meta: Meta<typeof UserManagementPage> = {
   title: "Pages/UserManagementPage",
@@ -135,10 +146,15 @@ export const MobileFiltersApplied: Story = {
 };
 
 // The table as cards (#382): one column at 375 and 320, two at 768, three at
-// 1024 (the page's own width). Untagged, so the runner shoots every width,
+// 1024 (the page's own width). The name is the title, the roles are on the
+// far side one above the other (a user with all four, one pending, is the
+// tallest), the other facts are rows. Untagged, so the runner shoots every width,
 // 320 / 768 / 1024 with VISUAL_WIDTHS; the play fails on a sideways scroll.
 export const MobileCards: Story = {
-  parameters: { mode: "mobile" },
+  parameters: {
+    mode: "mobile",
+    fetchUsers: async () => [...users, allRoles],
+  },
   play: async ({ canvasElement }) => {
     await noSidewaysScroll(canvasElement);
   },
@@ -146,8 +162,10 @@ export const MobileCards: Story = {
 
 // Layer 8 (#383): the whole page in the real mobile shell. The info box is
 // gone, the cards use the width (no card around them), the bar's controls
-// are 44px. RTL, on screen right to left: the name search, "סינון" | refresh;
-// a card is the name (rightmost), "ניהול תפקידים" in its left corner.
+// are 44px. RTL, on screen right to left: the name search, "סינון", the
+// refresh icon (one row, no Add); a card is the name (rightmost),
+// "ניהול תפקידים" in its left corner, the roles on the left one above the
+// other.
 const MobileUsersPage = () => (
   <MobileShell
     auth={mockAdminAuth}
