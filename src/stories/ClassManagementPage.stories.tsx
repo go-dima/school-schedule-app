@@ -1,6 +1,7 @@
 import { noSidewaysScroll } from "./fixtures/noSidewaysScroll";
 import { useEffect, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { userEvent, waitFor, within } from "@storybook/testing-library";
 import { GetGradeName } from "../utils/grades";
 import {
   chooseOption,
@@ -12,7 +13,13 @@ import {
   AuthContext,
   type AuthContextType,
 } from "../contexts/AuthContextObject";
-import { classesApi, timeSlotsApi } from "@/services/api";
+import { StubbedApis } from "./fixtures/stubApis";
+import { roster } from "./fixtures/rosterFixtures";
+import { StaffScheduleService } from "@/services/staffScheduleService";
+import { MobileShell } from "./fixtures/mobileShell";
+import { mockAdminAuth } from "./fixtures/mockAuth";
+import { ROUTES } from "../routes/paths";
+import { classesApi, scheduleApi, timeSlotsApi } from "@/services/api";
 import { EnrollmentService } from "@/services/enrollmentService";
 import type { ClassWithTimeSlot, TimeSlot, UserRoleData } from "@/types";
 
@@ -74,8 +81,8 @@ const originals = {
   getClassEnrollmentCounts: EnrollmentService.getClassEnrollmentCounts,
 };
 
-const installStubs = () => {
-  classesApi.getClasses = async () => fixtureClasses;
+const installStubs = (classes: ClassWithTimeSlot[]) => {
+  classesApi.getClasses = async () => classes;
   timeSlotsApi.getTimeSlots = async () => [slot];
   EnrollmentService.getClassEnrollmentCounts = async () => new Map([["c1", 3]]);
 };
@@ -90,12 +97,18 @@ const restoreStubs = () => {
 // Stubs are installed during render, before the page's own mount effect
 // fetches, and restored when the story unmounts. Re-installing in the effect
 // keeps them in place if React re-runs effects (StrictMode).
-function StubbedData({ children }: { children: ReactNode }) {
-  installStubs();
+function StubbedData({
+  classes,
+  children,
+}: {
+  classes: ClassWithTimeSlot[];
+  children: ReactNode;
+}) {
+  installStubs(classes);
   useEffect(() => {
-    installStubs();
+    installStubs(classes);
     return restoreStubs;
-  }, []);
+  }, [classes]);
   return <>{children}</>;
 }
 
@@ -153,9 +166,9 @@ const meta: Meta<typeof ClassManagementPage> = {
   title: "Pages/ClassManagementPage",
   component: ClassManagementPage,
   decorators: [
-    Story => (
+    (Story, { parameters }) => (
       <MockAuthProvider>
-        <StubbedData>
+        <StubbedData classes={parameters.classes ?? fixtureClasses}>
           <Story />
         </StubbedData>
       </MockAuthProvider>
@@ -211,6 +224,92 @@ export const MobileFiltersApplied: Story = {
 // 320 / 768 / 1024 with VISUAL_WIDTHS; the play fails on a sideways scroll.
 export const MobileCards: Story = {
   parameters: { mode: "mobile" },
+  play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
+  },
+};
+
+// Layer 8 (#383): the whole page in the real mobile shell (header with the
+// page title, the shell's own content area). The info box is gone, the cards
+// use the width (no card around them), the bar's controls are 44px. RTL, on
+// screen right to left: the bar is the class search, then "סינון" | refresh,
+// "הוסף שיעור חדש"; a card is the title (rightmost), the actions in its left
+// corner.
+const MobileClassesPage = () => (
+  <MobileShell
+    auth={mockAdminAuth}
+    path={ROUTES.CLASS_MANAGEMENT}
+    page={<ClassManagementPage />}
+  />
+);
+
+export const MobilePage: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileClassesPage />,
+  play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
+  },
+};
+
+// "הוסף שיעור חדש" opens the class form as a sheet over the page.
+export const MobileAddSheet: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileClassesPage />,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      await within(canvasElement).findByRole("button", {
+        name: /הוסף שיעור חדש/,
+      })
+    );
+    await within(document.body).findByRole("dialog");
+  },
+};
+
+// A tap on a card opens the roster as a sheet.
+export const MobileRoster: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => (
+    <StubbedApis
+      patches={[
+        [scheduleApi, "getClassEnrolledChildren", async () => roster],
+        [StaffScheduleService, "getStaffMembers", async () => []],
+      ]}>
+      <MobileClassesPage />
+    </StubbedApis>
+  ),
+  play: async ({ canvasElement }) => {
+    // The table takes no pointer while it loads: click again until it does.
+    await waitFor(async () => {
+      const cards = await within(canvasElement).findAllByRole("listitem");
+      await userEvent.click(cards[0]);
+    });
+    await within(document.body).findByRole("dialog");
+  },
+};
+
+// Long Hebrew names and a description: they wrap inside the card at 320, no
+// sideways scroll.
+const longClass = makeClass(
+  "c-long",
+  "תכנית העשרה בין תחומית בנושאי מדע, טכנולוגיה, הנדסה ואמנות לתלמידים מצטיינים",
+  "פרופסור אורית שמש-לוי מהמחלקה להוראת המדעים",
+  2,
+  [1, 2, 3, 4, 5, 6]
+);
+
+export const MobileLongNames: Story = {
+  parameters: {
+    mode: "mobile",
+    classes: [
+      { ...longClass, description: "שיעור ארוך מאוד ".repeat(12) },
+      ...fixtureClasses,
+    ],
+  },
+  tags: ["visual-mobile"],
+  render: () => <MobileClassesPage />,
   play: async ({ canvasElement }) => {
     await noSidewaysScroll(canvasElement);
   },

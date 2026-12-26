@@ -3,8 +3,8 @@ import { useState } from "react";
 import ClassEnrollmentDrawer from "../components/ClassEnrollmentDrawer";
 import { scheduleApi } from "@/services/api";
 import { StaffScheduleService } from "@/services/staffScheduleService";
-import type { ClassWithTimeSlot, EnrolledChild, TimeSlot } from "@/types";
-import { mockStudents } from "./fixtures/studentFixtures";
+import type { ClassWithTimeSlot, TimeSlot } from "@/types";
+import { roster } from "./fixtures/rosterFixtures";
 import { StubbedApis } from "./fixtures/stubApis";
 
 // Note: ClassEnrollmentDrawer fetches its roster internally via
@@ -85,23 +85,6 @@ export const NoClassSelected: Story = {
     onUpdated: () => {},
   },
 };
-
-const roster: EnrolledChild[] = [
-  ...mockStudents,
-  {
-    ...mockStudents[0],
-    id: "student-long",
-    firstName: "נועה-שרה-רחל-אביגיל",
-    lastName: "לוי-כהן-אברהם-בן-דוד",
-  },
-].map(child => ({
-  ...child,
-  addedByUserId: "user-1",
-  addedByFirstName: "אורית",
-  addedByLastName: "שמש",
-  addedByDisplayName: "אורית שמש",
-  addedByAt: "2026-09-01T08:00:00Z",
-}));
 
 // The roster on a phone (ADR 0007): a bottom sheet with the class details,
 // the search box and the students. The fetches are stubbed.
