@@ -71,6 +71,26 @@ describe("splitByPlace", () => {
     expect(sheet.map(item => item.label)).toEqual(["grade"]);
   });
 
+  it("keeps whether a marked node is active (a filter in force), false when it says nothing", () => {
+    const { sheet } = splitByPlace(
+      [
+        <FilterPlace key="a" on="sheet" active>
+          <i>a</i>
+        </FilterPlace>,
+        <FilterPlace key="b" on="sheet" active={false}>
+          <i>b</i>
+        </FilterPlace>,
+        <FilterPlace key="c" on="sheet">
+          <i>c</i>
+        </FilterPlace>,
+        <i key="d">d</i>,
+      ],
+      "sheet"
+    );
+
+    expect(sheet.map(item => item.active)).toEqual([true, false, false, false]);
+  });
+
   it("does not look inside a custom component: it takes the default place", () => {
     const Wrapped = () => (
       <FilterPlace on="page">

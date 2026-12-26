@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ToggleGroup } from "./ToggleGroup";
+import { ToggleGroup, TintedToggleGroups } from "./ToggleGroup";
 
 type Role = "staff" | "parent" | "child";
 
@@ -295,5 +295,46 @@ describe("ToggleGroup tinted", () => {
     expect(
       screen.getByRole("button", { name: "צוות" }).hasAttribute("data-label")
     ).toBe(false);
+  });
+});
+
+describe("TintedToggleGroups (a host that tints the groups inside it)", () => {
+  const group = (tinted?: boolean) => (
+    <ToggleGroup<Role>
+      multiple
+      tinted={tinted}
+      options={OPTIONS}
+      value={["parent"]}
+      onChange={vi.fn()}
+    />
+  );
+
+  it("tints a group that does not say, and leaves one outside as it is", () => {
+    render(
+      <>
+        <TintedToggleGroups>{group()}</TintedToggleGroups>
+        <div data-testid="outside">{group()}</div>
+      </>
+    );
+
+    const [inside, outside] = screen.getAllByRole("group");
+    expect(inside.classList.contains("toggle-group--tinted")).toBe(true);
+    expect(outside.classList.contains("toggle-group--tinted")).toBe(false);
+  });
+
+  it("lets a group say no", () => {
+    render(<TintedToggleGroups>{group(false)}</TintedToggleGroups>);
+
+    expect(
+      screen.getByRole("group").classList.contains("toggle-group--tinted")
+    ).toBe(false);
+  });
+
+  it("still tints a group that says yes, anywhere", () => {
+    render(group(true));
+
+    expect(
+      screen.getByRole("group").classList.contains("toggle-group--tinted")
+    ).toBe(true);
   });
 });

@@ -125,3 +125,19 @@ export const Multiple: Story = {
 export const MultipleNoIsolate: Story = {
   render: () => <MultiDemo isolate={false} />,
 };
+
+// `tinted` is the group's own look, not a host's: an option keeps its role
+// colour while it is off, and the one that is on has the full wash, bold, with
+// a thin ring. Here on a plain page, outside any sheet.
+export const Tinted: Story = {
+  render: () => (
+    <ToggleGroup<RequestableRole>
+      multiple
+      tinted
+      options={roleOptions}
+      value={[REQUESTABLE_ROLES[0]]}
+      onChange={() => {}}
+      aria-label="תפקידים"
+    />
+  ),
+};

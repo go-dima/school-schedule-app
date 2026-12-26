@@ -1,6 +1,7 @@
 import React, { useId } from "react";
 import { Card } from "antd";
 import type { CardProps } from "antd";
+import { isEmpty } from "./isEmpty";
 import "./DataCard.css";
 
 export interface DataCardRow {
@@ -32,9 +33,6 @@ export interface DataCardProps
    *  that has nothing to show. */
   rows: DataCardRow[];
 }
-
-const isEmpty = (node: React.ReactNode) =>
-  node === null || node === undefined || node === false || node === "";
 
 /** The rows as runs of labelled ones (each a `dl`) and bare values. */
 function groupRows(rows: DataCardRow[]) {

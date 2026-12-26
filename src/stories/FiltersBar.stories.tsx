@@ -118,14 +118,9 @@ const MobileDemo = ({ withAdd = true }: { withAdd?: boolean }) => {
   const [student, setStudent] = useState<string | undefined>(
     mockStudents[0].id
   );
-  const active =
-    (grade === null ? 0 : 1) +
-    (scopes.length === SCOPES.length ? 0 : 1) +
-    (student ? 1 : 0);
   return (
     <FiltersBar
       canRefresh
-      activeCount={active}
       onClearAll={() => {
         setSearch("");
         setGrade(null);
@@ -139,7 +134,10 @@ const MobileDemo = ({ withAdd = true }: { withAdd?: boolean }) => {
               הוסף
             </Button>
           )}
-          <FilterPlace on="sheet" label="סביבה">
+          <FilterPlace
+            on="sheet"
+            active={scopes.length !== SCOPES.length}
+            label="סביבה">
             <ToggleGroup<DemoScope>
               multiple
               value={scopes}
@@ -154,7 +152,7 @@ const MobileDemo = ({ withAdd = true }: { withAdd?: boolean }) => {
         </>
       }>
       <FilterPlace on="page">
-        <FilterField label="חיפוש" labelHiddenOnPhone>
+        <FilterField label="חיפוש" compactHidesLabel>
           <TextSearch<string>
             mode="filter"
             items={mockStudents.map(studentName)}
@@ -165,8 +163,10 @@ const MobileDemo = ({ withAdd = true }: { withAdd?: boolean }) => {
           />
         </FilterField>
       </FilterPlace>
-      {gradeFilterState("כיתה", "בחר כיתה", grade, setGrade)}
-      <FilterPlace on="sheet" label="תלמיד">
+      <FilterPlace on="sheet" active={grade !== null}>
+        {gradeFilterState("כיתה", "בחר כיתה", grade, setGrade)}
+      </FilterPlace>
+      <FilterPlace on="sheet" active={!!student} label="תלמיד">
         <TextSearch<Child>
           mode="pick"
           items={mockStudents}
@@ -229,7 +229,7 @@ export const MobileNarrow: Story = {
 /**
  * A field that is not a search keeps its label on the phone bar (the Schedule
  * page's staff and child pickers are such fields); only a search that asks
- * for it (labelHiddenOnPhone) loses its label.
+ * for it (compactHidesLabel) loses its label.
  */
 export const MobileLabelKept: Story = {
   parameters: { layout: "fullscreen", mode: "mobile" },
