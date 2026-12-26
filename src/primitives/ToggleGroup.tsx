@@ -23,10 +23,11 @@ interface CommonProps<T extends string> {
   options: ToggleGroupOption<T>[];
   disabled?: boolean;
   /**
-   * Every option names its colour (`toggle-group__option--color-<color>`),
-   * on or off, and the group is marked `toggle-group--tinted`, so a host can
-   * show an option's colour while it is off (the filters sheet does). The
-   * group itself paints nothing more.
+   * Every option with a colour is marked `toggle-group__option--tinted` and
+   * names it (`toggle-group__option--color-<color>`), on or off (and
+   * `--on` while on), and the group is marked `toggle-group--tinted`, so a
+   * host can show an option's colour while it is off (the filters sheet
+   * does). The group itself paints nothing more.
    */
   tinted?: boolean;
   "aria-label"?: string;
@@ -60,7 +61,13 @@ function optionClassName(
   tinted?: boolean
 ): string {
   const classes = ["toggle-group__option"];
-  if (tinted && color) classes.push(`toggle-group__option--color-${color}`);
+  if (tinted && color) {
+    classes.push(
+      "toggle-group__option--tinted",
+      `toggle-group__option--color-${color}`
+    );
+    if (active) classes.push("toggle-group__option--on");
+  }
   if (active) {
     classes.push(
       color
@@ -70,6 +77,14 @@ function optionClassName(
   }
   return classes.join(" ");
 }
+
+// A tinted option repeats its label in data-label: the CSS reserves the width
+// of the bold "on" label with it, so toggling an option moves nothing.
+const labelAttr = (
+  label: string,
+  color?: ToggleGroupColor,
+  tinted?: boolean
+) => (tinted && color ? { "data-label": label } : {});
 
 const groupClassName = (tinted?: boolean) =>
   tinted ? "toggle-group toggle-group--tinted" : "toggle-group";
@@ -148,6 +163,7 @@ function MultiToggleGroup<T extends string>({
             type="button"
             disabled={disabled}
             className={optionClassName(active, option.color, tinted)}
+            {...labelAttr(option.label, option.color, tinted)}
             aria-pressed={active}
             onClick={() => handleClick(option.value)}
             onDoubleClick={
@@ -238,6 +254,7 @@ function SingleToggleGroup<T extends string>({
             tabIndex={index === tabStop ? 0 : -1}
             disabled={disabled}
             className={optionClassName(checked, option.color, tinted)}
+            {...labelAttr(option.label, option.color, tinted)}
             onClick={() => select(index)}
             onKeyDown={handleKeyDown}>
             {option.label}

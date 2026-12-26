@@ -494,11 +494,11 @@ describe("FiltersBar in mobile mode", () => {
     });
   });
 
-  it("gives the label of a filter field a class the mobile bar hides", () => {
+  it("marks the label of a field whose control names itself as hidden on the phone bar", () => {
     renderMobile(
       <FiltersBar>
         <FilterPlace on="page">
-          <FilterField label="חיפוש">
+          <FilterField label="חיפוש" labelHiddenOnPhone>
             <input aria-label="search" />
           </FilterField>
         </FilterPlace>
@@ -508,8 +508,30 @@ describe("FiltersBar in mobile mode", () => {
 
     const label = document.querySelector(".filter-field__label");
     expect(label?.textContent).toBe("חיפוש:");
+    expect(label?.classList.contains("filter-field__label--phone-hidden")).toBe(
+      true
+    );
     expect(label?.closest(".filters-section--mobile")).not.toBeNull();
     expect(screen.getByLabelText("search")).toBeTruthy();
+  });
+
+  it("leaves the label of any other field on the phone bar to show", () => {
+    renderMobile(
+      <FiltersBar>
+        <FilterPlace on="page">
+          <FilterField label="עובד">
+            <input aria-label="staff" />
+          </FilterField>
+        </FilterPlace>
+        <input aria-label="grade" />
+      </FiltersBar>
+    );
+
+    const label = document.querySelector(".filter-field__label");
+    expect(label?.textContent).toBe("עובד:");
+    expect(label?.classList.contains("filter-field__label--phone-hidden")).toBe(
+      false
+    );
   });
 });
 
