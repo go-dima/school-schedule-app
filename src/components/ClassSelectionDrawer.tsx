@@ -238,11 +238,13 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
     />
   );
 
+  // The sections follow what is saved, on both platforms, so a tap never
+  // moves a card out from under the finger; the mark shows on the card.
   const selectedClassesInTimeSlot = classes.filter(cls =>
-    chosen.includes(cls.id)
+    selectedClasses.includes(cls.id)
   );
   const availableClasses = ScheduleService.orderClassesByPickStatus(
-    classes.filter(cls => !chosen.includes(cls.id)),
+    classes.filter(cls => !selectedClasses.includes(cls.id)),
     new Set(draftPickedClassIds)
   );
   // Desktop: any selected class greys the rest out (unselect first). Confirm

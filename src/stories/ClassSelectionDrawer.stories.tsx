@@ -201,6 +201,11 @@ const tapCard = async (title: string) => {
   const card = heading.closest<HTMLElement>(".class-selection-card")!;
   await userEvent.click(within(card).getByRole("button"));
 };
+// Bring the marked card into the sheet's view, so a snapshot shows the mark.
+const showMarked = () =>
+  document
+    .querySelector(".class-selection-card.selected")
+    ?.scrollIntoView({ block: "center" });
 const tapConfirm = async () => {
   const footer = document.querySelector<HTMLElement>(".ant-drawer-footer")!;
   await userEvent.click(within(footer).getAllByRole("button")[0]);
@@ -217,6 +222,7 @@ export const SheetMarked: Story = {
   args: sheetArgs,
   play: async () => {
     await tapCard("אומנות");
+    showMarked();
   },
 };
 
@@ -232,13 +238,14 @@ export const SheetReplace: Story = {
   args: { ...sheetArgs, selectedClasses: ["class-1"] },
   play: async () => {
     await tapCard("אומנות");
+    showMarked();
   },
 };
 
 /** A locked class says why in text, and its button is disabled. */
 export const SheetLocked: Story = {
   ...sheet,
-  args: { ...sheetArgs, lockedClassIds: ["class-3"] },
+  args: { ...sheetArgs, lockedClassIds: ["class-1"] },
 };
 
 /** A locked chosen class cannot be removed or replaced: the rest grey out. */
@@ -254,7 +261,7 @@ export const SheetLockedChosen: Story = {
 /** A class that clashes with another slot: the alert, and no way to pick it. */
 export const SheetConflict: Story = {
   ...sheet,
-  args: { ...sheetArgs, conflictingClasses: [mockClasses[2]] },
+  args: { ...sheetArgs, conflictingClasses: [mockClasses[0]] },
 };
 
 /** A double lesson: its tag and both slots on the card. */
@@ -288,6 +295,7 @@ export const SheetSaving: SheetStory = {
   play: async () => {
     await tapCard("אומנות");
     await tapConfirm();
+    showMarked();
     await waitFor(() => {
       if (!document.querySelector(".ant-btn-loading")) throw new Error("idle");
     });
@@ -302,6 +310,7 @@ export const SheetSaveError: SheetStory = {
     await tapCard("אומנות");
     await tapConfirm();
     await within(document.body).findByText(he.schedule.drawer.saveFailed);
+    showMarked();
   },
 };
 
@@ -319,6 +328,7 @@ export const SheetReplaceRestored: SheetStory = {
     await within(document.body).findByText(
       he.schedule.drawer.replaceFailedRestored
     );
+    showMarked();
   },
 };
 

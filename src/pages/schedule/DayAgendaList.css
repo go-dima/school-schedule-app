@@ -59,7 +59,7 @@
 
 .day-agenda-note {
   font-size: 13px;
-  color: var(--ant-color-warning-text);
+  color: var(--ant-color-text-secondary);
 }
 
 .day-agenda-chevron {
