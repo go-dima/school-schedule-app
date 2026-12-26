@@ -5,9 +5,9 @@ import { usePrimitivesMode } from "./PrimitivesModeContext";
 import "./AppAlert.css";
 
 export type AppAlertProps = AlertProps & {
-  /** Render nothing in mobile mode. For info text a phone does not need
+  /** Render nothing in the compact (mobile) mode. For info text a phone does not need
    * (a page's "what this page is" box); an error or a warning never uses it. */
-  hideOnMobile?: boolean;
+  hideInCompact?: boolean;
 };
 
 /**
@@ -17,11 +17,11 @@ export type AppAlertProps = AlertProps & {
  */
 export const AppAlert: React.FC<AppAlertProps> = ({
   className,
-  hideOnMobile,
+  hideInCompact,
   ...props
 }) => {
   const mode = usePrimitivesMode();
-  if (hideOnMobile && mode === "mobile") return null;
+  if (hideInCompact && mode === "mobile") return null;
   return (
     <Alert
       {...props}

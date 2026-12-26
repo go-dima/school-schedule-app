@@ -374,6 +374,7 @@ const ClassManagementPage: React.FC = () => {
       title: t("classManagement.table.nameColumn"),
       dataIndex: "title",
       key: "title",
+      card: "title",
       width: 120,
       ellipsis: true,
       sorter: {
@@ -546,7 +547,7 @@ const ClassManagementPage: React.FC = () => {
   return (
     <div className="page-content">
       <AppAlert
-        hideOnMobile
+        hideInCompact
         message={t("classManagement.page.managementAlertTitle")}
         description={t("classManagement.page.managementDescription")}
         type="info"

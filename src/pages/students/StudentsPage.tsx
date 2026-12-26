@@ -69,6 +69,7 @@ const StudentsPage: React.FC = () => {
     {
       title: t("students.table.name"),
       key: "name",
+      card: "title",
       render: (_, record) => (
         <span className="student-name">
           <ParentIcon assignedParent={record.assignedParent} />{" "}

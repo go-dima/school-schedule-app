@@ -347,6 +347,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
     {
       title: t("userManagement.table.nameColumn"),
       key: "name",
+      card: "title",
       width: 110,
       sorter: (a, b) =>
         `${a.firstName || ""} ${a.lastName || ""}`
@@ -540,7 +541,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
   return (
     <div className="page-content">
       <AppAlert
-        hideOnMobile
+        hideInCompact
         message={t("userManagement.page.alertMessage")}
         description={t("userManagement.page.alertDescription")}
         type="info"

@@ -21,25 +21,25 @@ describe("AppAlert", () => {
     expect(alert.classList.contains("extra")).toBe(true);
   });
 
-  it("renders nothing in mobile mode when hideOnMobile is set", () => {
+  it("renders nothing in mobile mode when hideInCompact is set", () => {
     render(
       <PrimitivesModeProvider mode="mobile">
-        <AppAlert message="הסבר" type="info" hideOnMobile />
+        <AppAlert message="הסבר" type="info" hideInCompact />
       </PrimitivesModeProvider>
     );
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("renders in desktop mode when hideOnMobile is set", () => {
+  it("renders in desktop mode when hideInCompact is set", () => {
     render(
       <PrimitivesModeProvider mode="desktop">
-        <AppAlert message="הסבר" type="info" hideOnMobile />
+        <AppAlert message="הסבר" type="info" hideInCompact />
       </PrimitivesModeProvider>
     );
     expect(screen.getByRole("alert")).toBeTruthy();
   });
 
-  it("renders in mobile mode without hideOnMobile", () => {
+  it("renders in mobile mode without hideInCompact", () => {
     render(
       <PrimitivesModeProvider mode="mobile">
         <AppAlert message="שמירה נכשלה" type="error" />
