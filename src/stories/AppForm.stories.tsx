@@ -7,6 +7,9 @@ import {
   Switch,
   Typography,
 } from "@/primitives";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const meta: Meta<typeof AppForm> = {
   title: "Primitives/AppForm",
@@ -19,17 +22,23 @@ const meta: Meta<typeof AppForm> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// ClassForm's first fields and its double-lesson switch.
 const Fields = () => (
   <>
-    <FormItem label="שם השיעור" name="title" required>
-      <Input placeholder="לדוגמה: מתמטיקה" />
+    <FormItem label={t("form.class.nameLabel")} name="title" required>
+      <Input placeholder={t("form.class.namePlaceholder")} />
     </FormItem>
-    <FormItem label="מורה" name="teacher">
-      <Input placeholder="שם המורה" />
+    <FormItem label={t("form.class.teacherLabel")} name="teacher">
+      <Input placeholder={t("form.class.teacherPlaceholder")} />
     </FormItem>
-    <FormItem label="שיעור חובה">
-      כן
-      <Switch defaultChecked />
+    <FormItem
+      label={t("form.class.doubleLessonLabel")}
+      name="isDouble"
+      valuePropName="checked">
+      <Switch
+        checkedChildren={t("form.class.doubleLessonChecked")}
+        unCheckedChildren={t("form.class.doubleLessonUnchecked")}
+      />
     </FormItem>
   </>
 );
@@ -56,7 +65,11 @@ export const WithNote: Story = {
         approve: { htmlType: "submit" },
         cancel: { onClick: () => {} },
       }}
-      note={<Typography.Text type="danger">יש לבחור תפקיד</Typography.Text>}>
+      note={
+        <Typography.Text type="danger">
+          {t("pendingApprovals.childLink.incomplete")}
+        </Typography.Text>
+      }>
       <Fields />
     </AppForm>
   ),
@@ -69,13 +82,13 @@ export const CustomFooter: Story = {
     <AppForm
       footer={
         <AppButton type="primary" htmlType="submit" size="large" block>
-          כניסה
+          {t("auth.login.loginButton")}
         </AppButton>
       }>
-      <FormItem label="אימייל" name="email">
+      <FormItem label={t("auth.login.emailLabel")} name="email">
         <Input />
       </FormItem>
-      <FormItem label="סיסמה" name="password">
+      <FormItem label={t("auth.login.passwordLabel")} name="password">
         <Input.Password />
       </FormItem>
     </AppForm>

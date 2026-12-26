@@ -56,7 +56,7 @@ const Demo = ({
 };
 
 const meta: Meta<typeof Demo> = {
-  title: "Components/TextSearchSheet",
+  title: "Primitives/TextSearchSheet",
   tags: ["visual-mobile"],
   component: Demo,
   parameters: { layout: "padded", viewport: { defaultViewport: "mobile1" } },

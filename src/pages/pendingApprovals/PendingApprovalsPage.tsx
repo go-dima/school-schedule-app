@@ -7,7 +7,6 @@ import {
   ActionBar,
   ActionButton,
   AppAlert,
-  AppModal,
   AppTable,
   confirmDanger,
   EmailText,
@@ -20,7 +19,7 @@ import {
   formatApprovalDate,
   usePendingApprovalsController,
 } from "./usePendingApprovalsController";
-import { PendingApprovalForm } from "./PendingApprovalForm";
+import { PendingApprovalModal } from "./PendingApprovalModal";
 import "./PendingApprovalsPage.css";
 
 const { Title, Text } = Typography;
@@ -221,19 +220,7 @@ const PendingApprovalsPage: React.FC<PendingApprovalsPageProps> = () => {
         )}
       </PageCard>
 
-      {/* Role Assignment Modal */}
-      <AppModal
-        title={
-          <Space>
-            <UserOutlined />
-            {t("pendingApprovals.modal.title")}
-          </Space>
-        }
-        open={approvalForm.open}
-        onCancel={approvalForm.close}
-        width={500}>
-        <PendingApprovalForm controller={approvalForm} />
-      </AppModal>
+      <PendingApprovalModal controller={approvalForm} />
     </div>
   );
 };

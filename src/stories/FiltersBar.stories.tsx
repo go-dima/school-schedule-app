@@ -2,9 +2,12 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Button, Input } from "antd";
 import { PlusOutlined, PrinterOutlined } from "@ant-design/icons";
 import { FiltersBar, FilterField, FilterSelect } from "@/primitives";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const meta: Meta<typeof FiltersBar> = {
-  title: "Components/FiltersBar",
+  title: "Primitives/FiltersBar",
   component: FiltersBar,
   parameters: {
     layout: "padded",
@@ -31,25 +34,31 @@ const gradeFilter = (label: string, placeholder: string) => (
 // rightmost.
 const boxedFilters = (
   <>
-    <FilterField label="חיפוש">
-      <Input placeholder="חפש שיעור לפי שם" style={{ width: 200 }} />
+    <FilterField label={t("classManagement.page.searchLabel")}>
+      <Input
+        placeholder={t("classManagement.page.searchPlaceholder")}
+        style={{ width: 200 }}
+      />
     </FilterField>
-    {gradeFilter("כיתה", "בחר כיתה")}
-    <Button>נקה מסננים</Button>
+    {gradeFilter(
+      t("classManagement.page.gradeFilterLabel"),
+      t("classManagement.page.gradeFilterPlaceholder")
+    )}
+    <Button>{t("classManagement.page.clearFiltersButton")}</Button>
   </>
 );
 
 const boxedActions = (
   <Button type="primary" icon={<PlusOutlined />}>
-    הוסף
+    {t("classManagement.page.addNewClass")}
   </Button>
 );
 
 /**
- * Admin table pages (Students, Class Management, User Management).
+ * Admin table pages; the copy is Class Management's.
  * Expected, right to left (same order as on main):
  *   [חיפוש: label][search] · [כיתה: label][grade] · נקה מסננים
- *   ‖ רענן · הוסף (leftmost).
+ *   ‖ רענן · הוסף שיעור חדש (leftmost).
  */
 export const Boxed: Story = {
   args: {
@@ -83,11 +92,19 @@ export const Flat: Story = {
     variant: "flat",
     children: (
       <>
-        {gradeFilter("סנן לפי כיתה", "כל הכיתות")}
-        <Input placeholder="חיפוש שיעור" style={{ width: 200 }} />
+        {gradeFilter(
+          t("schedule.page.labels.filterByGrade"),
+          t("students.filter.allGrades")
+        )}
+        <Input
+          placeholder={t("schedule.page.labels.searchClass")}
+          style={{ width: 200 }}
+        />
       </>
     ),
-    actions: <Button icon={<PrinterOutlined />}>הדפסה</Button>,
+    actions: (
+      <Button icon={<PrinterOutlined />}>{t("common.actions.print")}</Button>
+    ),
     canRefresh: true,
   },
 };

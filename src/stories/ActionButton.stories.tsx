@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space, Typography } from "antd";
 import { ACTION_ORDER, ActionBar, ActionButton } from "@/primitives";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const { Text } = Typography;
 
@@ -33,8 +36,8 @@ export const AllActions: Story = {
   ),
 };
 
-// Form footer: a warning on its own line above; then save, delete, cancel
-// on the left edge.
+// ClassForm's footer: a warning on its own line above; then save, delete,
+// cancel on the left edge.
 export const FormFooter: Story = {
   render: () => (
     <div style={{ width: 480, border: "1px dashed #d9d9d9", padding: 16 }}>
@@ -43,9 +46,9 @@ export const FormFooter: Story = {
         actions={{
           cancel: {},
           delete: {},
-          save: { children: "עדכן שיעור" },
+          save: { children: t("form.class.updateButton") },
         }}>
-        <Text type="danger">יש להשלים את הטופס</Text>
+        <Text type="danger">{t("pendingApprovals.childLink.incomplete")}</Text>
       </ActionBar>
     </div>
   ),

@@ -4,6 +4,9 @@ import { Space, Typography } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { TextSearch } from "@/primitives";
 import { filterByText } from "../utils/textSearch";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 interface Person {
   id: string;
@@ -38,7 +41,7 @@ const PickDemo = () => {
         renderOption={renderPerson}
         value={value}
         onSelect={p => setValue(p?.id)}
-        placeholder="בחר איש צוות"
+        placeholder={t("schedule.page.labels.selectStaff")}
         className="filter-control--220"
       />
       <Typography.Text>{`value: ${value ?? ""}`}</Typography.Text>
@@ -57,7 +60,7 @@ const FilterDemo = () => {
         getText={p => p.name}
         value={text}
         onChange={setText}
-        placeholder="חפש לפי שם..."
+        placeholder={t("userManagement.search.placeholder")}
         className="filter-control--220"
       />
       <ul>
@@ -69,6 +72,7 @@ const FilterDemo = () => {
   );
 };
 
+// The "add" row for a name nothing matches, as in StudentSearchSelector.
 const ExtraOptionDemo = () => {
   const [value, setValue] = useState<string | undefined>();
   const [added, setAdded] = useState<string[]>([]);
@@ -89,7 +93,7 @@ const ExtraOptionDemo = () => {
           label: query => (
             <span style={{ color: "#52c41a" }}>
               <PlusOutlined style={{ marginInlineEnd: 8 }} />
-              {`הוסף: ${query}`}
+              {t("students.search.addStudent", { name: query })}
             </span>
           ),
           onSelect: query => {
@@ -97,7 +101,7 @@ const ExtraOptionDemo = () => {
             setValue(query);
           },
         }}
-        placeholder="הקלד שם שלא ברשימה"
+        placeholder={t("students.search.placeholder")}
         className="filter-control--220"
       />
       <Typography.Text>{`value: ${value ?? ""}`}</Typography.Text>
@@ -106,7 +110,7 @@ const ExtraOptionDemo = () => {
 };
 
 const meta: Meta = {
-  title: "Components/TextSearch",
+  title: "Primitives/TextSearch",
   parameters: { layout: "padded" },
 };
 

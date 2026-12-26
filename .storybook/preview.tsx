@@ -23,6 +23,15 @@ const contentContainer: React.CSSProperties = {
   container: "content / inline-size",
 };
 
+// The visual harness (Playwright sets navigator.webdriver) turns antd motion
+// off: it disables CSS animations, so an opening modal never gets its
+// animationend and stays invisible. Without motion antd renders the final
+// state at once. People browsing Storybook keep the animations.
+const storyTheme = {
+  ...theme,
+  token: { ...theme.token, motion: !navigator.webdriver },
+};
+
 const preview: Preview = {
   parameters: {
     controls: {
@@ -34,7 +43,7 @@ const preview: Preview = {
   },
   decorators: [
     Story => (
-      <ConfigProvider locale={heIL} direction="rtl" theme={theme}>
+      <ConfigProvider locale={heIL} direction="rtl" theme={storyTheme}>
         <div dir="rtl" style={contentContainer}>
           <MemoryRouter>
             <Story />

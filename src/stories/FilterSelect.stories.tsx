@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FilterSelect, FiltersBar } from "@/primitives";
 import { GRADES } from "@/types";
 import { GetGradeName } from "../utils/grades";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const gradeOptions = GRADES.map(grade => ({
   value: grade,
@@ -14,7 +17,7 @@ const gradeOptions = GRADES.map(grade => ({
 const Controlled = ({
   initial,
   disabled,
-  placeholder = "כל הכיתות",
+  placeholder = t("students.filter.allGrades"),
 }: {
   initial: number | null;
   disabled?: boolean;
@@ -23,7 +26,7 @@ const Controlled = ({
   const [grade, setGrade] = useState<number | null>(initial);
   return (
     <FilterSelect<number>
-      label="סנן לפי כיתה"
+      label={t("schedule.page.labels.filterByGrade")}
       placeholder={placeholder}
       value={grade}
       onChange={setGrade}
@@ -34,7 +37,7 @@ const Controlled = ({
 };
 
 const meta: Meta<typeof Controlled> = {
-  title: "Components/FilterSelect",
+  title: "Primitives/FilterSelect",
   component: Controlled,
   parameters: {
     layout: "padded",

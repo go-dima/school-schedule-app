@@ -8,11 +8,18 @@ import {
   morningMeetingSelected,
 } from "./fixtures/scheduleFixtures";
 import { GetGradeName } from "../utils/grades";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 // Renders the same markup/CSS used inside the print popup window, so the
 // print layout and colors can be inspected and tweaked here directly instead
 // of opening a real print dialog.
-const childTitle = `מערכת של נועה כהן - ${GetGradeName(4)}`;
+const childTitle = t("schedule.print.childTitle", {
+  firstName: "נועה",
+  lastName: "כהן",
+  grade: GetGradeName(4),
+});
 
 const meta: Meta<typeof PrintableSchedule> = {
   title: "Components/PrintableSchedule",
@@ -51,7 +58,7 @@ export const NoSelections: Story = {
 // Staff View print: no grade filter, every class in the feed is shown.
 export const StaffView: Story = {
   args: {
-    title: "מערכת של דנה",
+    title: t("schedule.print.staffTitle", { name: "דנה" }),
     timeSlots: mockTimeSlots,
     weeklySchedule: mockWeeklySchedule,
     selectedClasses: selectedClassIds,

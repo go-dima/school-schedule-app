@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import ClassForm from "../components/ClassForm";
-import { AppModal } from "@/primitives";
+import { CreateClassModal } from "../components/CreateClassModal";
 import type { ClassWithTimeSlot, TimeSlot } from "@/types";
 import { mockTimeSlots as fullDayTimeSlots } from "./fixtures/scheduleFixtures";
 
@@ -133,20 +133,21 @@ export const Loading: Story = {
   },
 };
 
-// The reference form layout (#365): in its dialog, as on the class
-// management page. Fields 16px apart, a 24px gap, then the footer.
+// The reference form layout (#365): the real "new class" dialog, as staff
+// open it from an empty schedule cell. Fields 16px apart, a 24px gap, then
+// the footer.
 export const NewClassInModal: Story = {
   parameters: { layout: "fullscreen" },
   tags: ["visual-desktop"],
-  render: args => (
-    <AppModal open title="שיעור חדש" width={600}>
-      <ClassForm {...args} />
-    </AppModal>
+  render: () => (
+    <CreateClassModal
+      open
+      timeSlotId={mockTimeSlots[0].id}
+      dayOfWeek={0}
+      timeSlots={mockTimeSlots}
+      loading={false}
+      onSubmit={async values => console.log("Submit new class:", values)}
+      onCancel={() => console.log("Cancelled")}
+    />
   ),
-  args: {
-    timeSlots: mockTimeSlots,
-    onSubmit: async values => console.log("Submit new class:", values),
-    onCancel: () => console.log("Cancelled"),
-    isNewLesson: true,
-  },
 };

@@ -3,6 +3,9 @@ import { useState } from "react";
 import { Form, Typography } from "antd";
 import { TeacherPicker } from "@/elements/TeacherPicker";
 import type { StaffMember } from "@/types";
+import i18n from "../utils/i18n";
+
+const t = i18n.t.bind(i18n);
 
 const MEMBERS: StaffMember[] = [
   {
@@ -33,8 +36,11 @@ const InForm = (args: { members: StaffMember[] }) => {
       layout="vertical"
       style={{ maxWidth: 320 }}
       onValuesChange={(_, all) => setValue(all.teacher)}>
-      <Form.Item name="teacher" label="מורה">
-        <TeacherPicker members={args.members} placeholder="שם המורה" />
+      <Form.Item name="teacher" label={t("form.class.teacherLabel")}>
+        <TeacherPicker
+          members={args.members}
+          placeholder={t("form.class.teacherPlaceholder")}
+        />
       </Form.Item>
       <Typography.Text data-testid="teacher-value">
         {`value: ${value ?? ""}`}
@@ -44,7 +50,7 @@ const InForm = (args: { members: StaffMember[] }) => {
 };
 
 const meta: Meta<typeof InForm> = {
-  title: "Components/TeacherPicker",
+  title: "Elements/TeacherPicker",
   component: InForm,
   parameters: { layout: "padded" },
   args: { members: MEMBERS },

@@ -88,3 +88,39 @@ export const mockAdminAuth: AuthContextType = {
     isChild: false,
   },
 };
+
+const childRole: UserRoleData = {
+  id: "role-child-1",
+  userId: "child-user-1",
+  role: "child",
+  approved: true,
+  createdAt: "2024-01-01T00:00:00Z",
+  updatedAt: "2024-01-01T00:00:00Z",
+};
+
+// A child user: picks their own (linked) student's schedule, manages no
+// children. Has a user id, so stub childrenApi.getMyLinkedChild.
+export const mockChildAuth: AuthContextType = {
+  ...mockParentAuth,
+  user: {
+    id: "child-user-1",
+    firstName: "איתי",
+    lastName: "כהן",
+    email: "itai@example.com",
+  },
+  userRoles: [childRole],
+  currentRole: childRole,
+  hasRole: role => role === "child",
+  permissions: {
+    ...mockParentAuth.permissions,
+    canPickSchedule: true,
+    canManageChildren: false,
+  },
+  roleFlags: {
+    isAdmin: false,
+    isStaff: false,
+    isModerator: false,
+    isParent: false,
+    isChild: true,
+  },
+};

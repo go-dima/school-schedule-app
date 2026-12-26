@@ -12,7 +12,7 @@ import {
   scheduleOverridesApi,
   timeSlotsApi,
 } from "@/services/api";
-import { mockParentAuth } from "./fixtures/mockAuth";
+import { mockChildAuth, mockParentAuth } from "./fixtures/mockAuth";
 import { mockChildren } from "./fixtures/childFixtures";
 import {
   mockClasses,
@@ -23,7 +23,8 @@ import {
 import { StubbedApis } from "./fixtures/stubApis";
 import { never } from "./fixtures/never";
 
-// The desktop SchedulePage, signed in as a parent with two children. The page
+// The desktop SchedulePage, signed in as a parent with two children (or, in
+// the ChildUser stories, as a child user with their linked student). The page
 // reads from ChildProvider, AllChildrenProvider and its own catalog provider;
 // StubbedApis swaps the Supabase-backed calls they make (children, classes,
 // time slots, selections, overrides) for fixtures while the story is mounted,
@@ -42,7 +43,7 @@ const meta: Meta<typeof SchedulePage> = {
   parameters: { layout: "fullscreen" },
   decorators: [
     (Story, { parameters }) => (
-      <AuthContext.Provider value={parentWithId}>
+      <AuthContext.Provider value={parameters.auth ?? parentWithId}>
         <UiModeContext.Provider
           value={{
             mode: "desktop",
@@ -56,6 +57,11 @@ const meta: Meta<typeof SchedulePage> = {
                 childrenApi,
                 "getParentChildren",
                 parameters.fetchChildren ?? (async () => mockChildren),
+              ],
+              [
+                childrenApi,
+                "getMyLinkedChild",
+                async () => parameters.linkedChild ?? null,
               ],
               [childrenApi, "getAllChildren", async () => []],
               [
@@ -94,4 +100,15 @@ export const NoChildren: Story = {
 
 export const Loading: Story = {
   parameters: { fetchClasses: never },
+};
+
+// A child user: their own linked student's schedule, no child tabs, no
+// "add child" button, no grade filter.
+export const ChildUser: Story = {
+  parameters: { auth: mockChildAuth, linkedChild: mockChildren[1] },
+};
+
+// Grades 1-2: the child sees their group but cannot change it.
+export const ChildUserGroupReadOnly: Story = {
+  parameters: { auth: mockChildAuth, linkedChild: mockChildren[0] },
 };
