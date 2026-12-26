@@ -1,11 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import {
+  AppAlert,
   AppButton,
   AppDrawer,
   Empty,
+  FormFooter,
   Space,
   Tag,
   Typography,
+  usePrimitivesMode,
 } from "@/primitives";
 import { useTranslation } from "react-i18next";
 import { ScheduleService } from "@/services/scheduleService";
@@ -23,6 +26,18 @@ import { GetDayName } from "@/utils/days";
 
 const { Title } = Typography;
 
+/** What a select / unselect callback may answer: `false` or a throw is a
+ * failure. The desktop drawer ignores the answer; the mobile sheet reads it. */
+type ClassChangeResult = void | boolean | Promise<void | boolean>;
+
+const succeeded = async (change: ClassChangeResult): Promise<boolean> => {
+  try {
+    return (await change) !== false;
+  } catch {
+    return false;
+  }
+};
+
 interface ClassSelectionDrawerProps {
   open: boolean;
   onClose: () => void;
@@ -32,8 +47,8 @@ interface ClassSelectionDrawerProps {
   selectedClasses?: string[];
   draftPickedClassIds?: string[];
   lockedClassIds?: string[];
-  onClassSelect?: (classId: string) => void;
-  onClassUnselect?: (classId: string) => void;
+  onClassSelect?: (classId: string) => ClassChangeResult;
+  onClassUnselect?: (classId: string) => ClassChangeResult;
   conflictingClasses?: ClassWithTimeSlot[];
   canSelectClasses?: boolean;
   isAdmin?: boolean;
@@ -71,6 +86,27 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   const { t } = useTranslation();
   const timeRange = formatTimeRange(timeSlot.startTime, timeSlot.endTime);
 
+  // On a phone (ADR 0007) a tap marks a class and Confirm saves; on desktop a
+  // tap saves at once. A view-only drawer has nothing to confirm.
+  const mobile = usePrimitivesMode() === "mobile";
+  const confirmMode = mobile && canSelectClasses;
+  const [pending, setPending] = useState<string[]>(selectedClasses);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  // A sheet that opens again starts from what is saved, with no old error.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPending(selectedClasses);
+      setSaving(false);
+      setError(null);
+    }
+  }
+  // The classes shown as chosen: the pending choice in confirm mode, else
+  // what is saved.
+  const chosen = confirmMode ? pending : selectedClasses;
+
   // Use passed timeSlots or extract from classes as fallback
   const allTimeSlots =
     timeSlots.length > 0
@@ -93,6 +129,94 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
     }
   };
 
+  const isLocked = (cls: ClassWithTimeSlot) =>
+    cls.trackNumber !== null || lockedClassIds.includes(cls.id);
+
+  // A pending mark: a tap on a marked class unmarks it, a tap on another
+  // class replaces the mark (a slot holds one choice). A locked marked class
+  // cannot be replaced, so then the other classes are greyed out.
+  const handlePendingToggle = (classId: string) => {
+    setError(null);
+    setPending(prev =>
+      prev.includes(classId) ? prev.filter(id => id !== classId) : [classId]
+    );
+  };
+
+  const lockedMarked = chosen.some(id => {
+    const cls = classes.find(c => c.id === id);
+    return cls ? isLocked(cls) : lockedClassIds.includes(id);
+  });
+
+  // Confirm: remove what was unmarked, then add the new mark, from a snapshot
+  // of what is saved now (each write refetches and changes the prop). The
+  // first failure undoes the writes already made, newest first; the error
+  // says whether the old choice is back.
+  const handleConfirm = async () => {
+    const saved = [...selectedClasses];
+    const removes = saved.filter(id => !pending.includes(id));
+    const adds = pending.filter(id => !saved.includes(id));
+    const believed = new Set(saved);
+    const done: { op: "select" | "unselect"; id: string }[] = [];
+
+    const write = async (op: "select" | "unselect", id: string) => {
+      const change = op === "select" ? onClassSelect : onClassUnselect;
+      const ok = await succeeded(change?.(id));
+      if (ok) {
+        done.push({ op, id });
+        if (op === "select") believed.add(id);
+        else believed.delete(id);
+      }
+      return ok;
+    };
+
+    setSaving(true);
+    setError(null);
+    let failed = false;
+    for (const id of removes) {
+      if (!(await write("unselect", id))) {
+        failed = true;
+        break;
+      }
+    }
+    for (const id of failed ? [] : adds) {
+      if (!(await write("select", id))) {
+        failed = true;
+        break;
+      }
+    }
+
+    if (!failed) {
+      setSaving(false);
+      onClose();
+      return;
+    }
+
+    const written = [...done];
+    let restored = true;
+    for (const step of written.reverse()) {
+      const undo = step.op === "select" ? onClassUnselect : onClassSelect;
+      if (await succeeded(undo?.(step.id))) {
+        if (step.op === "select") believed.delete(step.id);
+        else believed.add(step.id);
+      } else {
+        restored = false;
+      }
+    }
+    setSaving(false);
+    if (written.length === 0) {
+      setError(t("schedule.drawer.saveFailed"));
+      return;
+    }
+    setPending([...believed]);
+    setError(
+      t(
+        restored
+          ? "schedule.drawer.replaceFailedRestored"
+          : "schedule.drawer.replaceFailedNotRestored"
+      )
+    );
+  };
+
   const renderClassCard = (
     cls: ClassWithTimeSlot,
     isGrayedOut: boolean = false
@@ -101,23 +225,33 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
       key={cls.id}
       cls={cls}
       isGrayedOut={isGrayedOut}
-      isSelected={selectedClasses.includes(cls.id)}
-      isLocked={cls.trackNumber !== null || lockedClassIds.includes(cls.id)}
+      isSelected={chosen.includes(cls.id)}
+      isLocked={isLocked(cls)}
       hasConflict={conflictingClasses.some(conflict => conflict.id === cls.id)}
       canSelectClasses={canSelectClasses}
-      onToggle={() => handleClassToggle(cls.id)}
+      onToggle={() =>
+        confirmMode ? handlePendingToggle(cls.id) : handleClassToggle(cls.id)
+      }
       allTimeSlots={allTimeSlots}
       isDraftPick={draftPickedClassIds.includes(cls.id)}
+      showReason={mobile}
     />
   );
 
   const selectedClassesInTimeSlot = classes.filter(cls =>
-    selectedClasses.includes(cls.id)
+    chosen.includes(cls.id)
   );
   const availableClasses = ScheduleService.orderClassesByPickStatus(
-    classes.filter(cls => !selectedClasses.includes(cls.id)),
+    classes.filter(cls => !chosen.includes(cls.id)),
     new Set(draftPickedClassIds)
   );
+  // Desktop: any selected class greys the rest out (unselect first). Confirm
+  // mode: only a locked one does, since a tap replaces an unlocked mark.
+  const greyOutAvailable = confirmMode
+    ? lockedMarked
+    : selectedClassesInTimeSlot.length > 0;
+  const savedChoice = [...selectedClasses].sort().join();
+  const unchanged = savedChoice === [...pending].sort().join();
 
   return (
     <AppDrawer
@@ -139,8 +273,33 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
           </div>
         </div>
       }
-      onClose={onClose}
+      // Closing is ignored while Confirm is writing: a half-saved choice
+      // must report its outcome.
+      onClose={saving ? undefined : onClose}
+      keyboard={saving ? false : undefined}
+      maskClosable={saving ? false : undefined}
       open={open}
+      footer={
+        confirmMode ? (
+          <FormFooter
+            note={
+              error ? (
+                <AppAlert type="error" showIcon message={error} />
+              ) : undefined
+            }>
+            <AppButton
+              type="primary"
+              loading={saving}
+              disabled={unchanged}
+              onClick={handleConfirm}>
+              {t("common.ok")}
+            </AppButton>
+            <AppButton disabled={saving} onClick={onClose}>
+              {t("common.actions.cancel")}
+            </AppButton>
+          </FormFooter>
+        ) : undefined
+      }
       className="class-selection-drawer rtl-drawer">
       <div className="drawer-content">
         {overridesForSlot.length > 0 && (
@@ -195,7 +354,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
                 </Title>
                 <Space direction="vertical" size="small">
                   {availableClasses.map(cls =>
-                    renderClassCard(cls, selectedClassesInTimeSlot.length > 0)
+                    renderClassCard(cls, greyOutAvailable)
                   )}
                 </Space>
               </div>

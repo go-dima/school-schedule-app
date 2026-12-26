@@ -26,6 +26,9 @@ interface ClassSelectionCardProps {
   onToggle: () => void;
   allTimeSlots: TimeSlot[];
   isDraftPick?: boolean;
+  /** Say why a locked class cannot be changed, as text (a phone has no
+   * hover for the tooltip). The caller decides; the card never reads the mode. */
+  showReason?: boolean;
 }
 
 const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
@@ -38,6 +41,7 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
   onToggle,
   allTimeSlots,
   isDraftPick = false,
+  showReason = false,
 }) => {
   const { t } = useTranslation();
 
@@ -150,6 +154,16 @@ const ClassSelectionCard: React.FC<ClassSelectionCardProps> = ({
           <div className="class-description">
             <Text>{cls.description}</Text>
           </div>
+        )}
+
+        {showReason && isLocked && (
+          <Text type="secondary" className="class-reason">
+            {t(
+              isSelected
+                ? "schedule.drawer.lockedClassTooltip"
+                : "schedule.drawer.lockedClassUnselectableTooltip"
+            )}
+          </Text>
         )}
 
         {hasConflict && (
