@@ -1,7 +1,20 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { userEvent, within } from "@storybook/testing-library";
 import { Button, Input } from "antd";
 import { PlusOutlined, PrinterOutlined } from "@ant-design/icons";
-import { FiltersBar, FilterField, FilterSelect } from "@/primitives";
+import {
+  FiltersBar,
+  FilterField,
+  FilterPlace,
+  FilterSelect,
+  TextSearch,
+  ToggleGroup,
+} from "@/primitives";
+import type { Child } from "@/types";
+import { GetGradeName } from "../utils/grades";
+import { studentName } from "../utils/personName";
+import { mockStudents } from "./fixtures/studentFixtures";
 
 const meta: Meta<typeof FiltersBar> = {
   title: "Components/FiltersBar",
@@ -89,5 +102,122 @@ export const Flat: Story = {
     ),
     actions: <Button icon={<PrinterOutlined />}>הדפסה</Button>,
     canRefresh: true,
+  },
+};
+
+// Mobile mode (ADR 0007): the search stays on the bar, the other filters are
+// in a sheet behind "סינון (n)". The children are listed as on the pages:
+// the search is marked for the page, the rest take the default (the sheet).
+const SCOPES = ["prod", "test"] as const;
+type DemoScope = (typeof SCOPES)[number];
+
+const MobileDemo = () => {
+  const [search, setSearch] = useState("");
+  const [grade, setGrade] = useState<number | null>(2);
+  const [scopes, setScopes] = useState<DemoScope[]>([...SCOPES]);
+  const [student, setStudent] = useState<string | undefined>(
+    mockStudents[0].id
+  );
+  const active =
+    (grade === null ? 0 : 1) +
+    (scopes.length === SCOPES.length ? 0 : 1) +
+    (student ? 1 : 0);
+  return (
+    <FiltersBar
+      canRefresh
+      activeCount={active}
+      onClearAll={() => {
+        setSearch("");
+        setGrade(null);
+        setScopes([...SCOPES]);
+        setStudent(undefined);
+      }}
+      actions={
+        <>
+          <Button type="primary" icon={<PlusOutlined />}>
+            הוסף
+          </Button>
+          <FilterPlace on="sheet" label="סביבה">
+            <ToggleGroup<DemoScope>
+              multiple
+              value={scopes}
+              onChange={setScopes}
+              options={SCOPES.map(scope => ({
+                value: scope,
+                label: scope === "prod" ? "מערכת" : "בדיקות",
+              }))}
+              doubleClickToIsolate={false}
+            />
+          </FilterPlace>
+        </>
+      }>
+      <FilterPlace on="page">
+        <FilterField label="חיפוש">
+          <TextSearch<string>
+            mode="filter"
+            items={mockStudents.map(studentName)}
+            getText={name => name}
+            value={search}
+            onChange={setSearch}
+            placeholder="חפש שיעור לפי שם"
+          />
+        </FilterField>
+      </FilterPlace>
+      {gradeFilterState("כיתה", "בחר כיתה", grade, setGrade)}
+      <FilterPlace on="sheet" label="תלמיד">
+        <TextSearch<Child>
+          mode="pick"
+          items={mockStudents}
+          getText={studentName}
+          getKey={c => c.id}
+          renderOption={c => `${studentName(c)} - ${GetGradeName(c.grade)}`}
+          value={student}
+          onSelect={c => setStudent(c?.id)}
+          placeholder="בחר תלמיד..."
+        />
+      </FilterPlace>
+    </FiltersBar>
+  );
+};
+
+const gradeFilterState = (
+  label: string,
+  placeholder: string,
+  value: number | null,
+  onChange: (value: number | null) => void
+) => (
+  <FilterSelect<number>
+    label={label}
+    placeholder={placeholder}
+    value={value}
+    onChange={onChange}
+    options={[1, 2, 3].map(g => ({ value: g, label: GetGradeName(g) }))}
+  />
+);
+
+/**
+ * The phone bar, closed. Right to left: the search, then "סינון (3)" (the
+ * grade, the student and the scope are in the sheet; the count shows them)
+ * ‖ refresh, add.
+ */
+export const MobileBoxed: Story = {
+  parameters: { layout: "fullscreen", mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileDemo />,
+};
+
+/**
+ * The sheet open: the filters top to bottom in the bar's order (grade, then
+ * the student picker, which opens its own sheet over this one, then the
+ * scope), and "סגור" and "נקה" in the footer.
+ */
+export const MobileSheetOpen: Story = {
+  parameters: { layout: "fullscreen", mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileDemo />,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: /סינון/ })
+    );
   },
 };

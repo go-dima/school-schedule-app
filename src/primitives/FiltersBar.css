@@ -135,3 +135,42 @@
 .filter-control--250 {
   min-width: 250px;
 }
+
+/* Mobile mode (ADR 0007): the filters group holds the page filters and the
+   "סינון" button, on one line. The search takes what the button leaves, so
+   it gives up its desktop floors (the 200px, and the filter-control--N ones):
+   two classes beat those one-class rules. The bar still stacks by its own
+   width, as above. */
+.filters-section--mobile .filters-row > .ant-space:first-child {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.filters-section--mobile
+  .filters-row
+  > .ant-space:first-child
+  > .ant-space-item:not(:last-child) {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A search with its label (FilterField is a Space): the label keeps its
+   width, the search takes the rest. */
+.filters-section--mobile .filters-row .ant-space-item > .ant-space {
+  display: flex;
+  width: 100%;
+}
+
+.filters-section--mobile
+  .filters-row
+  .ant-space-item
+  > .ant-space
+  > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.filters-section--mobile .text-search {
+  width: 100%;
+  min-width: 0;
+}

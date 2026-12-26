@@ -504,6 +504,10 @@ const SchedulePageContent: React.FC = () => {
 
       <FiltersBar
         variant="flat"
+        // Its pickers and class search are the page's main controls, and the
+        // group and track selects edit the student, they do not filter: all
+        // stay on the bar. The staff mobile flow is layer 7 (#264).
+        sheetOnMobile={false}
         canRefresh={!hasTabBar && caps.canRefresh}
         onRefresh={handleRefresh}
         refreshing={refreshing}

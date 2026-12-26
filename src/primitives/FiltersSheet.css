@@ -1,0 +1,80 @@
+/* The mobile filters sheet (FiltersBar). The sheet rules shared by every
+   sheet (scroll containment, 16px inputs, footer) are in BottomSheet.css. */
+
+.filters-sheet-button.ant-btn {
+  min-height: var(--touch-target);
+  flex-shrink: 0;
+}
+
+/* A <fieldset> so a locked bar locks the portal's controls too; reset its
+   browser chrome as FiltersBar.css does. */
+.filters-sheet__items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* One filter: its label above it, the control the full width. A control
+   with a label of its own (FilterField) is a Space; it stacks the same way.
+   Two classes beat antd's one-class rules. A scope filter is empty when test
+   data is off. */
+.filters-sheet__item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.filters-sheet__item:empty {
+  display: none;
+}
+
+.filters-sheet__item .ant-space {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.filters-sheet__item .ant-space-item {
+  min-width: 0;
+}
+
+.filters-sheet__item .ant-select,
+.filters-sheet__item .text-search {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Touch-sized controls: a dropdown, and the segments of a toggle group,
+   which share the width. antd's Select is 32px high with its text centred by
+   line-height, so both follow the new height. */
+.filters-sheet .filters-sheet__item .ant-select-single {
+  height: var(--touch-target);
+}
+
+.filters-sheet
+  .filters-sheet__item
+  .ant-select-single
+  .ant-select-selection-item,
+.filters-sheet
+  .filters-sheet__item
+  .ant-select-single
+  .ant-select-selection-placeholder {
+  line-height: calc(var(--touch-target) - 2px);
+}
+
+.filters-sheet__item .toggle-group {
+  display: flex;
+}
+
+.filters-sheet__item .toggle-group__option {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding-inline: 4px;
+}

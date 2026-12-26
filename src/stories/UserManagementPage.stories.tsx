@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { userEvent } from "@storybook/testing-library";
+import i18n from "../utils/i18n";
+import { closeFiltersSheet, openFiltersSheet } from "./fixtures/filtersSheet";
 import UserManagementPage from "../pages/UserManagementPage";
 import { AuthContext } from "../contexts/AuthContextObject";
 import { usersApi } from "@/services/api";
@@ -89,4 +92,38 @@ export const NoUsers: Story = {
 
 export const Loading: Story = {
   parameters: { fetchUsers: never },
+};
+
+// The phone bar (ADR 0007): the name search and "סינון" on the bar, the role
+// toggles (and the scope, for an admin) in the sheet. The table is still the
+// desktop one here.
+export const MobileFilters: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+};
+
+// The sheet, with the parent role isolated: the button counts it, the table
+// narrows.
+export const MobileFiltersOpen: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  play: async ({ canvasElement }) => {
+    const sheet = await openFiltersSheet(canvasElement);
+    await userEvent.dblClick(
+      sheet.getByRole("button", { name: i18n.t("roles.parent") })
+    );
+  },
+};
+
+// The same, closed again: the bar shows "סינון (1)" and the narrowed table.
+export const MobileFiltersApplied: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  play: async ({ canvasElement }) => {
+    const sheet = await openFiltersSheet(canvasElement);
+    await userEvent.dblClick(
+      sheet.getByRole("button", { name: i18n.t("roles.parent") })
+    );
+    await closeFiltersSheet(sheet);
+  },
 };

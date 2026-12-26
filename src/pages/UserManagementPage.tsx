@@ -9,6 +9,7 @@ import {
   AppTable,
   confirmDanger,
   EmailText,
+  FilterPlace,
   FiltersBar,
   modalFooter,
   TextSearch,
@@ -125,6 +126,12 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
       cancelled = true;
     };
   }, [needsChildLink, t]);
+
+  const clearFilters = () => {
+    setRoleFilter(ALL_ROLES);
+    setScopeFilter([...ALL_SCOPES]);
+    setNameSearch("");
+  };
 
   const loadUsers = async () => {
     setLoading(true);
@@ -543,33 +550,50 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         onRefresh={loadUsers}
         refreshing={loading}
         disabled={loading}
+        // The roles and the scope are in a phone's sheet; the name search
+        // stays on the bar and is not counted.
+        activeCount={
+          (roleFilter.length < ALL_ROLES.length ? 1 : 0) +
+          (showScope && scopeFilter.length < ALL_SCOPES.length ? 1 : 0)
+        }
+        onClearAll={clearFilters}
         // Scope sits on the actions side, beside the refresh button.
         actions={
           showScope && (
-            <ScopeFilter value={scopeFilter} onChange={setScopeFilter} />
+            <FilterPlace
+              on="sheet"
+              label={t("userManagement.table.scopeColumn")}>
+              <ScopeFilter value={scopeFilter} onChange={setScopeFilter} />
+            </FilterPlace>
           )
         }>
         {/* Listed right to left (the first child is rightmost): role
-            toggles, name search | refresh (FiltersBar adds it first), scope. */}
-        <ToggleGroup<UserRole>
-          multiple
-          value={roleFilter}
-          onChange={setRoleFilter}
-          options={ALL_ROLES.map(role => ({
-            value: role,
-            label: t(`roles.${role}`, role),
-            color: ROLE_TAG_COLORS[role],
-          }))}
-        />
-        <TextSearch<string>
-          mode="filter"
-          items={nameSuggestions}
-          getText={name => name}
-          value={nameSearch}
-          onChange={setNameSearch}
-          placeholder={t("userManagement.search.placeholder")}
-          className="filter-control--220"
-        />
+            toggles, name search | refresh (FiltersBar adds it first), scope.
+            On a phone only the name search stays on the bar (FilterPlace);
+            the rest is in the sheet. */}
+        <FilterPlace on="sheet" label={t("userManagement.table.rolesColumn")}>
+          <ToggleGroup<UserRole>
+            multiple
+            value={roleFilter}
+            onChange={setRoleFilter}
+            options={ALL_ROLES.map(role => ({
+              value: role,
+              label: t(`roles.${role}`, role),
+              color: ROLE_TAG_COLORS[role],
+            }))}
+          />
+        </FilterPlace>
+        <FilterPlace on="page">
+          <TextSearch<string>
+            mode="filter"
+            items={nameSuggestions}
+            getText={name => name}
+            value={nameSearch}
+            onChange={setNameSearch}
+            placeholder={t("userManagement.search.placeholder")}
+            className="filter-control--220"
+          />
+        </FilterPlace>
       </FiltersBar>
 
       <AppTable<UserWithRoles>

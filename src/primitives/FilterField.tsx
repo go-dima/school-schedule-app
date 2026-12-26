@@ -1,6 +1,18 @@
 import React from "react";
 import { Space } from "antd";
 
+interface FilterLabelProps {
+  label: string;
+  className?: string;
+}
+
+// A filter's label: the text and its colon, the one place that adds it.
+// FilterField uses it beside its control; the mobile filters sheet, above one.
+export const FilterLabel: React.FC<FilterLabelProps> = ({
+  label,
+  className,
+}) => <span className={className}>{label}:</span>;
+
 interface FilterFieldProps {
   label: string;
   children: React.ReactNode;
@@ -15,7 +27,7 @@ export const FilterField: React.FC<FilterFieldProps> = ({
   children,
 }) => (
   <Space size="small">
-    <span>{label}:</span>
+    <FilterLabel label={label} />
     {children}
   </Space>
 );

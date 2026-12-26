@@ -9,6 +9,7 @@ import {
   AppTable,
   confirmDelete,
   FilterField,
+  FilterPlace,
   FiltersBar,
   FilterSelect,
   PageCard,
@@ -45,6 +46,9 @@ const NO_TRACK_FILTER = 0;
 const ClassManagementPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentRole, permissions, roleFlags } = useAuth();
+  // The scope filter is admin-only and hidden where test data is off (then
+  // its state stays all-on, and it is neither shown nor counted).
+  const showScope = roleFlags.isAdmin && isTestScopeEnabled();
   const [classes, setClasses] = useState<ClassWithTimeSlot[]>([]);
   const [timeSlots, setTimeSlots] = useState<TimeSlot[]>([]);
   const [loading, setLoading] = useState(true);
@@ -83,6 +87,25 @@ const ClassManagementPage: React.FC = () => {
   useEffect(() => {
     loadData();
   }, []);
+
+  const clearFilters = () => {
+    setSearchTerm("");
+    setTeacherSearchTerm("");
+    setSelectedDay(null);
+    setSelectedGrade(null);
+    setSelectedTrack(null);
+    setSelectedScopes([...ALL_SCOPES]);
+  };
+
+  // The filters on a phone's sheet (the class search stays on the bar, so it
+  // is not counted): the ones that are set.
+  const activeFilterCount = [
+    teacherSearchTerm.trim() !== "",
+    selectedGrade !== null,
+    selectedDay !== null,
+    selectedTrack !== null,
+    showScope && selectedScopes.length < ALL_SCOPES.length,
+  ].filter(Boolean).length;
 
   // Filter and sort classes based on selected filters
   const filteredClasses = useMemo(() => {
@@ -540,6 +563,9 @@ const ClassManagementPage: React.FC = () => {
         onRefresh={loadData}
         refreshing={loading}
         disabled={loading}
+        activeCount={activeFilterCount}
+        onClearAll={clearFilters}
+        clearLabel={t("classManagement.page.clearFiltersButton")}
         actions={
           <>
             <Button
@@ -549,28 +575,37 @@ const ClassManagementPage: React.FC = () => {
               onClick={handleAddClass}>
               {t("classManagement.page.addNewClass")}
             </Button>
-            {roleFlags.isAdmin && (
-              <ScopeFilter
-                value={selectedScopes}
-                onChange={setSelectedScopes}
-              />
+            {showScope && (
+              <FilterPlace
+                on="sheet"
+                label={t("classManagement.table.environmentColumn")}>
+                <ScopeFilter
+                  value={selectedScopes}
+                  onChange={setSelectedScopes}
+                />
+              </FilterPlace>
             )}
           </>
         }>
         {/* Listed right to left (the first child is rightmost): class
             search, teacher search, grade, day, track, clear. Each filter is
-            a FilterField pair (FilterSelect builds on it), label first. */}
-        <FilterField label={t("classManagement.page.searchLabel")}>
-          <TextSearch<string>
-            mode="filter"
-            items={classTitles}
-            getText={title => title}
-            value={searchTerm}
-            onChange={setSearchTerm}
-            placeholder={t("classManagement.page.searchPlaceholder")}
-            disabled={loading}
-          />
-        </FilterField>
+            a FilterField pair (FilterSelect builds on it), label first. The
+            clear button is the bar's (clearLabel), last. On a phone only the
+            class search stays on the bar (FilterPlace); the rest is in the
+            sheet. */}
+        <FilterPlace on="page">
+          <FilterField label={t("classManagement.page.searchLabel")}>
+            <TextSearch<string>
+              mode="filter"
+              items={classTitles}
+              getText={title => title}
+              value={searchTerm}
+              onChange={setSearchTerm}
+              placeholder={t("classManagement.page.searchPlaceholder")}
+              disabled={loading}
+            />
+          </FilterField>
+        </FilterPlace>
 
         <FilterField label={t("classManagement.page.searchTeacherLabel")}>
           <TextSearch<string>
@@ -627,18 +662,6 @@ const ClassManagementPage: React.FC = () => {
           ]}
           disabled={loading}
         />
-
-        <Button
-          onClick={() => {
-            setSearchTerm("");
-            setTeacherSearchTerm("");
-            setSelectedDay(null);
-            setSelectedGrade(null);
-            setSelectedTrack(null);
-            setSelectedScopes([...ALL_SCOPES]);
-          }}>
-          {t("classManagement.page.clearFiltersButton")}
-        </Button>
       </FiltersBar>
 
       {error && (
