@@ -574,6 +574,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
         <FilterPlace on="sheet" label={t("userManagement.table.rolesColumn")}>
           <ToggleGroup<UserRole>
             multiple
+            tinted
             value={roleFilter}
             onChange={setRoleFilter}
             options={ALL_ROLES.map(role => ({

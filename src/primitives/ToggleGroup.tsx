@@ -22,6 +22,13 @@ export interface ToggleGroupOption<T extends string> {
 interface CommonProps<T extends string> {
   options: ToggleGroupOption<T>[];
   disabled?: boolean;
+  /**
+   * Every option names its colour (`toggle-group__option--color-<color>`),
+   * on or off, and the group is marked `toggle-group--tinted`, so a host can
+   * show an option's colour while it is off (the filters sheet does). The
+   * group itself paints nothing more.
+   */
+  tinted?: boolean;
   "aria-label"?: string;
   "aria-labelledby"?: string;
 }
@@ -47,13 +54,25 @@ interface SingleProps<T extends string> extends CommonProps<T> {
 export type ToggleGroupProps<T extends string> = MultiProps<T> | SingleProps<T>;
 
 // Class names for one option button; the colors live in ToggleGroup.css.
-function optionClassName(active: boolean, color?: ToggleGroupColor): string {
-  if (!active) return "toggle-group__option";
-  const activeClass = color
-    ? `toggle-group__option--active-${color}`
-    : "toggle-group__option--active";
-  return `toggle-group__option ${activeClass}`;
+function optionClassName(
+  active: boolean,
+  color?: ToggleGroupColor,
+  tinted?: boolean
+): string {
+  const classes = ["toggle-group__option"];
+  if (tinted && color) classes.push(`toggle-group__option--color-${color}`);
+  if (active) {
+    classes.push(
+      color
+        ? `toggle-group__option--active-${color}`
+        : "toggle-group__option--active"
+    );
+  }
+  return classes.join(" ");
 }
+
+const groupClassName = (tinted?: boolean) =>
+  tinted ? "toggle-group toggle-group--tinted" : "toggle-group";
 
 // Segmented-look row of plain <button>s styled by our own CSS (not antd
 // Segmented/Radio). With `multiple`, every option is toggled on/off on its
@@ -75,6 +94,7 @@ function MultiToggleGroup<T extends string>({
   onChange,
   doubleClickToIsolate = true,
   disabled = false,
+  tinted,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
 }: MultiProps<T>) {
@@ -116,7 +136,7 @@ function MultiToggleGroup<T extends string>({
 
   return (
     <div
-      className="toggle-group"
+      className={groupClassName(tinted)}
       role="group"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}>
@@ -127,7 +147,7 @@ function MultiToggleGroup<T extends string>({
             key={option.value}
             type="button"
             disabled={disabled}
-            className={optionClassName(active, option.color)}
+            className={optionClassName(active, option.color, tinted)}
             aria-pressed={active}
             onClick={() => handleClick(option.value)}
             onDoubleClick={
@@ -152,6 +172,7 @@ function SingleToggleGroup<T extends string>({
   value,
   onChange,
   disabled = false,
+  tinted,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
 }: SingleProps<T>) {
@@ -200,7 +221,7 @@ function SingleToggleGroup<T extends string>({
 
   return (
     <div
-      className="toggle-group"
+      className={groupClassName(tinted)}
       role="radiogroup"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
@@ -216,7 +237,7 @@ function SingleToggleGroup<T extends string>({
             aria-checked={checked}
             tabIndex={index === tabStop ? 0 : -1}
             disabled={disabled}
-            className={optionClassName(checked, option.color)}
+            className={optionClassName(checked, option.color, tinted)}
             onClick={() => select(index)}
             onKeyDown={handleKeyDown}>
             {option.label}

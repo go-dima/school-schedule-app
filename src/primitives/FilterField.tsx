@@ -27,7 +27,7 @@ export const FilterField: React.FC<FilterFieldProps> = ({
   children,
 }) => (
   <Space size="small">
-    <FilterLabel label={label} />
+    <FilterLabel label={label} className="filter-field__label" />
     {children}
   </Space>
 );
