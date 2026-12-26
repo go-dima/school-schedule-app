@@ -680,6 +680,16 @@ describe("ClassManagementPage row opens the enrollment drawer", () => {
   });
 });
 
+describe("ClassManagementPage info box on desktop", () => {
+  beforeAll(stubMatchMedia);
+
+  it("is shown", async () => {
+    render(<ClassManagementPage />);
+    await waitFor(() => expect(rowTitles()).toHaveLength(4));
+    expect(screen.getByText(t("managementAlertTitle"))).toBeTruthy();
+  });
+});
+
 // Mobile mode (#381): only the class search stays on the bar; the teacher
 // search, grade, day and track are in a sheet behind "סינון".
 describe("ClassManagementPage filters on a phone", () => {
@@ -778,6 +788,11 @@ describe("ClassManagementPage cards on a phone", () => {
     );
     await waitFor(() => expect(rowTitles()).toHaveLength(4));
   };
+
+  it("hides the info box on a phone", async () => {
+    await renderMobile();
+    expect(screen.queryByText(t("managementAlertTitle"))).toBeNull();
+  });
 
   it("shows a card per class, in the table's default order", async () => {
     await renderMobile();

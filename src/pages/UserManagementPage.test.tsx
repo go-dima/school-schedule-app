@@ -282,6 +282,28 @@ describe("UserManagementPage cards on a phone", () => {
   });
 });
 
+describe("UserManagementPage info box", () => {
+  beforeAll(stubMatchMedia);
+  const title = () => i18n.t("userManagement.page.alertMessage");
+
+  it("is shown on desktop", async () => {
+    await renderPage();
+    expect(screen.getByText(title())).toBeTruthy();
+  });
+
+  it("is hidden on a phone", async () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <UserManagementPage />
+      </PrimitivesModeProvider>
+    );
+    await waitFor(() =>
+      expect(document.querySelectorAll(".data-card")).toHaveLength(4)
+    );
+    expect(screen.queryByText(title())).toBeNull();
+  });
+});
+
 describe("UserManagementPage scope filter on a phone", () => {
   beforeAll(stubMatchMedia);
 
