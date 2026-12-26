@@ -55,6 +55,9 @@ vi.mock("@/services/api", () => ({
   childrenApi: {},
   usersApi: { getAllUsersWithRoles: () => Promise.resolve(users) },
 }));
+// Flipped by the scope-filter test: whether test data is on.
+const gate = vi.hoisted(() => ({ testScope: false }));
+
 vi.mock("../contexts/AuthContext", () => ({
   useAuth: () => ({
     user: { id: "admin-1" },
@@ -62,7 +65,7 @@ vi.mock("../contexts/AuthContext", () => ({
   }),
 }));
 vi.mock("../utils/env", () => ({
-  isTestScopeEnabled: () => false,
+  isTestScopeEnabled: () => gate.testScope,
   getAllowedScopes: () => ["prod"],
   env: {},
 }));
@@ -241,5 +244,40 @@ describe("UserManagementPage filters on a phone", () => {
     expect(rowIds()).toHaveLength(4);
     expect(filtersButton().textContent).not.toMatch(/\(/);
     expect(search.value).toBe("");
+  });
+});
+
+describe("UserManagementPage scope filter on a phone", () => {
+  beforeAll(stubMatchMedia);
+
+  it("counts a narrowed scope only while the scope filter is shown", async () => {
+    gate.testScope = true;
+    // A new element each time, so the rerender is not skipped.
+    const ui = () => (
+      <PrimitivesModeProvider mode="mobile">
+        <UserManagementPage />
+      </PrimitivesModeProvider>
+    );
+    const { rerender } = render(ui());
+    await waitFor(() => expect(rowIds()).toHaveLength(4));
+    const button = () =>
+      screen.getByRole("button", {
+        name: new RegExp(i18n.t("filtersBar.title")),
+      });
+    fireEvent.click(button());
+    // Turn the test scope off (the scope toggles apply on a single click).
+    fireEvent.click(
+      within(screen.getByRole("dialog")).getByRole("button", {
+        name: i18n.t("scope.test"),
+      })
+    );
+    expect(button().textContent).toContain("(1)");
+
+    // The state is still narrowed, but nobody can see or change it.
+    gate.testScope = false;
+    rerender(ui());
+
+    expect(button().textContent).not.toMatch(/\(/);
+    gate.testScope = false;
   });
 });

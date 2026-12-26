@@ -2,6 +2,7 @@ import { FilterOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { AppButton } from "./AppButton";
 import { BottomSheet } from "./BottomSheet";
+import { FilterLabel } from "./FilterField";
 import type { PlacedItem } from "./splitByPlace";
 import { FormFooter } from "./FormFooter";
 import "./FiltersSheet.css";
@@ -50,7 +51,7 @@ interface FiltersSheetProps {
 /**
  * The filters of a `FiltersBar` in mobile mode. Filters apply as they are
  * chosen, so there is no apply button: the footer closes the sheet ("סגור")
- * and clears everything ("נקה").
+ * and clears everything ("נקה"; locked with the rest while `disabled`).
  */
 export function FiltersSheet({
   open,
@@ -73,7 +74,9 @@ export function FiltersSheet({
             {t("common.close")}
           </AppButton>
           {onClearAll && (
-            <AppButton onClick={onClearAll}>{t("common.clear")}</AppButton>
+            <AppButton onClick={onClearAll} disabled={disabled}>
+              {t("common.clear")}
+            </AppButton>
           )}
         </FormFooter>
       }>
@@ -83,7 +86,10 @@ export function FiltersSheet({
         {items.map(item => (
           <div key={item.key} className="filters-sheet__item">
             {item.label && (
-              <span className="filters-sheet__label">{item.label}:</span>
+              <FilterLabel
+                className="filters-sheet__label"
+                label={item.label}
+              />
             )}
             {item.node}
           </div>

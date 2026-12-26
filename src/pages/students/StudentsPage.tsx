@@ -61,6 +61,9 @@ const ParentIcon: React.FC<{ assignedParent: boolean }> = ({
 const StudentsPage: React.FC = () => {
   const { t } = useTranslation();
   const { access, list, filters, form, actions } = useStudentsController();
+  // The scope filter is admin-only and hidden where test data is off (then
+  // its state stays all-on, and it is neither shown nor counted).
+  const showScope = access.isAdmin && isTestScopeEnabled();
 
   const columns: ColumnsType<ChildWithParent> = [
     {
@@ -195,7 +198,7 @@ const StudentsPage: React.FC = () => {
         // the bar and is not counted.
         activeCount={
           (filters.grade === undefined ? 0 : 1) +
-          (filters.scopes.length < ALL_SCOPES.length ? 1 : 0)
+          (showScope && filters.scopes.length < ALL_SCOPES.length ? 1 : 0)
         }
         onClearAll={filters.clear}
         actions={
@@ -206,7 +209,7 @@ const StudentsPage: React.FC = () => {
               onClick={form.openCreate}>
               {t("students.page.addButton")}
             </Button>
-            {access.isAdmin && (
+            {showScope && (
               <FilterPlace on="sheet" label={t("students.table.scope")}>
                 <ScopeFilter
                   value={filters.scopes}

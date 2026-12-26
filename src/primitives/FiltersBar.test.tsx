@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
@@ -290,6 +296,46 @@ describe("FiltersBar in mobile mode", () => {
     expect(screen.getAllByRole("dialog")).toHaveLength(2);
   });
 
+  it("closes only the picker sheet on Esc, then the filters sheet on the next", async () => {
+    renderMobile(
+      <FiltersBar>
+        <TextSearch<string>
+          mode="pick"
+          items={["Noa Cohen"]}
+          getText={p => p}
+          getKey={p => p}
+          value={undefined}
+          onSelect={() => {}}
+          placeholder="pick person"
+        />
+      </FiltersBar>
+    );
+    const filters = openSheet();
+    fireEvent.click(
+      within(filters).getByRole("button", { name: /pick person/ })
+    );
+    expect(screen.getAllByRole("dialog")).toHaveLength(2);
+
+    // Esc goes to the sheet the focus is in: the picker's, the one on top.
+    fireEvent.keyDown(screen.getByPlaceholderText("pick person"), {
+      key: "Escape",
+      keyCode: 27,
+    });
+    await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(1));
+    expect(screen.queryByPlaceholderText("pick person")).toBeNull();
+    expect(filtersButton().getAttribute("aria-expanded")).toBe("true");
+
+    fireEvent.keyDown(
+      within(screen.getByRole("dialog")).getByRole("button", {
+        name: i18n.t("common.close"),
+      }),
+      { key: "Escape", keyCode: 27 }
+    );
+    await waitFor(() =>
+      expect(filtersButton().getAttribute("aria-expanded")).toBe("false")
+    );
+  });
+
   it("has no button when nothing is destined for the sheet, and with sheetOnMobile={false}", () => {
     const { unmount } = renderMobile(
       <FiltersBar>
@@ -310,24 +356,42 @@ describe("FiltersBar in mobile mode", () => {
     expect(screen.getByLabelText("grade")).toBeTruthy();
   });
 
-  it("locks the button and the controls in an open sheet when disabled", () => {
+  it("locks the button, the clear button and the controls in an open sheet when disabled", () => {
+    const onClearAll = vi.fn();
     const { rerender } = renderMobile(
-      <FiltersBar>
+      <FiltersBar onClearAll={onClearAll}>
         <input aria-label="grade" />
       </FiltersBar>
     );
     openSheet();
     const sheet = screen.getByRole("dialog");
+    const clear = () =>
+      within(sheet).getByRole("button", {
+        name: i18n.t("common.clear"),
+      }) as HTMLButtonElement;
+    expect(clear().disabled).toBe(false);
 
     rerender(
       <PrimitivesModeProvider mode="mobile">
-        <FiltersBar disabled>
+        <FiltersBar disabled onClearAll={onClearAll}>
           <input aria-label="grade" />
         </FiltersBar>
       </PrimitivesModeProvider>
     );
 
     expect((filtersButton() as HTMLButtonElement).disabled).toBe(true);
+    // Clearing mid-fetch would change filters under a refetch in flight; the
+    // footer's close stays enabled.
+    expect(clear().disabled).toBe(true);
+    fireEvent.click(clear());
+    expect(onClearAll).not.toHaveBeenCalled();
+    expect(
+      (
+        within(sheet).getByRole("button", {
+          name: i18n.t("common.close"),
+        }) as HTMLButtonElement
+      ).disabled
+    ).toBe(false);
     expect(
       (
         within(sheet)
