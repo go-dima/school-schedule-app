@@ -18,3 +18,19 @@ export const theme: ThemeConfig = {
       'Assistant, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   },
 };
+
+// Mobile mode (ADR 0007, #325): every antd control is at least the 44px tap
+// target (`--touch-target` in src/index.css; CSS cannot read this constant, so
+// the two literals are kept equal by hand). Only control heights change: the
+// colours, fonts, radius and spacing stay the one theme (one look).
+// `PrimitivesModeProvider` merges it over `theme` in mobile mode.
+const TOUCH_TARGET = 44;
+
+export const mobileTheme: ThemeConfig = {
+  token: {
+    controlHeight: TOUCH_TARGET,
+    // A small control is not smaller than the tap target on a phone.
+    controlHeightSM: TOUCH_TARGET,
+    controlHeightLG: TOUCH_TARGET + 4,
+  },
+};
