@@ -6,10 +6,17 @@
   border-radius: 10px;
 }
 
-/* Room around a 44px corner button, so it does not touch the card's edge. */
+/* Room around a 44px corner button, so it does not touch the card's edge.
+   No divider under the title row (the schedule's class card has none): the
+   body starts right under it. */
 .data-card .ant-card-head {
   min-height: var(--touch-target);
   padding-block: 4px;
+  border-bottom: 0;
+}
+
+.data-card .ant-card-body {
+  padding-top: 0;
 }
 
 /* The title takes the room the actions leave and ends in an ellipsis. */
@@ -24,6 +31,36 @@
   white-space: nowrap;
   font-size: 16px;
   font-weight: 600;
+}
+
+/* The title and its subtitle share the row (name, then subtitle, as in the
+   DOM) and both end in an ellipsis when it is too narrow. */
+.data-card__title--with-subtitle {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.data-card__name,
+.data-card__subtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* In parentheses, as the schedule's class card shows its teacher. */
+.data-card__subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ant-color-text-secondary);
+}
+
+.data-card__subtitle::before {
+  content: "(";
+}
+
+.data-card__subtitle::after {
+  content: ")";
 }
 
 /* A title that is an icon and a name (a Space, as in the users table): the
@@ -79,4 +116,64 @@
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* The body: the main part (meta, rows) on the reading side, the aside on the
+   other (DOM order, so the left in RTL). */
+.data-card__body {
+  display: flex;
+  gap: 8px;
+}
+
+.data-card__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.data-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+/* The tags' own margin would double the gap. */
+.data-card__meta .ant-tag {
+  margin: 0;
+}
+
+/* One above the other, at the far edge, 4px apart as the schedule card's
+   tags (`.class-header-tags`). */
+.data-card__aside {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: 45%;
+}
+
+.data-card .data-card__aside .ant-space {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.data-card__aside .ant-tag {
+  margin: 0;
+}
+
+/* An item that rendered nothing (a component with nothing to show) leaves no
+   gap; an aside with only such items goes with them. */
+.data-card__aside-item:empty,
+.data-card__meta-item:empty {
+  display: none;
+}
+
+.data-card__aside:not(:has(> :not(:empty))) {
+  display: none;
 }
