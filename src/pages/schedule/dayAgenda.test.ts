@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildDayAgenda, classesInCell, type AgendaEntry } from "./dayAgenda";
+import {
+  buildDayAgenda,
+  buildStaffDayAgenda,
+  classesInCell,
+  type AgendaEntry,
+} from "./dayAgenda";
+import {
+  EMPTY_STAFF_VIEW,
+  type StaffView,
+} from "@/services/staffScheduleService";
 import { isLessonTimeSlot } from "../../utils/timeSlots";
 import {
   conflictingClassIds,
@@ -12,6 +21,7 @@ import {
   morningMeetingClass,
   morningMeetingSelected,
   selectedClassIds,
+  staffWeekView,
   withMorningMeetingWeeklySchedule,
 } from "../../stories/fixtures/scheduleFixtures";
 
@@ -166,5 +176,64 @@ describe("classesInCell", () => {
     ).toEqual(["class-0-0"]);
     // No group known: no group filter.
     expect(cell({ weeklySchedule: grouped })).toEqual(["class-0-0"]);
+  });
+});
+
+// One staff member's week: every lesson is a selected card; there is no
+// grade, group or override, and nothing to pick.
+describe("buildStaffDayAgenda", () => {
+  const staffView = staffWeekView;
+  const week = (view: StaffView = staffView) =>
+    [0, 1, 2, 3, 4].map(day => buildStaffDayAgenda(day, mockTimeSlots, view));
+
+  it("has one entry per time slot, in start-time order", () => {
+    const entries = week()[0];
+    expect(entries).toHaveLength(mockTimeSlots.length);
+    const starts = entries.map(e => e.timeSlot.startTime);
+    expect(starts).toEqual([...starts].sort());
+  });
+
+  it("shows each lesson as a selected row", () => {
+    const entries = week()[0];
+    const first = entryFor(entries, lessonSlots[0].id);
+    expect(first.kind).toBe("selected");
+    expect(first.kind === "selected" && first.classes.map(c => c.id)).toEqual([
+      "class-0-0",
+    ]);
+  });
+
+  it("flags two lessons in one slot as a conflict", () => {
+    const clash = week()
+      .flat()
+      .filter(e => e.kind === "selected" && e.classes.length > 1);
+    expect(clash.length).toBeGreaterThan(0);
+    expect(clash.every(e => e.kind === "selected" && e.hasConflict)).toBe(true);
+  });
+
+  it("keeps breaks and an empty lesson slot as gaps", () => {
+    const kinds = new Set(
+      week()
+        .flat()
+        .map(e => e.kind)
+    );
+    expect(kinds).toContain("nonLesson");
+    expect(kinds).toContain("empty");
+  });
+
+  it("never offers an unselected row", () => {
+    expect(
+      week()
+        .flat()
+        .some(e => e.kind === "unselected")
+    ).toBe(false);
+  });
+
+  it("an empty week is only gaps", () => {
+    const kinds = new Set(
+      week(EMPTY_STAFF_VIEW)
+        .flat()
+        .map(e => e.kind)
+    );
+    expect(kinds).toEqual(new Set(["nonLesson", "empty"]));
   });
 });

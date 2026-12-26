@@ -1,4 +1,5 @@
 import { ScheduleService } from "@/services/scheduleService";
+import type { StaffView } from "@/services/staffScheduleService";
 import { isLessonTimeSlot } from "../../utils/timeSlots";
 import type {
   ClassWithTimeSlot,
@@ -160,5 +161,27 @@ export function buildDayAgenda(input: DayAgendaInput): AgendaEntry[] {
     return inCell.length > 0
       ? { kind: "unselected", timeSlot, optionCount: inCell.length }
       : { kind: "empty", timeSlot };
+  });
+}
+
+/**
+ * One day of one staff member's week: `buildDayAgenda` over the Staff View
+ * feed, where every lesson counts as picked (so a row is a lesson card, a
+ * break label or a gap, never "N classes on offer") and two lessons in one
+ * slot flag a conflict. No overrides, grade or group: the feed already holds
+ * the member's own lessons.
+ */
+export function buildStaffDayAgenda(
+  day: number,
+  timeSlots: TimeSlot[],
+  staffView: StaffView
+): AgendaEntry[] {
+  return buildDayAgenda({
+    day,
+    timeSlots,
+    weeklySchedule: staffView.weeklySchedule,
+    selectedClassIds: staffView.selectedClasses,
+    userSelections: staffView.userSelections,
+    overrides: [],
   });
 }
