@@ -1,6 +1,13 @@
 // @vitest-environment jsdom
 import type React from "react";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ConfigProvider } from "antd";
 import "../../utils/i18n";
@@ -80,6 +87,8 @@ const mount = (props: Partial<React.ComponentProps<typeof SlotPickerDrawer>>) =>
     </ConfigProvider>
   );
 
+const week = Array.from({ length: 10 }, (_, i) => `week-${i}`);
+
 const buttonOf = (title: string) =>
   within(
     screen.getByText(title).closest<HTMLElement>(".class-selection-card")!
@@ -107,5 +116,33 @@ describe("SlotPickerDrawer", () => {
     expect(buttonOf("אומנות").hasAttribute("disabled")).toBe(true);
     expect(screen.getByText(he.schedule.drawer.timeConflictTitle)).toBeTruthy();
     expect(buttonOf("מתמטיקה").hasAttribute("disabled")).toBe(false);
+  });
+
+  it("with a week-wide selection, a replace only touches this slot's class", async () => {
+    const other = make("other", "ספורט", [S1]);
+    const onSelect = vi.fn(async () => true);
+    const onUnselect = vi.fn(async () => true);
+    mount({
+      weeklySchedule: ScheduleService.buildWeeklySchedule([
+        saved,
+        other,
+        elsewhere,
+      ]),
+      selectedClassIds: ["saved", "elsewhere", ...week],
+      lockedClassIds: ["elsewhere"],
+      onSelect,
+      onUnselect,
+    });
+    // A locked class in another slot must not grey out this slot.
+    expect(buttonOf("ספורט").hasAttribute("disabled")).toBe(false);
+    fireEvent.click(buttonOf("ספורט"));
+    fireEvent.click(
+      within(
+        document.querySelector<HTMLElement>(".ant-drawer-footer")!
+      ).getAllByRole("button")[0]
+    );
+    await waitFor(() => expect(onSelect).toHaveBeenCalled());
+    expect(onUnselect.mock.calls).toEqual([["saved"]]);
+    expect(onSelect.mock.calls).toEqual([["other"]]);
   });
 });

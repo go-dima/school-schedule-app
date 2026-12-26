@@ -337,6 +337,60 @@ describe("ClassSelectionDrawer, mobile (pending choice, confirm to save)", () =>
     expect(onSelect.mock.calls).toEqual([["c"], ["b"], ["a"]]);
   });
 
+  // `selectedClasses` is the child's whole week; the sheet edits one slot.
+  const WEEK = Array.from({ length: 11 }, (_, i) => `other-${i}`);
+
+  it("keeps a class saved outside this slot: Confirm never unselects it", async () => {
+    mount("mobile", { selectedClasses: ["a", "far"] });
+    tap("אנגלית");
+    fireEvent.click(confirm());
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(onUnselect.mock.calls).toEqual([["a"]]);
+    expect(onSelect.mock.calls).toEqual([["b"]]);
+  });
+
+  it("replace with 12 classes saved week-wide only removes the slot's class", async () => {
+    mount("mobile", { selectedClasses: ["a", ...WEEK] });
+    tap("אנגלית");
+    fireEvent.click(confirm());
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(onUnselect.mock.calls).toEqual([["a"]]);
+    expect(onSelect.mock.calls).toEqual([["b"]]);
+  });
+
+  it("a mark in an empty slot only adds, whatever is saved elsewhere", async () => {
+    mount("mobile", { selectedClasses: WEEK });
+    tap("אנגלית");
+    fireEvent.click(confirm());
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(onUnselect).not.toHaveBeenCalled();
+    expect(onSelect.mock.calls).toEqual([["b"]]);
+  });
+
+  it("classes saved only elsewhere leave Confirm disabled", () => {
+    mount("mobile", { selectedClasses: WEEK });
+    expect(confirm().hasAttribute("disabled")).toBe(true);
+  });
+
+  it("a failed replace restores only this slot's class", async () => {
+    onSelect.mockImplementation(async (id: string) => id !== "b");
+    mount("mobile", { selectedClasses: ["a", ...WEEK] });
+    tap("אנגלית");
+    fireEvent.click(confirm());
+    await screen.findByText(he.schedule.drawer.replaceFailedRestored);
+    expect(onUnselect.mock.calls).toEqual([["a"]]);
+    expect(onSelect.mock.calls).toEqual([["b"], ["a"]]);
+  });
+
+  it("a locked class in another slot does not grey out this slot's cards", () => {
+    mount("mobile", {
+      selectedClasses: ["far", "a"],
+      lockedClassIds: ["far"],
+    });
+    expect(buttonOf("אנגלית").hasAttribute("disabled")).toBe(false);
+    expect(cardOf("אנגלית").classList.contains("grayed-out")).toBe(false);
+  });
+
   it("view only: no footer, no buttons", () => {
     mount("mobile", { canSelectClasses: false });
     expect(footer()).toBeNull();

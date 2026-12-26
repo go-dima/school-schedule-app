@@ -181,12 +181,17 @@ type SheetStory = Omit<Story, "args"> & {
   args: NonNullable<Story["args"]> & SaveBehavior;
 };
 
+// The child's classes in other slots of the week: the real `selectedClasses`
+// is week-wide, and the sheet must edit only its own slot.
+const savedElsewhere = ["class-1-1", "class-2-1", "class-3-1", "class-4-1"];
+
 const sheetArgs = {
   timeSlot: mockTimeSlot,
   dayOfWeek: 0,
   classes: mockClasses,
   timeSlots: mockTimeSlots,
   canSelectClasses: true,
+  selectedClasses: savedElsewhere,
 };
 
 const sheet = {
@@ -229,13 +234,13 @@ export const SheetMarked: Story = {
 /** A saved class: Confirm is disabled until the choice changes. */
 export const SheetSaved: Story = {
   ...sheet,
-  args: { ...sheetArgs, selectedClasses: ["class-3"] },
+  args: { ...sheetArgs, selectedClasses: ["class-3", ...savedElsewhere] },
 };
 
 /** Another class tapped: it takes the mark, the saved one is let go. */
 export const SheetReplace: Story = {
   ...sheet,
-  args: { ...sheetArgs, selectedClasses: ["class-1"] },
+  args: { ...sheetArgs, selectedClasses: ["class-1", ...savedElsewhere] },
   play: async () => {
     await tapCard("אומנות");
     showMarked();
@@ -253,7 +258,7 @@ export const SheetLockedChosen: Story = {
   ...sheet,
   args: {
     ...sheetArgs,
-    selectedClasses: ["class-1"],
+    selectedClasses: ["class-1", ...savedElsewhere],
     lockedClassIds: ["class-1"],
   },
 };
@@ -267,13 +272,16 @@ export const SheetConflict: Story = {
 /** A double lesson: its tag and both slots on the card. */
 export const SheetDoubleLesson: Story = {
   ...sheet,
-  args: { ...sheetArgs, selectedClasses: ["class-2"] },
+  args: { ...sheetArgs, selectedClasses: ["class-2", ...savedElsewhere] },
 };
 
 /** Two saved classes in one slot (an existing conflict): either can go. */
 export const SheetExistingConflict: Story = {
   ...sheet,
-  args: { ...sheetArgs, selectedClasses: ["class-1", "class-2"] },
+  args: {
+    ...sheetArgs,
+    selectedClasses: ["class-1", "class-2", ...savedElsewhere],
+  },
 };
 
 /** A slot with nothing on offer. */
@@ -319,7 +327,7 @@ export const SheetReplaceRestored: SheetStory = {
   ...sheet,
   args: {
     ...sheetArgs,
-    selectedClasses: ["class-1"],
+    selectedClasses: ["class-1", ...savedElsewhere],
     failSelectIds: ["class-3"],
   },
   play: async () => {

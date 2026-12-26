@@ -90,7 +90,13 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   // tap saves at once. A view-only drawer has nothing to confirm.
   const mobile = usePrimitivesMode() === "mobile";
   const confirmMode = mobile && canSelectClasses;
-  const [pending, setPending] = useState<string[]>(selectedClasses);
+  // `selectedClasses` may be the child's whole week; the sheet edits only
+  // this slot's classes, so everything below works on `slotSaved`. A saved
+  // class outside `classes` is never read, marked or written. (A saved
+  // Double Lesson is listed in both of its slots, so it counts in each.)
+  const slotIds = new Set(classes.map(cls => cls.id));
+  const slotSaved = selectedClasses.filter(id => slotIds.has(id));
+  const [pending, setPending] = useState<string[]>(slotSaved);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // A sheet that opens again starts from what is saved, with no old error.
@@ -98,7 +104,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
-      setPending(selectedClasses);
+      setPending(slotSaved);
       setSaving(false);
       setError(null);
     }
@@ -152,7 +158,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   // first failure undoes the writes already made, newest first; the error
   // says whether the old choice is back.
   const handleConfirm = async () => {
-    const saved = [...selectedClasses];
+    const saved = [...slotSaved];
     const removes = saved.filter(id => !pending.includes(id));
     const adds = pending.filter(id => !saved.includes(id));
     const believed = new Set(saved);
@@ -252,7 +258,7 @@ const ClassSelectionDrawer: React.FC<ClassSelectionDrawerProps> = ({
   const greyOutAvailable = confirmMode
     ? lockedMarked
     : selectedClassesInTimeSlot.length > 0;
-  const savedChoice = [...selectedClasses].sort().join();
+  const savedChoice = [...slotSaved].sort().join();
   const unchanged = savedChoice === [...pending].sort().join();
 
   return (

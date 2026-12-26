@@ -101,6 +101,20 @@ describe("DayAgendaList taps", () => {
     expect(screen.getByText(he.schedule.table.conflictTooltip)).toBeTruthy();
   });
 
+  it("puts the conflict reason in the row's accessible name", () => {
+    const entries = day(4, {
+      selectedClassIds: conflictingClassIds,
+      userSelections: conflictingUserSelections,
+    });
+    render(<DayAgendaList entries={entries} onSlotTap={() => {}} />);
+    const names = screen
+      .getAllByRole("button")
+      .map(b => b.getAttribute("aria-label"));
+    expect(
+      names.filter(n => n?.includes(he.schedule.table.conflictTooltip))
+    ).toHaveLength(1);
+  });
+
   it("keeps a read-only list as it was: no conflict text", () => {
     const entries = day(4, {
       selectedClassIds: conflictingClassIds,

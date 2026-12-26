@@ -123,7 +123,16 @@ export const DayAgendaList: React.FC<{
         className="day-agenda-cell day-agenda-cell--tap"
         role="button"
         tabIndex={0}
-        aria-label={`${entry.timeSlot.startTime.slice(0, 5)} ${content}`}
+        // The label replaces the children's text, so it carries the
+        // conflict reason too.
+        aria-label={[
+          `${entry.timeSlot.startTime.slice(0, 5)} ${content}`,
+          entry.kind === "selected" && entry.hasConflict
+            ? t("schedule.table.conflictTooltip")
+            : null,
+        ]
+          .filter(Boolean)
+          .join(". ")}
         onClick={() => tap(entry.timeSlot)}
         onKeyDown={e => {
           if (e.key === "Enter" || e.key === " ") {
