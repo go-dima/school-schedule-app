@@ -11,6 +11,12 @@ export interface FilterPlaceProps {
    * of its own. A `FilterField` or `FilterSelect` already carries one.
    */
   label?: string;
+  /**
+   * The filter is in force (set to something other than "all"). The bar counts
+   * the active ones in the sheet for its "סינון (n)" button; a filter on the
+   * page is visible, so it is not counted.
+   */
+  active?: boolean;
   children: React.ReactNode;
 }
 

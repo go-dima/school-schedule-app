@@ -183,7 +183,7 @@ describe("AppTable", () => {
   it("ignores the card hints on desktop: the same table, no warning", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const hinted: AppTableColumns<Row> = [
-      { title: "שם", dataIndex: "name", key: "name" },
+      { title: "שם", dataIndex: "name", key: "name", card: "title" },
       { title: "מורה", dataIndex: "name", key: "t", card: "subtitle" },
       { title: "שכבה", dataIndex: "name", key: "g", card: "meta" },
       { title: "זמן", dataIndex: "name", key: "l", card: "line" },
@@ -311,6 +311,44 @@ describe("AppTable in mobile mode", () => {
     ]);
     expect(card.getAttribute("role")).toBe("listitem");
     expect(document.querySelector("[role='list']")).toBeTruthy();
+  });
+
+  it("takes the column that says card: title as the title, wherever it is", () => {
+    renderMobile(
+      <AppTable<Slot>
+        columns={[
+          { title: "מורה", dataIndex: "teacher", key: "teacher" },
+          { title: "שיעור", dataIndex: "title", key: "title", card: "title" },
+        ]}
+        dataSource={[slots[0]]}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    const card = cards()[0];
+    expect(card.querySelector(".data-card__title")?.textContent).toBe("ב");
+    expect([...card.querySelectorAll("dt")].map(dt => dt.textContent)).toEqual([
+      "מורה",
+    ]);
+  });
+
+  it("keeps the first unhinted column as the title when none says so", () => {
+    renderMobile(
+      <AppTable<Slot>
+        columns={[
+          { title: "מורה", dataIndex: "teacher", key: "teacher" },
+          { title: "שיעור", dataIndex: "title", key: "title" },
+        ]}
+        dataSource={[slots[0]]}
+        rowKey="id"
+        pagination={false}
+      />
+    );
+
+    expect(cards()[0].querySelector(".data-card__title")?.textContent).toBe(
+      "דנה"
+    );
   });
 
   it("starts in the default sort, one key or several", () => {

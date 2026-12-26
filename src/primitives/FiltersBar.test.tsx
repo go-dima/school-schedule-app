@@ -16,9 +16,15 @@ import { FilterPlace } from "./FilterPlace";
 import { FiltersBar } from "./FiltersBar";
 import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 import { TextSearch } from "./TextSearch";
+import { ToggleGroup } from "./ToggleGroup";
 
+// The two groups of the row, in DOM order: the filters, then the actions.
 const groups = () =>
-  Array.from(document.querySelectorAll(".filters-row > .ant-space"));
+  Array.from(
+    document.querySelectorAll(
+      ".filters-row > .filters-bar__filters, .filters-row > .filters-actions"
+    )
+  );
 
 const refreshButton = () =>
   screen.getByRole("button", {
@@ -119,6 +125,60 @@ describe("FiltersBar", () => {
   });
 });
 
+describe("FiltersBar markup (the hooks FiltersBar.css targets)", () => {
+  beforeAll(stubMatchMedia);
+
+  it("gives the two groups their own classes, so no rule needs antd's", () => {
+    render(
+      <FiltersBar actions={<button>action</button>}>
+        <span>filter</span>
+      </FiltersBar>
+    );
+
+    const [filters, actions] = groups();
+    expect(filters.classList.contains("filters-bar__filters")).toBe(true);
+    expect(actions.classList.contains("filters-actions")).toBe(true);
+    expect(
+      document
+        .querySelector(".filters-row")
+        ?.classList.contains("filters-row--filters-only")
+    ).toBe(false);
+  });
+
+  it("marks a row that has no actions group", () => {
+    render(
+      <FiltersBar>
+        <span>filter</span>
+      </FiltersBar>
+    );
+
+    expect(groups()).toHaveLength(1);
+    expect(
+      document
+        .querySelector(".filters-row")
+        ?.classList.contains("filters-row--filters-only")
+    ).toBe(true);
+  });
+
+  it("builds a field from its own classes: the label, then the control", () => {
+    render(
+      <FilterField label="עובד">
+        <input aria-label="staff" />
+      </FilterField>
+    );
+
+    const field = document.querySelector(".filter-field") as HTMLElement;
+    expect(Array.from(field.children).map(child => child.className)).toEqual([
+      "filter-field__label",
+      "filter-field__control",
+    ]);
+    expect(
+      field.querySelector(".filter-field__control > input")
+    ).not.toBeNull();
+    expect(field.querySelector(".ant-space")).toBeNull();
+  });
+});
+
 describe("FiltersBar in mobile mode", () => {
   beforeAll(stubMatchMedia);
 
@@ -139,12 +199,19 @@ describe("FiltersBar in mobile mode", () => {
     <FiltersBar
       canRefresh
       actions={<button>action</button>}
-      activeCount={2}
       onClearAll={() => {}}>
       <FilterPlace on="page">
         <input aria-label="search" />
       </FilterPlace>
-      <input aria-label="grade" />
+      <FilterPlace on="sheet" active>
+        <input aria-label="grade" />
+      </FilterPlace>
+      <FilterPlace on="sheet" active>
+        <input aria-label="day" />
+      </FilterPlace>
+      <FilterPlace on="sheet" active={false}>
+        <input aria-label="track" />
+      </FilterPlace>
       {children}
     </FiltersBar>
   );
@@ -180,7 +247,7 @@ describe("FiltersBar in mobile mode", () => {
     expect(actions.classList.contains("filters-actions")).toBe(true);
   });
 
-  it("shows the count on the button only when filters are in force", () => {
+  it("counts the sheet filters that say they are active, and shows it only above 0", () => {
     const { rerender } = renderMobile(<Page />);
     expect(filtersButton().textContent).toContain(
       i18n.t("filtersBar.titleCount", { count: 2 })
@@ -188,12 +255,55 @@ describe("FiltersBar in mobile mode", () => {
 
     rerender(
       <PrimitivesModeProvider mode="mobile">
-        <FiltersBar activeCount={0}>
-          <input aria-label="grade" />
+        <FiltersBar>
+          <FilterPlace on="sheet" active={false}>
+            <input aria-label="grade" />
+          </FilterPlace>
+          <input aria-label="unmarked" />
         </FiltersBar>
       </PrimitivesModeProvider>
     );
     expect(filtersButton().textContent).toBe(i18n.t("filtersBar.title"));
+  });
+
+  it("does not count a page filter, however active, and counts an action in the sheet", () => {
+    renderMobile(
+      <FiltersBar
+        actions={
+          <FilterPlace on="sheet" active label="scope">
+            <button>scope-toggle</button>
+          </FilterPlace>
+        }>
+        <FilterPlace on="page" active>
+          <input aria-label="search" />
+        </FilterPlace>
+        <FilterPlace on="sheet" active>
+          <input aria-label="grade" />
+        </FilterPlace>
+      </FiltersBar>
+    );
+
+    expect(filtersButton().textContent).toContain(
+      i18n.t("filtersBar.titleCount", { count: 2 })
+    );
+  });
+
+  it("tints a role toggle group in the sheet, though the page does not ask, and not on the desktop bar", () => {
+    const toggle = (
+      <ToggleGroup<"a">
+        multiple
+        options={[{ value: "a", label: "A", color: "red" }]}
+        value={["a"]}
+        onChange={() => {}}
+      />
+    );
+    const { unmount } = render(<FiltersBar>{toggle}</FiltersBar>);
+    expect(document.querySelector(".toggle-group--tinted")).toBeNull();
+    unmount();
+
+    renderMobile(<FiltersBar>{toggle}</FiltersBar>);
+    const sheet = openSheet();
+    expect(sheet.querySelector(".toggle-group--tinted")).not.toBeNull();
   });
 
   it("has one clear button in the sheet, which clears all and keeps the sheet open; the other button closes it", () => {
@@ -407,6 +517,90 @@ describe("FiltersBar in mobile mode", () => {
       ).disabled
     ).toBe(true);
   });
+
+  // The structure FiltersBar.css's mobile rules hang on: plain flex wrappers
+  // with the bar's own classes, no antd Space (jsdom has no CSS, so these
+  // hooks are what can be proven).
+  describe("markup", () => {
+    const bar = () =>
+      renderMobile(
+        <FiltersBar canRefresh actions={<button>add</button>}>
+          <FilterPlace on="page">
+            <FilterField label="חיפוש" compactHidesLabel>
+              <input aria-label="search" />
+            </FilterField>
+          </FilterPlace>
+          <FilterPlace on="page">
+            <input aria-label="second" />
+          </FilterPlace>
+          <input aria-label="grade" />
+        </FiltersBar>
+      );
+
+    it("wraps each page filter in an item, then ends the filters with the tail", () => {
+      bar();
+
+      const [filters] = groups();
+      expect(filters.tagName).toBe("DIV");
+      expect(
+        Array.from(filters.children).map(child => child.className)
+      ).toEqual([
+        "filters-bar__item",
+        "filters-bar__item",
+        "filters-bar__tail",
+      ]);
+      expect(filters.children[0].querySelector(".filter-field")).not.toBeNull();
+    });
+
+    it("puts the filters button and the refresh icon in the tail", () => {
+      bar();
+
+      const tail = document.querySelector(".filters-bar__tail") as HTMLElement;
+      expect(
+        Array.from(tail.children).map(
+          el => el.getAttribute("aria-label") ?? el.textContent
+        )
+      ).toEqual([
+        expect.stringContaining(i18n.t("filtersBar.title")),
+        i18n.t("common.actions.refresh"),
+      ]);
+    });
+
+    it("wraps each action in an item of the actions group", () => {
+      bar();
+
+      const [, actions] = groups();
+      expect(actions.tagName).toBe("DIV");
+      expect(Array.from(actions.children).map(c => c.className)).toEqual([
+        "filters-bar__item",
+      ]);
+      expect(actions.children[0].textContent).toBe("add");
+    });
+
+    it("uses no antd Space on the bar", () => {
+      bar();
+
+      expect(
+        document.querySelector(".filters-section--mobile .ant-space")
+      ).toBeNull();
+      expect(
+        document.querySelector(".filters-section--mobile .ant-space-item")
+      ).toBeNull();
+    });
+
+    it("gives the field's label its hiding class, and the control its own", () => {
+      bar();
+
+      const field = document.querySelector(".filter-field") as HTMLElement;
+      expect(
+        field
+          .querySelector(".filter-field__label")
+          ?.classList.contains("filter-field__label--compact-hidden")
+      ).toBe(true);
+      expect(field.querySelector(".filter-field__control")).not.toBeNull();
+    });
+  });
+
   describe("refresh", () => {
     const [refreshName] = [i18n.t("common.actions.refresh")];
 
@@ -494,11 +688,11 @@ describe("FiltersBar in mobile mode", () => {
     });
   });
 
-  it("marks the label of a field whose control names itself as hidden on the phone bar", () => {
+  it("marks the label of a field whose control names itself as hidden in the compact bar", () => {
     renderMobile(
       <FiltersBar>
         <FilterPlace on="page">
-          <FilterField label="חיפוש" labelHiddenOnPhone>
+          <FilterField label="חיפוש" compactHidesLabel>
             <input aria-label="search" />
           </FilterField>
         </FilterPlace>
@@ -508,14 +702,14 @@ describe("FiltersBar in mobile mode", () => {
 
     const label = document.querySelector(".filter-field__label");
     expect(label?.textContent).toBe("חיפוש:");
-    expect(label?.classList.contains("filter-field__label--phone-hidden")).toBe(
-      true
-    );
+    expect(
+      label?.classList.contains("filter-field__label--compact-hidden")
+    ).toBe(true);
     expect(label?.closest(".filters-section--mobile")).not.toBeNull();
     expect(screen.getByLabelText("search")).toBeTruthy();
   });
 
-  it("leaves the label of any other field on the phone bar to show", () => {
+  it("leaves the label of any other field on the compact bar to show", () => {
     renderMobile(
       <FiltersBar>
         <FilterPlace on="page">
@@ -529,9 +723,9 @@ describe("FiltersBar in mobile mode", () => {
 
     const label = document.querySelector(".filter-field__label");
     expect(label?.textContent).toBe("עובד:");
-    expect(label?.classList.contains("filter-field__label--phone-hidden")).toBe(
-      false
-    );
+    expect(
+      label?.classList.contains("filter-field__label--compact-hidden")
+    ).toBe(false);
   });
 });
 

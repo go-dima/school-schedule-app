@@ -97,16 +97,6 @@ const ClassManagementPage: React.FC = () => {
     setSelectedScopes([...ALL_SCOPES]);
   };
 
-  // The filters on a phone's sheet (the class search stays on the bar, so it
-  // is not counted): the ones that are set.
-  const activeFilterCount = [
-    teacherSearchTerm.trim() !== "",
-    selectedGrade !== null,
-    selectedDay !== null,
-    selectedTrack !== null,
-    showScope && selectedScopes.length < ALL_SCOPES.length,
-  ].filter(Boolean).length;
-
   // Filter and sort classes based on selected filters
   const filteredClasses = useMemo(() => {
     let filtered = classes;
@@ -571,7 +561,6 @@ const ClassManagementPage: React.FC = () => {
         onRefresh={loadData}
         refreshing={loading}
         disabled={loading}
-        activeCount={activeFilterCount}
         onClearAll={clearFilters}
         clearLabel={t("classManagement.page.clearFiltersButton")}
         actions={
@@ -586,6 +575,7 @@ const ClassManagementPage: React.FC = () => {
             {showScope && (
               <FilterPlace
                 on="sheet"
+                active={selectedScopes.length < ALL_SCOPES.length}
                 label={t("classManagement.table.environmentColumn")}>
                 <ScopeFilter
                   value={selectedScopes}
@@ -604,7 +594,7 @@ const ClassManagementPage: React.FC = () => {
         <FilterPlace on="page">
           <FilterField
             label={t("classManagement.page.searchLabel")}
-            labelHiddenOnPhone>
+            compactHidesLabel>
             <TextSearch<string>
               mode="filter"
               items={classTitles}
@@ -617,61 +607,69 @@ const ClassManagementPage: React.FC = () => {
           </FilterField>
         </FilterPlace>
 
-        <FilterField label={t("classManagement.page.searchTeacherLabel")}>
-          <TextSearch<string>
-            mode="filter"
-            items={teacherNames}
-            getText={teacher => teacher}
-            value={teacherSearchTerm}
-            onChange={setTeacherSearchTerm}
-            placeholder={t("classManagement.page.searchTeacherPlaceholder")}
+        <FilterPlace on="sheet" active={teacherSearchTerm.trim() !== ""}>
+          <FilterField label={t("classManagement.page.searchTeacherLabel")}>
+            <TextSearch<string>
+              mode="filter"
+              items={teacherNames}
+              getText={teacher => teacher}
+              value={teacherSearchTerm}
+              onChange={setTeacherSearchTerm}
+              placeholder={t("classManagement.page.searchTeacherPlaceholder")}
+              disabled={loading}
+            />
+          </FilterField>
+        </FilterPlace>
+
+        <FilterPlace on="sheet" active={selectedGrade !== null}>
+          <FilterSelect
+            label={t("classManagement.page.gradeFilterLabel")}
+            placeholder={t("classManagement.page.gradeFilterPlaceholder")}
+            value={selectedGrade}
+            onChange={setSelectedGrade}
+            options={GRADES.map(grade => ({
+              value: grade,
+              label: GetGradeName(grade),
+            }))}
             disabled={loading}
           />
-        </FilterField>
+        </FilterPlace>
 
-        <FilterSelect
-          label={t("classManagement.page.gradeFilterLabel")}
-          placeholder={t("classManagement.page.gradeFilterPlaceholder")}
-          value={selectedGrade}
-          onChange={setSelectedGrade}
-          options={GRADES.map(grade => ({
-            value: grade,
-            label: GetGradeName(grade),
-          }))}
-          disabled={loading}
-        />
+        <FilterPlace on="sheet" active={selectedDay !== null}>
+          <FilterSelect
+            label={t("classManagement.page.dayFilterLabel")}
+            placeholder={t("classManagement.page.dayFilterPlaceholder")}
+            value={selectedDay}
+            onChange={setSelectedDay}
+            options={DAYS_OF_WEEK.map(day => ({
+              value: day.key,
+              label: day.name,
+            }))}
+            disabled={loading}
+          />
+        </FilterPlace>
 
-        <FilterSelect
-          label={t("classManagement.page.dayFilterLabel")}
-          placeholder={t("classManagement.page.dayFilterPlaceholder")}
-          value={selectedDay}
-          onChange={setSelectedDay}
-          options={DAYS_OF_WEEK.map(day => ({
-            value: day.key,
-            label: day.name,
-          }))}
-          disabled={loading}
-        />
-
-        <FilterSelect
-          label={t("classManagement.page.trackFilterLabel")}
-          placeholder={t("classManagement.page.trackFilterPlaceholder")}
-          value={selectedTrack}
-          onChange={setSelectedTrack}
-          options={[
-            ...[1, 2].map(track => ({
-              value: track,
-              label: t("classManagement.page.trackFilterOption", {
-                track,
-              }),
-            })),
-            {
-              value: NO_TRACK_FILTER,
-              label: t("classManagement.page.trackFilterOptionNone"),
-            },
-          ]}
-          disabled={loading}
-        />
+        <FilterPlace on="sheet" active={selectedTrack !== null}>
+          <FilterSelect
+            label={t("classManagement.page.trackFilterLabel")}
+            placeholder={t("classManagement.page.trackFilterPlaceholder")}
+            value={selectedTrack}
+            onChange={setSelectedTrack}
+            options={[
+              ...[1, 2].map(track => ({
+                value: track,
+                label: t("classManagement.page.trackFilterOption", {
+                  track,
+                }),
+              })),
+              {
+                value: NO_TRACK_FILTER,
+                label: t("classManagement.page.trackFilterOptionNone"),
+              },
+            ]}
+            disabled={loading}
+          />
+        </FilterPlace>
       </FiltersBar>
 
       {error && (
