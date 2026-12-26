@@ -22,7 +22,8 @@ export const theme: ThemeConfig = {
 // Mobile mode (ADR 0007, #325): every antd control is at least the 44px tap
 // target (`--touch-target` in src/index.css; CSS cannot read this constant, so
 // the two literals are kept equal by hand). Only control heights change: the
-// colours, fonts, radius and spacing stay the one theme (one look).
+// colours, fonts, radius and spacing stay the one theme (one look). Component
+// tokens only undo what controlHeight would otherwise change (an avatar).
 // `PrimitivesModeProvider` merges it over `theme` in mobile mode.
 const TOUCH_TARGET = 44;
 
@@ -32,5 +33,11 @@ export const mobileTheme: ThemeConfig = {
     // A small control is not smaller than the tap target on a phone.
     controlHeightSM: TOUCH_TARGET,
     controlHeightLG: TOUCH_TARGET + 4,
+  },
+  components: {
+    // antd sizes an avatar from controlHeight: without this the header's
+    // avatar grows to 44px and overflows its bar. Same sizes as the default
+    // theme (32 / 40 / 24).
+    Avatar: { containerSize: 32, containerSizeLG: 40, containerSizeSM: 24 },
   },
 };

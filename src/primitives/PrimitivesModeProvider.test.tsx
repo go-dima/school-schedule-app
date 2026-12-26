@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { Button, ConfigProvider } from "antd";
+import { Avatar, Button, ConfigProvider } from "antd";
+import type React from "react";
 import { createPortal } from "react-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 import { usePrimitivesMode } from "./PrimitivesModeContext";
 import { theme } from "./theme";
@@ -54,37 +55,60 @@ describe("PrimitivesMode", () => {
   });
 
   describe("antd control height", () => {
-    // antd with cssVar writes the height as a variable on the component's
-    // own scope; read the computed value the Button's scope declares.
-    const buttonHeight = (mode?: "desktop" | "mobile") => {
+    // antd's Avatar reads matchMedia for its responsive sizes; jsdom has none.
+    beforeAll(() => {
+      window.matchMedia ??= (() => ({
+        matches: false,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+      })) as unknown as typeof window.matchMedia;
+    });
+
+    // antd with cssVar writes tokens as variables on the component's own
+    // scope; read the value the rendered element's scope declares.
+    const scopeVar = (
+      element: React.ReactElement,
+      selector: string,
+      variable: string,
+      mode?: "desktop" | "mobile"
+    ) => {
       // Same order as the app: the theme above, the mode provider inside it.
       const { container } = render(
         <ConfigProvider theme={theme}>
           {mode ? (
             <PrimitivesModeProvider mode={mode}>
-              <Button>x</Button>
+              {element}
             </PrimitivesModeProvider>
           ) : (
-            <Button>x</Button>
+            element
           )}
         </ConfigProvider>
       );
-      const root = container.querySelector("button")!;
+      const root = container.querySelector(selector)!;
       const css = Array.from(document.querySelectorAll("style"))
         .map(s => s.textContent ?? "")
         .join("\n");
       const scope = Array.from(root.classList).filter(
         c => c.startsWith("css-var") || c === "app-theme"
       );
-      const heights = scope.flatMap(c =>
+      const values = scope.flatMap(c =>
         Array.from(
           css.matchAll(
-            new RegExp(`\\.${c}\\s*\\{[^}]*--ant-control-height:(\\d+)px`, "g")
+            new RegExp(
+              `\\.${c}(?:\\.[\\w-]+)?\\s*\\{[^}]*--ant-${variable}:(\\d+)px`,
+              "g"
+            )
           )
         ).map(m => Number(m[1]))
       );
-      return heights[heights.length - 1];
+      return values[values.length - 1];
     };
+    const buttonHeight = (mode?: "desktop" | "mobile") =>
+      scopeVar(<Button>x</Button>, "button", "control-height", mode);
+    const avatarSize = (mode?: "desktop" | "mobile") =>
+      scopeVar(<Avatar />, ".ant-avatar", "avatar-container-size", mode);
 
     it("is antd's 32px with no provider and in desktop mode", () => {
       expect(buttonHeight()).toBe(32);
@@ -94,6 +118,12 @@ describe("PrimitivesMode", () => {
 
     it("is 44px in mobile mode", () => {
       expect(buttonHeight("mobile")).toBe(44);
+    });
+
+    it("does not grow an avatar: antd sizes it from controlHeight", () => {
+      expect(avatarSize("desktop")).toBe(32);
+      cleanup();
+      expect(avatarSize("mobile")).toBe(32);
     });
   });
 });
