@@ -1,5 +1,6 @@
 import React from "react";
-import { DAYS_OF_WEEK } from "@/types";
+import { SCHOOL_DAYS } from "@/types";
+import { GetDayName } from "@/utils/days";
 import "./WeekStrip.css";
 
 // Sunday to Thursday, each as its date number then its name, the selected
@@ -12,21 +13,21 @@ export const WeekStrip: React.FC<{
   onSelect: (day: number) => void;
 }> = ({ dates, selectedDay, today, onSelect }) => (
   <div className="week-strip" role="tablist">
-    {DAYS_OF_WEEK.map(day => {
-      const selected = day.key === selectedDay;
+    {SCHOOL_DAYS.map(day => {
+      const selected = day === selectedDay;
       return (
         <button
-          key={day.key}
+          key={day}
           type="button"
           role="tab"
           aria-selected={selected}
           className={`week-strip-day${selected ? " is-selected" : ""}${
-            day.key === today ? " is-today" : ""
+            day === today ? " is-today" : ""
           }`}
-          onClick={() => onSelect(day.key)}>
+          onClick={() => onSelect(day)}>
           {/* RTL: the date number renders rightmost, then the day name. */}
-          <span className="week-strip-date">{dates[day.key]?.getDate()}</span>
-          <span className="week-strip-name">{day.name}</span>
+          <span className="week-strip-date">{dates[day]?.getDate()}</span>
+          <span className="week-strip-name">{GetDayName(day)}</span>
         </button>
       );
     })}

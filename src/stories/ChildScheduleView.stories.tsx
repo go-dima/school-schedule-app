@@ -6,7 +6,7 @@ import ScheduleTable from "../components/ScheduleTable";
 import { FiltersBar, FilterField } from "@/primitives";
 import { ChildGroupTrackSelector } from "../components/ChildGroupTrackSelector";
 import type { Child } from "@/types";
-import { DAYS_OF_WEEK } from "@/types";
+import { SCHOOL_DAYS } from "@/types";
 import i18n from "../utils/i18n";
 import {
   buildUserSelections,
@@ -43,11 +43,11 @@ const linkedStudent: Child = {
 };
 
 // One non-mandatory grade-4 pick per day, as a draft would have.
-const pickedIds = DAYS_OF_WEEK.map(
+const pickedIds = SCHOOL_DAYS.map(
   day =>
     mockClasses.find(
       cls =>
-        cls.slots[0]?.dayOfWeek === day.key &&
+        cls.slots[0]?.dayOfWeek === day &&
         !cls.isMandatory &&
         classMatchesGrade(cls, linkedStudent.grade)
     )?.id
