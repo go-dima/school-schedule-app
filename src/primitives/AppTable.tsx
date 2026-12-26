@@ -245,10 +245,12 @@ export function AppTable<T extends object>({
         sticky
         // That branch warns in dev when a column has no numeric width. No
         // width is used for cards.
-        columns={leaves.map(({ card: _card, ...column }) => ({
-          ...column,
-          width: 0,
-        }))}
+        columns={leaves.map(
+          ({ card: _card, cardOrder: _order, ...column }) => ({
+            ...column,
+            width: 0,
+          })
+        )}
         rowKey={rowKey}
         components={{
           body: (data: readonly T[]) =>

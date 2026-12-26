@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { userEvent, within } from "@storybook/testing-library";
-import { Button, Input } from "antd";
+import { Button, Input, Select } from "antd";
 import { PlusOutlined, PrinterOutlined } from "@ant-design/icons";
 import {
   FiltersBar,
@@ -154,7 +154,7 @@ const MobileDemo = ({ withAdd = true }: { withAdd?: boolean }) => {
         </>
       }>
       <FilterPlace on="page">
-        <FilterField label="חיפוש">
+        <FilterField label="חיפוש" labelHiddenOnPhone>
           <TextSearch<string>
             mode="filter"
             items={mockStudents.map(studentName)}
@@ -224,6 +224,36 @@ export const MobileNarrow: Story = {
   },
   tags: ["visual-mobile"],
   render: () => <MobileDemo />,
+};
+
+/**
+ * A field that is not a search keeps its label on the phone bar (the Schedule
+ * page's staff and child pickers are such fields); only a search that asks
+ * for it (labelHiddenOnPhone) loses its label.
+ */
+export const MobileLabelKept: Story = {
+  parameters: { layout: "fullscreen", mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => (
+    <FiltersBar canRefresh>
+      <FilterPlace on="page">
+        <FilterField label="עובד/ת">
+          <Select
+            aria-label="עובד/ת"
+            placeholder="בחר עובד/ת"
+            options={[{ value: 1, label: "דנה" }]}
+          />
+        </FilterField>
+      </FilterPlace>
+      <FilterSelect<number>
+        label="כיתה"
+        placeholder="בחר כיתה"
+        value={null}
+        onChange={() => {}}
+        options={[]}
+      />
+    </FiltersBar>
+  ),
 };
 
 /**
