@@ -193,7 +193,7 @@ export const MyScheduleError: Story = {
 export const StudentsNoneSelected: Story = { args: { tab: "student" } };
 
 /** A picked student's week: plain rows (no `onSlotTap`, as for a viewer who
- * may not pick, e.g. an admin). */
+ * may not pick). */
 export const StudentSelected: Story = {
   args: { tab: "student", students: studentPicked("student-3") },
 };
@@ -359,18 +359,13 @@ export const StudentPickingSheetOpen: Story = {
   },
 };
 
-/** An admin (without the staff role) reads the students tab: plain rows,
- * nothing opens, as on the desktop page where only staff pick. The page has
- * no save target for them, so no picks load: each slot shows the classes on
- * offer for the grade (`savedIds: []`), not a student's schedule, and a
- * notice above the list says so. */
-export const AdminStudentsTab: Story = {
+/** An admin or moderator without the staff role has no students tab on the
+ * phone (no save target, so it would only show the classes on offer): the bar
+ * has my schedule and staff, and opens on my schedule. */
+export const AdminTabs: Story = {
   args: {
-    // No display name: no my schedule tab.
-    tabs: ["student", "staff"],
-    tab: "student",
-    students: { ...studentPicked("student-3"), offerOnly: true },
-    savedIds: [],
+    tabs: ["mine", "staff"],
+    tab: "mine",
     auth: mockAdminAuth,
   },
 };

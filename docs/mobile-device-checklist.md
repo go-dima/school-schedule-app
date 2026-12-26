@@ -17,8 +17,8 @@ Why it exists: Storybook and unit tests cannot check the Android back gesture, t
 - [ ] **Parent:** the draft/committed switch; committed is read only (rows do not open); in the draft, pick a class into the draft; a parent with two children switches child and picks for each.
 - [ ] **Child account:** the same, own schedule, no child tabs.
 - [ ] **Staff+parent:** acts as a parent: the day view with the draft switch, not the staff tabs.
-- [ ] **Admin:** the students tab is read only (rows do not open, as on desktop) and shows the classes on offer, not a student's picks, with a notice saying so once a student is picked; classes, students, users: search, filter, add, edit; the roles sheet; pending approvals.
-- [ ] **Moderator:** classes page only; the schedule's students tab is read only, with the same notice.
+- [ ] **Admin:** the schedule has two tabs, my schedule (first, when the account has a display name) and staff, and no students tab (with no display name the page shows the staff tab alone, without a tab bar); classes, students, users: search, filter, add, edit; the roles sheet; pending approvals.
+- [ ] **Moderator:** classes page only; the schedule has the same two tabs as the admin's, and no students tab.
 
 ## Sheets
 

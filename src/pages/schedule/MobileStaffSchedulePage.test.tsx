@@ -1,20 +1,23 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { UserRole, UserRoleData } from "@/types";
 import { getPermissions } from "@/services/permissions";
 import { getRoleFlags } from "@/services/roleFlags";
 
-// Whether the students tab says "classes on offer, not the student's picks":
-// only for roles with no save target (`useStaffStudentPicker().active` false).
-// The role flags and permissions come from the real builders; the real picker
-// hook decides; the view is a marker that prints the prop it was given.
+// Which tabs each role sees on the phone (`useScheduleViewTab` with the real
+// role flags and permissions builders), and that the students tab never needs
+// a "classes on offer" notice: an admin or moderator alone has no students
+// tab. The view is a marker that prints the props it was given.
 
 const auth = { roles: [] as UserRoleData[] };
 
 vi.mock("../../contexts/AuthContext", () => ({
   useAuth: () => ({
+    user: { id: "me-1", displayName: "מירב אלון" },
+    currentRole: { role: auth.roles[0]?.role },
     roleFlags: getRoleFlags(auth.roles),
     permissions: getPermissions(auth.roles),
   }),
@@ -41,18 +44,6 @@ vi.mock("../../hooks/useStaffSchedule", () => ({
     refetch: () => {},
   }),
 }));
-vi.mock("./useScheduleViewTab", () => ({
-  useScheduleViewTab: () => ({
-    tab: "student",
-    tabs: ["student", "staff"],
-    isStaffTab: false,
-    isStaffView: false,
-    selectedStaffParam: undefined,
-    staffKey: undefined,
-    setTab: () => {},
-    selectStaff: () => {},
-  }),
-}));
 vi.mock("./useChildDayView", () => ({
   useChildDayView: () => ({
     entriesForDay: () => [],
@@ -62,8 +53,17 @@ vi.mock("./useChildDayView", () => ({
 }));
 vi.mock("./SlotPickerDrawer", () => ({ SlotPickerDrawer: () => null }));
 vi.mock("./MobileStaffScheduleView", () => ({
-  MobileStaffScheduleView: (props: { students: { offerOnly?: boolean } }) => (
-    <div data-testid="view" data-offer-only={!!props.students.offerOnly} />
+  MobileStaffScheduleView: (props: {
+    tabs: string[];
+    tab: string;
+    students: object;
+  }) => (
+    <div
+      data-testid="view"
+      data-tabs={props.tabs.join(",")}
+      data-tab={props.tab}
+      data-has-offer-only={"offerOnly" in props.students}
+    />
   ),
 }));
 vi.mock("./useChildScheduleController", async () => {
@@ -94,22 +94,41 @@ const rows = (...roles: UserRole[]): UserRoleData[] =>
     updatedAt: "",
   }));
 
-describe("MobileStaffSchedulePage students tab notice", () => {
+describe("MobileStaffSchedulePage tabs per role", () => {
   afterEach(cleanup);
 
+  const renderPage = (roles: UserRole[]) => {
+    auth.roles = rows(...roles);
+    render(
+      <MemoryRouter>
+        <MobileStaffSchedulePage />
+      </MemoryRouter>
+    );
+    return screen.getByTestId("view").dataset;
+  };
+
   it.each([
-    ["staff", ["staff"], false],
-    ["admin alone", ["admin"], true],
-    ["moderator alone", ["moderator"], true],
-    ["admin who also holds staff", ["admin", "staff"], false],
-  ] as Array<[string, UserRole[], boolean]>)(
-    "%s: offerOnly is %s",
-    (_label, roles, offerOnly) => {
-      auth.roles = rows(...roles);
-      render(<MobileStaffSchedulePage />);
-      expect(screen.getByTestId("view").dataset.offerOnly).toBe(
-        String(offerOnly)
-      );
+    ["staff", ["staff"], "student,mine,staff", "mine"],
+    [
+      "admin who also holds staff",
+      ["admin", "staff"],
+      "student,mine,staff",
+      "mine",
+    ],
+    ["admin alone", ["admin"], "mine,staff", "mine"],
+    ["moderator alone", ["moderator"], "mine,staff", "mine"],
+  ] as Array<[string, UserRole[], string, string]>)(
+    "%s sees the tabs %s",
+    (_label, roles, tabs, tab) => {
+      const data = renderPage(roles);
+      expect(data.tabs).toBe(tabs);
+      expect(data.tab).toBe(tab);
     }
   );
+
+  it("gives the view no offer-only notice for any role", () => {
+    expect(renderPage(["admin"]).hasOfferOnly).toBe("false");
+    cleanup();
+    expect(renderPage(["staff"]).hasOfferOnly).toBe("false");
+  });
 });

@@ -17,6 +17,7 @@ const auth = {
   },
   canManageClasses: true,
   canPickSchedule: false,
+  isStaff: true,
   role: "staff",
 };
 
@@ -24,6 +25,7 @@ vi.mock("../../contexts/AuthContext", () => ({
   useAuth: () => ({
     user: auth.user,
     currentRole: { role: auth.role },
+    roleFlags: { isStaff: auth.isStaff },
     permissions: {
       canManageClasses: auth.canManageClasses,
       canPickSchedule: auth.canPickSchedule,
@@ -69,6 +71,7 @@ describe("useScheduleViewTab", () => {
     auth.user = { id: "me-1", displayName: "מירב אלון" };
     auth.canManageClasses = true;
     auth.canPickSchedule = false;
+    auth.isStaff = true;
     auth.role = "staff";
   });
 
@@ -92,6 +95,50 @@ describe("useScheduleViewTab", () => {
     const { tab } = render("mobile").current;
     expect(tab.tab).toBe("student");
     expect(tab.tabs).toEqual(["student", "staff"]);
+  });
+
+  describe("an admin or moderator without the staff role", () => {
+    beforeEach(() => {
+      auth.isStaff = false;
+      auth.role = "admin";
+    });
+
+    it("has no students tab on mobile and lands on My Schedule", () => {
+      const { tab } = render("mobile").current;
+      expect(tab.tabs).toEqual(["mine", "staff"]);
+      expect(tab.tab).toBe("mine");
+    });
+
+    it("cannot reach the students tab with ?view=student on mobile", () => {
+      const { tab } = render("mobile", "/schedule?view=student").current;
+      expect(tab.tab).toBe("mine");
+    });
+
+    it("has only the staff tab on mobile without a display name", () => {
+      auth.user = { id: "me-1" };
+      const { tab } = render("mobile").current;
+      expect(tab.tabs).toEqual(["staff"]);
+      expect(tab.tab).toBe("staff");
+      expect(tab.isStaffTab).toBe(true);
+    });
+
+    it("keeps all three tabs on desktop", () => {
+      const { tab } = render("desktop").current;
+      expect(tab.tabs).toEqual(["student", "mine", "staff"]);
+      expect(tab.tab).toBe("student");
+    });
+
+    it("an admin who also holds the staff role keeps the students tab", () => {
+      auth.isStaff = true;
+      const { tab } = render("mobile").current;
+      expect(tab.tabs).toEqual(["student", "mine", "staff"]);
+    });
+  });
+
+  it("keeps the students tab for staff+parent on mobile", () => {
+    auth.canPickSchedule = true;
+    const { tab } = render("mobile").current;
+    expect(tab.tabs).toEqual(["student", "mine", "staff"]);
   });
 
   it("reads ?view=staff&selected= into the staff key", () => {

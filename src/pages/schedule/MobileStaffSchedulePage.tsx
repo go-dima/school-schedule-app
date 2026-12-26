@@ -83,7 +83,6 @@ const MobileStaffScheduleContent: React.FC = () => {
           onSelect: staffStudent.select,
           onAdd: staffStudent.add,
           defaultGrade: view.grade,
-          offerOnly: !staffStudent.active,
         }}
         staff={{
           members: staffMembers,

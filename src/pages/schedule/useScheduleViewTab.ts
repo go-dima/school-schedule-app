@@ -7,6 +7,7 @@ import { trackWithActor, AnalyticsEvent } from "../../utils/analytics";
 import {
   resolveScheduleTab,
   scheduleTabs,
+  studentsTabAvailable,
   viewParamFor,
   type ScheduleTab,
 } from "./scheduleView";
@@ -19,10 +20,16 @@ import {
 // Only class managers (admin/staff/moderator) may enter either; the param
 // is ignored for everyone else.
 export function useScheduleViewTab({ platform }: { platform: UiMode }) {
-  const { user, currentRole, permissions } = useAuth();
+  const { user, currentRole, roleFlags, permissions } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const canUseStaffView = permissions.canManageClasses;
   const canUseMyView = canUseStaffView && !!user?.displayName;
+  // An admin or moderator alone has no students tab on the phone.
+  const canUseStudentsTab = studentsTabAvailable({
+    platform,
+    canPickSchedule: permissions.canPickSchedule,
+    isStaff: roleFlags.isStaff,
+  });
   const viewParam = searchParams.get("view");
   // Staff on mobile land on My Schedule when the URL names no view.
   const tab = resolveScheduleTab({
@@ -31,6 +38,7 @@ export function useScheduleViewTab({ platform }: { platform: UiMode }) {
     canUseStaffView,
     canUseMyView,
     canPickSchedule: permissions.canPickSchedule,
+    canUseStudentsTab,
   });
   const isStaffTab = tab === "staff";
   const isMyView = tab === "mine";
@@ -51,6 +59,7 @@ export function useScheduleViewTab({ platform }: { platform: UiMode }) {
           platform,
           canUseMyView,
           canPickSchedule: permissions.canPickSchedule,
+          canUseStudentsTab,
         });
         if (param === null) {
           next.delete("view");
@@ -85,7 +94,7 @@ export function useScheduleViewTab({ platform }: { platform: UiMode }) {
 
   return {
     tab,
-    tabs: scheduleTabs({ canUseStaffView, canUseMyView }),
+    tabs: scheduleTabs({ canUseStaffView, canUseMyView, canUseStudentsTab }),
     isStaffTab,
     isMyView,
     isStaffView,
