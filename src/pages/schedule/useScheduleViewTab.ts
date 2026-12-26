@@ -86,8 +86,6 @@ export function useScheduleViewTab({ platform }: { platform: UiMode }) {
   return {
     tab,
     tabs: scheduleTabs({ canUseStaffView, canUseMyView }),
-    canUseStaffView,
-    canUseMyView,
     isStaffTab,
     isMyView,
     isStaffView,

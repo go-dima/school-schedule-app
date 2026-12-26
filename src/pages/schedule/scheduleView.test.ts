@@ -179,7 +179,7 @@ describe("viewParamFor", () => {
 });
 
 // The tab list the Schedule page offers, in on-screen order for RTL (first =
-// rightmost). Pinned to what SchedulePage built inline before it was moved.
+// rightmost). The same list SchedulePage built inline before it was moved.
 describe("scheduleTabs", () => {
   const tabsFor = (role: Role) =>
     scheduleTabs({

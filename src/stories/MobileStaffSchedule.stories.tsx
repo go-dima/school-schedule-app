@@ -191,6 +191,15 @@ export const StudentSelectedTappable: Story = {
   },
 };
 
+/** The student's week failed to load: the error above an empty week. */
+export const StudentsError: Story = {
+  args: {
+    tab: "student",
+    students: studentPicked("student-3"),
+    error: "Failed to load the schedule",
+  },
+};
+
 export const StudentGridLoading: Story = {
   args: {
     tab: "student",
@@ -212,6 +221,16 @@ export const StaffSelected: Story = {
 /** The staff list still loading: the picker waits. */
 export const StaffListLoading: Story = {
   args: { tab: "staff", staff: staffPicked(undefined, true) },
+};
+
+/** The member's week failed to load: the error above an empty week. */
+export const StaffError: Story = {
+  args: {
+    tab: "staff",
+    staff: staffPicked(staffKeyToParam(MEMBERS[0].key)),
+    error: "Failed to load the staff schedule",
+    staffWeek: EMPTY_STAFF_VIEW,
+  },
 };
 
 export const StaffGridLoading: Story = {

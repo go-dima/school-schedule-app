@@ -1,6 +1,11 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react";
-import { MemoryRouter, useLocation } from "react-router-dom";
+import {
+  MemoryRouter,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+} from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const STAFF_ID = "0b1f6b7e-3a52-4b9e-9d0a-1c2d3e4f5a6b";
@@ -36,15 +41,24 @@ const { AnalyticsEvent } = await import("../../utils/analytics");
 const { useScheduleViewTab } = await import("./useScheduleViewTab");
 
 // The hook's result and the URL it writes, side by side.
-const render = (platform: "desktop" | "mobile", url = "/schedule") =>
+const render = (
+  platform: "desktop" | "mobile",
+  url = "/schedule",
+  history: string[] = []
+) =>
   renderHook(
     () => ({
       tab: useScheduleViewTab({ platform }),
       search: useLocation().search,
+      pathname: useLocation().pathname,
+      navigate: useNavigate(),
+      navigationType: useNavigationType(),
     }),
     {
       wrapper: ({ children }) => (
-        <MemoryRouter initialEntries={[url]}>{children}</MemoryRouter>
+        <MemoryRouter initialEntries={[...history, url]}>
+          {children}
+        </MemoryRouter>
       ),
     }
   ).result;
@@ -77,7 +91,6 @@ describe("useScheduleViewTab", () => {
     auth.user = { id: "me-1" };
     const { tab } = render("mobile").current;
     expect(tab.tab).toBe("student");
-    expect(tab.canUseMyView).toBe(false);
     expect(tab.tabs).toEqual(["student", "staff"]);
   });
 
@@ -183,5 +196,18 @@ describe("useScheduleViewTab", () => {
     );
     act(() => result.current.tab.selectStaff(undefined));
     expect(trackWithActor).not.toHaveBeenCalled();
+  });
+
+  // The URL state is a view, not a step: switching tabs or picking a member
+  // replaces the entry, so Back leaves the page instead of walking tabs.
+  it("setTab and selectStaff replace the history entry, never push", () => {
+    const result = render("desktop", "/schedule?view=staff", ["/elsewhere"]);
+    act(() => result.current.tab.setTab("mine"));
+    expect(result.current.navigationType).toBe("REPLACE");
+    act(() => result.current.tab.selectStaff(STAFF_ID));
+    expect(result.current.navigationType).toBe("REPLACE");
+    // One Back leaves the page: no entry was added for the tab or the pick.
+    act(() => result.current.navigate(-1));
+    expect(result.current.pathname).toBe("/elsewhere");
   });
 });
