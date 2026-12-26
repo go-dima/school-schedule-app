@@ -1,15 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render } from "@testing-library/react";
 import type { TableProps } from "antd";
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import "../utils/i18n";
 import { stubMatchMedia } from "../testUtils/antdDom";
 import { AppTable } from "./AppTable";
@@ -30,7 +22,6 @@ vi.mock("antd", async importOriginal => {
 describe("AppTable columns handed to antd", () => {
   beforeAll(stubMatchMedia);
   afterEach(cleanup);
-  afterAll(() => vi.restoreAllMocks());
 
   it("drops the card hints (card, cardOrder) in mobile mode", () => {
     render(
