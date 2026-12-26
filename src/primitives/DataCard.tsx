@@ -16,7 +16,7 @@ export interface DataCardProps
   extends Omit<CardProps, "title" | "extra" | "actions"> {
   title: React.ReactNode;
   /** In the title row's far corner (the reading start's opposite: the
-   *  left in RTL). Buttons here are at least `--touch-target` tall. */
+   *  left in RTL). Buttons here are 44px tall in mobile mode (the theme). */
   actions?: React.ReactNode;
   /** What qualifies the title, in the title row after it: shown smaller,
    *  grey and in parentheses ("Art (Alon)"). Ends in an ellipsis before the
