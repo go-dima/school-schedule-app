@@ -1,12 +1,12 @@
-import React, { useCallback, useState } from "react";
+import React, { useState } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { ScheduleCatalogProvider } from "../../contexts/ScheduleCatalogContext";
 import SchedulePage from "./SchedulePage";
 import { useChildScheduleController } from "./useChildScheduleController";
-import { buildDayAgenda } from "./dayAgenda";
 import { scheduleCapabilities } from "./scheduleCapabilities";
 import { MobileScheduleView } from "./MobileScheduleView";
-import { SlotPickerDrawer, type PickedSlot } from "./SlotPickerDrawer";
+import { SlotPickerDrawer } from "./SlotPickerDrawer";
+import { useChildDayView } from "./useChildDayView";
 
 // The mobile page's controls: a read-only view of the committed schedule.
 const caps = scheduleCapabilities("mobile");
@@ -22,44 +22,15 @@ const MobileScheduleContent: React.FC = () => {
     useChildScheduleController();
 
   const [now] = useState(() => new Date());
-  // The tapped slot stays set while the sheet closes, so it can animate out.
-  const [pickedSlot, setPickedSlot] = useState<PickedSlot | null>(null);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const entriesForDay = useCallback(
-    (day: number) =>
-      buildDayAgenda({
-        day,
-        timeSlots: catalog.timeSlots,
-        weeklySchedule: catalog.weekly,
-        selectedClassIds: selection.ids,
-        userSelections: selection.schedule,
-        overrides: overrides.list,
-        userGrade: view.grade,
-        childGroupNumber: selection.trackChild?.groupNumber,
-      }),
-    [
-      catalog.timeSlots,
-      catalog.weekly,
-      selection.ids,
-      selection.schedule,
-      overrides.list,
-      view.grade,
-      selection.trackChild?.groupNumber,
-    ]
+  const { entriesForDay, onSlotTap, pickerProps } = useChildDayView(
+    { catalog, selection, overrides, view },
+    caps
   );
 
   const handleRefresh = () => {
     catalog.reload();
     selection.refetch();
   };
-
-  const onSlotTap =
-    caps.canPickClasses && selection.canSelect
-      ? (day: number, timeSlot: PickedSlot["timeSlot"]) => {
-          setPickedSlot({ day, timeSlot });
-          setPickerOpen(true);
-        }
-      : undefined;
 
   return (
     <>
@@ -84,21 +55,7 @@ const MobileScheduleContent: React.FC = () => {
         handleParentChildSelect={child.select}
         onSlotTap={onSlotTap}
       />
-      <SlotPickerDrawer
-        slot={pickedSlot}
-        open={pickerOpen}
-        onClose={() => setPickerOpen(false)}
-        weeklySchedule={catalog.weekly}
-        timeSlots={catalog.timeSlots}
-        userGrade={view.grade}
-        childGroupNumber={selection.trackChild?.groupNumber}
-        selectedClassIds={selection.ids}
-        userSelections={selection.schedule}
-        lockedClassIds={[...selection.lockedIds]}
-        draftPickedClassIds={[...selection.draftIds]}
-        onSelect={selection.select}
-        onUnselect={selection.unselect}
-      />
+      <SlotPickerDrawer {...pickerProps} />
     </>
   );
 };
