@@ -29,7 +29,13 @@ export interface AppTablePagination {
  *  title). */
 export type CardSlot = "subtitle" | "meta" | "line" | "aside";
 
-export type AppTableColumn<T> = ColumnType<T> & { card?: CardSlot };
+export type AppTableColumn<T> = ColumnType<T> & {
+  card?: CardSlot;
+  /** Where the column goes among the others of its slot (ascending; default
+   *  0; equal numbers keep the table's order), when the card's order is not
+   *  the table's. */
+  cardOrder?: number;
+};
 export type AppTableColumns<T> = (AppTableColumn<T> | ColumnGroupType<T>)[];
 
 export interface AppTableProps<T extends object>
@@ -150,8 +156,11 @@ export function AppTable<T extends object>({
     column => column.key !== ACTIONS_COLUMN_KEY
   );
   const titleColumn = cardColumns.find(column => !column.card);
+  // Array.prototype.sort is stable: equal cardOrder keeps the table's order.
   const inSlot = (slot: CardSlot) =>
-    cardColumns.filter(column => column.card === slot);
+    cardColumns
+      .filter(column => column.card === slot)
+      .sort((a, b) => (a.cardOrder ?? 0) - (b.cardOrder ?? 0));
   const actionsColumn = leaves.find(
     column => column.key === ACTIONS_COLUMN_KEY
   );

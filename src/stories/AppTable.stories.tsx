@@ -218,7 +218,9 @@ const slotColumns: AppTableColumns<Slotted> = [
     title: "נרשמים",
     dataIndex: "count",
     key: "count",
-    card: "meta",
+    card: "aside",
+    // The table has it before the type; the card has it last.
+    cardOrder: 1,
     render: (count: number) => (
       <span>
         <TeamOutlined /> {count}
