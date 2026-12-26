@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { MoreOutlined } from "@ant-design/icons";
-import { AppTable, Button, Dropdown, PageCard, Tag } from "@/primitives";
+import { MoreOutlined, TeamOutlined } from "@ant-design/icons";
+import { AppTable, Button, Dropdown, PageCard, Space, Tag } from "@/primitives";
+import type { AppTableColumns } from "@/primitives";
 
 interface Row {
   id: string;
@@ -184,4 +185,71 @@ export const MobileMedium: Story = {
 export const MobileExpanded: Story = {
   parameters: { mode: "mobile", container: "expanded" },
   render: MobileCards.render,
+};
+
+// The `card` hints (ADR 0007): teacher after the name, grade and count in the
+// meta line, the time a bare line, the type tags on the far side. The desktop
+// table ignores them.
+interface Slotted extends Row {
+  count: number;
+  time: string;
+  types: string[];
+}
+
+const slotted: Slotted[] = rows.map((row, i) => ({
+  ...row,
+  count: i,
+  time: "ראשון 08:00 - 08:45",
+  types: i % 2 ? ["חובה"] : ["בחירה", "שיעור כפול", "קבוצה 1"],
+}));
+
+const slotColumns: AppTableColumns<Slotted> = [
+  { title: "שיעור", dataIndex: "title", key: "title" },
+  { title: "מורה", dataIndex: "teacher", key: "teacher", card: "subtitle" },
+  {
+    title: "שכבה",
+    dataIndex: "grade",
+    key: "grade",
+    card: "meta",
+    render: (grade: string) => <Tag color="geekblue">{grade}</Tag>,
+  },
+  {
+    title: "נרשמים",
+    dataIndex: "count",
+    key: "count",
+    card: "meta",
+    render: (count: number) => (
+      <span>
+        <TeamOutlined /> {count}
+      </span>
+    ),
+  },
+  { title: "זמן", dataIndex: "time", key: "time", card: "line" },
+  {
+    title: "סוג",
+    dataIndex: "types",
+    key: "types",
+    card: "aside",
+    render: (types: string[]) => (
+      <Space direction="vertical" size="small">
+        {types.map(type => (
+          <Tag key={type}>{type}</Tag>
+        ))}
+      </Space>
+    ),
+  },
+  { title: "חדר", dataIndex: "grade", key: "room" },
+  mobileColumns[mobileColumns.length - 1],
+];
+
+export const MobileSlots: Story = {
+  ...mobile,
+  render: () => (
+    <AppTable<Slotted>
+      columns={slotColumns}
+      dataSource={slotted}
+      rowKey="id"
+      pagination={{ pageSize: 20, noun: "שיעורים" }}
+    />
+  ),
 };

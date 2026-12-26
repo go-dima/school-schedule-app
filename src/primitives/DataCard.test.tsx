@@ -111,4 +111,97 @@ describe("DataCard", () => {
     expect(id).toBeTruthy();
     expect(document.getElementById(id as string)?.textContent).toBe("מתמטיקה");
   });
+
+  describe("slots", () => {
+    const follows = (a: Element, b: Element) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+    it("puts the subtitle after the name, inside the title", () => {
+      render(<DataCard title="מתמטיקה" subtitle="אלון" rows={rows} />);
+
+      const title = document.querySelector(".data-card__title") as HTMLElement;
+      const subtitle = screen.getByText("אלון");
+      expect(subtitle.classList.contains("data-card__subtitle")).toBe(true);
+      expect(title.contains(subtitle)).toBe(true);
+      expect(follows(screen.getByText("מתמטיקה"), subtitle)).toBe(true);
+      // The title still names the card.
+      const id = root().getAttribute("aria-labelledby") as string;
+      expect(document.getElementById(id)?.textContent).toContain("מתמטיקה");
+    });
+
+    it("puts the meta before the rows, in the main part, and the aside after it", () => {
+      render(
+        <DataCard
+          title="מתמטיקה"
+          meta={[<span key="grade">כיתה א</span>]}
+          aside={[<span key="type">חובה</span>]}
+          rows={rows}
+        />
+      );
+
+      const main = document.querySelector(".data-card__main") as HTMLElement;
+      const meta = main.querySelector(".data-card__meta") as HTMLElement;
+      const list = main.querySelector(".data-card__rows") as HTMLElement;
+      const aside = document.querySelector(".data-card__aside") as HTMLElement;
+      expect(meta.textContent).toBe("כיתה א");
+      expect(main.contains(aside)).toBe(false);
+      // DOM order is the visual order: no CSS reordering.
+      expect(follows(meta, list)).toBe(true);
+      expect(follows(main, aside)).toBe(true);
+      expect(aside.textContent).toBe("חובה");
+      expect(document.querySelector(".data-card__body")?.contains(main)).toBe(
+        true
+      );
+    });
+
+    it("leaves out the meta and the aside when the lists are empty", () => {
+      render(<DataCard title="מתמטיקה" meta={[]} aside={[]} rows={rows} />);
+
+      expect(document.querySelector(".data-card__body")).toBeNull();
+    });
+
+    it("adds no wrapper when there is no meta and no aside", () => {
+      render(<DataCard title="מתמטיקה" subtitle="אלון" rows={rows} />);
+
+      for (const name of ["body", "main", "meta", "aside"]) {
+        expect(document.querySelector(`.data-card__${name}`)).toBeNull();
+      }
+      expect(
+        root().querySelector(".ant-card-body > .data-card__rows")
+      ).not.toBeNull();
+    });
+
+    it("keeps the aside when there are no rows", () => {
+      render(
+        <DataCard
+          title="מתמטיקה"
+          aside={[<span key="type">חובה</span>]}
+          rows={[]}
+        />
+      );
+
+      expect(document.querySelector(".data-card__aside")?.textContent).toBe(
+        "חובה"
+      );
+      expect(document.querySelector(".data-card__rows")).toBeNull();
+    });
+
+    it("lets an item that rendered nothing be hidden by CSS", () => {
+      const Nothing = () => null;
+      render(
+        <DataCard
+          title="מתמטיקה"
+          aside={[<Nothing key="a" />]}
+          meta={[<Nothing key="m" />]}
+          rows={rows}
+        />
+      );
+
+      const item = document.querySelector(".data-card__aside-item");
+      expect(item?.matches(":empty")).toBe(true);
+      expect(
+        document.querySelector(".data-card__meta-item")?.matches(":empty")
+      ).toBe(true);
+    });
+  });
 });
