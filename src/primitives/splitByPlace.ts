@@ -6,6 +6,8 @@ export interface PlacedItem {
   key: string;
   node: React.ReactNode;
   label?: string;
+  /** From `FilterPlace active`: the filter is in force. */
+  active: boolean;
 }
 
 /**
@@ -29,18 +31,24 @@ export function splitByPlace(
           return;
         }
         if (child.type === FilterPlace) {
-          const { on, label, children } = child.props as FilterPlaceProps;
+          const { on, label, active, children } =
+            child.props as FilterPlaceProps;
           const place = result[on];
           place.push({
             key: `${on}-${place.length}`,
             node: children,
             label,
+            active: active === true,
           });
           return;
         }
       }
       const place = result[defaultPlace];
-      place.push({ key: `${defaultPlace}-${place.length}`, node: child });
+      place.push({
+        key: `${defaultPlace}-${place.length}`,
+        node: child,
+        active: false,
+      });
     });
   };
   walk(nodes);

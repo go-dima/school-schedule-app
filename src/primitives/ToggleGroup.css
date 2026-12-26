@@ -83,3 +83,75 @@
 .toggle-group__option--active-purple:hover {
   background: var(--ant-purple-2);
 }
+
+/* Tinted (the `tinted` prop; the user roles): an option keeps its role colour
+   while it is off, the role colour text on a faint wash of it. An option that
+   is on is the full wash, bold, with a thin ring, so the state does not rest
+   on colour alone. Colours, not opacity, so the contrast stays known (>= 4.5:1;
+   the test in ToggleGroup.contrast.test.ts reads the steps below). Same
+   palette as the active states above and the role Tags (antd presets). It
+   works wherever the group is; a host (the filters sheet) only sets density. */
+.toggle-group--tinted .toggle-group__option--color-red {
+  --tint-bg: var(--ant-red-1);
+  --tint-fg: var(--ant-red-8);
+  --tint-ring: var(--ant-red-4);
+}
+
+.toggle-group--tinted .toggle-group__option--color-orange {
+  --tint-bg: var(--ant-orange-1);
+  --tint-fg: var(--ant-orange-8);
+  --tint-ring: var(--ant-orange-4);
+}
+
+.toggle-group--tinted .toggle-group__option--color-blue {
+  --tint-bg: var(--ant-blue-1);
+  --tint-fg: var(--ant-blue-8);
+  --tint-ring: var(--ant-blue-4);
+}
+
+.toggle-group--tinted .toggle-group__option--color-green {
+  --tint-bg: var(--ant-green-1);
+  --tint-fg: var(--ant-green-8);
+  --tint-ring: var(--ant-green-4);
+}
+
+.toggle-group--tinted .toggle-group__option--color-purple {
+  --tint-bg: var(--ant-purple-1);
+  --tint-fg: var(--ant-purple-8);
+  --tint-ring: var(--ant-purple-4);
+}
+
+/* Off: half the wash, on white. */
+.toggle-group--tinted .toggle-group__option--tinted {
+  background: color-mix(in srgb, var(--tint-bg) 50%, #fff);
+  color: var(--tint-fg);
+}
+
+/* On. */
+.toggle-group--tinted .toggle-group__option--tinted.toggle-group__option--on {
+  background: var(--tint-bg);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--tint-ring);
+}
+
+/* The focus ring is the one ring on a focused option (the outline is drawn
+   inside, the group clips its edge), so it does not stack with the "on" one. */
+.toggle-group--tinted
+  .toggle-group__option--tinted.toggle-group__option--on:focus-visible {
+  box-shadow: none;
+}
+
+.toggle-group--tinted .toggle-group__option--tinted:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The bold label's width, reserved (data-label, set by ToggleGroup), so an
+   option that turns on does not rewrap or move its neighbours. */
+.toggle-group--tinted .toggle-group__option--tinted::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}

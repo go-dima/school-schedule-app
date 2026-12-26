@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Space } from "antd";
-import { ActionButton } from "./ActionButton";
 import { AppButton } from "./AppButton";
+import { RefreshButton } from "./RefreshButton";
 import { splitByPlace } from "./splitByPlace";
 import type { PlacedItem } from "./splitByPlace";
 import { FiltersSheet, FiltersSheetButton } from "./FiltersSheet";
@@ -43,13 +43,6 @@ interface FiltersBarProps {
    */
   disabled?: boolean;
   /**
-   * Mobile mode (ADR 0007): the number of filters in force inside the sheet,
-   * shown on the button as "סינון (n)". The filters on the bar are visible
-   * and not counted. The page counts, since only it knows what "in force"
-   * means for each filter.
-   */
-  activeCount?: number;
-  /**
    * Clears every filter, the visible ones too. Mobile mode: the sheet gets a
    * "נקה" button for it.
    */
@@ -77,7 +70,9 @@ interface FiltersBarProps {
 // phone (sheet): page filters, "סינון", refresh icon | the actions, one row.
 // Keyboard Tab order follows the DOM, so it also runs right to left.
 // In mobile mode the filters marked for the sheet move into it (see
-// FilterPlace); callers never read the mode.
+// FilterPlace); callers never read the mode. The button's "(n)" counts the
+// sheet filters that say `<FilterPlace active>`: the bar knows where each
+// filter is, the page only whether it is set.
 export const FiltersBar: React.FC<FiltersBarProps> = props => {
   const mode = usePrimitivesMode();
   if (mode === "mobile" && props.sheetOnMobile !== false) {
@@ -98,22 +93,54 @@ export const FiltersBar: React.FC<FiltersBarProps> = props => {
       );
     }
   }
-  const { children, actions, onClearAll, clearLabel } = props;
+  return <DesktopFiltersBar {...props} />;
+};
+
+// The groups are the bar's own elements with its own classes
+// (`filters-bar__filters`, `filters-actions`), so no rule hangs on antd's
+// markup. Desktop keeps antd's Space for them, so its spacing is as it was.
+function DesktopFiltersBar({
+  children,
+  actions,
+  variant,
+  canRefresh,
+  onRefresh,
+  refreshing,
+  refreshLabel,
+  disabled = false,
+  onClearAll,
+  clearLabel,
+}: FiltersBarProps) {
   return (
-    <Bar
-      {...props}
+    <BarShell
+      variant={variant}
+      disabled={disabled}
       filters={
-        <>
+        <Space wrap className="filters-bar__filters">
           {children}
           {onClearAll && clearLabel && (
             <AppButton onClick={onClearAll}>{clearLabel}</AppButton>
           )}
-        </>
+        </Space>
       }
-      actions={actions}
+      actions={
+        (actions || canRefresh) && (
+          <Space className="filters-actions">
+            {canRefresh && (
+              <RefreshButton
+                onRefresh={onRefresh}
+                refreshing={refreshing}
+                disabled={disabled}
+                label={refreshLabel}
+              />
+            )}
+            {actions}
+          </Space>
+        )
+      }
     />
   );
-};
+}
 
 interface MobileFiltersBarProps extends FiltersBarProps {
   page: { filters: PlacedItem[]; actions: PlacedItem[] };
@@ -123,53 +150,60 @@ interface MobileFiltersBarProps extends FiltersBarProps {
 // The mobile bar: the page filters, then the "סינון" button and the refresh
 // icon (on screen, to their left) on one row; the actions (Add) on a row of
 // their own; the rest is in the sheet. Refresh is not an action here: it is
-// secondary, so it is an icon next to the filters button.
-function MobileFiltersBar(props: MobileFiltersBarProps) {
-  const {
-    page,
-    inSheet,
-    activeCount,
-    onClearAll,
-    canRefresh,
-    onRefresh,
-    refreshing,
-    refreshLabel,
-    disabled = false,
-  } = props;
+// secondary, so it is an icon next to the filters button. The groups are
+// plain flex wrappers with the bar's classes (`filters-bar__item` around each
+// control, `filters-bar__tail` for the button and the icon), which are what
+// the mobile CSS hangs on.
+function MobileFiltersBar({
+  page,
+  inSheet,
+  variant,
+  onClearAll,
+  canRefresh,
+  onRefresh,
+  refreshing,
+  refreshLabel,
+  disabled = false,
+}: MobileFiltersBarProps) {
   const [open, setOpen] = useState(false);
-  const nodes = (items: PlacedItem[]) =>
-    items.map(item => (
-      <React.Fragment key={item.key}>{item.node}</React.Fragment>
+  const items = (list: PlacedItem[]) =>
+    list.map(item => (
+      <div key={item.key} className="filters-bar__item">
+        {item.node}
+      </div>
     ));
   return (
-    <Bar
-      {...props}
+    <BarShell
+      variant={variant}
+      disabled={disabled}
       className="filters-section--mobile"
-      canRefresh={false}
       filters={
-        <>
-          {nodes(page.filters)}
+        <div className="filters-bar__filters">
+          {items(page.filters)}
           <div className="filters-bar__tail">
             <FiltersSheetButton
-              activeCount={activeCount}
+              activeCount={inSheet.filter(item => item.active).length}
               open={open}
               disabled={disabled}
               onClick={() => setOpen(true)}
             />
             {canRefresh && (
-              <ActionButton
-                action="refresh"
+              <RefreshButton
                 iconOnly
-                onClick={onRefresh}
+                onRefresh={onRefresh}
+                refreshing={refreshing}
                 disabled={disabled}
-                loading={refreshing}>
-                {refreshLabel}
-              </ActionButton>
+                label={refreshLabel}
+              />
             )}
           </div>
-        </>
+        </div>
       }
-      actions={page.actions.length > 0 ? nodes(page.actions) : undefined}
+      actions={
+        page.actions.length > 0 && (
+          <div className="filters-actions">{items(page.actions)}</div>
+        )
+      }
       after={
         <FiltersSheet
           open={open}
@@ -183,29 +217,28 @@ function MobileFiltersBar(props: MobileFiltersBarProps) {
   );
 }
 
-interface BarProps extends FiltersBarProps {
-  /** The filters group content. */
-  filters: React.ReactNode;
-  /** The actions group content, after the built-in refresh. */
-  actions?: React.ReactNode;
+interface BarShellProps {
+  variant?: "boxed" | "flat";
+  disabled: boolean;
   className?: string;
+  /** The filters group element. */
+  filters: React.ReactNode;
+  /** The actions group element, or nothing when the bar has none. */
+  actions?: React.ReactNode;
   /** Rendered after the row (a portal, so it takes no room). */
   after?: React.ReactNode;
 }
 
-// The shared layout: the filters group, then the actions group.
-function Bar({
+// The shared shell: the fieldset, then the row of the filters group and the
+// actions group.
+function BarShell({
+  variant = "boxed",
+  disabled,
+  className,
   filters,
   actions,
-  className,
   after,
-  variant = "boxed",
-  canRefresh = false,
-  onRefresh,
-  refreshing,
-  refreshLabel,
-  disabled = false,
-}: BarProps) {
+}: BarShellProps) {
   return (
     <fieldset
       className={`filters-section filters-section--${variant}${
@@ -213,22 +246,10 @@ function Bar({
       }${className ? ` ${className}` : ""}`}
       disabled={disabled}
       aria-disabled={disabled}>
-      <div className="filters-row">
-        <Space wrap>{filters}</Space>
-        {(actions || canRefresh) && (
-          <Space className="filters-actions">
-            {canRefresh && (
-              <ActionButton
-                action="refresh"
-                onClick={onRefresh}
-                disabled={disabled}
-                loading={refreshing}>
-                {refreshLabel}
-              </ActionButton>
-            )}
-            {actions}
-          </Space>
-        )}
+      <div
+        className={`filters-row${actions ? "" : " filters-row--filters-only"}`}>
+        {filters}
+        {actions}
       </div>
       {after}
     </fieldset>

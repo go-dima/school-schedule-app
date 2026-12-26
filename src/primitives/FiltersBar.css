@@ -32,34 +32,23 @@
    the bars' long-standing on-screen order (#249). Packing is mirrored to
    match the old ltr groups: flex-start is the right edge, flex-end the
    left. */
-.filters-row > .ant-space:first-child {
+.filters-row > .filters-bar__filters {
   flex: 1;
   min-width: 300px;
 }
 
-.filters-row > .ant-space:last-child {
+.filters-row > .filters-actions {
   flex-shrink: 0;
 }
 
-/* Stacked bar. 764px = the widest the bar is at a 768px window (the flat
-   bar of a full-width page story; in the app 664px boxed to 690px flat in
-   the desktop shell, 680px in the mobile shell), so every bar that stacked
-   at 768px still does. At a 1024px window the narrowest bar is 816px, so it
-   stays one row there. */
-@container filters-bar (max-width: 764px) {
-  .filters-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .filters-row > .ant-space {
-    justify-content: flex-end;
-  }
-
-  .filters-row > .ant-space:last-child {
-    justify-content: flex-start;
-  }
+/* A row that is only the filters group (no actions, no refresh) does not
+   shrink either. */
+.filters-row--filters-only > .filters-bar__filters {
+  flex-shrink: 0;
 }
+
+/* The bar's one stacking threshold is the container query at the end of this
+   file, which holds every stacked rule (the row, and the mobile Add row). */
 
 /* Two deliberate variants:
    - boxed (default): gradient "card" look for the admin table pages
@@ -77,7 +66,7 @@
 /* Pack the filters to the right edge of their flex:1 box (flex-start in
    RTL), so filters and actions land at opposite ends of the bar, as they
    always have. */
-.filters-section--boxed .filters-row > .ant-space:first-child {
+.filters-section--boxed .filters-bar__filters {
   justify-content: flex-start;
 }
 
@@ -95,7 +84,7 @@
 
 /* .filters-row is space-between internally, but as a flex item here it
    shrinks to its content width by default -- giving it no room to actually
-   spread its two Space groups apart. Stretch it to fill .filters-section--flat
+   spread its two groups apart. Stretch it to fill .filters-section--flat
    so space-between has somewhere to put the space. The base .filters-row rules
    above also give the first Space `flex: 1` and the last `flex-shrink: 0`,
    tuned for the boxed variant's original content split -- flex:1 on the
@@ -106,8 +95,8 @@
   width: 100%;
 }
 
-.filters-section--flat .filters-row > .ant-space:first-child,
-.filters-section--flat .filters-row > .ant-space:last-child {
+.filters-section--flat .filters-bar__filters,
+.filters-section--flat .filters-actions {
   flex: 0 0 auto;
   min-width: 0;
 }
@@ -137,35 +126,38 @@
 }
 
 /* Mobile mode (ADR 0007): the filters group holds the page filters and the
-   "סינון" button, on one line. The search takes what the button leaves, so
+   "סינון" button, on one line. Its items are the bar's own wrappers (a plain
+   flex row, no antd Space): the search item takes what the button leaves, so
    it gives up its desktop floors (the 200px, and the filter-control--N ones):
    two classes beat those one-class rules. The bar still stacks by its own
-   width, as above. */
-.filters-section--mobile .filters-row > .ant-space:first-child {
+   width, below. */
+.filters-section--mobile .filters-bar__filters {
+  display: flex;
   flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
 }
 
-.filters-section--mobile
-  .filters-row
-  > .ant-space:first-child
-  > .ant-space-item:not(:last-child) {
+.filters-section--mobile .filters-bar__filters > .filters-bar__item {
   flex: 1;
   min-width: 0;
 }
 
-/* A search with its label (FilterField is a Space): the label keeps its
-   width, the search takes the rest. */
-.filters-section--mobile .filters-row .ant-space-item > .ant-space {
+.filters-section--mobile .filters-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A search with its label (FilterField): the label keeps its width, the
+   control takes the rest. */
+.filters-section--mobile .filter-field {
   display: flex;
   width: 100%;
 }
 
-.filters-section--mobile
-  .filters-row
-  .ant-space-item
-  > .ant-space
-  > :last-child {
+.filters-section--mobile .filter-field__control {
   flex: 1;
   min-width: 0;
 }
@@ -207,28 +199,42 @@
 }
 
 /* A search says what it is in its placeholder (its aria-label too): the
-   FilterField that asks for it (labelHiddenOnPhone) loses its label (it was
-   ~50px of a 325px row). Any other field keeps its label on the bar. */
-.filters-section--mobile .filter-field__label--phone-hidden {
+   FilterField that asks for it (compactHidesLabel) loses its label (it was
+   ~50px of a 325px row), and the gap with it. Any other field keeps its label
+   on the bar. */
+.filters-section--mobile .filter-field__label--compact-hidden {
   display: none;
 }
 
-/* ...and so does the Space item around it, or its gap would stay as an empty
-   8px beside the search. */
-.filters-section--mobile
-  .ant-space-item:has(> .filter-field__label--phone-hidden) {
-  display: none;
-}
-
-/* Stacked mobile bar: the actions (Add) are one full-width row, the easiest
-   target on the page, instead of a content-sized button at one end. */
+/* Stacked bar. 764px = the widest the bar is at a 768px window (the flat
+   bar of a full-width page story; in the app 664px boxed to 690px flat in
+   the desktop shell, 680px in the mobile shell), so every bar that stacked
+   at 768px still does. At a 1024px window the narrowest bar is 816px, so it
+   stays one row there. The one threshold: FiltersBar.css.test.ts keeps it
+   to one query. */
 @container filters-bar (max-width: 764px) {
+  .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* The flat bar packs its filters to the left edge (flex-end in RTL) over
+     its actions, unless they are all it has. */
+  .filters-section--flat .filters-bar__filters {
+    justify-content: flex-end;
+  }
+
+  .filters-section--flat .filters-row--filters-only > .filters-bar__filters {
+    justify-content: flex-start;
+  }
+
+  /* The mobile actions (Add) are one full-width row, the easiest target on
+     the page, instead of a content-sized button at one end. */
   .filters-section--mobile .filters-actions {
-    display: flex;
     width: 100%;
   }
 
-  .filters-section--mobile .filters-actions > .ant-space-item {
+  .filters-section--mobile .filters-actions > .filters-bar__item {
     flex: 1;
   }
 
