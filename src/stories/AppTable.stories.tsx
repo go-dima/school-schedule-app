@@ -205,7 +205,7 @@ const slotted: Slotted[] = rows.map((row, i) => ({
 }));
 
 const slotColumns: AppTableColumns<Slotted> = [
-  { title: "שיעור", dataIndex: "title", key: "title" },
+  { title: "שיעור", dataIndex: "title", key: "title", card: "title" },
   { title: "מורה", dataIndex: "teacher", key: "teacher", card: "subtitle" },
   {
     title: "שכבה",

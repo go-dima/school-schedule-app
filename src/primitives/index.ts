@@ -56,7 +56,7 @@ export type {
   TableProps,
   ThemeConfig,
 } from "antd";
-export type { ColumnsType } from "antd/es/table";
+export type { TableColumnsType as ColumnsType } from "antd";
 export { default as heIL } from "antd/locale/he_IL";
 
 // The app theme.
@@ -73,14 +73,15 @@ export { AppForm } from "./AppForm";
 export type { AppFormProps } from "./AppForm";
 export { AppModal } from "./AppModal";
 export type { AppModalProps } from "./AppModal";
-export { ACTIONS_COLUMN_KEY, AppTable } from "./AppTable";
+export { AppTable } from "./AppTable";
+export { ACTIONS_COLUMN_KEY } from "./cardsModel";
 export type {
   AppTableColumn,
   AppTableColumns,
   AppTablePagination,
   AppTableProps,
-  CardSlot,
 } from "./AppTable";
+export type { CardSlot } from "./cardsModel";
 export { DataCard } from "./DataCard";
 export type { DataCardProps, DataCardRow } from "./DataCard";
 export { BottomSheet } from "./BottomSheet";
