@@ -248,6 +248,9 @@ describe("ToggleGroup tinted", () => {
       "toggle-group__option--color-orange"
     );
     expect(option("צוות").className).not.toContain("--active");
+    expect(option("צוות").className).toContain("toggle-group__option--tinted");
+    expect(option("צוות").className).not.toContain("toggle-group__option--on");
+    expect(option("הורה").className).toContain("toggle-group__option--on");
     expect(option("הורה").className).toContain(
       "toggle-group__option--color-blue"
     );
@@ -257,6 +260,22 @@ describe("ToggleGroup tinted", () => {
     expect(option("תלמיד").className).toContain(
       "toggle-group__option--color-green"
     );
+  });
+
+  it("carries its label in data-label, so CSS can reserve the bold width", () => {
+    render(
+      <ToggleGroup<Role>
+        multiple
+        tinted
+        options={OPTIONS}
+        value={["parent"]}
+        onChange={vi.fn()}
+      />
+    );
+
+    expect(
+      screen.getByRole("button", { name: "צוות" }).getAttribute("data-label")
+    ).toBe("צוות");
   });
 
   it("leaves a group that is not tinted as it was", () => {
@@ -273,5 +292,8 @@ describe("ToggleGroup tinted", () => {
     expect(screen.getByRole("button", { name: "צוות" }).className).toBe(
       "toggle-group__option"
     );
+    expect(
+      screen.getByRole("button", { name: "צוות" }).hasAttribute("data-label")
+    ).toBe(false);
   });
 });
