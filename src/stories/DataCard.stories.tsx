@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { TeamOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, DataCard, Dropdown, Space, Tag } from "@/primitives";
+import { formatTimeRange } from "../utils/timeSlots";
 
 const rows = [
   { key: "teacher", label: "מורה", value: "דנה לוי" },
@@ -106,7 +107,7 @@ const slots = {
     <Tag key="group">קבוצה 1</Tag>,
   ],
   rows: [
-    { key: "time", value: "ראשון 08:00 - 08:45" },
+    { key: "time", value: `ראשון ${formatTimeRange("08:00:00", "08:45:00")}` },
     { key: "room", label: "חדר", value: "12" },
     { key: "description", label: "תיאור", value: "ציור וקרמיקה" },
   ],
