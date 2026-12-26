@@ -228,3 +228,50 @@ describe("ToggleGroup (multiple)", () => {
       .forEach(b => expect((b as HTMLButtonElement).disabled).toBe(true));
   });
 });
+
+describe("ToggleGroup tinted", () => {
+  it("names its role colour on every option, on or off, and marks the group", () => {
+    render(
+      <ToggleGroup<Role>
+        multiple
+        tinted
+        options={OPTIONS}
+        value={["parent"]}
+        onChange={vi.fn()}
+      />
+    );
+
+    const group = screen.getByRole("group");
+    expect(group.classList.contains("toggle-group--tinted")).toBe(true);
+    const option = (name: string) => screen.getByRole("button", { name });
+    expect(option("צוות").className).toContain(
+      "toggle-group__option--color-orange"
+    );
+    expect(option("צוות").className).not.toContain("--active");
+    expect(option("הורה").className).toContain(
+      "toggle-group__option--color-blue"
+    );
+    expect(option("הורה").className).toContain(
+      "toggle-group__option--active-blue"
+    );
+    expect(option("תלמיד").className).toContain(
+      "toggle-group__option--color-green"
+    );
+  });
+
+  it("leaves a group that is not tinted as it was", () => {
+    render(
+      <ToggleGroup<Role>
+        multiple
+        options={OPTIONS}
+        value={["parent"]}
+        onChange={vi.fn()}
+      />
+    );
+
+    expect(screen.getByRole("group").className).toBe("toggle-group");
+    expect(screen.getByRole("button", { name: "צוות" }).className).toBe(
+      "toggle-group__option"
+    );
+  });
+});

@@ -11,6 +11,8 @@ import { ConfigProvider, PrimitivesModeProvider } from "@/primitives";
 import "../utils/i18n";
 import i18n from "../utils/i18n";
 import type { UserRole, UserWithRoles } from "@/types";
+import { ROLE_TAG_COLORS } from "../constants/roleColors";
+import { ALL_ROLES } from "../constants/roles";
 import {
   stubMatchMedia,
   visibleOptionElements,
@@ -230,6 +232,13 @@ describe("UserManagementPage filters on a phone", () => {
 
     fireEvent.click(filtersButton());
     const sheet = screen.getByRole("dialog");
+    // Each role option has the colour of its role tag, selected or not.
+    for (const role of ALL_ROLES) {
+      expect(
+        within(sheet).getByRole("button", { name: i18n.t(`roles.${role}`) })
+          .className
+      ).toContain(`toggle-group__option--color-${ROLE_TAG_COLORS[role]}`);
+    }
     fireEvent.doubleClick(
       within(sheet).getByRole("button", { name: i18n.t("roles.parent") })
     );
