@@ -43,6 +43,10 @@ export interface MobileStaffScheduleViewProps {
     onAdd: (child: Child) => void;
     /** Grade prefilled in the "add student" form. */
     defaultGrade?: number;
+    /** The viewer has no save target (admin or moderator without the staff
+     * role): no picks load, so each lesson row shows the classes on offer,
+     * not the student's schedule. A notice says so. */
+    offerOnly?: boolean;
   };
   staff: {
     members: StaffMember[];
@@ -150,6 +154,13 @@ export const MobileStaffScheduleView: React.FC<
           showIcon
           message={t("schedule.page.alerts.noChildSelected.title")}
           description={t("schedule.page.alerts.noChildSelected.description")}
+        />
+      )}
+      {showsStudents && students.selectedId && students.offerOnly && (
+        <AppAlert
+          type="info"
+          showIcon
+          message={t("schedule.page.alerts.classesOnOffer")}
         />
       )}
       {showsStaff && !staff.selected && (

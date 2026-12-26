@@ -156,6 +156,24 @@ describe("MobileStaffScheduleView", () => {
     expect(screen.getAllByRole("button").length).toBeGreaterThan(plain);
   });
 
+  it("students tab says the rows are classes on offer when there is no save target", () => {
+    const picked = {
+      list: [] as Child[],
+      selectedId: "student-1",
+      loading: false,
+      onSelect: () => {},
+      onAdd: () => {},
+    };
+    renderView({ tab: "student", students: picked });
+    expect(screen.queryByText(alerts.classesOnOffer)).toBeNull();
+    cleanup();
+    renderView({ tab: "student", students: { ...picked, offerOnly: true } });
+    expect(screen.getByText(alerts.classesOnOffer)).toBeTruthy();
+    cleanup();
+    renderView({ tab: "mine", students: { ...picked, offerOnly: true } });
+    expect(screen.queryByText(alerts.classesOnOffer)).toBeNull();
+  });
+
   it("shows a load error above the week", () => {
     renderView({ error: "boom" });
     expect(screen.getByText(he.schedule.page.error.loadData)).toBeTruthy();
