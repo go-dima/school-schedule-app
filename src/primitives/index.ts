@@ -75,6 +75,8 @@ export { AppModal } from "./AppModal";
 export type { AppModalProps } from "./AppModal";
 export { AppTable } from "./AppTable";
 export type { AppTablePagination, AppTableProps } from "./AppTable";
+export { DataCard } from "./DataCard";
+export type { DataCardProps, DataCardRow } from "./DataCard";
 export { BottomSheet } from "./BottomSheet";
 export type { BottomSheetProps } from "./BottomSheet";
 export { FormItem } from "./FormItem";
