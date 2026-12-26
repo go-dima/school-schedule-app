@@ -539,6 +539,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = () => {
   return (
     <div className="page-content">
       <AppAlert
+        hideOnMobile
         message={t("userManagement.page.alertMessage")}
         description={t("userManagement.page.alertDescription")}
         type="info"

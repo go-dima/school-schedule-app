@@ -10,7 +10,10 @@ import StudentsPage from "../pages/students/StudentsPage";
 import { AuthContext } from "../contexts/AuthContextObject";
 import { AllChildrenProvider } from "../contexts/AllChildrenContext";
 import { childrenApi } from "@/services/api";
+import { userEvent, within } from "@storybook/testing-library";
+import { MobileShell } from "./fixtures/mobileShell";
 import { mockAdminAuth } from "./fixtures/mockAuth";
+import { ROUTES } from "../routes/paths";
 import { mockAllStudents } from "./fixtures/childFixtures";
 import { StubbedApis } from "./fixtures/stubApis";
 import { never } from "./fixtures/never";
@@ -90,5 +93,45 @@ export const MobileCards: Story = {
   parameters: { mode: "mobile" },
   play: async ({ canvasElement }) => {
     await noSidewaysScroll(canvasElement);
+  },
+};
+
+// Layer 8 (#383): the whole page in the real mobile shell: the cards use the
+// width (no card around them), the bar's controls are 44px. RTL, on screen
+// right to left: the name search, "סינון" | refresh, "הוסף תלמיד".
+const MobileStudentsPage = () => (
+  <MobileShell
+    auth={mockAdminAuth}
+    path={ROUTES.STUDENTS}
+    page={<StudentsPage />}
+  />
+);
+
+export const MobilePage: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileStudentsPage />,
+  play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
+  },
+};
+
+// No students: the empty state in the page, with its own Add button.
+export const MobileEmpty: Story = {
+  parameters: { mode: "mobile", fetchStudents: async () => [] },
+  tags: ["visual-mobile"],
+  render: () => <MobileStudentsPage />,
+};
+
+// "הוסף תלמיד" opens the student form as a sheet over the page.
+export const MobileAddSheet: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileStudentsPage />,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      await within(canvasElement).findByRole("button", { name: /הוסף תלמיד/ })
+    );
+    await within(document.body).findByRole("dialog");
   },
 };

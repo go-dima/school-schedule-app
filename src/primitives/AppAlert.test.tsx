@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { AppAlert } from "./AppAlert";
+import { PrimitivesModeProvider } from "./PrimitivesModeProvider";
 
 describe("AppAlert", () => {
   afterEach(cleanup);
@@ -18,5 +19,32 @@ describe("AppAlert", () => {
     const alert = screen.getByRole("alert");
     expect(alert.classList.contains("app-alert")).toBe(true);
     expect(alert.classList.contains("extra")).toBe(true);
+  });
+
+  it("renders nothing in mobile mode when hideOnMobile is set", () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <AppAlert message="הסבר" type="info" hideOnMobile />
+      </PrimitivesModeProvider>
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("renders in desktop mode when hideOnMobile is set", () => {
+    render(
+      <PrimitivesModeProvider mode="desktop">
+        <AppAlert message="הסבר" type="info" hideOnMobile />
+      </PrimitivesModeProvider>
+    );
+    expect(screen.getByRole("alert")).toBeTruthy();
+  });
+
+  it("renders in mobile mode without hideOnMobile", () => {
+    render(
+      <PrimitivesModeProvider mode="mobile">
+        <AppAlert message="שמירה נכשלה" type="error" />
+      </PrimitivesModeProvider>
+    );
+    expect(screen.getByRole("alert")).toBeTruthy();
   });
 });

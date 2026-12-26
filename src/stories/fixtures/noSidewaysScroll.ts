@@ -6,10 +6,17 @@ import { within } from "@storybook/testing-library";
 // checked in every run, not by eye.
 export async function noSidewaysScroll(canvasElement: HTMLElement) {
   await within(canvasElement).findAllByRole("listitem");
-  const page = document.documentElement;
-  if (page.scrollWidth > page.clientWidth) {
-    throw new Error(
-      `The page scrolls sideways: ${page.scrollWidth}px of content in ${page.clientWidth}px`
-    );
+  // The page itself, and the mobile shell's content area (it scrolls on its
+  // own, so a wide child does not show on the document).
+  const scrollers = [
+    document.documentElement,
+    ...document.querySelectorAll<HTMLElement>(".mobile-app-content"),
+  ];
+  for (const scroller of scrollers) {
+    if (scroller.scrollWidth > scroller.clientWidth) {
+      throw new Error(
+        `The page scrolls sideways: ${scroller.scrollWidth}px of content in ${scroller.clientWidth}px`
+      );
+    }
   }
 }

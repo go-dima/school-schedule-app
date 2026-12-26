@@ -1,13 +1,15 @@
 import { noSidewaysScroll } from "./fixtures/noSidewaysScroll";
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent } from "@storybook/testing-library";
+import { userEvent, waitFor, within } from "@storybook/testing-library";
 import i18n from "../utils/i18n";
 import { closeFiltersSheet, openFiltersSheet } from "./fixtures/filtersSheet";
 import UserManagementPage from "../pages/UserManagementPage";
 import { AuthContext } from "../contexts/AuthContextObject";
 import { usersApi } from "@/services/api";
 import type { UserRole, UserWithRoles } from "@/types";
+import { MobileShell } from "./fixtures/mobileShell";
 import { mockAdminAuth } from "./fixtures/mockAuth";
+import { ROUTES } from "../routes/paths";
 import { StubbedApis } from "./fixtures/stubApis";
 import { never } from "./fixtures/never";
 
@@ -136,5 +138,43 @@ export const MobileCards: Story = {
   parameters: { mode: "mobile" },
   play: async ({ canvasElement }) => {
     await noSidewaysScroll(canvasElement);
+  },
+};
+
+// Layer 8 (#383): the whole page in the real mobile shell. The info box is
+// gone, the cards use the width (no card around them), the bar's controls
+// are 44px. RTL, on screen right to left: the name search, "סינון" | refresh;
+// a card is the name (rightmost), "ניהול תפקידים" in its left corner.
+const MobileUsersPage = () => (
+  <MobileShell
+    auth={mockAdminAuth}
+    path={ROUTES.USER_MANAGEMENT_LIST}
+    page={<UserManagementPage />}
+  />
+);
+
+export const MobilePage: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileUsersPage />,
+  play: async ({ canvasElement }) => {
+    await noSidewaysScroll(canvasElement);
+  },
+};
+
+// "ניהול תפקידים" on a card opens the roles form as a sheet over the page.
+export const MobileRolesSheet: Story = {
+  parameters: { mode: "mobile" },
+  tags: ["visual-mobile"],
+  render: () => <MobileUsersPage />,
+  play: async ({ canvasElement }) => {
+    // The table takes no pointer while it loads: click again until it does.
+    await waitFor(async () => {
+      const [button] = await within(canvasElement).findAllByRole("button", {
+        name: new RegExp(i18n.t("userManagement.table.manageRolesButton")),
+      });
+      await userEvent.click(button);
+    });
+    await within(document.body).findByRole("dialog");
   },
 };

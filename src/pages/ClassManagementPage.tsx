@@ -549,6 +549,7 @@ const ClassManagementPage: React.FC = () => {
   return (
     <div className="page-content">
       <AppAlert
+        hideOnMobile
         message={t("classManagement.page.managementAlertTitle")}
         description={t("classManagement.page.managementDescription")}
         type="info"
