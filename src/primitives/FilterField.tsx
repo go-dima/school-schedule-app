@@ -15,6 +15,13 @@ export const FilterLabel: React.FC<FilterLabelProps> = ({
 
 interface FilterFieldProps {
   label: string;
+  /**
+   * The mobile bar hides this label (it is the control's own name, e.g. the
+   * search's placeholder, and the bar has no room for both). Only for a
+   * control that names itself with an aria-label; any other field keeps its
+   * label on the bar. The sheet and desktop always show it.
+   */
+  labelHiddenOnPhone?: boolean;
   children: React.ReactNode;
 }
 
@@ -24,10 +31,18 @@ interface FilterFieldProps {
 // RTL: the first child renders rightmost, so the label comes first.
 export const FilterField: React.FC<FilterFieldProps> = ({
   label,
+  labelHiddenOnPhone,
   children,
 }) => (
   <Space size="small">
-    <FilterLabel label={label} className="filter-field__label" />
+    <FilterLabel
+      label={label}
+      className={
+        labelHiddenOnPhone
+          ? "filter-field__label filter-field__label--phone-hidden"
+          : "filter-field__label"
+      }
+    />
     {children}
   </Space>
 );

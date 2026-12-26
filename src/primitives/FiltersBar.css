@@ -206,15 +206,17 @@
   min-width: var(--touch-target);
 }
 
-/* The search says what it is in its placeholder: its label goes (it was
-   ~50px of a 325px row, and only on the classes page). */
-.filters-section--mobile .filter-field__label {
+/* A search says what it is in its placeholder (its aria-label too): the
+   FilterField that asks for it (labelHiddenOnPhone) loses its label (it was
+   ~50px of a 325px row). Any other field keeps its label on the bar. */
+.filters-section--mobile .filter-field__label--phone-hidden {
   display: none;
 }
 
 /* ...and so does the Space item around it, or its gap would stay as an empty
    8px beside the search. */
-.filters-section--mobile .ant-space-item:has(> .filter-field__label) {
+.filters-section--mobile
+  .ant-space-item:has(> .filter-field__label--phone-hidden) {
   display: none;
 }
 
