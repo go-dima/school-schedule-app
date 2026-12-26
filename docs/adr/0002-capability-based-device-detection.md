@@ -29,6 +29,7 @@ ADR 0001 detects the device from `navigator.userAgentData.mobile` (Chromium only
 ## Consequences
 
 - Tablet users who got desktop before now get mobile. The profile-menu switch is the remedy.
+- With the mobile layers on (#384), a tablet gets the mobile shell and also sheets, cards and the day view, at any width and orientation. The rule is unchanged; the effect is larger than the shell alone. It is checked on a real tablet in the device checklist ([mobile-device-checklist.md](../mobile-device-checklist.md)).
 - A phone with "Request desktop site" still matches the media query and gets mobile.
 - A browser that reports hover on a touch device gets desktop. One tap on the switch fixes it.
 - The share of `detected = mobile` in `ui_mode_resolved` steps up on release (tablets). No analytics change was made.

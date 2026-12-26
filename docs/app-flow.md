@@ -75,7 +75,7 @@ To chart a new kind of file, edit the rule lists at the top of the script:
 - `DayAgendaList` → `MobileLessonCard`
 - `LoginPage` → `AuthContext`
 - `MobilePendingApprovalsPage` → `PendingApprovalCard`, `PendingApprovalSheet`, `usePendingApprovalsController`
-- `MobileSchedulePage` → `AuthContext`, `MobileScheduleView`, `ScheduleCatalogContext`, `SchedulePage`, `SlotPickerDrawer`, `scheduleCapabilities`, `useChildDayView`, `useChildScheduleController`
+- `MobileSchedulePage` → `AuthContext`, `MobileScheduleView`, `MobileStaffSchedulePage`, `ScheduleCatalogContext`, `SlotPickerDrawer`, `scheduleCapabilities`, `useChildDayView`, `useChildScheduleController`
 - `MobileScheduleView` → `AddChildButton`, `ChildTabs`, `CommittedReadOnlyBanner`, `DraftBanner`, `ScheduleDayView`
 - `MobileStaffSchedulePage` → `MobileStaffScheduleView`, `ScheduleCatalogContext`, `SlotPickerDrawer`, `dayAgenda`, `scheduleCapabilities`, `useChildDayView`, `useChildScheduleController`, `useScheduleViewTab`, `useStaffSchedule`
 - `MobileStaffScheduleView` → `ScheduleDayView`, `ScheduleViewTabs`, `StaffPicker`, `StudentSearchSelector`
