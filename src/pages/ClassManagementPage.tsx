@@ -594,7 +594,9 @@ const ClassManagementPage: React.FC = () => {
             class search stays on the bar (FilterPlace); the rest is in the
             sheet. */}
         <FilterPlace on="page">
-          <FilterField label={t("classManagement.page.searchLabel")}>
+          <FilterField
+            label={t("classManagement.page.searchLabel")}
+            labelHiddenOnPhone>
             <TextSearch<string>
               mode="filter"
               items={classTitles}
